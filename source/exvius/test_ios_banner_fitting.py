@@ -1,4 +1,6 @@
 """BDD for explicit summon fitting, immutable filenames and native projection."""
+from concurrent.futures import ThreadPoolExecutor
+import contextlib
 import copy
 import hashlib
 import io
@@ -6,6 +8,8 @@ import json
 import os
 from pathlib import Path
 import sys
+import tracemalloc
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 import warnings
@@ -19,6 +23,7 @@ from ios_server import banner_fit as fit, banner_inputs as inputs, banner_snapsh
 from ios_server.banner_delivery import serve
 from ios_server.config import Configuration
 from ios_server.runtime import InstanceLock
+from ios_server.verified_blob import CHUNK, VerifiedBlob
 
 
 def png(size=(640, 160), color=(80, 160, 240, 255), mode='RGBA'):
@@ -159,7 +164,13 @@ class BannerSnapshotBehavior(unittest.TestCase):
                 self.assertEqual(before, {p:p.read_bytes() for p in data.rglob('*') if p.is_file()})
                 self.assertFalse({'capture_server','player_state','data_paths'} & (set(sys.modules)-modules))
                 for row in pack.manifest['images'].values():
-                    self.assertIn(hashlib.sha256(pack.files[row['path']]).hexdigest(), row['path'])
+                    artifact = pack.files[row['path']]
+                    self.assertIsInstance(artifact, snapshots.ImageArtifact)
+                    self.assertIn(artifact.sha256, row['path'])
+                    raw = (pack.directory / row['path']).read_bytes()
+                    self.assertEqual((artifact.size, hashlib.sha256(raw).hexdigest()), (len(raw), artifact.sha256))
+                    self.assertEqual(pack.lookup(row['path']), raw)
+                self.assertTrue(all(isinstance(value, snapshots.ImageArtifact) for value in pack.files.values()))
 
     def test_given_same_inputs_or_same_size_edits_when_prepared_then_reuse_or_publish_new_content_names(self):
         self.artwork(); (self.art/'short.png').write_bytes(png((10,10),(1,1,1,255)))
@@ -171,7 +182,10 @@ class BannerSnapshotBehavior(unittest.TestCase):
         self.assertFalse(snapshots.verify(self.config)['ok']); snapshots.prepare(self.config)
         new = snapshots.load(self.config)
         self.assertNotEqual(new.manifest['images']['paid:short.png']['path'],old.manifest['images']['paid:short.png']['path'])
-        for relative, raw in old.files.items(): self.assertEqual((old.directory/relative).read_bytes(),raw)
+        for relative, artifact in old.files.items():
+            raw = (old.directory / relative).read_bytes()
+            self.assertEqual((artifact.size, hashlib.sha256(raw).hexdigest()), (len(raw), artifact.sha256))
+            self.assertEqual(old.lookup(relative), raw)
 
     def test_given_missing_source_when_added_then_clear_gap_without_changing_unrelated_files(self):
         self.artwork(); snapshots.prepare(self.config); old = snapshots.load(self.config)
@@ -257,8 +271,9 @@ class BannerSnapshotBehavior(unittest.TestCase):
             self.assertEqual(third['generation'], 3)
             pack_three = snapshots.load(self.config)
             self.assertEqual(pack_three.manifest['sources']['pipeline'], fit.PIPELINE)
-        for relative, raw in pack_one.files.items():
-            self.assertEqual((pack_one.directory / relative).read_bytes(), raw)
+        for relative, artifact in pack_one.files.items():
+            self.assertIsInstance(artifact, snapshots.ImageArtifact)
+            self.assertEqual((pack_one.directory / relative).read_bytes(), pack_one.lookup(relative))
 
     def test_given_exact_overlay_and_duplicate_basename_when_prepared_then_follow_native_url_precedence(self):
         self.artwork();env=self.config.engine_environment()
@@ -304,8 +319,20 @@ class BannerSnapshotBehavior(unittest.TestCase):
 
     def test_given_corrupt_or_escaping_published_image_when_verified_then_fail_without_repair(self):
         self.artwork(); snapshots.prepare(self.config); pack=snapshots.load(self.config)
-        relative,raw=next(iter(pack.files.items()));path=pack.directory/relative
-        path.write_bytes(b'broken');self.assertFalse(snapshots.verify(self.config)['ok']);self.assertEqual(path.read_bytes(),b'broken')
+        relative, artifact = next(iter(pack.files.items()))
+        path = pack.directory / relative
+        raw = path.read_bytes()
+        self.assertEqual(artifact.size, len(raw))
+        for bad_relative in ('', str(path.resolve()), '../' + relative):
+            with self.assertRaisesRegex(ValueError, 'escapes'):
+                snapshots._open_contained_blob(self.config.root, pack.directory, bad_relative).close()
+        for tampered in (b'broken', b'X' + raw[1:]):
+            path.write_bytes(tampered)
+            with patch.object(fit, 'inspect', side_effect=AssertionError('decoded tampered png')):
+                with self.assertRaisesRegex(ValueError, 'checksum'):
+                    snapshots.load(self.config)
+            self.assertFalse(snapshots.verify(self.config)['ok'])
+            self.assertEqual(path.read_bytes(), tampered)
         path.unlink();outside=self.config.root/'outside.png';outside.write_bytes(raw);path.symlink_to(outside)
         self.assertFalse(snapshots.verify(self.config)['ok'])
 
@@ -326,20 +353,281 @@ class BannerSnapshotBehavior(unittest.TestCase):
     def test_given_content_addressed_requests_when_served_then_exact_get_head_aliases_and_unknown_404(self):
         self.artwork();snapshots.prepare(self.config);pack=snapshots.load(self.config)
         entry=pack.manifest['images']['paid:short.png'];name=Path(entry['path']).name
+        expected_raw = (pack.directory / entry['path']).read_bytes()
         for method in ('GET','HEAD'):
             handler=type('Handler',(),{'command':method,'wfile':io.BytesIO(),'headers':{}})()
-            handler.send_response=lambda value:setattr(handler,'status',value)
-            handler.send_header=lambda key,value:handler.headers.update({key:value})
+            handler.send_response=lambda value, h=handler: setattr(h,'status',value)
+            handler.send_header=lambda key,value, h=handler: h.headers.update({key:value})
             handler.end_headers=lambda:None
             for prefix in ('banner/en/','en/','banner/common_lang/','common_lang/'):
                 handler.wfile=io.BytesIO()
                 self.assertTrue(serve(handler,pack,prefix+'sd/static_banner/gacha/sub/'+name))
                 self.assertEqual(handler.status,200)
-                self.assertEqual(handler.wfile.getvalue(),pack.files[entry['path']] if method=='GET' else b'')
+                self.assertEqual(handler.wfile.getvalue(), expected_raw if method=='GET' else b'')
                 self.assertEqual(handler.headers['Content-Type'],'image/png')
-            self.assertTrue(serve(handler,pack,snapshots.PREFIX+'ios-fit-'+'0'*64+'.png'));self.assertEqual(handler.status,404)
+                self.assertEqual(handler.headers['Content-Length'], str(entry['size']))
+                self.assertEqual(handler.headers['Cache-Control'], 'public, max-age=31536000, immutable')
+                self.assertEqual(handler.headers['Connection'], 'close')
+                self.assertTrue(handler.close_connection)
+            self.assertTrue(serve(handler,pack,snapshots.PREFIX+'ios-fit-'+'0'*64+'.png'))
+            self.assertEqual((handler.status, handler.headers['Content-Length'], handler.headers['Cache-Control']),
+                             (404, '0', 'no-store'))
             self.assertFalse(serve(handler,pack,'banner/en/sd/static_banner/gacha/main/'+name))
         handler.command='POST';self.assertFalse(serve(handler,pack,entry['path']))
+
+    def test_given_extra_and_malformed_gacha_documents_when_inspected_then_match_collect_and_full_tree_parity(self):
+        self.artwork()
+        extra_doc = {
+            '_meta': {'banners': 999, 'note': 'ignored'},
+            'banners': [
+                {
+                    'id': '1',
+                    'name': 'Expanded Banner',
+                    'pools': [{'unit_id': '100001', 'rate': 0.5, 'nested': {'id': '99', 'extra': [1, 2, 3]}}],
+                    'steps': [{'step': 1, 'bonus': {'ticket': 10}}],
+                    'art': {
+                        'banner': 'list.png',
+                        'detail_banner': 'short.png',
+                        'detail_extra': ['tall.png', 'missing.png'],
+                        'unused_art': {'bad': 'ignored.png'},
+                    },
+                },
+                {
+                    'id': '2',
+                    'art': {'banner': 'list.png', 'detail_banner': 'tall.png'},
+                },
+            ],
+        }
+        (self.documents / inputs.DOCUMENTS[0]).write_text(json.dumps(extra_doc))
+        collected = inputs.collect(self.config)
+        inspected = inputs.inspect(self.config)
+        self.assertIsInstance(inspected, inputs.SourceInventory)
+        self.assertFalse(hasattr(inspected, 'images'))
+        self.assertEqual(inspected.sources, collected.sources)
+        self.assertEqual(inspected.fingerprint, collected.fingerprint)
+        full_docs = {name: json.loads((self.documents / name).read_bytes()) for name in inputs.DOCUMENTS}
+        self.assertEqual(inputs.names(full_docs, inputs.DEFAULT), (inspected.sources['requested'], inspected.sources['banners']))
+
+        bad_docs = (
+            '{invalid json',
+            json.dumps({'not_banners': []}),
+            json.dumps({'banners': {'bad': 1}}),
+            json.dumps({'banners': [{'art': {'detail_banner': 'short.png'}}]}),
+            json.dumps({'banners': [{'id': '1', 'art': 'not-a-dict'}]}),
+            json.dumps({'banners': [{'id': '1', 'art': {'detail_extra': {'bad': 1}}}]}),
+        )
+        for payload in bad_docs:
+            (self.documents / inputs.DOCUMENTS[0]).write_text(payload)
+            with self.subTest(payload=payload):
+                with self.assertRaises(Exception) as collect_exc:
+                    inputs.collect(self.config)
+                with self.assertRaises(type(collect_exc.exception)):
+                    inputs.inspect(self.config)
+                with self.assertRaises(ValueError):
+                    snapshots.inspect(self.config)
+
+    def test_given_bound_snapshot_when_serving_then_verify_chunked_stream_fail_closed_500_and_artwork_404(self):
+        self.artwork()
+        # Write a PNG larger than CHUNK (256 KiB) so GET exercises multi-chunk streaming.
+        wide = Image.new('RGBA', (640, 392))
+        wide.putdata([(i * 37 % 256, i * 73 % 256, i * 19 % 256, 255) for i in range(640 * 392)])
+        buf = io.BytesIO()
+        wide.save(buf, 'PNG', compress_level=0)
+        large_png = buf.getvalue()
+        self.assertGreater(len(large_png), CHUNK)
+        (self.art / 'tall.png').write_bytes(large_png)
+
+        report = snapshots.prepare(self.config)
+        pack = snapshots.load(self.config)
+        self.assertEqual(report['files'], len(pack.files))
+        self.assertTrue(all(isinstance(v, snapshots.ImageArtifact) for v in pack.files.values()))
+        self.assertFalse(any(isinstance(v, bytes) for v in pack.files.values()))
+
+        # Home-only or unverified snapshots must return 404 for summon paths without AttributeError or fallback.
+        unverified_lookup = SimpleNamespace(lookup=lambda rel: (_ for _ in ()).throw(AssertionError('unverified lookup')))
+        home_only_snapshots = (
+            home_banners.Artwork(summons=None, home=SimpleNamespace(lookup=lambda rel: b'home')),
+            SimpleNamespace(home=SimpleNamespace(lookup=lambda rel: b'home')),
+            unverified_lookup,
+            home_banners.Artwork(summons=unverified_lookup, home=SimpleNamespace(lookup=lambda rel: b'home')),
+        )
+        entry = pack.manifest['images']['base:tall.png']
+        summon_path = entry['path']
+        for non_summon_snapshot in home_only_snapshots:
+            for method in ('GET', 'HEAD'):
+                handler = SimpleNamespace(command=method, wfile=io.BytesIO(), headers={})
+                handler.send_response = lambda status, h=handler: setattr(h, 'status', status)
+                handler.send_header = lambda k, v, h=handler: h.headers.update({k: v})
+                handler.end_headers = lambda: None
+                self.assertTrue(serve(handler, non_summon_snapshot, summon_path))
+                self.assertEqual((handler.status, handler.headers['Content-Type'], handler.headers['Content-Length'],
+                                  handler.headers['Cache-Control'], handler.headers['Connection'], handler.wfile.getvalue()),
+                                 (404, 'image/png', '0', 'no-store', 'close', b''))
+                self.assertTrue(handler.close_connection)
+
+        # Multi-chunk GET + HEAD through a deterministic VerifiedBlobSource fake and real Banners.
+        writes = []
+        class ChunkSpySink:
+            def __init__(self):
+                self.buf = io.BytesIO()
+            def write(self, block):
+                writes.append(len(block))
+                return self.buf.write(block)
+        get_handler = SimpleNamespace(command='GET', wfile=ChunkSpySink(), headers={})
+        get_handler.send_response = lambda status: setattr(get_handler, 'status', status)
+        get_handler.send_header = lambda k, v: get_handler.headers.update({k: v})
+        get_handler.end_headers = lambda: None
+        self.assertTrue(serve(get_handler, pack, summon_path))
+        self.assertEqual((get_handler.status, get_handler.wfile.buf.getvalue()), (200, large_png))
+        self.assertGreater(len(writes), 1)
+        self.assertTrue(all(size <= CHUNK for size in writes))
+
+        fake_bytes = b'\x89PNG-fake-stream-payload'
+        class FakeVerifiedSource:
+            def verified_size(self, relative):
+                return len(fake_bytes) if relative == summon_path else None
+            @contextlib.contextmanager
+            def open_verified(self, relative):
+                yield VerifiedBlob(io.BytesIO(fake_bytes), len(fake_bytes)) if relative == summon_path else None
+        fake_handler = SimpleNamespace(command='GET', wfile=io.BytesIO(), headers={})
+        fake_handler.send_response = lambda status: setattr(fake_handler, 'status', status)
+        fake_handler.send_header = lambda k, v: fake_handler.headers.update({k: v})
+        fake_handler.end_headers = lambda: None
+        self.assertTrue(serve(fake_handler, FakeVerifiedSource(), summon_path))
+        self.assertEqual((fake_handler.status, fake_handler.wfile.getvalue()), (200, fake_bytes))
+
+        # Concurrent GET/HEAD requests succeed independently.
+        def check_concurrent(index):
+            method = 'GET' if index % 2 == 0 else 'HEAD'
+            h = SimpleNamespace(command=method, wfile=io.BytesIO(), headers={})
+            h.send_response = lambda status, cur=h: setattr(cur, 'status', status)
+            h.send_header = lambda k, v, cur=h: cur.headers.update({k: v})
+            h.end_headers = lambda: None
+            self.assertTrue(serve(h, pack, summon_path))
+            return h.status, h.headers['Content-Length'], h.wfile.getvalue()
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            results = list(pool.map(check_concurrent, range(8)))
+        self.assertEqual(results, [(200, str(len(large_png)), large_png if i % 2 == 0 else b'') for i in range(8)])
+
+        # Same-size edit with restored mtime, FIFO, file symlink, internal directory symlink, and missing file -> empty 500.
+        target = pack.directory / summon_path
+        stat_before = target.stat()
+        def assert_500():
+            for method in ('GET', 'HEAD'):
+                h = SimpleNamespace(command=method, wfile=io.BytesIO(), headers={})
+                h.send_response = lambda status, cur=h: setattr(cur, 'status', status)
+                h.send_header = lambda k, v, cur=h: cur.headers.update({k: v})
+                h.end_headers = lambda: None
+                self.assertTrue(serve(h, pack, summon_path))
+                self.assertEqual((h.status, h.headers['Content-Type'], h.headers['Content-Length'],
+                                  h.headers['Cache-Control'], h.headers['Connection'], h.wfile.getvalue()),
+                                 (500, 'image/png', '0', 'no-store', 'close', b''))
+                self.assertTrue(h.close_connection)
+
+        target.write_bytes(b'X' + large_png[1:])
+        os.utime(target, ns=(stat_before.st_atime_ns, stat_before.st_mtime_ns))
+        assert_500()
+        target.unlink()
+        assert_500()
+        os.mkfifo(target)
+        assert_500()
+        target.unlink()
+        outside = self.config.root / 'escaped.png'
+        outside.write_bytes(large_png)
+        target.symlink_to(outside)
+        assert_500()
+        target.unlink()
+        target.write_bytes(large_png)
+
+        # Replace the generation directory itself with an internal symlink inside root -> must fail closed!
+        moved_dir = self.config.root / 'moved-gen'
+        pack.directory.rename(moved_dir)
+        pack.directory.symlink_to(moved_dir)
+        assert_500()
+        with self.assertRaises(ValueError):
+            snapshots.load(self.config)
+        pack.directory.unlink()
+        moved_dir.rename(pack.directory)
+
+        # Publishing a new generation leaves an already-bound old generation intact.
+        (self.art / 'short.png').write_bytes(png((10, 10), (9, 9, 9, 255)))
+        snapshots.prepare(self.config)
+        new_pack = snapshots.load(self.config)
+        self.assertEqual(new_pack.manifest['generation'], 2)
+        self.assertEqual(pack.lookup(summon_path), large_png)
+
+    def test_given_read_only_verify_when_audited_then_no_writes_locks_sockets_or_engine_imports(self):
+        self.artwork()
+        snapshots.prepare(self.config)
+        # Run in an isolated subprocess so addaudithook and fresh module state are strictly verified.
+        script = '''
+import os, sys
+from pathlib import Path
+from unittest.mock import patch
+sys.path[:0] = sys.argv[1:3]
+from ios_server import banner_fit, banner_inputs, banner_snapshots
+from ios_server.config import Configuration
+banner_inputs.HERE = Path(sys.argv[5])
+config = Configuration(Path(sys.argv[3]), Path(sys.argv[4]))
+def guard(event, args):
+    if event == 'open' and len(args) > 2 and isinstance(args[2], int):
+        if args[2] & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND):
+            raise AssertionError('query write: ' + str(args[0]))
+    if event.startswith('socket.') or event in ('os.mkdir', 'os.rename', 'os.remove', 'os.rmdir', 'os.symlink'):
+        raise AssertionError('query mutation: ' + event)
+sys.addaudithook(guard)
+with patch.object(banner_fit, 'render', side_effect=AssertionError('fitted')), \
+        patch('ios_server.banner_snapshots.InstanceLock', side_effect=AssertionError('locked')):
+    report = banner_snapshots.verify(config)
+assert report['ok'] and report['files'] == 4, report
+assert not {'capture_server', 'player_state', 'data_paths'} & set(sys.modules)
+'''
+        done = self.child(script, str(self.config.root), str(self.config.data), str(self.documents))
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+
+    def test_given_large_artwork_when_current_and_served_then_retained_traced_memory_is_bounded(self):
+        self.artwork()
+        # Generate two > 500 KiB incompressible PNGs so total output exceeds 1 MiB.
+        total_source_bytes = 0
+        for index, name in enumerate(('short.png', 'tall.png')):
+            size = (640, 183) if index == 0 else (640, 392)
+            image = Image.new('RGBA', size)
+            image.putdata([((x * 31 + index * 17) % 256, (x * 71) % 256, (x * 113) % 256, 255)
+                           for x in range(size[0] * size[1])])
+            out = io.BytesIO()
+            image.save(out, 'PNG', compress_level=0)
+            raw = out.getvalue()
+            total_source_bytes += len(raw)
+            (self.art / name).write_bytes(raw)
+        snapshots.prepare(self.config)
+        tracemalloc.start()
+        try:
+            tracemalloc.reset_peak()
+            pack = snapshots.current(self.config)
+            current_after_bind, _ = tracemalloc.get_traced_memory()
+        finally:
+            tracemalloc.stop()
+        total_published = sum(artifact.size for artifact in pack.files.values())
+        self.assertGreater(total_published, 1024 * 1024)
+        self.assertLess(current_after_bind, total_published // 4)
+        from ios_server.update_queries import DefaultSnapshotVerifier
+        self.assertTrue(DefaultSnapshotVerifier().verify_all(self.config)['banners'].ok)
+        path = next(iter(pack.files))
+        sink = sound_harness.DigestSink()
+        handler = SimpleNamespace(command='GET', wfile=sink, headers={})
+        handler.send_response = lambda status: setattr(handler, 'status', status)
+        handler.send_header = lambda k, v: handler.headers.update({k: v})
+        handler.end_headers = lambda: None
+        tracemalloc.start()
+        try:
+            tracemalloc.reset_peak()
+            self.assertTrue(serve(handler, pack, path))
+            _, serve_peak = tracemalloc.get_traced_memory()
+        finally:
+            tracemalloc.stop()
+        self.assertEqual((handler.status, sink.size, sink.digest.hexdigest()),
+                         (200, pack.files[path].size, pack.files[path].sha256))
+        self.assertLess(serve_peak, total_published)
 
     def test_given_unconfigured_query_when_verified_then_no_directories_or_processes(self):
         with patch.object(Path,'mkdir',side_effect=AssertionError('write')):
@@ -467,6 +755,20 @@ try:
         query=False
         next_box=gacha_box.next_box({}, {'5yLD4dYI':[{'X1IuZnj2':'9800004','nqzG3b2v':gacha_box.detail_id(player,rows[3])}]})
         check(next_box)
+        from ios_server.banner_snapshots import ImageArtifact
+        assert all(isinstance(v, ImageArtifact) for v in summons.files.values())
+        damaged_rel = summons.manifest['images']['base:tall.png']['path']
+        damaged_path = summons.directory / damaged_rel
+        original_bytes = damaged_path.read_bytes()
+        try:
+            damaged_path.write_bytes(b'corrupt-png')
+            for method in ('GET', 'HEAD'):
+                resp = LocalGame.request(engine, method, '/' + damaged_rel)
+                assert (resp.status, resp.body, resp.headers.get('Content-Length'),
+                        resp.headers.get('Content-Type'), resp.headers.get('Cache-Control')) == (
+                    500, b'', '0', 'image/png', 'no-store'), (resp.status, resp.headers)
+        finally:
+            damaged_path.write_bytes(original_bytes)
 finally:engine.close()
 assert server.State.native_banners is None
 ''',str(self.config.root),str(self.config.data),str(self.documents))
@@ -481,6 +783,15 @@ else:raise AssertionError('stale artwork accepted')
 assert not {'capture_server','data_paths','player_state'}&set(sys.modules)
 assert engine.banners is None
 with InstanceLock(config.root):pass
+''',str(self.config.root),str(self.config.data),str(self.documents))
+        self.assertEqual(done.returncode,0,done.stdout+done.stderr)
+        snapshots.prepare(self.config)
+        done=self.child(prefix+'''
+engine=Engine(config,prepared=True)
+try:
+    engine.initialize()
+    assert engine.banners.summons.manifest['generation'] == 2
+finally:engine.close()
 ''',str(self.config.root),str(self.config.data),str(self.documents))
         self.assertEqual(done.returncode,0,done.stdout+done.stderr)
 
