@@ -1,4 +1,6 @@
 """Explicit immutable summon artwork generations, independent of table versions."""
+from collections.abc import Iterator
+from contextlib import contextmanager
 import copy
 from dataclasses import dataclass
 import hashlib
@@ -9,10 +11,12 @@ import re
 from ios_server import banner_fit, banner_inputs
 from ios_server.preparation import _publish
 from ios_server.runtime import InstanceLock, private_path
+from ios_server.verified_blob import VerifiedBlob, VerifiedBlobSource, open_regular, verify_and_rewind
 
 POINTER = 'assets/banners/current.json'
 SCOPE = 'summon-banners'
 PREFIX = banner_inputs.DETAIL_URL + '/'
+SummonSource = VerifiedBlobSource  # banner_delivery needs queries only
 
 
 def digest(raw):
@@ -24,15 +28,68 @@ def owned_name(relative):
     return match[1] if match else None
 
 
+def _open_contained_blob(root, directory, relative_path):
+    """Open relative_path inside directory without following directory or file symlinks."""
+    rel_path = Path(relative_path)
+    if not relative_path or rel_path.is_absolute() or '..' in rel_path.parts:
+        raise ValueError('image escapes generation')
+    base_root = Path(root).resolve()
+    rel_dir = directory.relative_to(base_root) if directory.is_relative_to(base_root) else directory.relative_to(root)
+    if rel_dir.is_absolute() or '..' in rel_dir.parts:
+        raise ValueError('image escapes generation')
+    expected_dir = base_root / rel_dir
+    path = private_path(base_root, rel_dir / rel_path)
+    if not path.resolve().is_relative_to(expected_dir) or not expected_dir.is_dir():
+        raise ValueError('image escapes generation')
+    probe = base_root
+    for part in (*rel_dir.parts, *rel_path.parent.parts):
+        probe = probe / part
+        if probe.is_symlink():
+            raise ValueError('image escapes generation')
+    return open_regular(path)
+
+
+@dataclass(frozen=True)
+class ImageArtifact:
+    """Verified metadata for one immutable fitted summon PNG."""
+    path: str
+    size: int
+    sha256: str
+    width: int
+    height: int
+
+
 @dataclass(frozen=True)
 class Banners:
+    root: Path
     directory: Path
     manifest: dict
-    files: dict
+    files: dict[str, ImageArtifact]
 
-    def lookup(self, relative):
+    def _artifact(self, relative):
         name = owned_name(relative)
         return self.files.get(PREFIX + name) if name else None
+
+    def verified_size(self, relative: str) -> int | None:
+        """Verify in bounded chunks without retaining a body or caching integrity."""
+        with self.open_verified(relative) as opened:
+            return None if opened is None else opened.size
+
+    @contextmanager
+    def open_verified(self, relative: str) -> Iterator[VerifiedBlob | None]:
+        """Verify then rewind the same descriptor for bounded, exact-byte delivery."""
+        artifact = self._artifact(relative)
+        if artifact is None:
+            yield None
+            return
+        with _open_contained_blob(self.root, self.directory, artifact.path) as stream:
+            verify_and_rewind(stream, artifact.size, artifact.sha256, 'Prepared summon artwork checksum mismatch')
+            yield VerifiedBlob(stream, artifact.size)
+
+    def lookup(self, relative):
+        """One-image verified compatibility helper; never cache returned bytes."""
+        with self.open_verified(relative) as opened:
+            return None if opened is None else opened.stream.read(opened.size)
 
     def describe(self):
         source = self.manifest['sources']
@@ -73,6 +130,93 @@ def collect(config, *, pipeline: int | None = None):
         raise ValueError(f'Invalid summon artwork metadata: {exc}') from exc
 
 
+def inspect(config, *, pipeline: int | None = None):
+    try:
+        return banner_inputs.inspect(config, pipeline=pipeline)
+    except (KeyError, TypeError, AttributeError) as exc:
+        raise ValueError(f'Invalid summon artwork metadata: {exc}') from exc
+
+
+def _read_manifest(root, pointer):
+    """Verify the snapshot pointer, manifest digest, and top-level manifest header."""
+    with open_regular(pointer) as stream:
+        ref = json.loads(stream.read())
+    if (set(ref) != {'version', 'directory', 'manifest_sha256'} or type(ref['version']) is not int or ref['version'] != 1
+            or not re.fullmatch(r'[0-9]{8}-[a-f0-9]{64}', ref['directory'])):
+        raise ValueError('invalid pointer')
+    directory = private_path(root, Path(POINTER).parent / ref['directory'])
+    with _open_contained_blob(root, directory, 'manifest.json') as stream:
+        raw = stream.read()
+    if digest(raw) != ref['manifest_sha256']:
+        raise ValueError('manifest checksum mismatch')
+    doc = json.loads(raw)
+    if (set(doc) != {'version', 'scope', 'source_root', 'generation', 'fingerprint', 'sources', 'images'}
+            or type(doc['version']) is not int or doc['version'] != 1 or doc['scope'] != SCOPE
+            or type(doc['generation']) is not int or not 1 <= doc['generation'] <= 99999999
+            or not isinstance(doc['source_root'], str) or not Path(doc['source_root']).is_absolute()
+            or not re.fullmatch(r'[a-f0-9]{64}', doc['fingerprint'])
+            or ref['directory'] != f"{doc['generation']:08d}-{doc['fingerprint']}"):
+        raise ValueError('invalid manifest')
+    return directory, doc
+
+
+def _validate_sources(doc):
+    """Validate recorded source inventory and expected frame keys before reading PNGs."""
+    source = doc['sources']
+    if (set(source) != {'documents', 'images', 'missing', 'requested', 'banners', 'pipeline', 'pillow'}
+            or set(source['documents']) != set(banner_inputs.DOCUMENTS)
+            or any(not re.fullmatch(r'[a-f0-9]{64}', value) for value in source['documents'].values())
+            or type(source['pipeline']) is not int or source['pipeline'] < 1 or not isinstance(source['pillow'], str)
+            or type(source['banners']) is not int or source['banners'] < 1
+            or source['requested'] != sorted(set(source['requested']))
+            or source['missing'] != sorted(set(source['requested']) - set(source['images']))
+            or not set(source['images']) <= set(source['requested'])
+            or not all(banner_inputs.safe_name(name) for name in source['requested'])
+            or set(doc['images']) != {mode + ':' + name for name in source['images'] for mode in banner_fit.FRAMES}):
+        raise ValueError('invalid source inventory')
+
+
+def _load_image(root, directory, key, entry, source_images, verified):
+    """Validate one recorded output entry and return its verified ImageArtifact metadata."""
+    name, mode = entry['source'], entry['mode']
+    original = source_images[name]
+    if (set(original) != {'path', 'sha256', 'width', 'height'}
+            or not re.fullmatch(r'[a-f0-9]{64}', original['sha256'])
+            or type(original['width']) is not int or original['width'] < 1
+            or type(original['height']) is not int or original['height'] < 1
+            or set(entry) != {'source', 'mode', 'path', 'sha256', 'size', 'width', 'height'}
+            or key != mode + ':' + name or mode not in banner_fit.FRAMES
+            or not re.fullmatch(r'[a-f0-9]{64}', entry['sha256'])
+            or entry['path'] != PREFIX + 'ios-fit-' + entry['sha256'] + '.png'
+            or type(entry['size']) is not int or entry['size'] < 1
+            or type(entry['width']) is not int or type(entry['height']) is not int):
+        raise ValueError('invalid image identity')
+    expected = banner_fit.dimensions((original['width'], original['height']), mode)
+    if ((entry['width'], entry['height']) != expected
+            or (entry['width'], entry['height']) == (original['width'], original['height'])
+            and entry['sha256'] != original['sha256']):
+        raise ValueError('image checksum or dimensions disagree')
+    artifact = ImageArtifact(
+        path=entry['path'],
+        size=entry['size'],
+        sha256=entry['sha256'],
+        width=entry['width'],
+        height=entry['height'],
+    )
+    cached = verified.get(artifact.path)
+    if cached is not None:
+        if cached != artifact:
+            raise ValueError('image checksum or dimensions disagree')
+        return artifact
+    with _open_contained_blob(root, directory, artifact.path) as stream:
+        image = stream.read(artifact.size + 1)
+    if len(image) != artifact.size or digest(image) != artifact.sha256:
+        raise ValueError('image checksum or dimensions disagree')
+    if banner_fit.inspect(image) != (artifact.width, artifact.height):
+        raise ValueError('image checksum or dimensions disagree')
+    return artifact
+
+
 def load(config):
     """Load recorded facts only; a missing snapshot is distinct from a corrupt one."""
     pointer = private_path(config.root, POINTER)
@@ -81,61 +225,13 @@ def load(config):
             raise ValueError('Invalid summon artwork pointer')
         return None
     try:
-        ref = json.loads(pointer.read_bytes())
-        if (set(ref) != {'version', 'directory', 'manifest_sha256'} or type(ref['version']) is not int or ref['version'] != 1
-                or not re.fullmatch(r'[0-9]{8}-[a-f0-9]{64}', ref['directory'])):
-            raise ValueError('invalid pointer')
-        directory = private_path(config.root, Path(POINTER).parent / ref['directory'])
-        raw = private_path(config.root, directory.relative_to(config.root) / 'manifest.json').read_bytes()
-        if digest(raw) != ref['manifest_sha256']:
-            raise ValueError('manifest checksum mismatch')
-        doc = json.loads(raw)
-        if (set(doc) != {'version', 'scope', 'source_root', 'generation', 'fingerprint', 'sources', 'images'}
-                or type(doc['version']) is not int or doc['version'] != 1 or doc['scope'] != SCOPE
-                or type(doc['generation']) is not int or not 1 <= doc['generation'] <= 99999999
-                or not isinstance(doc['source_root'], str) or not Path(doc['source_root']).is_absolute()
-                or not re.fullmatch(r'[a-f0-9]{64}', doc['fingerprint'])
-                or ref['directory'] != f"{doc['generation']:08d}-{doc['fingerprint']}"):
-            raise ValueError('invalid manifest')
-        source = doc['sources']
-        if (set(source) != {'documents', 'images', 'missing', 'requested', 'banners', 'pipeline', 'pillow'}
-                or set(source['documents']) != set(banner_inputs.DOCUMENTS)
-                or any(not re.fullmatch(r'[a-f0-9]{64}', value) for value in source['documents'].values())
-                or type(source['pipeline']) is not int or source['pipeline'] < 1 or not isinstance(source['pillow'], str)
-                or type(source['banners']) is not int or source['banners'] < 1
-                or source['requested'] != sorted(set(source['requested']))
-                or source['missing'] != sorted(set(source['requested']) - set(source['images']))
-                or not set(source['images']) <= set(source['requested'])
-                or not all(banner_inputs.safe_name(name) for name in source['requested'])
-                or set(doc['images']) != {mode + ':' + name for name in source['images'] for mode in banner_fit.FRAMES}):
-            raise ValueError('invalid source inventory')
+        directory, doc = _read_manifest(config.root, pointer)
+        _validate_sources(doc)
         files = {}
         for key, entry in doc['images'].items():
-            name, mode = entry['source'], entry['mode']
-            original = source['images'][name]
-            if (set(original) != {'path', 'sha256', 'width', 'height'}
-                    or not re.fullmatch(r'[a-f0-9]{64}', original['sha256'])
-                    or type(original['width']) is not int or original['width'] < 1
-                    or type(original['height']) is not int or original['height'] < 1
-                    or set(entry) != {'source', 'mode', 'path', 'sha256', 'size', 'width', 'height'}
-                    or key != mode + ':' + name or mode not in banner_fit.FRAMES
-                    or not re.fullmatch(r'[a-f0-9]{64}', entry['sha256'])
-                    or entry['path'] != PREFIX + 'ios-fit-' + entry['sha256'] + '.png'
-                    or type(entry['size']) is not int or entry['size'] < 1
-                    or type(entry['width']) is not int or type(entry['height']) is not int):
-                raise ValueError('invalid image identity')
-            path = private_path(config.root, directory.relative_to(config.root) / entry['path'])
-            if not path.resolve().is_relative_to(directory.resolve()):
-                raise ValueError('image escapes generation')
-            image = path.read_bytes()
-            size = banner_fit.inspect(image)
-            expected = banner_fit.dimensions((original['width'], original['height']), mode)
-            if (digest(image) != entry['sha256'] or len(image) != entry['size'] or size != expected
-                    or size != (entry['width'], entry['height'])
-                    or size == (original['width'], original['height']) and entry['sha256'] != original['sha256']):
-                raise ValueError('image checksum or dimensions disagree')
-            files[entry['path']] = image
-        return Banners(directory, doc, files)
+            artifact = _load_image(config.root, directory, key, entry, doc['sources']['images'], files)
+            files[artifact.path] = artifact
+        return Banners(config.root, directory, doc, files)
     except (OSError, KeyError, TypeError, AttributeError, ValueError) as exc:
         raise ValueError(f'Invalid summon artwork snapshot: {exc}') from exc
 
@@ -143,7 +239,7 @@ def load(config):
 def current(config):
     snapshot = load(config)
     if snapshot is not None:
-        inputs = collect(config)
+        inputs = inspect(config)
         if (snapshot.manifest['fingerprint'] != inputs.fingerprint or snapshot.manifest['sources'] != inputs.sources
                 or snapshot.manifest['source_root'] != str(config.data)):
             raise ValueError('Summon artwork is stale. Run prepare-banners.')
@@ -198,5 +294,15 @@ def prepare(config, *, renderer: banner_fit.BannerFrameRenderer | None = None):
         doc = {'version': 1, 'scope': SCOPE, 'source_root': str(config.data), 'generation': generation,
                'fingerprint': inputs.fingerprint, 'sources': inputs.sources, 'images': entries}
         directory = _publish(config, doc, outputs, pointer_name=POINTER, entries=entries)
-        snapshot = Banners(directory, doc, {entries[key]['path']: raw for key, raw in outputs.items()})
+        files = {
+            entry['path']: ImageArtifact(
+                path=entry['path'],
+                size=entry['size'],
+                sha256=entry['sha256'],
+                width=entry['width'],
+                height=entry['height'],
+            )
+            for entry in entries.values()
+        }
+        snapshot = Banners(config.root, directory, doc, files)
         return {**snapshot.describe(), 'prepared_now': True}
