@@ -1,13 +1,22 @@
 """Explicit immutable home-carousel PNG snapshots and narrow artwork bindings."""
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 import hashlib
 import json
 from pathlib import Path
 import re
 
-from ios_server.banner_fit import inspect
+from ios_server import banner_fit
 from ios_server.preparation import _publish
 from ios_server.runtime import InstanceLock, private_path
+from ios_server.verified_blob import (
+    VerifiedBlob,
+    VerifiedBlobSource,
+    open_contained_blob,
+    open_regular,
+    verify_and_rewind,
+)
 from revival_marquee import ID_BASE
 
 HERE = Path(__file__).resolve().parents[1] / 'server'
@@ -51,6 +60,26 @@ def _areas(documents):
     return areas
 
 
+HomeSource = VerifiedBlobSource  # banner_delivery needs queries only
+
+
+@dataclass(frozen=True)
+class SourceInventory:
+    """Read-only home source metadata and fingerprint without retained PNG bodies."""
+    sources: dict
+    fingerprint: str
+
+
+@dataclass(frozen=True)
+class ImageArtifact:
+    """Verified metadata for one immutable home-carousel PNG."""
+    path: str
+    size: int
+    sha256: str
+    width: int
+    height: int
+
+
 @dataclass(frozen=True)
 class Inputs:
     sources: dict
@@ -58,20 +87,16 @@ class Inputs:
     fingerprint: str
 
 
-def collect(config):
-    try:
-        return _collect(config)
-    except (KeyError, TypeError, AttributeError) as exc:
-        raise ValueError(f'Invalid home artwork metadata: {exc}') from exc
-
-
-def _collect(config):
+def _build_inventory(config, *, keep_images: bool):
     documents, hashes = {}, {}
     for name in DOCUMENTS:
         path = HERE / name
         if not path.resolve().is_relative_to(HERE.resolve()):
             raise ValueError('Home artwork metadata escapes its source tree')
-        raw = path.read_bytes(); documents[name] = json.loads(raw); hashes[name] = digest(raw)
+        raw = path.read_bytes()
+        documents[name] = json.loads(raw)
+        hashes[name] = digest(raw)
+        del raw
     areas = _areas(documents)
     env = config.engine_environment()
     roots = list(dict.fromkeys(Path(env[key]) for key in ('CDN_OVERLAY', 'CDN_ROOT')))
@@ -83,36 +108,87 @@ def _collect(config):
             if not path.resolve().is_relative_to(config.data):
                 raise ValueError('Home artwork escapes shared data: ' + str(path))
             if path.is_file():
-                selected = path; break
+                selected = path
+                break
             if path.is_symlink():
                 raise ValueError('Invalid home artwork link: ' + str(path))
         if selected is None:
-            missing.append(name); continue
-        raw = selected.read_bytes(); width, height = inspect(raw)
-        images[name] = raw
+            missing.append(name)
+            continue
+        raw = selected.read_bytes()
+        width, height = banner_fit.inspect(raw)
         records[name] = {'path': str(selected.relative_to(config.data)), 'sha256': digest(raw),
                          'width': width, 'height': height}
+        if keep_images:
+            images[name] = raw
+        del raw
     sources = {'pipeline': PIPELINE, 'documents': hashes, 'areas': areas, 'images': records, 'missing': missing}
-    return Inputs(sources, images, digest(encoded(sources)))
+    fingerprint = digest(encoded(sources))
+    return Inputs(sources, images, fingerprint) if keep_images else SourceInventory(sources, fingerprint)
+
+
+def collect(config) -> Inputs:
+    """Collect source metadata and raw PNG bytes for explicit snapshot preparation."""
+    try:
+        return _build_inventory(config, keep_images=True)
+    except (KeyError, TypeError, AttributeError) as exc:
+        raise ValueError(f'Invalid home artwork metadata: {exc}') from exc
+
+
+def inspect(config) -> SourceInventory:
+    """Inspect home source freshness facts without retaining PNG bodies."""
+    try:
+        return _build_inventory(config, keep_images=False)
+    except (KeyError, TypeError, AttributeError) as exc:
+        raise ValueError(f'Invalid home artwork metadata: {exc}') from exc
 
 
 @dataclass(frozen=True)
 class Banners:
+    root: Path
     directory: Path
     manifest: dict
-    files: dict
+    files: dict[str, ImageArtifact]
 
     def image(self, area):
         name = self.manifest['sources']['areas'].get(area)
         entry = self.manifest['images'].get(name)
         return {**entry, 'source': name, 'url': image_url(area, entry['sha256'])} if entry is not None else None
 
-    def lookup(self, relative):
-        match = re.fullmatch(r'(?:banner/)?(?:en|common_lang)/sd/static_banner/marquee/ios-home-(' + SHA + r')/HomeBanner_([1-9][0-9]{0,9})\.png', relative)
+    def _artifact(self, relative):
+        match = re.fullmatch(
+            r'(?:banner/)?(?:en|common_lang)/sd/static_banner/marquee/ios-home-('
+            + SHA
+            + r')/HomeBanner_([1-9][0-9]{0,9})\.png',
+            relative,
+        )
         if match is None:
             return None
         image = self.image(str(int(match[2]) - ID_BASE))
-        return self.files.get(image['path']) if image is not None and image['sha256'] == match[1] else None
+        if image is None or image['sha256'] != match[1]:
+            return None
+        return self.files.get(image['path'])
+
+    def verified_size(self, relative: str) -> int | None:
+        """Verify in bounded chunks without retaining a body or caching integrity."""
+        with self.open_verified(relative) as opened:
+            return None if opened is None else opened.size
+
+    @contextmanager
+    def open_verified(self, relative: str) -> Iterator[VerifiedBlob | None]:
+        """Verify then rewind the same descriptor for bounded, exact-byte delivery."""
+        artifact = self._artifact(relative)
+        if artifact is None:
+            yield None
+            return
+        with open_contained_blob(self.root, self.directory, artifact.path) as stream:
+            verify_and_rewind(stream, artifact.size, artifact.sha256, 'Prepared home artwork checksum mismatch')
+            yield VerifiedBlob(stream, artifact.size)
+
+    def lookup(self, relative):
+        """One-image verified compatibility helper; never cache returned bytes."""
+        with self.open_verified(relative) as opened:
+            return None if opened is None else opened.stream.read(opened.size)
 
     def describe(self):
         return {'ok': True, 'scope': SCOPE, 'generation': self.manifest['generation'],
@@ -135,65 +211,115 @@ def _validate_sources(source):
         raise ValueError('Invalid home artwork inventory')
 
 
-def load(config):
+def _read_manifest(root, pointer):
+    with open_regular(pointer) as stream:
+        ref = json.loads(stream.read())
+    if (set(ref) != {'version', 'directory', 'manifest_sha256'} or type(ref['version']) is not int or ref['version'] != 1
+            or not re.fullmatch(r'[0-9]{8}-' + SHA, ref['directory'])):
+        raise ValueError('Invalid home artwork pointer')
+    directory = private_path(root, Path(POINTER).parent / ref['directory'])
+    with open_contained_blob(root, directory, 'manifest.json') as stream:
+        raw = stream.read()
+    if digest(raw) != ref['manifest_sha256']:
+        raise ValueError('Home artwork manifest checksum mismatch')
+    doc = json.loads(raw)
+    if (set(doc) != {'version', 'scope', 'source_root', 'generation', 'fingerprint', 'sources', 'images'}
+            or type(doc['version']) is not int or doc['version'] != 1 or doc['scope'] != SCOPE
+            or type(doc['generation']) is not int or not 1 <= doc['generation'] <= 99999999
+            or not isinstance(doc['source_root'], str) or not Path(doc['source_root']).is_absolute()
+            or doc['fingerprint'] != digest(encoded(doc['sources']))
+            or ref['directory'] != f"{doc['generation']:08d}-{doc['fingerprint']}"
+            or set(doc['images']) != set(doc['sources']['images'])):
+        raise ValueError('Invalid home artwork manifest')
+    return directory, doc
+
+
+def _load_image(root, directory, name, entry, source_images, verified, *, skip_inspect=False):
+    source = source_images[name]
+    relative = Path(source['path'])
+    if (set(source) != {'path', 'sha256', 'width', 'height'} or relative.is_absolute() or '..' in relative.parts
+            or '\\' in source['path'] or not re.fullmatch(SHA, source['sha256'])
+            or type(source['width']) is not int or type(source['height']) is not int
+            or min(source['width'], source['height']) < 1
+            or set(entry) != {'path', 'sha256', 'size', 'width', 'height'}
+            or entry['path'] != 'images/' + source['sha256'] + '.png' or entry['sha256'] != source['sha256']
+            or type(entry['size']) is not int or entry['size'] < 1
+            or type(entry['width']) is not int or type(entry['height']) is not int
+            or (entry['width'], entry['height']) != (source['width'], source['height'])):
+        raise ValueError('Invalid home artwork identity')
+    artifact = ImageArtifact(
+        path=entry['path'],
+        size=entry['size'],
+        sha256=entry['sha256'],
+        width=entry['width'],
+        height=entry['height'],
+    )
+    cached = verified.get(artifact.path)
+    if cached is not None:
+        if cached != artifact:
+            raise ValueError('Home artwork identity mismatch')
+        return artifact
+    with open_contained_blob(root, directory, artifact.path) as stream:
+        if skip_inspect:
+            verify_and_rewind(stream, artifact.size, artifact.sha256, 'Home artwork checksum or dimensions mismatch')
+            return artifact
+        image = stream.read(artifact.size + 1)
+    if (len(image) != artifact.size or digest(image) != artifact.sha256
+            or banner_fit.inspect(image) != (artifact.width, artifact.height)):
+        raise ValueError('Home artwork checksum or dimensions mismatch')
+    return artifact
+
+
+def _open_snapshot_header(config):
     pointer = private_path(config.root, POINTER)
     if not pointer.exists():
         if pointer.is_symlink():
             raise ValueError('Invalid home artwork pointer')
         return None
     try:
-        ref = json.loads(pointer.read_bytes())
-        if (set(ref) != {'version', 'directory', 'manifest_sha256'} or type(ref['version']) is not int or ref['version'] != 1
-                or not re.fullmatch(r'[0-9]{8}-' + SHA, ref['directory'])):
-            raise ValueError('Invalid home artwork pointer')
-        directory = private_path(config.root, Path(POINTER).parent / ref['directory'])
-        raw = private_path(config.root, directory.relative_to(config.root) / 'manifest.json').read_bytes()
-        if digest(raw) != ref['manifest_sha256']:
-            raise ValueError('Home artwork manifest checksum mismatch')
-        doc = json.loads(raw)
-        if (set(doc) != {'version', 'scope', 'source_root', 'generation', 'fingerprint', 'sources', 'images'}
-                or type(doc['version']) is not int or doc['version'] != 1 or doc['scope'] != SCOPE
-                or type(doc['generation']) is not int or not 1 <= doc['generation'] <= 99999999
-                or not isinstance(doc['source_root'], str) or not Path(doc['source_root']).is_absolute()
-                or doc['fingerprint'] != digest(encoded(doc['sources']))
-                or ref['directory'] != f"{doc['generation']:08d}-{doc['fingerprint']}"
-                or set(doc['images']) != set(doc['sources']['images'])):
-            raise ValueError('Invalid home artwork manifest')
+        directory, doc = _read_manifest(config.root, pointer)
         _validate_sources(doc['sources'])
-        files = {}
-        for name, entry in doc['images'].items():
-            source = doc['sources']['images'][name]
-            relative = Path(source['path'])
-            if (set(source) != {'path', 'sha256', 'width', 'height'} or relative.is_absolute() or '..' in relative.parts
-                    or '\\' in source['path'] or not re.fullmatch(SHA, source['sha256'])
-                    or type(source['width']) is not int or type(source['height']) is not int
-                    or min(source['width'], source['height']) < 1
-                    or set(entry) != {'path', 'sha256', 'size', 'width', 'height'}
-                    or entry['path'] != 'images/' + source['sha256'] + '.png' or entry['sha256'] != source['sha256']
-                    or type(entry['size']) is not int or entry['size'] < 1
-                    or type(entry['width']) is not int or type(entry['height']) is not int
-                    or (entry['width'], entry['height']) != (source['width'], source['height'])):
-                raise ValueError('Invalid home artwork identity')
-            path = private_path(config.root, directory.relative_to(config.root) / entry['path'])
-            if not path.resolve().is_relative_to(directory.resolve()):
-                raise ValueError('Home artwork escapes generation')
-            image = path.read_bytes()
-            if len(image) != entry['size'] or digest(image) != entry['sha256'] or inspect(image) != (entry['width'], entry['height']):
-                raise ValueError('Home artwork checksum or dimensions mismatch')
-            files[entry['path']] = image
-        return Banners(directory, doc, files)
+        return directory, doc
     except (OSError, KeyError, TypeError, AttributeError, ValueError) as exc:
         raise ValueError(f'Invalid home artwork snapshot: {exc}') from exc
 
 
+def _load_images(root, directory, doc, *, validated_sources=None):
+    try:
+        files = {}
+        sources_match = validated_sources is not None and doc['sources'] == validated_sources.sources
+        source_images = doc['sources']['images']
+        for name, entry in doc['images'].items():
+            skip_inspect = (
+                sources_match
+                and isinstance(entry, dict)
+                and entry.get('sha256') == source_images[name].get('sha256')
+            )
+            artifact = _load_image(root, directory, name, entry, source_images, files, skip_inspect=skip_inspect)
+            files[artifact.path] = artifact
+        return Banners(root, directory, doc, files)
+    except (OSError, KeyError, TypeError, AttributeError, ValueError) as exc:
+        raise ValueError(f'Invalid home artwork snapshot: {exc}') from exc
+
+
+def load(config):
+    header = _open_snapshot_header(config)
+    if header is None:
+        return None
+    directory, doc = header
+    return _load_images(config.root, directory, doc)
+
+
 def current(config):
-    snapshot = load(config)
-    if snapshot is not None:
-        inputs = collect(config)
-        if (snapshot.manifest['source_root'] != str(config.data) or snapshot.manifest['sources'] != inputs.sources
-                or snapshot.manifest['fingerprint'] != inputs.fingerprint):
-            raise ValueError('Home artwork is stale. Run prepare-home-banners.')
-    return snapshot
+    header = _open_snapshot_header(config)
+    if header is None:
+        return None
+    directory, doc = header
+    sources = inspect(config)
+    if (doc['source_root'] != str(config.data) or doc['sources'] != sources.sources
+            or doc['fingerprint'] != sources.fingerprint):
+        raise ValueError('Home artwork is stale. Run prepare-home-banners.')
+    return _load_images(config.root, directory, doc, validated_sources=sources)
 
 
 def verify(config):
@@ -223,8 +349,17 @@ def prepare(config):
         doc = {'version': 1, 'scope': SCOPE, 'source_root': str(config.data), 'generation': generation,
                'fingerprint': inputs.fingerprint, 'sources': inputs.sources, 'images': entries}
         directory = _publish(config, doc, inputs.images, pointer_name=POINTER, entries=entries)
-        return {**Banners(directory, doc, {entries[name]['path']: raw for name, raw in inputs.images.items()}).describe(),
-                'prepared_now': True}
+        files = {
+            entry['path']: ImageArtifact(
+                path=entry['path'],
+                size=entry['size'],
+                sha256=entry['sha256'],
+                width=entry['width'],
+                height=entry['height'],
+            )
+            for entry in entries.values()
+        }
+        return {**Banners(config.root, directory, doc, files).describe(), 'prepared_now': True}
 
 
 @dataclass(frozen=True)

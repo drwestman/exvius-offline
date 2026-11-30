@@ -29,3 +29,11 @@
 ## 2026-11-27 - PNG encoding dominates summon-art preparation
 **Learning:** Three fresh-root preparations of the current iOS summon-art corpus each took about 122 seconds. A focused profile attributed about 89% of its measured frame-render time to PNG encoding; source discovery was about one second for the full inventory. A temporary level-6 encoder probe preserved decoded pixels on its sample but increased output bytes by 4.55%.
 **Action:** Profile the encoder before optimizing artwork scans or source decoding. Any PNG-setting change must pass whole-corpus pixel parity and a strict output-size budget, and must bump `banner_fit.PIPELINE` so existing snapshots cannot be reused silently.
+
+## 2026-11-29 - Home carousel startup retains two PNG inventories
+**Learning:** A disposable run of `home_banners.current()` over the current shared corpus measured 2.539 s first-call, 2.507 s warm, a 301.8 MB peak traced allocation and 143.3 MB retained after return. `load()` and source freshness collection each inspect all 781 images; the snapshot retains 720 unique output bodies while freshness temporarily retains 155.3 MB of source PNGs. The summon-art memory plan explicitly leaves this separate subsystem out of scope.
+**Action:** Keep home snapshot validation metadata-only, inspect source freshness without retaining PNG bodies, and open and verify only the selected contained image for each GET/HEAD. Do not add a cross-request body cache or skip freshness/integrity checks.
+
+## 2026-11-30 - Prepared startup re-hashes every selected CPK
+**Learning:** `Engine.initialize(prepared=True)` reaches `upfront_resources.collect()` through `open_prepared()` and `_complete_inputs()`. With `ALL_CPKS`, that pass streams and hashes 440 distinct CPKs totaling 5.34 GB, taking 2.337 s median on the current host. It is a source-freshness check separate from published-snapshot validation; `verify-data` and `prepare-data` use the same collector.
+**Action:** Preserve full-byte hashing on every call and keep query paths read-only. Consider only bounded parallel hashing after paired timing and exact provenance-parity checks; do not replace content validation with stat-only or cached results.

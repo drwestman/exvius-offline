@@ -11,12 +11,19 @@ import re
 from ios_server import banner_fit, banner_inputs
 from ios_server.preparation import _publish
 from ios_server.runtime import InstanceLock, private_path
-from ios_server.verified_blob import VerifiedBlob, VerifiedBlobSource, open_regular, verify_and_rewind
+from ios_server.verified_blob import (
+    VerifiedBlob,
+    VerifiedBlobSource,
+    open_contained_blob,
+    open_regular,
+    verify_and_rewind,
+)
 
 POINTER = 'assets/banners/current.json'
 SCOPE = 'summon-banners'
 PREFIX = banner_inputs.DETAIL_URL + '/'
 SummonSource = VerifiedBlobSource  # banner_delivery needs queries only
+_open_contained_blob = open_contained_blob  # Compatibility alias for tests.
 
 
 def digest(raw):
@@ -26,27 +33,6 @@ def digest(raw):
 def owned_name(relative):
     match = re.fullmatch(r'(?:banner/)?(?:en|common_lang)/sd/static_banner/gacha/sub/(ios-fit-[a-f0-9]{64}\.png)', relative)
     return match[1] if match else None
-
-
-def _open_contained_blob(root, directory, relative_path):
-    """Open relative_path inside directory without following directory or file symlinks."""
-    rel_path = Path(relative_path)
-    if not relative_path or rel_path.is_absolute() or '..' in rel_path.parts:
-        raise ValueError('image escapes generation')
-    base_root = Path(root).resolve()
-    rel_dir = directory.relative_to(base_root) if directory.is_relative_to(base_root) else directory.relative_to(root)
-    if rel_dir.is_absolute() or '..' in rel_dir.parts:
-        raise ValueError('image escapes generation')
-    expected_dir = base_root / rel_dir
-    path = private_path(base_root, rel_dir / rel_path)
-    if not path.resolve().is_relative_to(expected_dir) or not expected_dir.is_dir():
-        raise ValueError('image escapes generation')
-    probe = base_root
-    for part in (*rel_dir.parts, *rel_path.parent.parts):
-        probe = probe / part
-        if probe.is_symlink():
-            raise ValueError('image escapes generation')
-    return open_regular(path)
 
 
 @dataclass(frozen=True)

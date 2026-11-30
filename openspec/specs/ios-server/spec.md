@@ -1385,12 +1385,22 @@ remain unchanged.
 ### Requirement: VerifyAndDeliverHomeArtworkWithoutPreparation
 
 verify-home-banners SHALL validate recorded PNGs, hashes, lengths, dimensions,
-paths and input freshness without writes or engine imports. The prepared engine
-SHALL bind current home and optional summon art before state imports. GET/HEAD
-SHALL deliver exact bound PNGs, omit HEAD bodies and return 404 for unknown
-prepared URLs, without downloads, resizing, input refresh or cache writes.
+paths and input freshness via `inspect` without retaining PNG bodies, writes or
+engine imports, skipping the redundant second PNG decode only when matching
+source inventory validated the identical digest and dimensions (while still
+verifying published file size and digest). The prepared engine
+SHALL bind metadata-only `ImageArtifact` snapshots before state imports.
+GET/HEAD SHALL verify contained regular descriptors per request through
+`VerifiedBlobSource`, stream bounded GET chunks, omit HEAD bodies, return 404
+for unknown prepared URLs or unverified home doubles, and return an empty 500
+before headers for damaged, missing, FIFO or escaping bound files, without
+downloads, resizing, input refresh or cache writes.
 
+- **Implementation**: `inspect::source/ios_server/home_banners.py`
+- **Implementation**: `load::source/ios_server/home_banners.py`
 - **Implementation**: `current::source/ios_server/home_banners.py`
+- **Implementation**: `Banners::source/ios_server/home_banners.py`
+- **Implementation**: `open_contained_blob::source/ios_server/verified_blob.py`
 - **Implementation**: `serve::source/ios_server/banner_delivery.py`
 
 #### Scenario: Change artwork after publication
@@ -1399,6 +1409,13 @@ prepared URLs, without downloads, resizing, input refresh or cache writes.
 - When verification runs or a prepared engine starts
 - Then stale inputs fail visibly without automatic preparation or save changes
 - And an existing bound engine retains its verified image generation.
+
+#### Scenario: Corrupt or escape a bound home image after startup
+
+- Given an initialized engine or verified home snapshot binding
+- When a published home PNG is damaged, missing, replaced by a FIFO or escapes via symlink before GET or HEAD
+- Then delivery fails before success headers with an empty 500 response
+- And descriptors close cleanly without source fallback or writes.
 
 ### Requirement: PreparePinnedEnglishLabels
 

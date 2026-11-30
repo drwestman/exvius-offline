@@ -24,6 +24,11 @@ def _summon_source(snapshot: object) -> VerifiedBlobSource | None:
     return candidate if _is_verified_source(candidate) else None
 
 
+def _home_source(snapshot: object) -> VerifiedBlobSource | None:
+    candidate = getattr(snapshot, 'home', None)
+    return candidate if _is_verified_source(candidate) else None
+
+
 def _send_headers(handler, status: int, length: int) -> bool:
     handler.send_response(status)
     handler.send_header('Content-Type', 'image/png')
@@ -35,7 +40,7 @@ def _send_headers(handler, status: int, length: int) -> bool:
     return True
 
 
-def _serve_summon(handler, source: VerifiedBlobSource | None, relative: str) -> bool:
+def _serve_verified(handler, source: VerifiedBlobSource | None, relative: str) -> bool:
     if source is None:
         return _send_headers(handler, 404, 0)
     if handler.command == 'HEAD':
@@ -67,14 +72,8 @@ def serve(handler, snapshot: object, relative: str) -> bool:
     if snapshot is None or handler.command not in ('GET', 'HEAD'):
         return False
     if owned_name(relative) is not None:
-        return _serve_summon(handler, _summon_source(snapshot), relative)
+        return _serve_verified(handler, _summon_source(snapshot), relative)
     from ios_server.home_banners import owns
     if getattr(snapshot, 'home', None) is None or not owns(relative):
         return False
-    raw = snapshot.lookup(relative)
-    if raw is None:
-        return _send_headers(handler, 404, 0)
-    _send_headers(handler, 200, len(raw))
-    if handler.command == 'GET':
-        handler.wfile.write(raw)
-    return True
+    return _serve_verified(handler, _home_source(snapshot), relative)
