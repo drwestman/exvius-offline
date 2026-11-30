@@ -1,12 +1,17 @@
 """Read-only upfront CPK facts and pure iOS byte-size/version table projection."""
+import concurrent.futures
+from dataclasses import dataclass
 import hashlib
 from pathlib import Path
 import re
+from typing import Protocol
 
 from ios_server import cpk_foreground_policy, native_tables as rules, version_policy
 from ios_server.table_codec import master_rows, patch_master
 from ios_server.upfront_store import BLOB_PATTERN, unversioned_path
 
+HASH_WORKERS = 4
+HASH_CHUNK_BYTES = 1024 * 1024
 CHECKSUM = 'F_RESOURCE_CHECKSUM_MST'
 VERSIONS = 'F_RESOURCE_VERSION_MST_LOCALIZE'
 FIELDS = (('common_lang', 'OzT5lSz3', 'JwbkKrjA'), ('en', '86SWOBTb', 'MLOSu5E0'))
@@ -16,6 +21,49 @@ POLICY_KEYS = {
     2: {'path', 'relative', 'source_version', 'size', 'sha256', 'advertised'},
 }
 UPFRONT_PACK_KEYS = {'path', 'version', 'source_version', 'version_generation', 'size', 'sha256', 'advertised', 'blob'}
+
+
+@dataclass(frozen=True)
+class CpkInput:
+    """Selected, containment-checked upfront CPK target for read-only hashing."""
+    data_root: Path
+    path: Path
+    key: str
+    relative: str
+    source_version: int
+    advertised: int
+
+
+@dataclass(frozen=True)
+class FileFacts:
+    """Measured full-content size and SHA-256 digest from streaming reads."""
+    size: int
+    sha256: str
+
+
+class CpkFileHasher(Protocol):
+    """Narrow CQRS read-only contract for computing one CPK's content facts."""
+    def fingerprint(self, source: CpkInput) -> FileFacts: ...
+
+
+@dataclass(frozen=True)
+class StreamingCpkFileHasher:
+    """Default bounded-buffer SHA-256 streaming hasher with pre-open containment check."""
+    chunk_size: int = HASH_CHUNK_BYTES
+
+    def __post_init__(self):
+        if type(self.chunk_size) is not int or self.chunk_size < 1:
+            raise ValueError('Invalid upfront CPK hash chunk size')
+
+    def fingerprint(self, source: CpkInput) -> FileFacts:
+        if not source.path.resolve().is_relative_to(source.data_root.resolve()):
+            raise ValueError('Upfront CPK escapes shared content')
+        digest, size = hashlib.sha256(), 0
+        with source.path.open('rb') as stream:
+            for block in iter(lambda: stream.read(self.chunk_size), b''):
+                digest.update(block)
+                size += len(block)
+        return FileFacts(size=size, sha256=digest.hexdigest())
 
 
 def safe_path(value):
@@ -78,13 +126,13 @@ def _find(config, roots, relative):
     return None
 
 
-def collect(config, sources, *, exclude_resources=(), cpk_policy=cpk_foreground_policy.ALL_CPKS):
+def _collect_inputs(config, sources, exclude_resources, cpk_policy):
     excluded = frozenset(exclude_resources)
     versions = {row.get('9ZCEWn0z'): row for row in _rows(sources, VERSIONS)}
     checksums = {row.get('9ZCEWn0z'): row for row in _rows(sources, CHECKSUM)}
     env = config.engine_environment()
     roots = tuple(dict.fromkeys(Path(env[key]) for key in ('CDN_OVERLAY', 'CDN_ROOT')))
-    files, missing = {}, []
+    inputs, missing, seen_keys = [], [], set()
     for row in _rows(sources, 'F_RESOURCE_MST'):
         name, identity = row.get('pJ56sAEo', ''), row.get('9ZCEWn0z', '')
         if not cpk_foreground_policy.should_audit_upfront(row, cpk_policy, exclude_resources=excluded):
@@ -97,22 +145,98 @@ def collect(config, sources, *, exclude_resources=(), cpk_policy=cpk_foreground_
             if not isinstance(version, str) or not version.isascii() or not version.isdigit() or int(version) < 1:
                 continue
             key = identity + ':' + size_field
-            if key in files or key in missing:
+            if key in seen_keys:
                 raise ValueError('Duplicate upfront CPK resource identity')
+            seen_keys.add(key)
             relative = f'{locale}/sd/{directory}/Ver{version}_{name}'
             path = _find(config, roots, relative)
             if path is None:
-                missing.append(key); continue
+                missing.append(key)
+                continue
             advertised = checksums.get(identity, {}).get(size_field)
             if not isinstance(advertised, str) or not advertised.isascii() or not advertised.isdigit():
                 raise ValueError('Missing upfront iOS resource size: ' + key)
-            digest, size = hashlib.sha256(), 0
-            with path.open('rb') as stream:
-                for block in iter(lambda: stream.read(1024 * 1024), b''):
-                    digest.update(block); size += len(block)
-            files[key] = {'path': path.relative_to(config.data).as_posix(), 'relative': relative,
-                          'source_version': int(version), 'size': size,
-                          'sha256': digest.hexdigest(), 'advertised': int(advertised)}
+            inputs.append(CpkInput(
+                data_root=config.data,
+                path=path,
+                key=key,
+                relative=relative,
+                source_version=int(version),
+                advertised=int(advertised),
+            ))
+    return inputs, missing
+
+
+def _drain_pending(pending):
+    for remaining in pending:
+        remaining.cancel()
+    if pending:
+        concurrent.futures.wait(pending)
+
+
+def _fingerprint_batch(inputs: list[CpkInput], hasher: CpkFileHasher) -> list[FileFacts]:
+    """Fingerprint selected CPKs in bounded 4-worker sliding window, preserving input order."""
+    if not inputs:
+        return []
+    if len(inputs) == 1:
+        return [hasher.fingerprint(inputs[0])]
+    results: list[FileFacts | None] = [None] * len(inputs)
+    max_workers = min(HASH_WORKERS, len(inputs))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as executor:
+        pending: dict[concurrent.futures.Future[FileFacts], int] = {}
+        iterator = enumerate(inputs)
+        first_error: BaseException | None = None
+        try:
+            for _ in range(max_workers):
+                index, item = next(iterator)
+                pending[executor.submit(hasher.fingerprint, item)] = index
+            while pending:
+                done, _ = concurrent.futures.wait(
+                    pending, return_when=concurrent.futures.FIRST_COMPLETED
+                )
+                for future in done:
+                    index = pending.pop(future)
+                    try:
+                        results[index] = future.result()
+                    except BaseException as exc:
+                        if first_error is None:
+                            first_error = exc
+                if first_error is not None:
+                    raise first_error
+                while len(pending) < max_workers:
+                    nxt = next(iterator, None)
+                    if nxt is None:
+                        break
+                    index, item = nxt
+                    pending[executor.submit(hasher.fingerprint, item)] = index
+        except BaseException:
+            _drain_pending(pending)
+            raise
+    return [facts for facts in results if facts is not None]
+
+
+def collect(
+    config,
+    sources,
+    *,
+    exclude_resources=(),
+    cpk_policy=cpk_foreground_policy.ALL_CPKS,
+    hasher: CpkFileHasher | None = None,
+):
+    active_hasher = StreamingCpkFileHasher() if hasher is None else hasher
+    inputs, missing = _collect_inputs(config, sources, exclude_resources, cpk_policy)
+    facts_list = _fingerprint_batch(inputs, active_hasher)
+    files = {
+        item.key: {
+            'path': item.path.relative_to(config.data).as_posix(),
+            'relative': item.relative,
+            'source_version': item.source_version,
+            'size': facts.size,
+            'sha256': facts.sha256,
+            'advertised': item.advertised,
+        }
+        for item, facts in zip(inputs, facts_list, strict=True)
+    }
     records = {'policy': 2, 'files': files, 'missing': sorted(missing)}
     validate(records)
     return records

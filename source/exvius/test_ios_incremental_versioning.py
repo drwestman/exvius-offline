@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import shutil
 import stat
+import subprocess
 import sys
 import tempfile
 from types import SimpleNamespace
@@ -513,15 +514,83 @@ class IncrementalVersioning(unittest.TestCase):
     def test_given_read_only_queries_when_run_then_perform_zero_writes(self):
         self.fixture()
         self.add_upfront('902', 'monster', 'monster3_common.cpk', 'common_lang', 36, b'DRIFT', 1)
+        for idx in range(5):
+            payload = f'READONLY-{idx}'.encode()
+            self.add_upfront(str(910 + idx), 'unit', f'unit{10 + idx}_common.cpk', 'common_lang', idx + 2, payload, len(payload))
         prep.prepare_data(self.config)
         snapshot_before = {p: p.read_bytes() for p in self.root.rglob('*') if p.is_file()}
         with patch('pathlib.Path.mkdir', side_effect=AssertionError('query mkdir')), \
-                patch('ios_server.upfront_store.BlobStore.stage', side_effect=AssertionError('query staged blob')):
+                patch('ios_server.upfront_store.BlobStore.stage', side_effect=AssertionError('query staged blob')), \
+                patch('ios_server.preparation.InstanceLock', side_effect=AssertionError('query took lock')):
             self.assertTrue(prep.verify_data(self.config)['ok'])
             loaded = prep.load_prepared(self.config)
             self.assertIsNotNone(loaded.upfront)
             self.assertEqual(loaded.upfront.verified_size(loaded.manifest['upfront_packs']['902:JwbkKrjA']['path']), 5)
         self.assertEqual(snapshot_before, {p: p.read_bytes() for p in self.root.rglob('*') if p.is_file()})
+
+        # Fresh-process audit confirming verify-data triggers zero writes, sockets, locks, or engine imports
+        probe = "\n".join([
+            "import sys",
+            "from pathlib import Path",
+            "sys.path[:0] = [sys.argv[1], sys.argv[2]]",
+            "from ios_server.config import Configuration",
+            "from ios_server import preparation as prep",
+            "def audit(ev, args):",
+            "    if ev.startswith('socket.'): raise AssertionError(ev)",
+            "    if ev == 'open' and len(args) > 2 and isinstance(args[2], int) and args[2] & (1|2|8|64|512|1024): raise AssertionError(ev)",
+            "    if ev in ('os.mkdir','os.remove','os.unlink','os.rmdir','os.rename','os.replace'): raise AssertionError(ev)",
+            "sys.addaudithook(audit)",
+            "res = prep.verify_data(Configuration(Path(sys.argv[3]), Path(sys.argv[4])))",
+            "assert res['ok'] is True, res",
+            "assert not any(m in sys.modules for m in ('capture_server', 'player_state', 'data_paths'))",
+        ])
+        subprocess.run(
+            [sys.executable, '-B', '-c', probe, str(SOURCE), str(SOURCE / 'server'), str(self.config.root), str(self.config.data)],
+            check=True,
+        )
+        self.assertEqual(snapshot_before, {p: p.read_bytes() for p in self.root.rglob('*') if p.is_file()})
+
+    def test_given_upfront_hasher_failure_during_prepare_when_retried_then_preserve_prior_snapshot_and_publish_once(self):
+        self.fixture()
+        self.add_upfront('902', 'monster', 'monster3_common.cpk', 'common_lang', 36, b'GEN1-DRIFT', 1)
+        for idx in range(5):
+            payload = f'STOCK-{idx}'.encode()
+            self.add_upfront(str(910 + idx), 'unit', f'unit{10 + idx}_common.cpk', 'common_lang', idx + 2, payload, len(payload))
+        r1 = prep.prepare_data(self.config)
+        self.assertEqual(r1['generation'], 1)
+        before_ptr = self.pointer().read_bytes()
+        before_tree = {p: p.read_bytes() for p in self.config.root.rglob('*') if p.is_file()}
+
+        # Mutate a CPK so gen 2 would bump and stage a new blob, then fail inside upfront hashing
+        self.add_upfront('902', 'monster', 'monster3_common.cpk', 'common_lang', 36, b'GEN2-DRIFT-NEW', 1)
+        orig_fingerprint = upfront_resources.StreamingCpkFileHasher.fingerprint
+
+        def failing_fingerprint(hasher_self, item):
+            if item.key == '902:JwbkKrjA':
+                raise OSError('injected upfront CPK read failure')
+            return orig_fingerprint(hasher_self, item)
+
+        with patch.object(upfront_resources.StreamingCpkFileHasher, 'fingerprint', failing_fingerprint), \
+                self.assertRaisesRegex(OSError, 'injected upfront CPK read failure'):
+            prep.prepare_data(self.config)
+
+        self.assertEqual(self.pointer().read_bytes(), before_ptr)
+        self.assertEqual({p: p.read_bytes() for p in self.config.root.rglob('*') if p.is_file()}, before_tree)
+        self.assertEqual(prep.load_prepared(self.config).manifest['generation'], 1)
+
+        # Retry without fault: re-hashes and publishes cleanly once
+        r2 = prep.prepare_data(self.config)
+        self.assertEqual(r2['generation'], 2)
+        self.assertTrue(prep.verify_data(self.config)['ok'])
+        g2 = prep.load_prepared(self.config)
+        entry = g2.manifest['upfront_packs']['902:JwbkKrjA']
+        self.assertEqual(entry['version'], 220036)
+        for method in ('GET', 'HEAD'):
+            h = _handler(method)
+            self.assertTrue(serve(h, g2, entry['path']))
+            self.assertEqual(h.status, 200)
+            self.assertEqual(h.headers['Content-Length'], str(len(b'GEN2-DRIFT-NEW')))
+            self.assertEqual(h.wfile.getvalue(), b'GEN2-DRIFT-NEW' if method == 'GET' else b'')
 
     def test_given_tampered_existing_blob_when_staged_then_fail_without_overwriting(self):
         self.fixture()

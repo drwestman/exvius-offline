@@ -6,6 +6,8 @@ import os
 from pathlib import Path
 import sys
 import tempfile
+import threading
+import time
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
@@ -340,6 +342,193 @@ class ForegroundCpkPreparation(unittest.TestCase):
         )
         self.assertEqual(set(records_legacy['files']), {'1:JwbkKrjA', '2:JwbkKrjA'})
         self.assertEqual(records_legacy['missing'], [])
+
+
+class ConcurrentUpfrontCpkHashing(unittest.TestCase):
+    setUp = harness.NativePreparation.setUp
+    fixture = harness.NativePreparation.fixture
+    source = harness.NativePreparation.source
+    add_resource = ForegroundCpkPreparation.add_resource
+    _install_early_packs = ForegroundCpkPreparation._install_early_packs
+
+    def test_given_streaming_hasher_when_hashing_multichunk_zero_and_escaping_inputs_then_enforce_contract(self):
+        self.fixture()
+        self.assertEqual(upfront_resources.HASH_WORKERS, 4)
+        self.assertEqual(upfront_resources.HASH_CHUNK_BYTES, 1024 * 1024)
+        hasher = upfront_resources.StreamingCpkFileHasher()
+
+        # Multi-chunk file (> 1 MiB) with a short final chunk
+        payload = (b'ABCD' * (256 * 1024)) + b'SHORT-TAIL'
+        cpk_path = self.add_resource('901', 'unit', 'unit1_common.cpk', 'common_lang', 5, payload, len(payload))
+        item = upfront_resources.CpkInput(
+            data_root=self.config.data,
+            path=cpk_path,
+            key='901:JwbkKrjA',
+            relative='common_lang/sd/unit/Ver5_unit1_common.cpk',
+            source_version=5,
+            advertised=len(payload),
+        )
+        facts = hasher.fingerprint(item)
+        self.assertEqual(facts, upfront_resources.FileFacts(size=len(payload), sha256=hashlib.sha256(payload).hexdigest()))
+        with self.assertRaises(Exception):
+            facts.size = 0  # frozen DTO
+
+        # Zero-byte file hashes to size 0 and is rejected by collect/validate
+        zero_path = self.add_resource('902', 'unit', 'unit2_common.cpk', 'common_lang', 3, b'', 0)
+        zero_item = upfront_resources.CpkInput(
+            data_root=self.config.data,
+            path=zero_path,
+            key='902:JwbkKrjA',
+            relative='common_lang/sd/unit/Ver3_unit2_common.cpk',
+            source_version=3,
+            advertised=0,
+        )
+        zero_facts = hasher.fingerprint(zero_item)
+        self.assertEqual(zero_facts.size, 0)
+        sources, *_ = collect_native_inputs(self.config)
+        with self.assertRaisesRegex(ValueError, 'Invalid upfront CPK file identity'):
+            upfront_resources.collect(self.config, sources)
+
+        # Escaping symlink rejected immediately before opening
+        zero_path.unlink()
+        outside = self.root / 'outside_secret.cpk'
+        outside.write_bytes(b'SECRET-OUTSIDE')
+        zero_path.symlink_to(outside)
+        with self.assertRaisesRegex(ValueError, 'escapes shared content'):
+            hasher.fingerprint(zero_item)
+        self.assertEqual(outside.read_bytes(), b'SECRET-OUTSIDE')
+
+    def _seed_many_cpks(self, count=7):
+        self.fixture()
+        self._install_early_packs()
+        payloads = {}
+        for idx in range(count):
+            identity = str(910 + idx)
+            name = f'unit{idx + 10}_common.cpk'
+            body = (bytes([65 + idx]) * (1024 * 1024 + idx * 137 + 17)) if idx % 3 == 0 else f'CPK-{idx}'.encode()
+            self.add_resource(identity, 'unit', name, 'common_lang', idx + 2, body, len(body))
+            payloads[f'{identity}:JwbkKrjA'] = body
+        # Add overlay override for 910 and a missing CPK 999
+        overlay_path = self.config.data / 'overlay/common_lang/sd/unit/Ver2_unit10_common.cpk'
+        overlay_path.parent.mkdir(parents=True, exist_ok=True)
+        overlay_body = b'OVERLAY-FIRST-CPK-PAYLOAD'
+        overlay_path.write_bytes(overlay_body)
+        payloads['910:JwbkKrjA'] = overlay_body
+        missing_path = self.add_resource('999', 'unit', 'unit_missing_common.cpk', 'common_lang', 9, b'GONE', 4)
+        missing_path.unlink()
+        return payloads
+
+    def test_given_multiple_cpks_when_collected_concurrently_then_match_serial_oracle_order_and_4_worker_cap(self):
+        self._seed_many_cpks(count=7)
+        sources, *_ = collect_native_inputs(self.config)
+
+        # Serial oracle using StreamingCpkFileHasher directly
+        real_hasher = upfront_resources.StreamingCpkFileHasher()
+        inputs, missing = upfront_resources._collect_inputs(self.config, sources, (), policy.ALL_CPKS)
+        serial_files = {
+            item.key: {
+                'path': item.path.relative_to(self.config.data).as_posix(),
+                'relative': item.relative,
+                'source_version': item.source_version,
+                'size': facts.size,
+                'sha256': facts.sha256,
+                'advertised': item.advertised,
+            }
+            for item, facts in ((item, real_hasher.fingerprint(item)) for item in inputs)
+        }
+        serial_records = {'policy': 2, 'files': serial_files, 'missing': sorted(missing)}
+
+        # Production concurrent collect()
+        concurrent_records = upfront_resources.collect(self.config, sources)
+        self.assertEqual(list(concurrent_records['files']), list(serial_records['files']))
+        self.assertEqual(concurrent_records, serial_records)
+        self.assertEqual(concurrent_records['missing'], ['999:JwbkKrjA'])
+        self.assertEqual(
+            concurrent_records['files']['910:JwbkKrjA']['path'],
+            'overlay/common_lang/sd/unit/Ver2_unit10_common.cpk',
+        )
+
+        # Injected instrumented hasher forcing out-of-order completion and proving <= 4 active workers
+        lock = threading.Lock()
+        active = 0
+        max_active = 0
+        completion_order = []
+
+        class InstrumentedHasher:
+            def fingerprint(self, source):
+                nonlocal active, max_active
+                with lock:
+                    active += 1
+                    max_active = max(max_active, active)
+                try:
+                    # Earlier inputs sleep slightly longer to invert completion order.
+                    idx = int(source.key.split(':', 1)[0]) - 910
+                    if 0 <= idx < 4:
+                        time.sleep(0.02 * (4 - idx))
+                    facts = real_hasher.fingerprint(source)
+                    with lock:
+                        completion_order.append(source.key)
+                    return facts
+                finally:
+                    with lock:
+                        active -= 1
+
+        instrumented_records = upfront_resources.collect(self.config, sources, hasher=InstrumentedHasher())
+        self.assertLessEqual(max_active, 4)
+        self.assertGreaterEqual(max_active, 2)
+        self.assertNotEqual(completion_order, list(serial_records['files']))
+        self.assertEqual(list(instrumented_records['files']), list(serial_records['files']))
+        self.assertEqual(instrumented_records, serial_records)
+
+    def test_given_worker_error_or_duplicate_key_when_collecting_then_abort_cleanly_without_partial_output(self):
+        self._seed_many_cpks(count=8)
+        sources, *_ = collect_native_inputs(self.config)
+
+        lock = threading.Lock()
+        started = []
+        finished = []
+        entered_gate = threading.Event()
+        release_gate = threading.Event()
+
+        class FailingHasher:
+            def fingerprint(self, source):
+                with lock:
+                    started.append(source.key)
+                    if len(started) >= 3:
+                        entered_gate.set()
+                if source.key == '911:JwbkKrjA':
+                    entered_gate.wait(timeout=2)
+                    raise RuntimeError('injected worker read error')
+                if source.key == '910:JwbkKrjA':
+                    release_gate.wait(timeout=0.05)
+                facts = upfront_resources.StreamingCpkFileHasher().fingerprint(source)
+                with lock:
+                    finished.append(source.key)
+                return facts
+
+        with self.assertRaisesRegex(RuntimeError, 'injected worker read error'):
+            upfront_resources.collect(self.config, sources, hasher=FailingHasher())
+        # Remaining queued items beyond the 4-worker window were never submitted/started after failure
+        self.assertLess(len(started), 10)
+        # All workers that did start non-failing work had already drained before collect() raised
+        self.assertEqual(set(finished), set(started) - {'911:JwbkKrjA'})
+
+        # Duplicate key check fails fast on caller thread before any worker starts
+        res_table = rules.BY_NAME['F_RESOURCE_MST']
+        dup_rows = [row for _, row, _ in master_rows(self.source(res_table).read_bytes(), res_table.key)]
+        dup_rows.append({'9ZCEWn0z': '999', '3LHdc6Qa': 'unit', 'pJ56sAEo': 'unit_dup.cpk', '81fTkEDP': ''})
+        self.source(res_table).write_bytes(harness.master(res_table.key, dup_rows))
+        dup_sources, *_ = collect_native_inputs(self.config)
+        called = []
+
+        class NeverCalledHasher:
+            def fingerprint(self, source):
+                called.append(source.key)
+                return upfront_resources.FileFacts(size=1, sha256='0' * 64)
+
+        with self.assertRaisesRegex(ValueError, 'Duplicate upfront CPK resource identity'):
+            upfront_resources.collect(self.config, dup_sources, hasher=NeverCalledHasher())
+        self.assertEqual(called, [])
 
 
 class Launch1EarlyResourceCatalog(unittest.TestCase):

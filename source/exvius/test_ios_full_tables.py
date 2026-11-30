@@ -3,6 +3,7 @@ import copy
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import tracemalloc
 from types import SimpleNamespace
@@ -223,7 +224,11 @@ class CompleteTablePreparation(unittest.TestCase):
         self.assertEqual((vrow['OzT5lSz3'], vrow['86SWOBTb']), ('210005', '210006'))
         self.assertEqual(set(snapshot.manifest['upfront_packs']), {'900:JwbkKrjA', '900:MLOSu5E0'})
         self.assertEqual(base.read_bytes(), b'CPK base'); self.assertEqual(english.read_bytes(), b'CPK english')
-        english.write_bytes(b'CPK changed')  # same length; freshness must include bytes
+        stat_before = english.stat()
+        english.write_bytes(b'CPK changed')  # same length & mtime; freshness must re-read all bytes
+        os.utime(english, ns=(stat_before.st_atime_ns, stat_before.st_mtime_ns))
+        self.assertEqual(english.stat().st_size, stat_before.st_size)
+        self.assertEqual(english.stat().st_mtime_ns, stat_before.st_mtime_ns)
         self.assertFalse(prep.verify_data(self.config)['ok'])
 
     def upfront_pack(self):
