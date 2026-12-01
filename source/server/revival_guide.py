@@ -1,4 +1,5 @@
 """Guide command register and read-only projection, adapted from revival d6e8858."""
+from collections import namedtuple
 from functools import lru_cache
 
 SECTIONS = {   # section -> (group, master table, id field)
@@ -13,14 +14,37 @@ MONSTERS = ("aRhHK1S9", "F_MONSTER_DICTIONARY_MST.ndjson", "V9j8wJcC")
 
 INDEX = "QLfe23bu"
 
-@lru_cache(maxsize=None)
+_SECTION_INDEX_KEYS = tuple((table, key) for _group, table, key in SECTIONS.values())
+_MONSTER_INDEX_KEY = (MONSTERS[1], MONSTERS[2])
+_INDEX_CACHE: dict[tuple[str, str], dict] = {}
+_INDEX_STATS = [0, 0]
+_CacheInfo = namedtuple("CacheInfo", ["hits", "misses", "maxsize", "currsize"])
+
+
+def _index_cache_clear() -> None:
+    _INDEX_CACHE.clear()
+    _INDEX_STATS[0] = 0
+    _INDEX_STATS[1] = 0
+
+
+def _index_cache_info() -> _CacheInfo:
+    return _CacheInfo(_INDEX_STATS[0], _INDEX_STATS[1], None, len(_INDEX_CACHE))
+
+
 def _index(table: str, key: str) -> dict:
     """id -> dictionary bit index (> 0) for one master table."""
+    pair = (table, key)
+    cached = _INDEX_CACHE.get(pair)
+    if cached is not None:
+        _INDEX_STATS[0] += 1
+        return cached
+    _INDEX_STATS[1] += 1
     from player_state import _load_ndjson
     out = {}
     try:
         rows = _load_ndjson(table).get('__rows__', [])
     except FileNotFoundError:
+        _INDEX_CACHE[pair] = out
         return out
     for row in rows:
         try:
@@ -29,7 +53,12 @@ def _index(table: str, key: str) -> dict:
             continue
         if index > 0:
             out[str(row.get(key))] = index
+    _INDEX_CACHE[pair] = out
     return out
+
+
+_index.cache_clear = _index_cache_clear
+_index.cache_info = _index_cache_info
 
 def bitmap(indices) -> str:
     """The client's MSB-first hex bitmap (UserDictionaryBase::isRegistered tests bit 3 - index % 4)."""
@@ -113,6 +142,20 @@ def register_holdings(player) -> bool:
     if changed:
         player.dirty = True
     return changed
+
+def caches_warm(data: dict) -> bool:
+    """Return True when every Guide master index needed for ``data`` is warm."""
+    guide = data.get("guide")
+    if guide is not None and not isinstance(guide, dict):
+        return False
+    if _families.cache_info().currsize < 1:
+        return False
+    if not all(pair in _INDEX_CACHE for pair in _SECTION_INDEX_KEYS):
+        return False
+    if guide and (guide.get("monsters") or guide.get("libra")):
+        return _MONSTER_INDEX_KEY in _INDEX_CACHE
+    return True
+
 
 def rows(player) -> dict:
     """The Guide reply groups for this save ({} when off)."""

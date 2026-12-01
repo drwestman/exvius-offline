@@ -1,0 +1,134 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "_openlore": true,
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f /Users/david/Projects/OpenLore/dist/cli/index.js ] && [ -f /Users/david/.bun/bin/bun ] || exit 0; /Users/david/.bun/bin/bun /Users/david/Projects/OpenLore/dist/cli/index.js orient --json"
+          }
+        ]
+      },
+      {
+        "matcher": "compact",
+        "_openlore": true,
+        "_openloreHook": "after-compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f /Users/david/Projects/OpenLore/dist/cli/index.js ] && [ -f /Users/david/.bun/bin/bun ] || exit 0; /Users/david/.bun/bin/bun /Users/david/Projects/OpenLore/dist/cli/index.js hook after-compact",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "matcher": "",
+        "_openlore": true,
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f /Users/david/Projects/OpenLore/dist/cli/index.js ] && [ -f /Users/david/.bun/bin/bun ] || exit 0; /Users/david/.bun/bin/bun /Users/david/Projects/OpenLore/dist/cli/index.js orient --inject"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Read",
+        "_openlore": true,
+        "_openloreHook": "after-read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f /Users/david/Projects/OpenLore/dist/cli/hook-read.js ] && [ -f /Users/david/.bun/bin/bun ] || exit 0; /Users/david/.bun/bin/bun /Users/david/Projects/OpenLore/dist/cli/hook-read.js hook after-read",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash",
+        "_openlore": true,
+        "_openloreHook": "after-tools",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f /Users/david/Projects/OpenLore/dist/cli/index.js ] && [ -f /Users/david/.bun/bin/bun ] || exit 0; /Users/david/.bun/bin/bun /Users/david/Projects/OpenLore/dist/cli/index.js hook after-tools",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "_openlore": true,
+        "_openloreHook": "before-edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f /Users/david/Projects/OpenLore/dist/cli/index.js ] && [ -f /Users/david/.bun/bin/bun ] || exit 0; /Users/david/.bun/bin/bun /Users/david/Projects/OpenLore/dist/cli/index.js hook before-edit",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "matcher": "Agent|Task",
+        "_openlore": true,
+        "_openloreHook": "before-subagent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f /Users/david/Projects/OpenLore/dist/cli/index.js ] && [ -f /Users/david/.bun/bin/bun ] || exit 0; /Users/david/.bun/bin/bun /Users/david/Projects/OpenLore/dist/cli/index.js hook before-subagent",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Bash",
+        "_openlore": true,
+        "_openloreHook": "after-tools",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f /Users/david/Projects/OpenLore/dist/cli/index.js ] && [ -f /Users/david/.bun/bin/bun ] || exit 0; /Users/david/.bun/bin/bun /Users/david/Projects/OpenLore/dist/cli/index.js hook after-tools",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "_openlore": true,
+        "_openloreHook": "before-stop",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f /Users/david/Projects/OpenLore/dist/cli/index.js ] && [ -f /Users/david/.bun/bin/bun ] || exit 0; /Users/david/.bun/bin/bun /Users/david/Projects/OpenLore/dist/cli/index.js hook before-stop",
+            "timeout": 90
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "matcher": "",
+        "_openlore": true,
+        "_openloreHook": "subagent-start",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f /Users/david/Projects/OpenLore/dist/cli/index.js ] && [ -f /Users/david/.bun/bin/bun ] || exit 0; /Users/david/.bun/bin/bun /Users/david/Projects/OpenLore/dist/cli/index.js hook subagent-start",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -5093,6 +5093,43 @@ class PlayerState:
         return rows
 
     # --- served reply groups (the projection) ------------------------------------------------------
+    PLAYER_REPLY_TAGS: frozenset[str] = frozenset({
+        # Unconditional base projection groups (12)
+        "B71MekS8", "TJ9eL80N", "5Eb0Rig6", "gP9TW2Bf", "1S8P2u9f", "49rQB3fP",
+        "8PEB5o7G", "3oU9Ktb7", "J3pAG0I5", "Md0N5abE", "0dNXQa3R", "MBPCGT84",
+        # Special-party deck/equipment/beast-deck groups for kinds 7, 8, 11 (9)
+        "fqTUI1z6", "DW7uH6Mn", "REbh19u0",
+        "GV7Ej6n0", "VE7KZ8CY", "qVX5Lab8",
+        "zeucwm6H", "wc8vSHPS", "g8ZuTVvQ",
+        # Optional owned collection groups (4)
+        "4hPYneL3", "rL81fVUI", "ZrDPm3j5", "R5kozET8",
+        # Conditional iOS Guide dictionary groups (6)
+        "VpWnB21X", "6RQhbe8m", "m4Bk5ex3", "wiTU2Hy1", "ap9do2GX", "aRhHK1S9",
+        # Map-quest groups (3)
+        "hQKAwj18", "XoPQ5Rs3", "mk5fza4r",
+        # Party-register, EX-bonus, and sublimation groups (4)
+        "dEA91X0o", "5moIRSz6", "Za8XDQi7", "j0e1xIv9",
+    })
+    _FAST_REPLY_BASE_TABLES = (
+        ("F_UNIT_MST.ndjson", UNIT_KEY),
+        ("F_UNIT_GROW_MST.ndjson", None),
+        ("F_TEAM_LV_MST.ndjson", TEAM_LEVEL_KEY),
+        ("F_RECIPE_BOOK_MST.ndjson", "staFu8U1"),
+    )
+    _FAST_REPLY_BEAST_TABLES = (
+        ("F_BEAST_STATUS_MST.ndjson", None),
+        ("F_BEAST_GROW_MST.ndjson", None),
+        ("F_BEAST_EXP_PATTERN_MST.ndjson", None),
+        ("F_BEAST_CP_MST.ndjson", None),
+        ("F_SWITCH_MST.ndjson", SWITCH_KEY),
+    )
+    _FAST_REPLY_EXCLUDED_REPLIES = frozenset({
+        "4uCSA3ko",
+        "zf49XKg8", "Pf5C8xjJ", "V8GtMQ2q",
+        "68RQ9GwN", "HaJp14F6",
+        "Q7jV6pno",
+    })
+
     def groups(self) -> dict:
         """The player-state reply groups, keyed by the client's response tag."""
         out = {
@@ -5210,6 +5247,103 @@ class PlayerState:
                             for iid, user in users.items() if str(iid) in owned
                             for bid, count in user.get('details', {}).items() if int(count) > 0]}
 
+    @staticmethod
+    def _unit_has_nv_series(unit: dict) -> bool:
+        return str((unit_mst(unit.get("master_id")) or {}).get("JPW8Vs40") or "0") != "0"
+
+    @staticmethod
+    def _loadout_has_shift(entry: dict) -> bool:
+        return bool(entry.get("shift_equipment") or entry.get("shift_materia") or entry.get("shift_vision_card"))
+
+    def _any_saved_shift(self, mapping: dict, roster_by_id: dict) -> bool:
+        for uid, saved in mapping.items():
+            if isinstance(saved, dict) and self._loadout_has_shift(saved):
+                unit = roster_by_id.get(str(uid))
+                if unit is not None and self._unit_has_nv_series(unit):
+                    return True
+        return False
+
+    def _has_shifted_loadout(self, roster: list, party: dict) -> bool:
+        roster_by_id = {}
+        for u in roster:
+            if not isinstance(u, dict):
+                return True
+            roster_by_id[str(u.get("instance_id", ""))] = u
+            if self._loadout_has_shift(u) and self._unit_has_nv_series(u):
+                return True
+        deck_loadouts = party.get("deck_loadouts")
+        if isinstance(deck_loadouts, dict):
+            for per_deck in deck_loadouts.values():
+                if not isinstance(per_deck, dict):
+                    return True
+                if self._any_saved_shift(per_deck, roster_by_id):
+                    return True
+        special = party.get("special")
+        if special is not None:
+            if not isinstance(special, dict):
+                return True
+            for kind in ("7", "8", "11"):
+                sp = special.get(kind)
+                loadouts = sp.get("loadouts") if isinstance(sp, dict) else None
+                if isinstance(loadouts, dict) and self._any_saved_shift(loadouts, roster_by_id):
+                    return True
+        return False
+
+    @staticmethod
+    def _needs_nv_ex_table(roster: list) -> bool:
+        for u in roster:
+            if not isinstance(u, dict):
+                return True
+            try:
+                if int(u.get("nv_ex_level") or 0) > 0:
+                    return True
+            except (TypeError, ValueError):
+                return True
+        return False
+
+    @staticmethod
+    def _guide_caches_warm(data: dict) -> bool:
+        revival_guide = sys.modules.get("revival_guide")
+        return revival_guide is not None and revival_guide.caches_warm(data)
+
+    def _can_skip_player_reply_projection(self, spec: dict, reply_id) -> bool:
+        """Return True when an untagged iOS reply can skip groups() without losing side effects."""
+        if current_profile().name != "ios-revival":
+            return False
+        if reply_id is not None and str(reply_id) in self._FAST_REPLY_EXCLUDED_REPLIES:
+            return False
+        if "LhVz6aD2" in spec or any(tag in self.PLAYER_REPLY_TAGS for tag in spec):
+            return False
+        if _GROWTH_TABLE is None or not all(key in _TABLES for key in self._FAST_REPLY_BASE_TABLES):
+            return False
+        data = self.data
+        inv = data.get("inventory")
+        if not isinstance(inv, dict) or not isinstance(inv.get("items"), list):
+            return False
+        roster = data.get("roster")
+        party = data.get("party")
+        if not isinstance(roster, list) or not isinstance(party, dict):
+            return False
+        beasts = data.get("beasts")
+        if beasts is not None:
+            if not isinstance(beasts, list):
+                return False
+            if beasts and not all(key in _TABLES for key in self._FAST_REPLY_BEAST_TABLES):
+                return False
+        exvius_map = data.get("exvius_map")
+        if exvius_map is not None:
+            if not isinstance(exvius_map, dict):
+                return False
+            if exvius_map.get("quests") is not None and ("F_QUEST_SUB_MST.ndjson", "7Svg2kdT") not in _TABLES:
+                return False
+        if data.get("ios_revival_update") is not None and not self._guide_caches_warm(data):
+            return False
+        if ("F_NV_EX_CLASS_UP_MST.ndjson", None) not in _TABLES and self._needs_nv_ex_table(roster):
+            return False
+        if ("F_UNIT_MST.ndjson", None) not in _TABLES and self._has_shifted_loadout(roster, party):
+            return False
+        return True
+
     def apply_to_reply(self, spec, reply_id=None):
         """Replace the player groups in a reply with their state-derived form.
 
@@ -5225,6 +5359,14 @@ class PlayerState:
         still receive the current `5Eb0Rig6` projection.
         """
         if not isinstance(spec, dict):
+            return spec
+        if self._can_skip_player_reply_projection(spec, reply_id):
+            if self.data.get("ios_revival_update") is not None:
+                from revival_update import settings as update_settings
+                update_settings(self.data)
+            self.settle_nrg()
+            for beast in self.data.get("beasts") or ():
+                self._sync_beast_switches(beast)
             return spec
         groups = self.groups()
         if str(reply_id) == '4uCSA3ko':
@@ -5715,6 +5857,9 @@ class PlayerState:
             row[spec["tokens"][2]] = str(rest)
         row["5sEbN01y"] = str(self.nrg_rest() if int(rank["nrg"]) < nrg_cap(rank["level"]) else 0)
         return row
+
+
+PLAYER_REPLY_TAGS: frozenset[str] = PlayerState.PLAYER_REPLY_TAGS
 
 
 # The NRG regen rate, in seconds per point: SHIPPED DATA -- `F_DEFINE_MST`'s RECOVER_TIME_ACTION = 300

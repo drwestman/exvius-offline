@@ -1076,5 +1076,357 @@ assert dv_decks[0]['w1JG7i9j'] == f'{u2}:1', dv_decks[0]
 ''')
 
 
+class ReplyProjectionFastGateBehavior(unittest.TestCase):
+    setUp = PartyEquipmentIntegration.setUp
+    prepared_data = PartyEquipmentIntegration.prepared_data
+    child = PartyEquipmentIntegration.child
+    run_engine = PartyEquipmentIntegration.run_engine
+    extra_units = PartyEquipmentIntegration.extra_units
+    extra_items = PartyEquipmentIntegration.extra_items
+    unit_fields = {
+        '100000102': {'QLfe23bu': '1'},
+        '100000315': {'19ykfMgL': '4', 'JPW8Vs40': '100000315', 'I3SKJ4q0': '0', 'woghJa61': '100000315', 'QLfe23bu': '2'},
+        '100000337': {'19ykfMgL': '4', 'JPW8Vs40': '100000315', 'I3SKJ4q0': '1', 'woghJa61': '100000315', 'QLfe23bu': '3'},
+    }
+
+    def write_masters(self, masters):
+        PartyEquipmentIntegration.write_masters(self, masters)
+        (masters / 'F_EQUIP_ITEM_MST.ndjson').write_text('\n'.join(
+            json.dumps({'J1YX9kmM': mid, 'bz6RS3pI': '10', 'QLfe23bu': str(idx + 1)})
+            for idx, mid in enumerate(('301000100', '301000200', '302000100', '404000200', '406000100', '409000100', '403046900'))
+        ))
+        (masters / 'F_MATERIA_MST.ndjson').write_text(json.dumps({
+            'H5jBL0Vf': '504000100', 'bz6RS3pI': '10', 'QLfe23bu': '1',
+        }))
+        (masters / 'F_TEAM_LV_MST.ndjson').write_text('\n'.join([
+            json.dumps({'7wV3QZ80': '1', 'B6kyCQ9M': '41', 'B6H34Mea': '0'}),
+            json.dumps({'7wV3QZ80': '2', 'B6kyCQ9M': '83', 'B6H34Mea': '20'}),
+        ]))
+        (masters / 'F_RECIPE_BOOK_MST.ndjson').write_text(json.dumps({
+            'staFu8U1': '60001', 'gJf3zp8a': '1',
+        }))
+        (masters / 'F_SWITCH_MST.ndjson').write_text('\n'.join([
+            json.dumps({'8vAYn3IX': '82001100', '5opcUT9t': '820', 'QLfe23bu': '1'}),
+            json.dumps({'8vAYn3IX': '82001101', '5opcUT9t': '820', 'QLfe23bu': '2'}),
+        ]))
+        (masters / 'F_BEAST_GROW_MST.ndjson').write_text(json.dumps({
+            'aU3o2D4t': '30', 'uk6Wh8mw': '1', '7wV3QZ80': '1', 'UjKF93ok': '0',
+        }))
+        (masters / 'F_BEAST_EXP_PATTERN_MST.ndjson').write_text(json.dumps({
+            '0W7g6YXS': '1', '7wV3QZ80': '2', '93fnYUJG': '10',
+        }))
+        (masters / 'F_BEAST_CP_MST.ndjson').write_text(json.dumps({
+            '5hqFc4ey': '1', 'hbm8t3uK': '0,1',
+        }))
+        (masters / 'F_NV_EX_CLASS_UP_MST.ndjson').write_text(json.dumps({
+            'JPW8Vs40': '100000315', 'f8vk4JrD': '1', '3X2V5mxS': '10,5,5,5,5,5',
+        }))
+        (masters / 'F_QUEST_SUB_MST.ndjson').write_text(json.dumps({
+            '7Svg2kdT': '101', 'Z34jU7ue': '10', '89EvGKHx': '2', 'siLGXq94': '2', '25oxcKwN': '1001:1',
+        }))
+        (masters / 'F_VISION_CARD_MST.ndjson').write_text(json.dumps({
+            '5giCMUd2': '8000001', 'QLfe23bu': '1',
+        }))
+        (masters / 'F_MONSTER_DICTIONARY_MST.ndjson').write_text(json.dumps({
+            'V9j8wJcC': '1001', 'QLfe23bu': '1',
+        }))
+        (masters / 'F_UNIT_MST.ndjson').write_text('\n'.join([
+            json.dumps({
+                '3HriTp6B': uid, 'woghJa61': '100000315' if uid in ('100000315', '100000337') else uid,
+                'aU3o2D4t': 100, '9fW0TePj': rarity, 'QLfe23bu': str(index + 1),
+                **{stat: '10,100,0,0' for stat in ('em5hx4FX', 'L0MX7edB', 'o7Ynu1XP', '6tyb58Kc', 'Y9H6TWnv', 'sa8Ewx3H')},
+                **self.unit_fields.get(uid, {}),
+            })
+            for index, (uid, rarity) in enumerate([
+                ('100000102', 2), ('100000202', 2), ('100000302', 3),
+                ('100000315', 5), ('100000337', 5), ('100001005', 5),
+            ])
+        ]))
+
+    def test_given_base_and_progressed_ios_saves_when_untagged_reply_is_warm_then_skip_groups_and_preserve_effects(self):
+        self.run_engine('''
+import time
+import player_state
+import revival_update
+
+spec = {'native_query_rows': [{'row': 1, 'body': 'ok'}]}
+expected_bytes = json.dumps(spec, separators=(',', ':')).encode()
+
+# Base save: cold call warms caches via groups(); warm call skips groups() with exact identity and JSON parity.
+player_state._TABLES.clear()
+player_state._GROWTH_TABLE = None
+calls = [0]
+real_groups = player.groups
+def tracked_groups():
+    calls[0] += 1
+    return real_groups()
+
+with patch.object(player, 'groups', side_effect=tracked_groups):
+    cold = player.apply_to_reply(spec)
+    assert cold is spec and json.dumps(cold, separators=(',', ':')).encode() == expected_bytes
+    assert calls[0] == 1
+    warm = player.apply_to_reply(spec)
+    assert warm is spec and json.dumps(warm, separators=(',', ':')).encode() == expected_bytes
+    assert calls[0] == 1
+
+# Progressed save: owned beasts, empty/populated map quests, ios_revival_update + Guide, NV EX, Brave Shift, special parties, due NRG.
+u_nv = player.grant_unit('100000315')
+u_nv['nv_ex_level'] = 1
+u_shift = player.grant_unit('100000337')
+u_shift['shift_equipment'] = {'1': '301000100'}
+player.data['beasts'] = [{'esper_id': 1, 'rarity': 1, 'level': 1, 'exp': 0, 'cp': 0, 'board': '0'}]
+player.data['exvius_map'] = {'quests': {}}
+revival_update.initialize(player.data)
+for kind in ('7', '8', '11'):
+    player.special_party(kind)
+player.dirty = False
+player.save(str(config.state_file))
+
+player_state._TABLES.clear()
+player_state._GROWTH_TABLE = None
+import revival_guide
+revival_guide._families.cache_clear()
+revival_guide._index.cache_clear()
+
+# Warm all active conditional caches via one groups() call (as on login/user-state refresh).
+player.groups()
+player.data['progress']['switches'].pop('820', None)
+player.data['rank']['nrg'] = 1
+player.data['rank']['nrg_regen_anchor_utc'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(time.time() - 900))
+player.dirty = False
+calls[0] = 0
+
+with patch.object(player, 'groups', side_effect=tracked_groups):
+    prog = player.apply_to_reply(spec)
+    assert prog is spec and json.dumps(prog, separators=(',', ':')).encode() == expected_bytes
+    assert calls[0] == 0, f'expected fast path on progressed save, got groups calls={calls[0]}'
+    assert 1 in player.switches.get('820', set())
+    assert player.data['rank']['nrg'] >= 4
+    assert player.dirty is True
+    assert player.save(str(config.state_file))
+    persisted = json.loads(config.state_file.read_text())
+    assert persisted['rank']['nrg'] == player.data['rank']['nrg']
+    assert 1 in persisted['progress']['switches']['820']
+
+    # Repeating on an already-synced/capped progressed state remains warm and leaves dirty=False.
+    player.data['rank']['nrg'] = player_state.nrg_cap(player.data['rank']['level'])
+    player.dirty = False
+    prog2 = player.apply_to_reply(spec)
+    assert prog2 is spec and calls[0] == 0 and player.dirty is False
+
+    # Invalid ios_revival_update still raises ValueError on the warm fast path.
+    saved_update = copy.deepcopy(player.data['ios_revival_update'])
+    player.data['ios_revival_update']['version'] = 999
+    try:
+        player.apply_to_reply(spec)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('invalid ios_revival_update did not raise ValueError on fast path')
+    finally:
+        player.data['ios_revival_update'] = saved_update
+''')
+
+    def test_given_cold_cache_or_unnormalized_inventory_when_untagged_reply_runs_then_fallback_to_groups(self):
+        self.run_engine('''
+import player_state
+import revival_guide
+import revival_update
+
+spec = {'native_query_rows': [{'row': 1}]}
+u_nv = player.grant_unit('100000315')
+u_nv['nv_ex_level'] = 1
+u_shift = player.grant_unit('100000337')
+player.data['beasts'] = [{'esper_id': 1, 'rarity': 1, 'level': 1, 'exp': 0, 'cp': 0, 'board': '0'}]
+player.data['exvius_map'] = {'quests': {}}
+revival_update.initialize(player.data)
+player.data['guide'] = {'units': [], 'items': [], 'equipment': [], 'materia': [], 'vision_cards': [], 'libra': [], 'monsters': {'1001': 1}}
+player.special_party('8')['loadouts'] = {str(u_shift['instance_id']): {'shift_equipment': {'1': '301000100'}}}
+
+def warm_all():
+    player.groups()
+
+calls = [0]
+real_groups = player.groups
+def tracked_groups():
+    calls[0] += 1
+    return real_groups()
+
+warm_all()
+for label, breaker in (
+    ('growth_table', lambda: setattr(player_state, '_GROWTH_TABLE', None)),
+    ('base_unit_mst', lambda: player_state._TABLES.pop(('F_UNIT_MST.ndjson', player_state.UNIT_KEY), None)),
+    ('beast_status', lambda: player_state._TABLES.pop(('F_BEAST_STATUS_MST.ndjson', None), None)),
+    ('switch_mst', lambda: player_state._TABLES.pop(('F_SWITCH_MST.ndjson', player_state.SWITCH_KEY), None)),
+    ('quest_sub', lambda: player_state._TABLES.pop(('F_QUEST_SUB_MST.ndjson', '7Svg2kdT'), None)),
+    ('guide_families', lambda: (revival_guide._families.cache_clear(), player_state._TABLES.pop(('F_UNIT_MST.ndjson', None), None))),
+    ('guide_index', lambda: (revival_guide._index.cache_clear(), player_state._TABLES.pop(('F_ITEM_MST.ndjson', None), None))),
+    ('guide_monster_tbl', lambda: (revival_guide._index.cache_clear(), player_state._TABLES.pop(('F_MONSTER_DICTIONARY_MST.ndjson', None), None))),
+    ('nv_ex', lambda: player_state._TABLES.pop(('F_NV_EX_CLASS_UP_MST.ndjson', None), None)),
+    ('shift_unkeyed_unit', lambda: player_state._TABLES.pop(('F_UNIT_MST.ndjson', None), None)),
+):
+    warm_all()
+    if label == 'shift_unkeyed_unit':
+        # Isolate the shift check by disabling ios_revival_update (which also requires unkeyed F_UNIT_MST).
+        saved_up = player.data.pop('ios_revival_update')
+    else:
+        saved_up = None
+    breaker()
+    calls[0] = 0
+    with patch.object(player, 'groups', side_effect=tracked_groups):
+        assert player.apply_to_reply(spec) is spec, label
+        assert calls[0] == 1, (label, calls[0])
+    if saved_up is not None:
+        player.data['ios_revival_update'] = saved_up
+
+# Check deck_loadouts shift detection also falls back when unkeyed F_UNIT_MST is cold.
+warm_all()
+saved_up = player.data.pop('ios_revival_update')
+player.data['party']['special'].clear()
+player.data['party']['deck_loadouts'] = {'0': {str(u_shift['instance_id']): {'shift_materia': ['0']}}}
+player_state._TABLES.pop(('F_UNIT_MST.ndjson', None), None)
+calls[0] = 0
+with patch.object(player, 'groups', side_effect=tracked_groups):
+    assert player.apply_to_reply(spec) is spec
+    assert calls[0] == 1
+player.data['ios_revival_update'] = saved_up
+
+# Partial Guide _index (4 sections + monsters = 5 entries, missing vision_cards while guide has no monsters) falls back.
+warm_all()
+saved_guide = player.data.pop('guide', None)
+revival_guide._index.cache_clear()
+player_state._TABLES.pop(('F_VISION_CARD_MST.ndjson', None), None)
+for sec_name in ('units', 'items', 'equipment', 'materia'):
+    _, tbl, key = revival_guide.SECTIONS[sec_name]
+    revival_guide._index(tbl, key)
+revival_guide._index(revival_guide.MONSTERS[1], revival_guide.MONSTERS[2])
+assert revival_guide._index.cache_info().currsize == 5
+calls[0] = 0
+with patch.object(player, 'groups', side_effect=tracked_groups):
+    assert player.apply_to_reply(spec) is spec
+    assert calls[0] == 1, f'expected fallback when vision_cards index missing, got {calls[0]}'
+    assert player.apply_to_reply(spec) is spec
+    assert calls[0] == 1, f'expected warm fast path once all section indexes cached, got {calls[0]}'
+if saved_guide is not None:
+    player.data['guide'] = saved_guide
+
+# Missing or non-list inventory.items falls back to groups() and materializes missing items.
+warm_all()
+player.data['inventory'].pop('items', None)
+calls[0] = 0
+with patch.object(player, 'groups', side_effect=tracked_groups):
+    assert player.apply_to_reply(spec) is spec
+    assert calls[0] == 1, f'expected fallback once, got {calls[0]}'
+    assert player.data['inventory']['items'] == [], player.data['inventory']['items']
+    assert player.apply_to_reply(spec) is spec
+    assert calls[0] == 1, f'expected warm hit after materialize, got {calls[0]}'
+
+player.data['inventory']['items'] = None
+calls[0] = 0
+with patch.object(player, 'groups', side_effect=tracked_groups):
+    try:
+        player.apply_to_reply(spec)
+    except TypeError:
+        pass
+    assert calls[0] == 1, f'expected fallback on None items, got {calls[0]}'
+''')
+
+    def test_given_action_boundaries_all_38_tags_and_non_dict_replies_when_projected_then_oracle_parity_holds(self):
+        self.run_engine('''
+import player_state
+import revival_update
+
+# Populate all 8 group families (38 tags total) and assert PLAYER_REPLY_TAGS matches exactly.
+(Path(sys.argv[4]) / 'mst_decoded' / 'F_ITEM_MST.ndjson').write_text(json.dumps({
+    'tL6G9egd': '106213050', 'QLfe23bu': '1',
+}))
+player_state._TABLES.pop(('F_ITEM_MST.ndjson', None), None)
+u_id = str(player.data['roster'][0]['instance_id'])
+player.grant_item(20, 106213050, 1)
+player.grant_item(22, 504000100, 1)
+player.data['vision_cards'] = [{'user_vc_id': '9901', 'vc_id': '8000001', 'level': 1}]
+player.data['exvius_craft'] = {'books': {'60001': True}}
+player.data['exvius_medal_exchange'] = {'counts': {'1': 1}}
+revival_update.initialize(player.data)
+player.data['guide'] = {'units': [], 'items': [], 'equipment': [], 'materia': [], 'vision_cards': [], 'libra': [], 'monsters': {'1001': 1}}
+player.data['exvius_map'] = {'quests': {'101': {'7Svg2kdT': '101', 'Z34jU7ue': '10', '4kcAD9fW': '1'}}}
+player.data['exvius_party_register'] = {'slots': {'0:0': {'YLi31qam': '0', 'o0T4S52k': '0', '2A6fYiEC': ''}}}
+player.data['exvius_exbonus'] = {'units': {u_id: {'step': 1, 'details': {'1': 1}}}}
+player.data['exvius_sublimation'] = {'skills': {u_id: {'1': '1001'}}}
+for kind in ('7', '8', '11'):
+    player.special_party(kind)
+
+all_groups = player.groups()
+assert len(player_state.PLAYER_REPLY_TAGS) == 38
+assert set(all_groups.keys()) == player_state.PLAYER_REPLY_TAGS, (
+    set(all_groups.keys()) ^ player_state.PLAYER_REPLY_TAGS
+)
+
+# Unpopulated conditional tag in reply keeps slow-path check (`not any(tag in spec for tag in groups)`): returns spec untouched.
+player.data.pop('vision_cards', None)
+unpopulated_spec = {'4hPYneL3': [{'fixture': 1}]}
+assert player.apply_to_reply(unpopulated_spec) is unpopulated_spec
+
+# Non-dict replies return unchanged without touching groups().
+with patch.object(player, 'groups', side_effect=AssertionError('non-dict called groups')):
+    for raw in (None, [], 'raw-text', 42):
+        assert player.apply_to_reply(raw) is raw
+
+# Action-specific reply_id boundaries (including untagged Q7jV6pno initializing party.special['8']).
+player.data['party'].pop('special', None)
+player.data['exvius_party_register']['last_load'] = {'party_type': '8'}
+player.dirty = False
+q7_spec = {'plain': [{'k': 'v'}]}
+q7_out = player.apply_to_reply(q7_spec, reply_id='Q7jV6pno')
+assert 'GV7Ej6n0' in q7_out and 'VE7KZ8CY' in q7_out and 'qVX5Lab8' in q7_out
+assert '8' in player.data['party']['special'] and player.dirty is True
+
+colosseum = player.apply_to_reply({'plain': []}, reply_id='4uCSA3ko')
+assert '3oU9Ktb7' in colosseum and 'B71MekS8' not in colosseum
+
+class_up = player.apply_to_reply({'sWc7EH69': [{'5u7VYNEX': u_id}]}, reply_id='zf49XKg8')
+assert '6KWVR3Dw' in class_up and 'B71MekS8' not in class_up
+
+enhance = player.apply_to_reply({'Rv1YV69s': [{'og2GHy49': u_id}]}, reply_id='68RQ9GwN')
+assert '0dNXQa3R' in enhance and '8gSkPD6b' in enhance and 'B71MekS8' not in enhance
+
+# mRPo5n2j: untagged returns same object; tagged copies and strips player groups via filter_reply_groups.
+mr_untagged = {'plain': [{'ok': 1}]}
+assert player.apply_to_reply(mr_untagged, reply_id='mRPo5n2j') is mr_untagged
+mr_tagged = {'3oU9Ktb7': [{'stale': 1}], 'plain': [{'ok': 1}]}
+mr_out = player.apply_to_reply(mr_tagged, reply_id='mRPo5n2j')
+assert mr_out is not mr_tagged and '3oU9Ktb7' in mr_out and 'B71MekS8' not in mr_out
+''')
+
+    def test_given_legacy_profile_when_untagged_reply_runs_warm_then_existing_groups_path_still_runs(self):
+        static, _ = self.prepared_data()
+        self.write_masters(static / 'mst_decoded')
+        result = self.child('''
+import json, sys
+from pathlib import Path
+from unittest.mock import patch
+sys.path[:0] = sys.argv[1:3]
+from engine_profile import select_profile, current_profile
+select_profile('legacy')
+import player_state
+player_state.MST_DIR = str(Path(sys.argv[4]) / 'mst_decoded')
+player_state._TABLES.clear()
+player_state._GROWTH_TABLE = None
+player = player_state.PlayerState.load('', slot='legacy-test')
+spec = {'native_query_rows': [{'row': 1}]}
+player.groups()  # warm base tables
+calls = [0]
+real_groups = player.groups
+def tracked():
+    calls[0] += 1
+    return real_groups()
+with patch.object(player, 'groups', side_effect=tracked):
+    out = player.apply_to_reply(spec)
+assert current_profile().name == 'legacy'
+assert out is spec and calls[0] == 1
+''', str(self.config.root), str(self.config.data), env={'EXVIUS_ENGINE_PROFILE': 'legacy'})
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+
 if __name__ == '__main__':
     unittest.main()

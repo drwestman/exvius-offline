@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "openlore": {
+      "command": "/Users/david/.bun/bin/bun",
+      "args": [
+        "/Users/david/Projects/OpenLore/dist/cli/index.js",
+        "mcp",
+        "--preset",
+        "full"
+      ]
+    }
+  },
+  "_openlore": {
+    "managed": true,
+    "version": 1,
+    "fingerprint": "02044255e8f3e2a4",
+    "paths": [
+      "mcpServers.openlore"
+    ]
+  }
+}

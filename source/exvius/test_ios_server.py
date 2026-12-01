@@ -520,6 +520,184 @@ raise SystemExit(main(['init-campaign', '--root', sys.argv[3], '--data', sys.arg
         self.assertEqual(backups[0].read_bytes(), b'{corrupt campaign bytes')
         self.assertTrue(status(self.config)['campaign_initialized'])
 
+    def test_given_progressed_campaign_when_untagged_encrypted_request_runs_then_oracle_save_order_and_lock_hold(self):
+        static, _ = self.prepared_data()
+        masters = static / 'mst_decoded'
+        self.write_masters(masters)
+        (masters / 'F_TEAM_LV_MST.ndjson').write_text(json.dumps({
+            '7wV3QZ80': '1', 'B6kyCQ9M': '41', 'B6H34Mea': '0',
+        }))
+        (masters / 'F_SWITCH_MST.ndjson').write_text(json.dumps({
+            '8vAYn3IX': '82001100', '5opcUT9t': '820', 'QLfe23bu': '1',
+        }))
+        (masters / 'F_BEAST_STATUS_MST.ndjson').write_text(json.dumps({
+            'Iwfx42Wo': '1', 'woghJa61': '1', '9fW0TePj': '1',
+            'em5hx4FX': '100,200', 'L0MX7edB': '50,100', 'o7Ynu1XP': '10,200',
+            '6tyb58Kc': '10,20', 'Y9H6TWnv': '10,20', 'sa8Ewx3H': '10,20',
+        }))
+        (masters / 'F_NV_EX_CLASS_UP_MST.ndjson').write_text(json.dumps({
+            'JPW8Vs40': '100000102', 'f8vk4JrD': '1', '3X2V5mxS': '10,5,5,5,5,5',
+        }))
+        (masters / 'F_MEDAL_EXCHANGE_MST.ndjson').write_text(json.dumps({
+            'S21FT3L8': '990001', 'ak2dhKm3': '1209001554', 'Qy5EvcK1': '1',
+            '7iJpH5zZ': '10:100031007:1:100', 'kR4n5DxP': '1', 'x0NDnEC9': '1',
+        }))
+        (masters / 'F_STORE_ITEM_MST.ndjson').write_text(json.dumps({'Z20mNDvL': '1'}))
+        (masters / 'F_GACHA_STORE_MST.ndjson').write_text(json.dumps({'Z20mNDvL': '1'}))
+        (masters / 'F_UNIT_MST.ndjson').write_text('\n'.join(json.dumps({
+            '3HriTp6B': mid, 'woghJa61': mid, 'JPW8Vs40': '100000102', 'I3SKJ4q0': '1' if mid == '100000202' else '0',
+            'aU3o2D4t': 100, 'em5hx4FX': '10,100,0,0', 'QLfe23bu': str(idx + 1),
+        }) for idx, mid in enumerate(('100000102', '100000202'))))
+
+        result = self.child('''
+import copy, json, sys, threading, time
+from pathlib import Path
+from unittest.mock import patch
+sys.path[:0] = sys.argv[1:3]
+from ios_server.config import Configuration
+from ios_server.engine import Engine
+from local_game import LocalGame
+from engine_profile import current_profile
+
+config = Configuration(Path(sys.argv[3]), Path(sys.argv[4]))
+engine = Engine(config)
+try:
+    server = engine.initialize()
+    import data_paths
+    assert current_profile().name == 'ios-revival'
+    assert data_paths.DATA_ROOT == str(config.root)
+    import ffbe_crypto as crypto
+    import ffbe_pipeline
+    import revival_update
+
+    endpoints = json.loads((Path(sys.argv[2]) / 'endpoints.json').read_text())['by_class']
+    def post(cls_name, body=None):
+        ep = endpoints[cls_name]
+        key = crypto.key16(ep['encode_key'])
+        env = {'TEAYk6R1': {'z5hB3P01': ep['request_id'], 'ytHoz4E2': '1', '9K0Pzcpd': '1167'},
+               't7n6cVWf': {'qrVcDe48': crypto.cbc_encrypt(key, json.dumps(body or {}).encode(), double_pad=True)}}
+        resp = LocalGame.request(engine, 'POST', ep['url'], json.dumps(env))
+        assert resp.status == 200, (cls_name, resp.status, resp.body)
+        outer = json.loads(resp.body)
+        assert sorted(outer.keys()) == ['TEAYk6R1', 't7n6cVWf'], outer
+        raw = crypto.cbc_decrypt(key, outer['t7n6cVWf']['qrVcDe48'])
+        if raw and 1 <= raw[-1] <= 16 and raw[-raw[-1]:] == bytes([raw[-1]]) * raw[-1]:
+            raw = raw[:-raw[-1]]
+        return resp.body, outer, raw, json.loads(raw)
+
+    # Initialize campaign and seed a progressed state (beasts, map quests, update/Guide, NV EX, Brave Shift, special party).
+    post('InitializeRequest')
+    player = server.State.player
+    player.data['roster'][0]['nv_ex_level'] = 1
+    player.data['roster'][1]['shift_equipment'] = {'1': '302000100'}
+    player.data['beasts'] = [{'esper_id': 1, 'rarity': 1, 'level': 1, 'exp': 0, 'cp': 0, 'board': '0'}]
+    player.data['exvius_map'] = {'quests': {}}
+    revival_update.initialize(player.data)
+    player.special_party('8')
+    player.save(str(config.state_file))
+
+    # Tagged user-state control case warms all conditional caches and returns full groups.
+    _, _, _, user_info = post('GetUserInfoRequest')
+    for required_tag in ('B71MekS8', '3oU9Ktb7', 'gP9TW2Bf', 'GV7Ej6n0', 'hQKAwj18'):
+        assert required_tag in user_info, required_tag
+
+    # Compare fast-path encrypted reply against serial-oracle projection (skip disabled) at fixed time.
+    player.data['progress']['switches'].pop('820', None)
+    player.data['rank']['nrg'] = 1
+    player.data['rank']['nrg_regen_anchor_utc'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(time.time() - 600))
+    player.dirty = False
+    player.save(str(config.state_file))
+    oracle_snapshot = copy.deepcopy(player.data)
+
+    # First run serial oracle by disabling the fast gate.
+    with patch.object(player, '_can_skip_player_reply_projection', return_value=False), \
+         patch('time.time', return_value=1800000000.0):
+        _, oracle_outer, oracle_plain_bytes, oracle_json = post('DmgRankStartRequest')
+    oracle_saved = json.loads(config.state_file.read_text())
+
+    # Restore pre-request state and run warm fast path with tracked groups() and save ordering.
+    player.data = oracle_snapshot
+    player.dirty = False
+    player.save(str(config.state_file))
+    events = []
+    real_groups = player.groups
+    real_apply = player.apply_to_reply
+    real_save = server.State.player.save.__func__
+
+    def tracked_groups():
+        events.append('groups')
+        return real_groups()
+    def tracked_apply(spec, reply_id=None):
+        events.append('apply_to_reply')
+        return real_apply(spec, reply_id=reply_id)
+    def tracked_save(self_obj, path, force=False):
+        events.append('save')
+        return real_save(self_obj, path, force=force)
+
+    with patch.object(player, 'groups', side_effect=tracked_groups), \
+         patch.object(player, 'apply_to_reply', side_effect=tracked_apply), \
+         patch.object(type(player), 'save', tracked_save), \
+         patch('time.time', return_value=1800000000.0):
+        _, fast_outer, fast_plain_bytes, fast_json = post('DmgRankStartRequest')
+
+    assert 'groups' not in events, events
+    assert events == ['apply_to_reply', 'save'], events
+    assert fast_plain_bytes == oracle_plain_bytes
+    assert fast_json == oracle_json
+    assert sorted(fast_outer['TEAYk6R1'].keys()) == sorted(oracle_outer['TEAYk6R1'].keys())
+    fast_saved = json.loads(config.state_file.read_text())
+    assert fast_saved['rank']['nrg'] == oracle_saved['rank']['nrg']
+    assert fast_saved['progress']['switches']['820'] == oracle_saved['progress']['switches']['820']
+
+    # Tagged user-state control case still calls groups().
+    events.clear()
+    with patch.object(player, 'groups', side_effect=tracked_groups):
+        _, _, _, ctrl_json = post('GetUserInfoRequest')
+    assert events == ['groups'], events
+    assert 'B71MekS8' in ctrl_json
+
+    # Save-failure case preserves previous on-disk save bytes while still returning valid encrypted reply.
+    previous_disk = config.state_file.read_bytes()
+    player.data['rank']['nrg'] = 1
+    player.data['rank']['nrg_regen_anchor_utc'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(time.time() - 600))
+    with patch.object(type(player), 'save', return_value=False):
+        _, _, _, fail_json = post('DmgRankStartRequest')
+    assert fail_json == fast_json
+    assert config.state_file.read_bytes() == previous_disk
+    assert player.dirty is True
+
+    # Concurrent requests still serialize through capture_server.STATE_LOCK.
+    entered = threading.Event()
+    release = threading.Event()
+    order = []
+    def blocked_apply(spec, reply_id=None):
+        order.append('first_enter')
+        entered.set()
+        assert release.wait(timeout=5)
+        res = real_apply(spec, reply_id=reply_id)
+        order.append('first_exit')
+        return res
+
+    results = []
+    def second_worker():
+        assert entered.wait(timeout=5)
+        threading.Timer(0.05, release.set).start()
+        results.append(post('DmgRankStartRequest')[3])
+        order.append('second_done')
+
+    t = threading.Thread(target=second_worker)
+    t.start()
+    with patch.object(player, 'apply_to_reply', side_effect=blocked_apply):
+        post('DmgRankStartRequest')
+    t.join(timeout=5)
+    assert not t.is_alive()
+    assert order == ['first_enter', 'first_exit', 'second_done'], order
+    assert results == [fast_json]
+finally:
+    engine.close()
+''', str(self.config.root), str(self.config.data))
+        self.assertEqual(result.returncode, 0, result.stdout[-3000:] + result.stderr)
+
 
 if __name__ == '__main__':
     unittest.main()
