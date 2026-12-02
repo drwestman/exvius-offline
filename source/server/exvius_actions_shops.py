@@ -17,6 +17,7 @@ import random
 import time
 
 from exvius_actions import _node, _refresh, _mst, _parse_rewards, UNIT_GROUP
+import exvius_gifts as gifts_domain
 from ffbe_state import State, _note
 from player_state import switch_position, STORAGE_CURRENCY
 
@@ -288,7 +289,7 @@ def _action(fn):
                         "yeXn0tk1", "j0e1xIv9", "Duz1v8x9", "dnUSYLgn", "2Xi0wuGA", "Rv1YV69s"):
                 out.pop(tag, None)
             if "WSH38iMI" in req:
-                out["h5XGny0N"] = deepcopy(list(_feature("gift").get("receipts", {}).values()))
+                out["h5XGny0N"] = gifts_domain.visible_gift_rows(State.player.data)
             return out
         except Exception:
             State.player.data, State.player.dirty = before, dirty
@@ -434,7 +435,9 @@ def shop_exchange_list(spec, req):
 @lru_cache(maxsize=None)
 def _service_master(name):
     """Recovered service tables, which are not part of the static client masters."""
-    keys = {'trust_exchange': 'd9gKeu0T', 'gifts': 'Utx8P1Qo'}
+    if name == 'gifts':
+        return gifts_domain.gift_masters()
+    keys = {'trust_exchange': 'd9gKeu0T'}
     path = Path(__file__).with_name('content') / (name + '.json')
     rows = json.loads(path.read_text(encoding='utf8'))['rows']
     return {str(row[keys[name]]): row for row in rows}
@@ -1376,74 +1379,31 @@ def craft_end(spec, req):
 @_action
 def gift_update(spec, req):
     n = _node(req, "WSH38iMI") or {}
-    state = deepcopy(_feature("gift"))
-    gifts = state.setdefault("receipts", {})
+    before_state = _feature("gift")
+    state = deepcopy(before_state)
     uid = State.player.friend_id()
-    sent_count = 0
-    masters = _service_master('gifts')
-    selected = str(n.get('Utx8P1Qo') or State.player.data['profile'].get('gift_id') or _define('INITIAL_GIFT_ID'))
+    today = gifts_domain.gift_day()
+    stamp = str(gifts_domain.gift_now_epoch())
+    gifts_domain.prune_gift_state(state, uid, today)
+    masters = gifts_domain.gift_masters()
+    old_gift_id = State.player.data['profile'].get('gift_id')
+    selected = str(n.get('Utx8P1Qo') or old_gift_id or gifts_domain.default_gift_id())
     _require(selected in masters, 'unknown preferred gift')
+    sent_count = 0
     if n.get("2L0dxwuN"):
-        from ffbe_friends import all_friends
-        friends = {str(f['friend_id']): f for f in all_friends()}
-        today = time.strftime('%Y-%m-%d', time.gmtime())
-        sent = state.setdefault('sent', {})
-        seen = set()
-        for entry in str(n["2L0dxwuN"]).split(","):
-            parts = entry.split(":")
-            _require(len(parts) == 2 and parts[0] in friends, "gift recipient is not an offline friend")
-            friend_id, gift_id = parts
-            _require(friend_id not in seen and gift_id in masters, 'duplicate recipient or unknown gift')
-            seen.add(friend_id)
-            # A retried send returns the same history without another delivery.
-            if sent.get(friend_id) == today:
-                continue
-            friend = friends[friend_id]
-            # UserGiftInfoResponse parses this as epoch seconds, not a date.
-            stamp = str(int(time.time()))
-            def receipt(key, sender, recipient, name, rank, unit, gift):
-                row = masters[gift]
-                kind, target, count = (int(row[k]) for k in ('YWF08vZS', '6uIYE15X', 'Qy5EvcK1'))
-                # Native currency rewards are type:amount, ordinary items
-                # are type:id:amount (GameUtils::convertToRewardItemInfo).
-                reward = f'{kind}:{count}' if kind in STORAGE_CURRENCY else f'{kind}:{target}:{count}'
-                return {'2HqjK1F7': key, 'f5LHNT4v': stamp, 'm94IYp6a': sender,
-                        '9WsTg26F': str(unit['master_id']), 'AJGfV35v': name,
-                        'QSf4NDq3': str(rank), 'wjX34YxG': str(unit['level']),
-                        'bUfq8BJ3': recipient, 'Igd28KXq': '0',
-                        'jsvoa0I2': reward,
-                        'n69quiCJ': '0', 'vs48LZrt': '0'}
-            # Native send history is a UserGiftInfo row with the player as sender.
-            # Local companions reciprocate once per UTC day, using the preference.
-            next_id = max([int(key) for key in gifts] + [int(time.time())]) + 1
-            outgoing, incoming = str(next_id), str(next_id + 1)
-            leader = State.player.data['roster'][0]
-            gifts[outgoing] = receipt(outgoing, uid, friend_id,
-                                     str(State.player.data['identity'].get('handle_name') or 'Rain'),
-                                     State.player.data['rank']['level'], leader, gift_id)
-            gifts[incoming] = receipt(incoming, friend_id, uid, friend['display_name'],
-                                     friend['rank'], friend['unit'], selected)
-            sent[friend_id] = today
-            sent_count += 1
+        sent_count = gifts_domain.record_gift_sends(
+            state, State.player, n["2L0dxwuN"], selected, today, stamp, _require)
     ids = _ids(n["9wXIbKq2"]) if n.get("9wXIbKq2") else []
-    rewards, pending = [], []
-    for iid in ids:
-        gift = gifts.get(iid)
-        _require(gift and str(gift.get("bUfq8BJ3")) == uid, "gift receipt does not belong to player")
-        if str(gift.get("Igd28KXq", "0")) == "0":
-            reward = str(gift.get('jsvoa0I2') or '')
-            parts = reward.split(':')
-            if len(parts) == 2 and parts[0].isdigit() and int(parts[0]) in STORAGE_CURRENCY:
-                reward = parts[0] + ':0:' + parts[1]
-            rewards.extend(_triples(reward))
-            pending.append(gift)
+    rewards, pending_ids = gifts_domain.collect_gift_claims(state, uid, ids, _triples, _require)
     _rewards(rewards)
     _grant(rewards)
-    for gift in pending:
-        gift["Igd28KXq"] = "1"
-    State.player.data['profile']['gift_id'] = int(selected)
-    _store('gift', state)
-    State.player.record_archive({'TOTAL_GIFT_PRESENT': sent_count, 'TOTAL_GIFT_RECIEVE': len(pending)})
+    gifts_domain.finalize_gift_claims(state, uid, pending_ids)
+    if int(selected) != old_gift_id:
+        State.player.data['profile']['gift_id'] = int(selected)
+        State.player.dirty = True
+    if state != before_state:
+        _store('gift', state)
+    State.player.record_archive({'TOTAL_GIFT_PRESENT': sent_count, 'TOTAL_GIFT_RECIEVE': len(pending_ids)})
     if sent_count:
         from ffbe_player import _satisfied_quests, _daily_quests_for_action
         for key, qid, meta in _satisfied_quests('friend_gift'):
@@ -1453,7 +1413,7 @@ def gift_update(spec, req):
             State.player.bump_progress(key, sent_count, cap=target or None,
                                        what=f'friend_gift -> daily quest {qid}')
     out = _reply(spec)
-    out["h5XGny0N"] = list(gifts.values())
+    out["h5XGny0N"] = gifts_domain.visible_gift_rows(State.player.data, state=state, today=today)
     return out
 
 
@@ -1486,8 +1446,8 @@ def serve_feature_state(spec, reply_id=None):
                     changed = True
         if changed:
             _store('craft', craft)
-    out['PmR4z1S7'] = list(_service_master('gifts').values())
-    out['h5XGny0N'] = list(_feature('gift').get('receipts', {}).values())
+    out['PmR4z1S7'] = list(gifts_domain.gift_masters().values())
+    out['h5XGny0N'] = gifts_domain.visible_gift_rows(State.player.data)
     out['z36FApms'] = _point_rows()
     out['E4r63ukD'] = list(_service_master('trust_exchange').values())
     out['ibt8aCI7'] = [{'d9gKeu0T': str(i), '0zBQbX4N': str(count)}

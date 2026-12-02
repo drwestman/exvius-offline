@@ -418,24 +418,89 @@ with patch.object(ffbe_friends, 'FRIENDS_FILE', str(yaml)), patch.object(ffbe_fr
     def test_given_generated_friend_when_gifting_then_retry_and_collection_do_not_duplicate_rewards(self):
         self.run_engine('''
 import revival_friends as friends
+import exvius_gifts
 from player_state import PlayerState
 from unittest.mock import patch
 with patch.object(friends, 'clock', return_value=NOW):
-    target = request('FriendListRequest')['56gJBnVh'][0]['m3Wghr1j']
+    accepted = request('FriendListRequest')['56gJBnVh']
+    target = accepted[0]['m3Wghr1j']
+    # Read-only friend queries never mutate or issue gifts.
+    before_read, saved = copy.deepcopy(player.data), config.state_file.read_bytes()
+    read_list = request('FriendListRequest')
+    assert player.data == before_read and config.state_file.read_bytes() == saved
+    # InitializeRequest already issued 1 proactive incoming gift (20 Gil = 30:20) per accepted friend.
+    proactive = [r for r in read_list['h5XGny0N'] if r['bUfq8BJ3'] == player.friend_id()]
+    assert len(proactive) == len(accepted)
+    assert all(r['jsvoa0I2'] == '30:20' for r in proactive)
     payload = {'WSH38iMI': [{'Utx8P1Qo': '20', '2L0dxwuN': target + ':10'}]}
     first = request('GiftUpdateRequest', payload)['h5XGny0N']
-    assert len(first) == 2, first
+    assert len(first) == len(accepted) + 1, first
+    assert len([r for r in first if r['m94IYp6a'] == target and r['bUfq8BJ3'] == player.friend_id()]) == 1
     assert request('GiftUpdateRequest', payload)['h5XGny0N'] == first
-    incoming = next(r['2HqjK1F7'] for r in first if r['bUfq8BJ3'] == player.friend_id())
+    incoming = next(r['2HqjK1F7'] for r in first if r['m94IYp6a'] == target and r['bUfq8BJ3'] == player.friend_id())
     claim = {'WSH38iMI': [{'9wXIbKq2': incoming}]}
-    before = player.currencies['friend_point']
-    request('GiftUpdateRequest', claim)
-    assert player.currencies['friend_point'] == before + 10
+    before_gil = player.currencies['gil']
+    claimed_reply = request('GiftUpdateRequest', claim)['h5XGny0N']
+    assert player.currencies['gil'] == before_gil + 20
+    assert incoming not in {r['2HqjK1F7'] for r in claimed_reply}
     player.data = PlayerState.load(str(config.state_file), slot='campaign').data
     request('GiftUpdateRequest', claim)
-    assert player.currencies['friend_point'] == before + 10
+    assert player.currencies['gil'] == before_gil + 20
+    # Newly accepted friend mid-day reciprocates once using the updated preference (20 -> 51:10).
+    new_friend = request('FriendSuggestRequest')['f6yGgCj2'][0]['m3Wghr1j']
+    request('FriendRequest', {'I53AVzSo': [{'m3Wghr1j': new_friend}]})
+    midday = request('GiftUpdateRequest', {'WSH38iMI': [{'Utx8P1Qo': '20', '2L0dxwuN': new_friend + ':10'}]})['h5XGny0N']
+    new_incoming = [r for r in midday if r['m94IYp6a'] == new_friend and r['bUfq8BJ3'] == player.friend_id()]
+    assert len(new_incoming) == 1 and new_incoming[0]['jsvoa0I2'] == '51:10'
+    assert request('GiftUpdateRequest', {'WSH38iMI': [{'Utx8P1Qo': '20', '2L0dxwuN': new_friend + ':10'}]})['h5XGny0N'] == midday
+    # Deleting a friend refuses subsequent gifts without changing state.
     request('FriendDeleteRequest', {'I53AVzSo': [{'m3Wghr1j': target}]})
     before, saved = copy.deepcopy(player.data), config.state_file.read_bytes()
     request('GiftUpdateRequest', payload)
     assert player.data == before and config.state_file.read_bytes() == saved
+    # Day 2 login sync prunes Day 1 outgoing sends and issues Day 2 proactive gifts once.
+    with patch('revival_daily.clock', return_value=NOW + timedelta(days=1)), patch.object(
+            friends, 'clock', return_value=NOW + timedelta(days=1)):
+        day2 = request('RoutineHomeUpdateRequest')['h5XGny0N']
+        day2_outgoing = [r for r in day2 if r['m94IYp6a'] == player.friend_id()]
+        assert day2_outgoing == [], day2_outgoing
+        day2_new_incoming = [r for r in day2 if r['m94IYp6a'] == new_friend and r['bUfq8BJ3'] == player.friend_id()]
+        assert len(day2_new_incoming) == 2
+        assert any(r['f5LHNT4v'] == str(int((NOW + timedelta(days=1)).timestamp())) and r['jsvoa0I2'] == '51:10'
+                   for r in day2_new_incoming)
+    # Frozen mode never issues proactive gifts.
+    player.mode = 'frozen'
+    with patch('revival_daily.clock', return_value=NOW + timedelta(days=2)):
+        before_frozen = copy.deepcopy(player.data)
+        assert not exvius_gifts.sync_daily_friend_gifts(player)
+        assert player.data == before_frozen
+''')
+
+    def test_given_campaign_timezone_when_resolving_gift_day_then_advance_at_local_midnight(self):
+        self.run_engine('''
+import exvius_gifts
+# NOW is 2026-11-09 03:00 UTC = 2026-11-08 22:00 EST (America/New_York).
+assert exvius_gifts.gift_day(player.data) == '2026-11-08'
+with patch('revival_daily.clock', return_value=NOW + timedelta(hours=1, minutes=59)):
+    assert exvius_gifts.gift_day(player.data) == '2026-11-08'
+with patch('revival_daily.clock', return_value=NOW + timedelta(hours=2)):
+    assert exvius_gifts.gift_day(player.data) == '2026-11-09'
+''')
+
+    def test_given_friends_when_listing_then_gift_preferences_vary_deterministically_and_honor_yaml_override(self):
+        self.run_engine('''
+import ffbe_friends
+import exvius_gifts
+valid_ids = set(exvius_gifts.gift_masters())
+first = request('FriendListRequest')['56gJBnVh']
+second = request('FriendListRequest')['56gJBnVh']
+assert [r['Utx8P1Qo'] for r in first] == [r['Utx8P1Qo'] for r in second]
+prefs = {r['Utx8P1Qo'] for r in first}
+assert prefs.issubset(valid_ids) and len(prefs) > 1, prefs
+yaml = config.root / 'override-friends.yaml'
+yaml.write_text('friends:\\n  - display_name: Kupo\\n    friend_id: 900000003\\n    gift_id: 70\\n    unit:\\n      master_id: 100000102\\n      level: 10\\n')
+with patch.object(ffbe_friends, 'FRIENDS_FILE', str(yaml)), patch.object(ffbe_friends, '_cache', {'mtime': None, 'friends': []}):
+    rows = request('FriendListRequest')['56gJBnVh']
+    curated = next(r for r in rows if r['m3Wghr1j'] == '900000003')
+    assert curated['Utx8P1Qo'] == '70', curated
 ''')

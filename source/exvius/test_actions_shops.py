@@ -861,14 +861,24 @@ class ActionsShops(unittest.TestCase):
         fp = self.player.currencies['friend_point']
         out = self.call('9KN5rcwj', 'WSH38iMI', {'Utx8P1Qo': 10, '9wXIbKq2': '501', '2L0dxwuN': ''})
         self.assertEqual(self.player.currencies['friend_point'], fp + 10)
-        self.assertEqual(len(out['h5XGny0N']), 2)
-        self.assertEqual(out['h5XGny0N'][0]['Igd28KXq'], '1')
+        self.assertEqual([r['2HqjK1F7'] for r in out['h5XGny0N']], ['502'])
         before = deepcopy(self.player.data)
-        self.call('9KN5rcwj', 'WSH38iMI', {'9wXIbKq2': '501'})
+        retry = self.call('9KN5rcwj', 'WSH38iMI', {'9wXIbKq2': '501'})
+        self.assertEqual([r['2HqjK1F7'] for r in retry['h5XGny0N']], ['502'])
         self.assertEqual(self.player.data, before)
         self.unchanged('9KN5rcwj', 'WSH38iMI', {'9wXIbKq2': '502,999'})
         self.player.data['exvius_gift']['receipts']['502']['bUfq8BJ3'] = 'other-player'
         self.unchanged('9KN5rcwj', 'WSH38iMI', {'9wXIbKq2': '502'})
+        # Legacy claimed receipts in storage are omitted on read and pruned on write while staying retry-safe.
+        self.player.data['exvius_gift'] = {'receipts': {
+            '503': {'2HqjK1F7': '503', 'bUfq8BJ3': uid, 'Igd28KXq': '1', 'jsvoa0I2': '51:1:10'}}}
+        snapshot = deepcopy(self.player.data)
+        self.assertEqual(shops.serve_feature_state({}, 'u7Id4bMg')['h5XGny0N'], [])
+        self.assertEqual(self.player.data, snapshot)
+        self.call('9KN5rcwj', 'WSH38iMI', {'9wXIbKq2': '503'})
+        self.assertEqual(self.player.currencies['friend_point'], fp + 10)
+        self.assertNotIn('503', self.player.data['exvius_gift']['receipts'])
+        self.assertEqual(self.player.data['exvius_gift']['claimed'].get('503'), uid)
 
     def test_gift_send_rejects_unknown_gift_for_actual_offline_friend(self):
         from ffbe_friends import load_friends
@@ -1041,18 +1051,27 @@ class ActionsShops(unittest.TestCase):
         incoming = next(r['2HqjK1F7'] for r in out['h5XGny0N'] if r['bUfq8BJ3'] == uid)
         self.call('9KN5rcwj', 'WSH38iMI', node)
         self.assertEqual(len(self.player.data['exvius_gift']['receipts']), 2)
-        self.call('9KN5rcwj', 'WSH38iMI', {'9wXIbKq2': incoming})
+        claimed_out = self.call('9KN5rcwj', 'WSH38iMI', {'9wXIbKq2': incoming})
+        self.assertEqual(len(claimed_out['h5XGny0N']), 1)
+        self.assertEqual(claimed_out['h5XGny0N'][0]['m94IYp6a'], uid)
         self.assertEqual(self.player.currencies['friend_point'], before['friend_point'] + 10)
         self.assertEqual(self.player.archive_value('TOTAL_GIFT_PRESENT'), 1)
         self.assertEqual(self.player.archive_value('TOTAL_GIFT_RECIEVE'), 1)
         self.reopen()
         self.call('9KN5rcwj', 'WSH38iMI', {'9wXIbKq2': incoming})
         self.assertEqual(self.player.currencies['friend_point'], before['friend_point'] + 10)
+        self.assertEqual(len(shops.serve_feature_state({}, 'u7Id4bMg')['h5XGny0N']), 1)
         self.player.data['exvius_gift']['sent'][friend] = '2026-10-01'
+        self.player.data['exvius_gift']['received_from'][friend] = '2026-10-01'
+        snapshot = deepcopy(self.player.data)
+        # Prior-day outgoing rows are omitted on read without mutating player state.
+        self.assertEqual(shops.serve_feature_state({}, 'u7Id4bMg')['h5XGny0N'], [])
+        self.assertEqual(self.player.data, snapshot)
         self.assertEqual(self.player.archive_value('TOTAL_GIFT_RECIEVE'), 1)
         self.reopen()
-        self.call('9KN5rcwj', 'WSH38iMI', node)
-        self.assertEqual(len(self.player.data['exvius_gift']['receipts']), 4)
+        day2_out = self.call('9KN5rcwj', 'WSH38iMI', node)
+        self.assertEqual(len(day2_out['h5XGny0N']), 2)
+        self.assertEqual(len(self.player.data['exvius_gift']['receipts']), 2)
         self.assertEqual(self.player.archive_value('TOTAL_GIFT_PRESENT'), 2)
         self.unchanged('9KN5rcwj', 'WSH38iMI', {'Utx8P1Qo': 20, '2L0dxwuN': '999:10'})
 
@@ -1067,7 +1086,7 @@ class ActionsShops(unittest.TestCase):
         node = {'Utx8P1Qo': 20,
                 '2L0dxwuN': ','.join(str(f['friend_id']) + ':10' for f in friends)}
         with patch('ffbe_player._satisfied_quests', return_value=[]), patch(
-                'ffbe_player._daily_quests_for_action', return_value=[('gift-test', '6', 5)]):
+                'ffbe_player._daily_quests_for_action', return_value=[('gift-test', '6', len(friends))]):
             out = self.call('9KN5rcwj', 'WSH38iMI', node)
             incoming = [r for r in out['h5XGny0N'] if r['bUfq8BJ3'] == '123456789']
             self.assertEqual(len(incoming), len(friends))
@@ -1081,6 +1100,85 @@ class ActionsShops(unittest.TestCase):
             self.call('9KN5rcwj', 'WSH38iMI', {'9wXIbKq2': incoming[0]['2HqjK1F7']})
             self.assertEqual(self.player.currencies['friend_point'], before + 10)
             self.assertEqual(self.player.progress_value('gift-test'), len(friends))
+
+    def test_gift_day_uses_utc_in_legacy_mode(self):
+        from datetime import datetime, timezone
+        import exvius_gifts
+        # 2026-11-09 03:00 UTC is still 2026-11-08 in America/New_York, but 2026-11-09 in UTC.
+        moment = datetime(2026, 11, 9, 3, 0, tzinfo=timezone.utc)
+        self.assertEqual(exvius_gifts.gift_day(self.player.data, now=moment), '2026-11-09')
+        with patch('time.gmtime', return_value=moment.utctimetuple()):
+            self.assertEqual(exvius_gifts.gift_day(self.player.data), '2026-11-09')
+
+    def test_legacy_login_sync_issues_proactive_gifts_once_per_day_and_respects_frozen(self):
+        from exvius_actions import serve_actions
+        import exvius_gifts
+        from ffbe_friends import load_friends
+        friends = load_friends()
+        self.player.data['profile']['gift_id'] = 20
+        # GetUserInfoRequest (X07iYtp5) is a read query and must never mutate gift state.
+        before_query = deepcopy(self.player.data)
+        serve_actions({}, 'X07iYtp5', None)
+        self.assertEqual(self.player.data, before_query)
+        self.assertTrue(exvius_gifts.sync_daily_friend_gifts(self.player))
+        self.assertTrue(self.player.dirty)
+        self.assertFalse(exvius_gifts.sync_daily_friend_gifts(self.player))
+        uid = self.player.friend_id()
+        incoming = [r for r in self.player.data['exvius_gift']['receipts'].values() if r['bUfq8BJ3'] == uid]
+        self.assertEqual(len(incoming), len(friends))
+        self.assertTrue(all(r['jsvoa0I2'] == '51:10' for r in incoming))
+        before = deepcopy(self.player.data)
+        serve_actions({}, 'Daud71Hn', None)
+        self.assertEqual(self.player.data, before)
+        # Login carrier (75fYdNxq) triggers proactive sync when a new day begins.
+        self.player.data['exvius_gift'] = {}
+        serve_actions({}, '75fYdNxq', None)
+        self.assertEqual(len(self.player.data['exvius_gift']['receipts']), len(friends))
+        # Sending on the same day does not duplicate incoming gifts for friends who already sent today.
+        first_fid = str(friends[0]['friend_id'])
+        self.player.dirty = False
+        out = self.call('9KN5rcwj', 'WSH38iMI', {'Utx8P1Qo': 20, '2L0dxwuN': first_fid + ':10'})
+        self.assertTrue(self.player.dirty)
+        self.assertEqual(len([r for r in out['h5XGny0N'] if r['m94IYp6a'] == first_fid]), 1)
+        # _store always marks player.dirty.
+        self.player.dirty = False
+        shops._store('gift', deepcopy(self.player.data['exvius_gift']))
+        self.assertTrue(self.player.dirty)
+        # Frozen players do not receive proactive gifts on a new day.
+        self.player.data['exvius_gift']['daily_sync'] = '2026-10-01'
+        self.player.mode = 'frozen'
+        frozen_before = deepcopy(self.player.data)
+        serve_actions({}, '75fYdNxq', None)
+        self.assertEqual(self.player.data, frozen_before)
+
+    def test_friend_gift_preferences_are_varied_deterministic_and_validated(self):
+        import tempfile
+        import exvius_gifts
+        import ffbe_friends
+        valid_ids = set(exvius_gifts.gift_masters())
+        self.assertEqual(exvius_gifts.friend_gift_id(900000001), exvius_gifts.friend_gift_id(900000001))
+        self.assertEqual(exvius_gifts.friend_gift_id(900000001, 40), '40')
+        with self.assertRaises(ValueError):
+            exvius_gifts.friend_gift_id(900000001, 'invalid')
+        self.assertGreater(len({exvius_gifts.friend_gift_id(910000000 + i) for i in range(1, 20)}), 1)
+        first = ffbe_friends.serve_friends({}, 'u7Id4bMg')['56gJBnVh']
+        second = ffbe_friends.serve_friends({}, 'u7Id4bMg')['56gJBnVh']
+        self.assertEqual([r['Utx8P1Qo'] for r in first], [r['Utx8P1Qo'] for r in second])
+        prefs = {r['Utx8P1Qo'] for r in first}
+        self.assertTrue(prefs.issubset(valid_ids))
+        self.assertGreater(len(prefs), 1)
+        with tempfile.TemporaryDirectory() as tmp:
+            good = Path(tmp) / 'good.yaml'
+            good.write_text('friends:\n  - display_name: Kupo\n    friend_id: 900000003\n    gift_id: 40\n    unit:\n      master_id: 100000102\n      level: 10\n')
+            with patch.object(ffbe_friends, '_cache', {'mtime': None, 'friends': []}):
+                loaded = ffbe_friends.load_friends(str(good))
+                self.assertEqual(loaded[0]['gift_id'], '40')
+                self.assertEqual(ffbe_friends._friend_list_row(loaded[0], '2026-12-01 00:00:00')['Utx8P1Qo'], '40')
+            for bad_val in ('999', '0', '""'):
+                bad = Path(tmp) / 'bad.yaml'
+                bad.write_text(f'friends:\n  - display_name: Kupo\n    friend_id: 900000003\n    gift_id: {bad_val}\n    unit:\n      master_id: 100000102\n      level: 10\n')
+                with patch.object(ffbe_friends, '_cache', {'mtime': None, 'friends': []}), self.assertRaises(ValueError):
+                    ffbe_friends.load_friends(str(bad))
 
     def test_craft_slots_support_independent_jobs_and_restart(self):
         self.provision_craft()

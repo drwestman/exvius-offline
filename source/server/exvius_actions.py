@@ -460,6 +460,10 @@ def serve_actions(spec, reply_id, plaintext):
     handler = _all_handlers().get(str(reply_id))
     if State.player is None:
         return spec
+    from engine_profile import current_profile
+    if current_profile().replay is None and reply_id in ('75fYdNxq', 'Daud71Hn'):
+        from exvius_gifts import sync_daily_friend_gifts
+        sync_daily_friend_gifts(State.player)
     if reply_id in ('75fYdNxq', 'X07iYtp5') and State.player.data.get('user_options'):
         spec = option_reply(spec)
     from exvius_colosseum import project

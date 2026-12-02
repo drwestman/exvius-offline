@@ -294,6 +294,11 @@ request('GiftUpdateRequest', payload)
 assert player.progress_value(player.daily_progress_key('6900501')) == 10
 request('GiftUpdateRequest', payload)
 assert player.progress_value(player.daily_progress_key('6900501')) == 10
+with patch('revival_daily.clock', return_value=NOW + timedelta(days=1)):
+    select(['6900501'])
+    day2 = request('GiftUpdateRequest', payload)
+    assert player.progress_value(player.daily_progress_key('6900501')) == 10
+    assert len([r for r in day2['h5XGny0N'] if r['m94IYp6a'] == player.friend_id()]) == 10
 ''')
 
     def test_given_failed_completion_bonus_when_claiming_all_then_roll_back_every_reward(self):

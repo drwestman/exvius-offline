@@ -25,6 +25,7 @@ import time
 
 import yaml
 
+from exvius_gifts import friend_gift_id
 from player_state import (STAT_TOKENS, TEAM_NEED_EXP, UNIT_KEY, beast_stats, unit_stats,
                           vision_card_mst, limit_burst)
 
@@ -90,6 +91,14 @@ def _entry(index: int, raw: dict) -> dict:
         friend_id = int(raw.get("friend_id"))
     except (TypeError, ValueError):
         _fail("entry %r has no numeric friend_id" % name)
+    gift_override = raw.get("gift_id") if "gift_id" in raw else None
+    if "gift_id" in raw and gift_override is not None:
+        try:
+            gift_id = friend_gift_id(friend_id, gift_override)
+        except ValueError:
+            _fail("entry %r: gift_id %r is not a valid gift master ID" % (name, gift_override))
+    else:
+        gift_id = friend_gift_id(friend_id)
     unit = raw.get("unit") or {}
     if not isinstance(unit, dict):
         _fail("entry %r: unit: must be a mapping" % name)
@@ -111,6 +120,7 @@ def _entry(index: int, raw: dict) -> dict:
         "friend_id": friend_id,
         "emblem_id": int(raw.get("emblem_id") or 0),
         "rank": int(raw.get("rank") or 1),
+        "gift_id": gift_id,
         "instance_id": str(raw.get("unit_instance_id") or (friend_id * 10 + 1)),
         "unit": {
             "master_id": master_id,
@@ -166,17 +176,18 @@ def configured_friends():
         return []
 
 
-def all_friends():
+def all_friends(data=None):
     """Accepted iOS companions for gifts; legacy keeps its original YAML roster."""
     from engine_profile import current_profile
     if current_profile().replay is None:
         return load_friends()
     from ffbe_state import State
     from revival_friends import catalogue, state_view
-    if State.player is None:
+    target = data if data is not None else (State.player.data if State.player is not None else None)
+    if target is None:
         return []
-    catalog = catalogue(State.player.data)
-    relations = state_view(State.player.data, catalog)['relations']
+    catalog = catalogue(target)
+    relations = state_view(target, catalog)['relations']
     return [friend for fid, friend in catalog.items() if relations.get(fid, {}).get('type') == 1]
 
 
@@ -276,7 +287,7 @@ def _friend_list_row(f: dict, now: str) -> dict:
     """
     row = _reinforce_row(f)
     row.update({        "K3BV17gk": FRIEND_LIST_INFO_TYPE,      # InfoType
-        "Utx8P1Qo": "10",                       # native initial gift preference
+        "Utx8P1Qo": str(f.get("gift_id") or friend_gift_id(f["friend_id"])),
         "4p8h7i9g": now,                        # StateChangeDate
         "G8mtXbf6": now,                        # LeaderUpdateDate
         "X6jT6zrQ": "",                         # FacebookUserId

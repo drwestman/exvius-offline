@@ -20,15 +20,23 @@ def synchronize(state, path):
     today = policy.day(player.data)[0]
     snap = policy.read(player.data)
     stored = player.daily_quest_day()
-    if stored > today or (stored == today and snap is not None):
+    needs_quests = not (stored > today or (stored == today and snap is not None))
+    from exvius_gifts import needs_daily_friend_gifts, sync_daily_friend_gifts
+    needs_gifts = needs_daily_friend_gifts(player.data, today=today)
+    if not needs_quests and not needs_gifts:
         return False
     candidate = copy.deepcopy(player)
-    ids, pools = policy.choose(candidate.data, today)
-    if stored == today and player.daily_quest_ids():
-        ids = player.daily_quest_ids()  # Preserve pre-port claims and the set already on screen.
-    candidate.roll_daily_quests(today, ids, pools)
-    candidate.data['daily_quest']['ios'] = policy.snapshot(candidate.data, ids, today)
-    candidate.dirty = True
+    if needs_quests:
+        ids, pools = policy.choose(candidate.data, today)
+        if stored == today and player.daily_quest_ids():
+            ids = player.daily_quest_ids()  # Preserve pre-port claims and the set already on screen.
+        candidate.roll_daily_quests(today, ids, pools)
+        candidate.data['daily_quest']['ios'] = policy.snapshot(candidate.data, ids, today)
+        candidate.dirty = True
+    if needs_gifts:
+        sync_daily_friend_gifts(candidate, today=today)
+    if candidate.data == player.data:
+        return False
     _commit(player, candidate, path)
     return True
 
