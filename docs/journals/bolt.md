@@ -41,3 +41,7 @@
 ## 2026-12-01 - Untagged replies still run player projections
 **Learning:** `PlayerState.apply_to_reply()` builds all player groups before its no-player-tag return. In `groups()`, `_team_row()` settles NRG, `_beast_rows()` synchronizes switches, `_items()` materializes missing `inventory.items`, and `revival_update.settings()` validates update policy, while `party.special` slot initialization occurs on `Q7jV6pno` rather than `groups()`. Permanently disqualifying saves with beasts, quests, Guide, NV EX, or special parties would skip nearly all progressed campaigns.
 **Action:** Gate warm untagged-reply skipping on active-feature master-cache readiness and normalized `inventory.items`, run `settle_nrg()`, `_sync_beast_switches()`, and `revival_update.settings()` inline on the fast path, and exclude action-specific `reply_id` branches (`4uCSA3ko`, class-up, enhancement, `Q7jV6pno`).
+
+## 2026-12-02 - Native rates detail configures the full replay list
+**Learning:** `gacha_rates.page(banner_id)` runs under the native state lock and calls `all_banners()`, which plans and configures every replay-eligible iOS banner before rendering only the requested one. A disposable progressed-campaign baseline measured 15.06 ms median inside `all_banners()` and 24.48 ms for the complete warm native request.
+**Action:** Resolve a detail request from the current `SummonPlan`, configure only the matching eligible banner, and preserve the full-list builder as the serial oracle. Recompute campaign and clock eligibility on every request; do not cache the selected banner.

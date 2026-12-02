@@ -3,10 +3,17 @@ from functools import lru_cache
 from html import escape
 import json
 from pathlib import Path
+from typing import Any, Mapping, Protocol
 
 from data_paths import TEXT_DIR
 from revival_summons import reward_allowed, unit_allowed
 from engine_profile import current_profile
+
+
+class RatesBannerLookup(Protocol):
+    """Narrow lookup resolving one currently served banner ID for rates rendering."""
+
+    def __call__(self, banner_id: Any) -> Mapping[str, Any] | None: ...
 
 
 @lru_cache(maxsize=1)
@@ -65,10 +72,12 @@ def index_page():
             + links + '</ul></body></html>')
 
 
-def page(banner_id):
-    from ffbe_gacha import all_banners
+def page(banner_id, *, lookup: RatesBannerLookup | None = None):
     from player_state import expand_pool, summon_subpool, summon_pool, summon_guarantee_pool
-    banner = next((b for b in all_banners() if str(b['id']) == str(banner_id)), None)
+    if lookup is None:
+        from ffbe_gacha import selected_banner
+        lookup = selected_banner
+    banner = lookup(banner_id)
     if banner is None:
         return None
     notice = ('Choose a unit or prism from the selection list.' if banner.get('selection') else

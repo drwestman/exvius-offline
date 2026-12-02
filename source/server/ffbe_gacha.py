@@ -38,6 +38,7 @@ __all__ = [
     "gacha_only_ids",
     "gacha_secondary_detail_id",
     "gacha_tutorial_award",
+    "selected_banner",
     "serve_gacha",
     "serve_gacha_info",
     "standard_banners",
@@ -314,6 +315,24 @@ def all_banners() -> list:
                   f"({len(std_banners)} available, {len(fams)} families) on top of {len(result)}")
         result = result + added
     return [with_global_buttons(b) for b in result]
+def selected_banner(banner_id) -> dict | None:
+    """Resolve one currently served banner by string ID without configuring unrelated banners."""
+    target = str(banner_id)
+    if current_profile().name == 'ios-revival':
+        from revival_summons import plan
+        selected = plan(State.player.data if State.player else {})
+        ids = selected.ids
+        try:
+            index = ids.index(target)
+        except ValueError:
+            return None
+        row = selected.by_id[target]
+        configured = dict(
+            selected.configure_readonly(row),
+            schedule=dict(row.get('schedule') or {}, disp_order=len(ids) - index),
+        )
+        return with_global_buttons(configured)
+    return next((b for b in all_banners() if str(b['id']) == target), None)
 _GOLD_MAX = 11
 def _gold_button(cost: dict, draws) -> str:
     """The client's own Global summon button (`gacha_btns_gold_*`, 204x96, label baked in, price drawn in its

@@ -272,9 +272,8 @@ class SummonPlan:
     def ids(self):
         return tuple(dict.fromkeys((*self.permanent, *(bid for _key, ids in self.sets for bid in ids))))
 
-    def configure(self, banner):
-        """Attach an operation's cutoff; a fresh command checks membership again before spending."""
-        configured = copy.deepcopy(banner)
+    def _configure(self, banner, *, deep):
+        configured = copy.deepcopy(banner) if deep else dict(banner)
         pool = banner.get('pool')
         featured = [str(u) for tier in pool.get('tiers', []) for u in tier.get('featured', [])] \
             if isinstance(pool, dict) else []
@@ -290,6 +289,14 @@ class SummonPlan:
             'to': (datetime.fromisoformat(self.window['ends']).astimezone(timezone.utc) -
                    timedelta(seconds=1)).strftime('%Y-%m-%d %H:%M:%S')}
         return configured
+
+    def configure(self, banner):
+        """Attach an operation's cutoff; a fresh command checks membership again before spending."""
+        return self._configure(banner, deep=True)
+
+    def configure_readonly(self, banner):
+        """Attach replay context to a shallow banner copy for read-only projections (e.g. rates)."""
+        return self._configure(banner, deep=False)
 
     def banners(self):
         return [dict(self.configure(self.by_id[bid]), schedule=dict(self.by_id[bid].get('schedule') or {},
