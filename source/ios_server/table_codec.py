@@ -5,15 +5,142 @@ Preserve each source line's padding shape and emit LF between encrypted lines.
 """
 import base64
 import copy
+from dataclasses import dataclass
 import json
+from typing import Protocol
 
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
-from ffbe_crypto import cbc_decrypt, cbc_encrypt, key16
+from ffbe_crypto import IV, _raw_cbc, cbc_decrypt, cbc_encrypt, key16
 
 
-def master_rows(raw, key, *, mode='cbc'):
+@dataclass(frozen=True)
+class CipherRowSpan:
+    line: str
+    offset: int
+    length: int
+
+
+class MasterRowDecoder(Protocol):
+    def iter_rows(self, raw, key, *, mode='cbc'):
+        ...
+
+
+class SerialMasterRowDecoder:
+    """Reference per-record master decoder used as the parity oracle."""
+
+    def iter_rows(self, raw, key, *, mode='cbc'):
+        if mode not in ('cbc', 'ecb'):
+            raise ValueError('Unsupported native master cipher.')
+        k16 = key16(key)
+        found = False
+        for line in _master_lines(raw):
+            stripped = line.strip()
+            if not stripped:
+                continue
+            cipher_bytes = base64.b64decode(stripped, validate=True)
+            if mode == 'cbc':
+                plain = cbc_decrypt(k16, stripped)
+            else:
+                plain = _ecb(key, cipher_bytes)
+                pad = plain[-1] if plain else 0
+                if not 1 <= pad <= 16 or plain[-pad:] != bytes([pad]) * pad:
+                    raise ValueError('Invalid native master padding.')
+                plain = plain[:-pad]
+            pad = plain[-1] if plain else 0
+            double = 1 <= pad <= 16 and plain[-pad:] == bytes([pad]) * pad
+            row = json.loads(plain[:-pad] if double else plain)
+            if not isinstance(row, dict):
+                raise ValueError('Native master row must be a JSON object.')
+            found = True
+            yield stripped, row, double
+        if not found:
+            raise ValueError('Native master table has no rows.')
+
+
+_IV_INT = int.from_bytes(IV, 'big')
+
+
+class BatchedMasterRowDecoder:
+    """Bounded batch master decoder reusing one cipher context per batch."""
+
+    def __init__(self, batch_bytes=64 * 1024):
+        if batch_bytes < 16:
+            raise ValueError('Batch size must be at least one AES block.')
+        self.batch_bytes = batch_bytes
+
+    def iter_rows(self, raw, key, *, mode='cbc'):
+        if mode not in ('cbc', 'ecb'):
+            raise ValueError('Unsupported native master cipher.')
+        k16 = key16(key)
+        found = False
+        spans = []
+        chunks = []
+        batch_size = 0
+
+        def flush():
+            nonlocal found
+            data = b''.join(chunks)
+            plain_buf = _raw_cbc(True, k16, data) if mode == 'cbc' else _ecb_raw(k16, data)
+            for index, span in enumerate(spans):
+                end = span.offset + span.length
+                if mode == 'cbc' and index > 0:
+                    first16 = (
+                        int.from_bytes(plain_buf[span.offset:span.offset + 16], 'big')
+                        ^ int.from_bytes(data[span.offset - 16:span.offset], 'big')
+                        ^ _IV_INT
+                    ).to_bytes(16, 'big')
+                    plain = first16 if span.length == 16 else first16 + plain_buf[span.offset + 16:end]
+                else:
+                    plain = plain_buf[span.offset:end]
+                pad = plain[-1] if plain else 0
+                if not 1 <= pad <= 16 or plain[-pad:] != bytes([pad]) * pad:
+                    raise ValueError('Invalid native master padding.')
+                plain = plain[:-pad]
+                inner_pad = plain[-1] if plain else 0
+                double = 1 <= inner_pad <= 16 and plain[-inner_pad:] == bytes([inner_pad]) * inner_pad
+                row = json.loads(plain[:-inner_pad] if double else plain)
+                if not isinstance(row, dict):
+                    raise ValueError('Native master row must be a JSON object.')
+                found = True
+                yield span.line, row, double
+
+        for line in _master_lines(raw):
+            stripped = line.strip()
+            if not stripped:
+                continue
+            try:
+                chunk = base64.b64decode(stripped, validate=True)
+                if not chunk or len(chunk) % 16:
+                    raise ValueError(f'ciphertext not 16-byte aligned (len={len(chunk)})')
+            except Exception:
+                if spans:
+                    yield from flush()
+                raise
+            if spans and batch_size + len(chunk) > self.batch_bytes:
+                yield from flush()
+                spans.clear()
+                chunks.clear()
+                batch_size = 0
+            spans.append(CipherRowSpan(stripped, batch_size, len(chunk)))
+            chunks.append(chunk)
+            batch_size += len(chunk)
+            if batch_size >= self.batch_bytes:
+                yield from flush()
+                spans.clear()
+                chunks.clear()
+                batch_size = 0
+        if spans:
+            yield from flush()
+        if not found:
+            raise ValueError('Native master table has no rows.')
+
+
+_DEFAULT_DECODER = BatchedMasterRowDecoder()
+
+
+def master_rows(raw, key, *, mode='cbc', row_decoder=None):
     """Return an eager list for callers that need decoded records."""
-    return list(_master_rows(raw, key, mode=mode))
+    return list(_master_rows(raw, key, mode=mode, row_decoder=row_decoder))
 
 
 def _master_lines(raw):
@@ -35,43 +162,21 @@ def _master_lines(raw):
         yield ''.join(fragments)
 
 
-def _master_rows(raw, key, *, mode):
+def _master_rows(raw, key, *, mode, row_decoder=None):
     """Share all validation rules without retaining the decoded table."""
-    if mode not in ('cbc', 'ecb'):
-        raise ValueError('Unsupported native master cipher.')
-    found = False
-    for line in _master_lines(raw):
-        if not line.strip():
-            continue
-        base64.b64decode(line.strip(), validate=True)
-        if mode == 'cbc':
-            plain = cbc_decrypt(key16(key), line.strip())
-        else:
-            plain = _ecb(key, base64.b64decode(line.strip(), validate=True))
-            pad = plain[-1] if plain else 0
-            if not 1 <= pad <= 16 or plain[-pad:] != bytes([pad]) * pad:
-                raise ValueError('Invalid native master padding.')
-            plain = plain[:-pad]
-        pad = plain[-1] if plain else 0
-        double = 1 <= pad <= 16 and plain[-pad:] == bytes([pad]) * pad
-        row = json.loads(plain[:-pad] if double else plain)
-        if not isinstance(row, dict):
-            raise ValueError('Native master row must be a JSON object.')
-        found = True
-        yield line.strip(), row, double
-    if not found:
-        raise ValueError('Native master table has no rows.')
+    decoder = _DEFAULT_DECODER if row_decoder is None else row_decoder
+    return decoder.iter_rows(raw, key, mode=mode)
 
 
-def validate_master(raw, key, *, mode='cbc'):
+def validate_master(raw, key, *, mode='cbc', row_decoder=None):
     """Check every record eagerly without retaining the decoded table."""
-    for _ in _master_rows(raw, key, mode=mode):
+    for _ in _master_rows(raw, key, mode=mode, row_decoder=row_decoder):
         pass
 
 
-def patch_master(raw, key, transform, *, mode='cbc'):
+def patch_master(raw, key, transform, *, mode='cbc', row_decoder=None):
     out, changed = [], 0
-    for line, row, double in master_rows(raw, key, mode=mode):
+    for line, row, double in master_rows(raw, key, mode=mode, row_decoder=row_decoder):
         result = transform(copy.deepcopy(row))
         if result != row:
             changed += 1
@@ -84,14 +189,14 @@ def patch_master(raw, key, transform, *, mode='cbc'):
     return ('\n'.join(out) + '\n').encode('ascii'), changed
 
 
-def normalize_master(raw, key, *, mode='cbc'):
+def normalize_master(raw, key, *, mode='cbc', row_decoder=None):
     """Validate a passthrough table and normalize outer lines without copying rows."""
-    return ('\n'.join(line for line, _, _ in _master_rows(raw, key, mode=mode)) + '\n').encode('ascii')
+    return ('\n'.join(line for line, _, _ in _master_rows(raw, key, mode=mode, row_decoder=row_decoder)) + '\n').encode('ascii')
 
 
-def append_master(raw, key, additions, *, mode='cbc'):
+def append_master(raw, key, additions, *, mode='cbc', row_decoder=None):
     """Append records using the source table's registered cipher and padding shape."""
-    rows = master_rows(raw, key, mode=mode)
+    rows = master_rows(raw, key, mode=mode, row_decoder=row_decoder)
     lines = [line for line, _, _ in rows]
     double = rows[0][2]
     for row in additions:
@@ -101,10 +206,14 @@ def append_master(raw, key, additions, *, mode='cbc'):
     return ('\n'.join(lines) + '\n').encode('ascii')
 
 
-def _ecb(key, data, encrypt=False):
-    cipher = Cipher(algorithms.AES(key16(key)), modes.ECB())
+def _ecb_raw(k16, data, encrypt=False):
+    cipher = Cipher(algorithms.AES(k16), modes.ECB())
     op = cipher.encryptor() if encrypt else cipher.decryptor()
     return op.update(data) + op.finalize()
+
+
+def _ecb(key, data, encrypt=False):
+    return _ecb_raw(key16(key), data, encrypt=encrypt)
 
 
 def _pad(data, layers):

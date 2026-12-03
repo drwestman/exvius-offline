@@ -427,7 +427,9 @@ with InstanceLock(config.root):pass
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
 
     def test_given_prepared_engine_when_initialized_then_advertised_sound_tables_and_exact_assets_agree(self):
-        self.fixture(); self.install()
+        import test_ios_vortex_art as art_fixture
+        from ios_server import banner_inputs, banner_snapshots, home_banners
+        art_fixture.VortexPreparation.artwork(self); self.install()
         for relative in ('mst_decoded', 'text_decoded', 'cpk_extract'):
             (self.config.data / relative).mkdir(parents=True, exist_ok=True)
         engine_harness.IosServerBehavior.write_masters(self, self.config.data / 'mst_decoded')
@@ -445,8 +447,19 @@ try:engine.initialize_campaign()
 finally:engine.close()
 ''', str(self.config.root), str(self.config.data))
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
-        sound_snapshots.prepare(self.config); prep.prepare_data(self.config, sounds=True)
+        documents = json.loads((home_banners.HERE / 'event_art.json').read_bytes())
+        _, row = next(iter(documents['events'].items()))
+        (self.area / row['filename']).write_bytes(art_fixture.png())
+        banner_dir = self.config.data / 'cpk_extract/en/banner'
+        banner_dir.mkdir(parents=True, exist_ok=True)
+        (banner_dir / banner_inputs.DEFAULT).write_bytes(art_fixture.png())
+        sound_snapshots.prepare(self.config)
+        banner_snapshots.prepare(self.config)
+        home_banners.prepare(self.config)
+        prep.prepare_data(self.config, vortex_art=True, sounds=True)
         done = self.child(prefix + '''
+from ios_server import vortex_art
+vortex_art.HERE=Path(sys.argv[5])
 from local_game import LocalGame
 import ffbe_crypto as crypto
 engine=Engine(config,prepared=True)
@@ -483,7 +496,7 @@ try:
     assert config.state_file.read_bytes()==saved
 finally:engine.close()
 assert server.State.native_tables is None
-''', str(self.config.root), str(self.config.data))
+''', str(self.config.root), str(self.config.data), str(self.docs))
         self.assertEqual(done.returncode, 0, done.stdout[-4000:] + done.stderr)
 
 

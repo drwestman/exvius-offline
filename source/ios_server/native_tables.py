@@ -67,10 +67,10 @@ def additions():
             for name, rows in text_rows().items()}
 
 
-def english_versions(raw, *, tables=TEXT_TABLES):
+def english_versions(raw, *, tables=TEXT_TABLES, row_decoder=None):
     wanted = {table.name for table in tables if table.localized}
     result = {}
-    for _, row, _ in master_rows(raw, INDEX.key):
+    for _, row, _ in master_rows(raw, INDEX.key, row_decoder=row_decoder):
         name = row.get('a4hXTIm0')
         if name in wanted:
             value = row.get('00zAYGYS')
@@ -109,9 +109,10 @@ def build_localized(sources, generation, *, labels=None, tables=TABLES, floors=N
 def build_masters(
     sources, outputs, changes, localized_versions,
     *, economy=None, tables=TABLES, update=None, cpk_policy=cpk_foreground_policy.ALL_CPKS,
+    row_decoder=None,
 ):
     """Build non-localized master tables using resolved localized versions in F_LOCALIZED_TEXT_MST."""
-    unversioned = {str(r.get('9ZCEWn0z')) for _, r, _ in master_rows(sources[VERSIONS.name][1], VERSIONS.key)
+    unversioned = {str(r.get('9ZCEWn0z')) for _, r, _ in master_rows(sources[VERSIONS.name][1], VERSIONS.key, row_decoder=row_decoder)
                    if str(r.get('OzT5lSz3') or '0') == '0' and str(r.get('86SWOBTb') or '0') == '0'}
     found = set()
 
@@ -154,22 +155,25 @@ def build_masters(
         return row
 
     for table, transform in ((RESOURCE, resource), (VERSIONS, lambda r: r), (QUEST, quest), (URL, url), (INDEX, index)):
-        outputs[table.name], changes[table.name] = patch_master(sources[table.name][1], table.key, transform)
+        outputs[table.name], changes[table.name] = patch_master(sources[table.name][1], table.key, transform, row_decoder=row_decoder)
     for table in tables:
         if table.name in {entry.name for entry in ECONOMY_TABLES}:
             if economy is None:
                 raise ValueError('Native economy preparation requires explicit settings.')
             data = {'ios_economy': {'version': 1, 'settings': economy}}
             outputs[table.name], changes[table.name] = patch_master(sources[table.name][1], table.key,
-                lambda row: revival_economy.transform_master(data, table.name, [row])[0], mode=table.cipher)
+                lambda row: revival_economy.transform_master(data, table.name, [row])[0], mode=table.cipher,
+                row_decoder=row_decoder)
         elif not table.localized and table.name not in outputs:
-            outputs[table.name] = normalize_master(sources[table.name][1], table.key, mode=table.cipher)
+            outputs[table.name] = normalize_master(sources[table.name][1], table.key, mode=table.cipher,
+                                                   row_decoder=row_decoder)
             changes[table.name] = 0
     if not EARLY_PACKS | {'GACHA_RATE_URL'} <= found:
         raise ValueError('Required tutorial resources or Drop Rates URL are missing.')
     if update:
         from ios_server.update_tables import prepare
-        prepare(outputs, changes, tables, select_limited=update['settings']['select_limited'])
+        prepare(outputs, changes, tables, select_limited=update['settings']['select_limited'],
+                row_decoder=row_decoder)
     return outputs, changes
 
 
@@ -192,7 +196,7 @@ def resolve_masters(outputs, sources, generation, localized_resolved, *, tables=
 
 def build(
     sources, generation, *, labels=None, economy=None, tables=TABLES, floors=None, update=None, prior=None,
-    cpk_policy=cpk_foreground_policy.ALL_CPKS,
+    cpk_policy=cpk_foreground_policy.ALL_CPKS, row_decoder=None,
 ):
     """Sources are {table name: (native source version, raw bytes)}."""
     outputs, changes, localized_resolved = build_localized(
@@ -201,14 +205,15 @@ def build(
     build_masters(
         sources, outputs, changes, localized_versions,
         economy=economy, tables=tables, update=update, cpk_policy=cpk_policy,
+        row_decoder=row_decoder,
     )
     versions, _ = resolve_masters(
         outputs, sources, generation, localized_resolved, tables=tables, floors=floors, prior=prior)
-    validate(outputs, versions, tables=tables)
+    validate(outputs, versions, tables=tables, row_decoder=row_decoder)
     return outputs, versions, changes
 
 
-def validate(outputs, versions, *, tables=TABLES):
+def validate(outputs, versions, *, tables=TABLES, row_decoder=None):
     """Decode every output and check English index versions, MD5s and sizes."""
     for table in tables:
         raw = outputs[table.name]
@@ -217,9 +222,9 @@ def validate(outputs, versions, *, tables=TABLES):
         if table.localized:
             text_lines(raw, table.key)
         else:
-            validate_master(raw, table.key, mode=table.cipher)
-    actual = english_versions(outputs[INDEX.name], tables=tables)
-    for _, row, _ in master_rows(outputs[INDEX.name], INDEX.key):
+            validate_master(raw, table.key, mode=table.cipher, row_decoder=row_decoder)
+    actual = english_versions(outputs[INDEX.name], tables=tables, row_decoder=row_decoder)
+    for _, row, _ in master_rows(outputs[INDEX.name], INDEX.key, row_decoder=row_decoder):
         name = row.get('a4hXTIm0')
         if name in actual:
             raw = outputs[name]

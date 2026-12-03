@@ -349,5 +349,18 @@ class NativePreparation(unittest.TestCase):
             self.assertTrue(json.loads(done.stdout)['ok'])
         self.assertFalse(self.config.state_file.exists()); self.assert_shared()
 
+    def test_given_prepared_snapshot_when_verified_under_writer_lock_then_remain_read_only_and_validate_fully(self):
+        self.fixture(); prep.prepare_data(self.config)
+        before_modules = set(sys.modules)
+        listing = {str(p): p.read_bytes() for p in self.config.root.rglob('*') if p.is_file()}
+        with InstanceLock(self.config.root), \
+                patch('pathlib.Path.mkdir', side_effect=AssertionError('verify created directory')), \
+                patch('socket.socket', side_effect=AssertionError('verify opened socket')):
+            report = prep.verify_data(self.config)
+        self.assertTrue(report['ok'])
+        self.assertEqual({str(p): p.read_bytes() for p in self.config.root.rglob('*') if p.is_file()}, listing)
+        self.assertFalse({'capture_server', 'ffbe_state', 'player_state', 'data_paths'} & (set(sys.modules) - before_modules))
+        self.assert_shared()
+
 
 if __name__=='__main__': unittest.main()

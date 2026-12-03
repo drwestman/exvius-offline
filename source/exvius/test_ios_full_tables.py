@@ -1,5 +1,7 @@
 """BDD for complete native coverage, snapshot upgrades and exact version delivery."""
+from concurrent.futures import ThreadPoolExecutor
 import copy
+import dataclasses
 import hashlib
 import io
 import json
@@ -14,7 +16,17 @@ import test_ios_preparation as harness
 import test_ios_native_labels as label_harness
 import test_ios_server as engine_harness
 from ios_server import preparation as prep, native_tables as rules, native_registry as registry
-from ios_server.table_codec import master_rows, patch_master, normalize_master, validate_master
+from ios_server.table_codec import (
+    BatchedMasterRowDecoder,
+    CipherRowSpan,
+    MasterRowDecoder,
+    SerialMasterRowDecoder,
+    append_master,
+    master_rows,
+    normalize_master,
+    patch_master,
+    validate_master,
+)
 from ios_server.table_delivery import serve
 
 
@@ -139,6 +151,72 @@ class CompleteTableCodecs(unittest.TestCase):
             with patch.object(Path,'read_bytes',return_value=json.dumps(candidate).encode()),self.assertRaises(ValueError):
                 registry.definitions()
 
+    def test_given_batch_edges_and_oversized_row_when_decoded_then_match_serial_oracle(self):
+        self.assertTrue(dataclasses.is_dataclass(CipherRowSpan))
+        with self.assertRaises(dataclasses.FrozenInstanceError):
+            CipherRowSpan('x', 0, 16).line = 'y'
+        rows = [
+            {'id': '0', 'v': 'a'},
+            {'id': '1', 'v': 'b' * 40},
+            {'id': '2', 'v': 'c' * 200},  # oversized when batch_bytes=64
+            {'id': '3', 'v': 'd'},
+            {'id': '4', 'v': 'e' * 16},
+        ]
+        serial = SerialMasterRowDecoder()
+        batched = BatchedMasterRowDecoder(batch_bytes=64)
+        self.assertIsInstance(serial, object)
+        for mode in ('cbc', 'ecb'):
+            lines = harness.master('fixture1', rows, mode=mode).splitlines()
+            raw = b'\r\n\r\n' + b'\r\n'.join(lines) + b'\r\n \t\r\n'
+            with self.subTest(mode=mode):
+                expected = master_rows(raw, 'fixture1', mode=mode, row_decoder=serial)
+                actual = master_rows(raw, 'fixture1', mode=mode, row_decoder=batched)
+                self.assertEqual(actual, expected)
+                self.assertEqual(
+                    normalize_master(raw, 'fixture1', mode=mode, row_decoder=batched),
+                    normalize_master(raw, 'fixture1', mode=mode, row_decoder=serial),
+                )
+
+    def test_given_malformed_row_before_staging_error_when_batched_then_preserve_serial_error_ordering(self):
+        serial = SerialMasterRowDecoder()
+        batched = BatchedMasterRowDecoder(batch_bytes=64 * 1024)
+        for mode in ('cbc', 'ecb'):
+            bad_json = harness.master('fixture1', [['not-an-object']], mode=mode)
+            good = harness.master('fixture1', [{'id': '1'}], mode=mode)
+            for trailing in (b'not-base64!\n', b'AAAA\n'):
+                raw = bad_json + trailing
+                with self.subTest(mode=mode, trailing=trailing):
+                    with self.assertRaisesRegex(ValueError, 'Native master row must be a JSON object'):
+                        master_rows(raw, 'fixture1', mode=mode, row_decoder=serial)
+                    with self.assertRaisesRegex(ValueError, 'Native master row must be a JSON object'):
+                        master_rows(raw, 'fixture1', mode=mode, row_decoder=batched)
+            for empty in (b'', b' \t\r\n'):
+                with self.subTest(mode=mode, empty=empty):
+                    with self.assertRaisesRegex(ValueError, 'no rows'):
+                        master_rows(empty, 'fixture1', mode=mode, row_decoder=batched)
+            with self.subTest(mode=mode, case='valid_before_staging_error'):
+                for trailing in (b'not-base64!\n', b'AAAA\n'):
+                    with self.assertRaises(ValueError):
+                        master_rows(good + trailing, 'fixture1', mode=mode, row_decoder=batched)
+
+    def test_given_concurrent_decoders_when_run_across_modes_then_remain_isolated_and_exact(self):
+        serial = SerialMasterRowDecoder()
+        batched = BatchedMasterRowDecoder(batch_bytes=128)
+        cases = []
+        for mode in ('cbc', 'ecb'):
+            rows = [{'id': str(i), 'v': 'x' * (i * 11)} for i in range(12)]
+            raw = harness.master('fixture1', rows, mode=mode)
+            cases.append((mode, raw, master_rows(raw, 'fixture1', mode=mode, row_decoder=serial)))
+
+        def decode_one(item):
+            mode, raw, expected = item
+            got = master_rows(raw, 'fixture1', mode=mode, row_decoder=batched)
+            return got == expected
+
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            results = list(pool.map(decode_one, cases * 6))
+        self.assertTrue(all(results))
+
 
 class CompleteTablePreparation(unittest.TestCase):
     setUp=harness.NativePreparation.setUp
@@ -166,6 +244,43 @@ class CompleteTablePreparation(unittest.TestCase):
                 self.assertIsNotNone(prep.load_prepared(self.config))
             finally:
                 self.source(table).write_bytes(original)
+
+    def test_given_full_build_when_batched_then_match_serial_oracle_bytes_versions_index_and_failures(self):
+        from ios_server.native_inputs import collect
+        from ios_server.native_tables import build, build_localized, build_masters, english_versions, validate
+        from ios_server.update_tables import prepare as prepare_update_tables
+        self.fixture()
+        sources, records, _, context, labels = collect(self.config)
+        kwargs = dict(labels=labels, economy=context['economy']['settings'], floors=records['registry']['versions'])
+        batched_out = build(sources, 1, **kwargs)
+        serial_out = build(sources, 1, **kwargs, row_decoder=SerialMasterRowDecoder())
+        self.assertEqual(batched_out, serial_out)
+        outputs, versions, changes = batched_out
+        self.assertIsNone(validate(outputs, versions))
+        self.assertIsNone(validate_master(outputs[rules.QUEST.name], rules.QUEST.key))
+        self.assertEqual(normalize_master(outputs[rules.QUEST.name], rules.QUEST.key), outputs[rules.QUEST.name])
+        self.assertEqual(english_versions(outputs[rules.INDEX.name]), {t.name: versions[t.name] for t in rules.TEXT_TABLES})
+        loc_out, loc_chg, loc_res = build_localized(sources, 1, labels=labels, floors=records['registry']['versions'])
+        loc_ver = {name: item.version for name, item in loc_res.items()}
+        bm_out, bm_chg = build_masters(sources, loc_out, loc_chg, loc_ver, economy=context['economy']['settings'])
+        self.assertEqual(bm_out[rules.INDEX.name], outputs[rules.INDEX.name])
+        self.assertEqual(bm_chg[rules.QUEST.name], changes[rules.QUEST.name])
+        upd_out = {rules.BY_NAME['F_UNIT_MST'].name: harness.master(rules.BY_NAME['F_UNIT_MST'].key, [{'3HriTp6B': '100000105'}]),
+                   rules.BY_NAME['F_GACHA_SELECT_UNIT_MST'].name: harness.master(rules.BY_NAME['F_GACHA_SELECT_UNIT_MST'].key, [{'3HriTp6B': '100000105'}])}
+        upd_chg = {name: 0 for name in upd_out}
+        self.assertIsNone(prepare_update_tables(upd_out, upd_chg, (rules.BY_NAME['F_UNIT_MST'], rules.BY_NAME['F_GACHA_SELECT_UNIT_MST']), select_limited=False))
+        index_rows = {row['a4hXTIm0']: row for _, row, _ in master_rows(outputs[rules.INDEX.name], rules.INDEX.key)}
+        for table in rules.TABLES:
+            if table.localized:
+                raw = outputs[table.name]
+                self.assertEqual(index_rows[table.name]['00zAYGYS'], str(versions[table.name]))
+                self.assertEqual(index_rows[table.name]['zptmZGqa'], hashlib.md5(raw).hexdigest())
+                self.assertEqual(index_rows[table.name]['MLOSu5E0'], str(len(raw)))
+        corrupt = dict(sources)
+        corrupt[rules.QUEST.name] = (sources[rules.QUEST.name][0], sources[rules.QUEST.name][1] + b'not-base64!\n')
+        for decoder in (None, SerialMasterRowDecoder()):
+            with self.subTest(decoder=type(decoder).__name__), self.assertRaises(ValueError):
+                build(corrupt, 1, **kwargs, row_decoder=decoder)
 
     def test_given_complete_snapshot_when_projected_then_advertise_only_unique_published_versions(self):
         self.fixture();prep.prepare_data(self.config);pack=prep.load_prepared(self.config)
@@ -498,7 +613,11 @@ with InstanceLock(config.root):pass
             self.assertEqual(done.returncode,0,done.stdout+done.stderr)
 
     def test_given_prepared_engine_when_initialized_then_deliver_every_advertised_version_without_writes(self):
-        self.fixture()
+        import test_ios_sound_delivery as sound_fixture
+        import test_ios_vortex_art as art_fixture
+        from ios_server import banner_inputs, banner_snapshots, home_banners, sound_snapshots
+        art_fixture.VortexPreparation.artwork(self)
+        sound_fixture.SoundTableDelivery.install(self)
         static=self.config.data
         for relative in ('mst_decoded','text_decoded','cpk_extract','client/files/common_lang'):
             (static/relative).mkdir(parents=True,exist_ok=True)
@@ -517,8 +636,19 @@ try: engine.initialize_campaign()
 finally: engine.close()
 ''',str(self.config.root),str(self.config.data))
         self.assertEqual(done.returncode,0,done.stdout[-4000:]+done.stderr)
-        prep.prepare_data(self.config)
+        documents = json.loads((home_banners.HERE / 'event_art.json').read_bytes())
+        _, row = next(iter(documents['events'].items()))
+        (self.area / row['filename']).write_bytes(art_fixture.png())
+        banner_dir = static / 'cpk_extract/en/banner'
+        banner_dir.mkdir(parents=True, exist_ok=True)
+        (banner_dir / banner_inputs.DEFAULT).write_bytes(art_fixture.png())
+        sound_snapshots.prepare(self.config)
+        banner_snapshots.prepare(self.config)
+        home_banners.prepare(self.config)
+        prep.prepare_data(self.config, vortex_art=True, sounds=True)
         done=self.child(prefix+'''
+from ios_server import vortex_art
+vortex_art.HERE=Path(sys.argv[5])
 from local_game import LocalGame
 import os
 import ffbe_crypto as crypto
@@ -559,7 +689,7 @@ try:
 finally:
     engine.close()
 assert server.State.native_tables is None
-''',str(self.config.root),str(self.config.data))
+''',str(self.config.root),str(self.config.data),str(self.docs))
         self.assertEqual(done.returncode,0,done.stdout[-5000:]+done.stderr)
 
 

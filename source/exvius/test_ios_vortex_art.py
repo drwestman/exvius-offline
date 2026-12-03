@@ -525,7 +525,10 @@ assert not {'capture_server','data_paths','player_state'} & set(sys.modules)
         self.assertFalse(self.config.state_file.exists())
 
     def test_given_art_engine_when_initialized_then_encrypted_versions_and_native_pack_get_head_agree_without_writes(self):
+        import test_ios_sound_delivery as sound_fixture
+        from ios_server import banner_inputs, banner_snapshots, home_banners, sound_snapshots
         self.artwork()
+        sound_fixture.SoundTableDelivery.install(self)
         for relative in ('mst_decoded','text_decoded','client/files/common_lang'):
             (self.config.data/relative).mkdir(parents=True, exist_ok=True)
         engine_harness.IosServerBehavior.write_masters(self, self.config.data/'mst_decoded')
@@ -545,7 +548,16 @@ try:engine.initialize_campaign()
 finally:engine.close()
 ''', str(self.config.root), str(self.config.data), str(self.docs))
         self.assertEqual(done.returncode, 0, done.stdout+done.stderr)
-        prep.prepare_data(self.config, vortex_art=True)
+        documents = json.loads((home_banners.HERE / 'event_art.json').read_bytes())
+        _, row = next(iter(documents['events'].items()))
+        (self.area / row['filename']).write_bytes(png())
+        banner_dir = self.config.data / 'cpk_extract/en/banner'
+        banner_dir.mkdir(parents=True, exist_ok=True)
+        (banner_dir / banner_inputs.DEFAULT).write_bytes(png())
+        sound_snapshots.prepare(self.config)
+        banner_snapshots.prepare(self.config)
+        home_banners.prepare(self.config)
+        prep.prepare_data(self.config, vortex_art=True, sounds=True)
         done = self.child(prefix+'''
 from local_game import LocalGame
 import ffbe_crypto as crypto
