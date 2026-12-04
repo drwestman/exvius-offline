@@ -120,14 +120,20 @@ def settle(spec, mid, plaintext, state):
         for reward in facts.get('collection', {}).values():
             row = _rows(reward)[0]
             earned[(row['kind'],row['id'])] += row['count']
+        auto_collect = attempt.get('cleared') is True
         collected = []
         for kind, channel in COLLECTION.items():
-            reported = Counter()
-            for row in _rows(result.get(channel) or ''):
-                if row['kind'] == kind:
-                    reported[(kind,row['id'])] += row['count']
-            grants = [{'kind':k,'id':iid,'count':min(n,earned.get((k,iid),0))} for (k,iid),n in reported.items()
-                      if earned.get((k,iid),0) > 0]
+            if auto_collect:
+                grants = [{'kind': k, 'id': iid, 'count': n}
+                          for (k, iid), n in earned.items()
+                          if k == kind and n > 0]
+            else:
+                reported = Counter()
+                for row in _rows(result.get(channel) or ''):
+                    if row['kind'] == kind:
+                        reported[(kind,row['id'])] += row['count']
+                grants = [{'kind':k,'id':iid,'count':min(n,earned.get((k,iid),0))} for (k,iid),n in reported.items()
+                          if earned.get((k,iid),0) > 0]
             for row in grants:
                 if not player._can_credit(row) or player._grant_items([row]) != [row]:
                     raise ValueError('Recorded collection reward could not be credited')

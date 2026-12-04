@@ -209,6 +209,69 @@ assert player.item_count(20, 204000100) == 1
 assert player.data == before_retry
 ''')
 
+    def test_given_cleared_exploration_without_reported_sparkles_when_settled_then_auto_collect_all_and_reproject_retry(self):
+        self.run_engine('''
+from types import SimpleNamespace
+import player_state
+from ffbe_battle import mission_end_echo
+from revival_battle_updates import prepare, settle
+masters = Path(config.engine_environment()['MST_DIR'])
+(masters / 'F_MISSION_MST.ndjson').write_text(
+    json.dumps({'qo3PECw6':'1110204', 'Y4VoF8yu':'2', '8xi6Xvyk':'0'}) + '\\n'
+)
+for key in [k for k in player_state._TABLES if k[0] == 'F_MISSION_MST.ndjson']:
+    player_state._TABLES.pop(key)
+player.data.pop('ios_revival_update', None)
+player.data.pop('ios_reward_claims', None)
+rng = SimpleNamespace(choices=lambda entries, weights=None: [next(e for e in entries if e[1] == '204000100')], randint=lambda a, b: a)
+
+player.data['exvius_repeat'] = {'attempt':{'mid':'1110204','sequence':1,'status':'pending'}}
+prepare({}, '1110204', True, server.State, rng=rng)
+attempt = player.data['exvius_repeat']['attempt']
+attempt.update(status='completed', cleared=True, normal_rewards_recorded=True)
+
+req = json.dumps({'jQsE54Iz':[{'qo3PECw6':'1110204'}],'09HRWXDf':[{'S4U09svH':'0','Wdi3MAs2':'0'}]})
+echoed = mission_end_echo({'09HRWXDf':[{'EWmQy52k':'20:1:1'}]}, req)
+out = settle(echoed, '1110204', req, server.State)
+assert player.item_count(20, 204000100) == 3, (player.item_count(20, 204000100), out)
+assert out['09HRWXDf'][0]['EWmQy52k'] == '20:204000100:3', out
+
+before_retry = copy.deepcopy(player.data)
+echoed_retry = mission_end_echo({'09HRWXDf':[{'EWmQy52k':'20:1:1'}]}, req)
+retried = settle(echoed_retry, '1110204', req, server.State)
+assert retried['09HRWXDf'][0]['EWmQy52k'] == '20:204000100:3', retried
+assert player.item_count(20, 204000100) == 3
+assert player.data == before_retry
+''')
+
+    def test_given_cleared_exploration_with_partial_reported_sparkles_when_settled_then_grant_exact_rolled_totals_once(self):
+        self.run_engine('''
+from types import SimpleNamespace
+import player_state
+from ffbe_battle import mission_end_echo
+from revival_battle_updates import prepare, settle
+masters = Path(config.engine_environment()['MST_DIR'])
+(masters / 'F_MISSION_MST.ndjson').write_text(
+    json.dumps({'qo3PECw6':'1110204', 'Y4VoF8yu':'2', '8xi6Xvyk':'0'}) + '\\n'
+)
+for key in [k for k in player_state._TABLES if k[0] == 'F_MISSION_MST.ndjson']:
+    player_state._TABLES.pop(key)
+player.data.pop('ios_revival_update', None)
+player.data.pop('ios_reward_claims', None)
+rng = SimpleNamespace(choices=lambda entries, weights=None: [next(e for e in entries if e[1] == '204000100')], randint=lambda a, b: a)
+
+player.data['exvius_repeat'] = {'attempt':{'mid':'1110204','sequence':1,'status':'pending'}}
+prepare({}, '1110204', True, server.State, rng=rng)
+attempt = player.data['exvius_repeat']['attempt']
+attempt.update(status='completed', cleared=True, normal_rewards_recorded=True)
+
+req = json.dumps({'jQsE54Iz':[{'qo3PECw6':'1110204'}],'09HRWXDf':[{'S4U09svH':'0','Wdi3MAs2':'0','EWmQy52k':'20:204000100:1'}]})
+echoed = mission_end_echo({'09HRWXDf':[{'EWmQy52k':'20:1:1'}]}, req)
+out = settle(echoed, '1110204', req, server.State)
+assert player.item_count(20, 204000100) == 3, (player.item_count(20, 204000100), out)
+assert out['09HRWXDf'][0]['EWmQy52k'] == '20:204000100:3', out
+''')
+
 
 if __name__ == '__main__':
     unittest.main()
