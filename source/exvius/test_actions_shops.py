@@ -1180,6 +1180,27 @@ class ActionsShops(unittest.TestCase):
                 with patch.object(ffbe_friends, '_cache', {'mtime': None, 'friends': []}), self.assertRaises(ValueError):
                     ffbe_friends.load_friends(str(bad))
 
+    def test_update_profile_persists_gift_preference_and_ignores_invalid_or_frozen(self):
+        from exvius_actions import update_profile
+        out = update_profile({}, {'MZzST52W': [{'Utx8P1Qo': 20}]})
+        replied = self.player.apply_to_reply(out, reply_id='ey8mupb4')
+        self.assertEqual(self.player.data['profile']['gift_id'], 20)
+        self.assertEqual(replied['3oU9Ktb7'][0]['Utx8P1Qo'], '20')
+        self.reopen()
+        self.assertEqual(self.player.data['profile']['gift_id'], 20)
+        out = update_profile({}, {'MZzST52W': [{'Utx8P1Qo': '40'}]})
+        replied = self.player.apply_to_reply(out, reply_id='ey8mupb4')
+        self.assertEqual(replied['3oU9Ktb7'][0]['Utx8P1Qo'], '40')
+        for bad in ({'9qh17ZUf': 'Fina'}, {'Utx8P1Qo': 0}, {'Utx8P1Qo': '999'}, {'Utx8P1Qo': True}):
+            out = update_profile({}, {'MZzST52W': [bad]})
+            replied = self.player.apply_to_reply(out, reply_id='ey8mupb4')
+            self.assertEqual(replied['3oU9Ktb7'][0]['Utx8P1Qo'], '40')
+        self.assertEqual(self.player.data['profile']['gift_id'], 40)
+        self.assertEqual(self.player.data['identity']['handle_name'], 'Fina')
+        self.player.mode = 'frozen'
+        update_profile({}, {'MZzST52W': [{'Utx8P1Qo': 20}]})
+        self.assertEqual(self.player.data['profile']['gift_id'], 40)
+
     def test_craft_slots_support_independent_jobs_and_restart(self):
         self.provision_craft()
         self.call('QkN1Sp64', '0eDvu2N3', {'KosY4a18': 1, 'gak9Gb3N': '20,21'})

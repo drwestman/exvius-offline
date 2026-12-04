@@ -367,6 +367,24 @@ class LocalGameIntegration(unittest.TestCase):
         self.assertEqual(reply['8QNSBeP9'][0]['H5jBL0Vf'], '504228203')
         self.assertEqual(next(r for r in reply['4hPYneL3'] if r['gXb32xzQ'] == card)['8zE6w9RP'], '1')
 
+    def test_gift_preference_update_persists_and_ignores_invalid_or_frozen(self):
+        player = self.game.server.State.player
+        reply = self.exchange('UpdateUserInfoRequest', {'MZzST52W': [{'Utx8P1Qo': 20}]})
+        self.assertEqual(reply['3oU9Ktb7'][0]['Utx8P1Qo'], '20')
+        self.assertEqual(player.data['profile']['gift_id'], 20)
+        self.game.server.State.player = self.restored_player()
+        self.assertEqual(self.exchange('GetUserInfoRequest', {})['3oU9Ktb7'][0]['Utx8P1Qo'], '20')
+        reply = self.exchange('UpdateUserInfoRequest', {'MZzST52W': [{'Utx8P1Qo': '40'}]})
+        self.assertEqual(reply['3oU9Ktb7'][0]['Utx8P1Qo'], '40')
+        for bad in ({'9qh17ZUf': 'Fina'}, {'Utx8P1Qo': 0}, {'Utx8P1Qo': '999'}, {'Utx8P1Qo': True}):
+            reply = self.exchange('UpdateUserInfoRequest', {'MZzST52W': [bad]})
+            self.assertEqual(reply['3oU9Ktb7'][0]['Utx8P1Qo'], '40')
+        self.assertEqual(self.game.server.State.player.data['profile']['gift_id'], 40)
+        self.assertEqual(self.game.server.State.player.data['identity']['handle_name'], 'Fina')
+        self.game.server.State.player.mode = 'frozen'
+        self.exchange('UpdateUserInfoRequest', {'MZzST52W': [{'Utx8P1Qo': 20}]})
+        self.assertEqual(self.game.server.State.player.data['profile']['gift_id'], 40)
+
     def test_notice_read_mask_survives_reload(self):
         from exvius_actions import notice_state
         player = self.game.server.State.player

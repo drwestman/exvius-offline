@@ -37,6 +37,37 @@ def default_gift_id() -> str:
     return "10"
 
 
+def resolve_preferred_gift(raw_gift, *, fallback=None, require_fn=None) -> str | None:
+    """Validate a preferred gift ID against gift_masters(); return canonical str ID or None."""
+    masters = gift_masters()
+    if isinstance(raw_gift, (int, str)) and not isinstance(raw_gift, bool):
+        candidate = str(raw_gift)
+        if candidate in masters:
+            return candidate
+    if require_fn is not None:
+        if raw_gift in (None, "", 0) and not isinstance(raw_gift, bool) and fallback is not None:
+            fb = str(fallback)
+            if fb in masters:
+                return fb
+        require_fn(False, "unknown preferred gift")
+    return None
+
+
+def set_preferred_gift(player, raw_gift, *, fallback=None, require_fn=None) -> str | None:
+    """Validate and persist a preferred gift ID on a live player; return canonical str ID or None."""
+    if player is None or player.mode == "frozen":
+        return None
+    selected = resolve_preferred_gift(raw_gift, fallback=fallback, require_fn=require_fn)
+    if selected is None:
+        return None
+    gift_id = int(selected)
+    profile = player.data.setdefault("profile", {})
+    if profile.get("gift_id") != gift_id:
+        profile["gift_id"] = gift_id
+        player.dirty = True
+    return selected
+
+
 def friend_gift_id(friend_id, override=None) -> str:
     """Deterministically select a valid gift master ID, honoring an explicit override."""
     ids = gift_ids()

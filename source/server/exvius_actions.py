@@ -325,6 +325,8 @@ def update_profile(spec, req):
     if isinstance(message, str) and len(message) <= 256 and (not message or message.isprintable()):
         player.data['profile']['message'] = message
         player.dirty = True
+    from exvius_gifts import set_preferred_gift
+    set_preferred_gift(player, row.get('Utx8P1Qo'))
     out = _refresh(spec)
     out['LhVz6aD2'] = [dict((out.get('LhVz6aD2') or [{}])[0],
                              **{'9qh17ZUf': player.data['identity']['handle_name']})]

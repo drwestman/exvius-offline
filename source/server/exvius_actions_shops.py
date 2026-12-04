@@ -1385,10 +1385,12 @@ def gift_update(spec, req):
     today = gifts_domain.gift_day()
     stamp = str(gifts_domain.gift_now_epoch())
     gifts_domain.prune_gift_state(state, uid, today)
-    masters = gifts_domain.gift_masters()
     old_gift_id = State.player.data['profile'].get('gift_id')
-    selected = str(n.get('Utx8P1Qo') or old_gift_id or gifts_domain.default_gift_id())
-    _require(selected in masters, 'unknown preferred gift')
+    selected = gifts_domain.resolve_preferred_gift(
+        n.get('Utx8P1Qo'),
+        fallback=old_gift_id or gifts_domain.default_gift_id(),
+        require_fn=_require,
+    )
     sent_count = 0
     if n.get("2L0dxwuN"):
         sent_count = gifts_domain.record_gift_sends(
@@ -1398,9 +1400,7 @@ def gift_update(spec, req):
     _rewards(rewards)
     _grant(rewards)
     gifts_domain.finalize_gift_claims(state, uid, pending_ids)
-    if int(selected) != old_gift_id:
-        State.player.data['profile']['gift_id'] = int(selected)
-        State.player.dirty = True
+    gifts_domain.set_preferred_gift(State.player, selected)
     if state != before_state:
         _store('gift', state)
     State.player.record_archive({'TOTAL_GIFT_PRESENT': sent_count, 'TOTAL_GIFT_RECIEVE': len(pending_ids)})

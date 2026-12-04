@@ -1,0 +1,6 @@
+# Tasks
+
+## 1. Persist Preferred Gift on `UpdateUserInfoRequest`
+
+- [x] 1.1 Centralize preferred-gift validation and mutation in `source/server/exvius_gifts.py` (`resolve_preferred_gift()` / `set_preferred_gift()`), delegate `update_profile()` in `source/server/exvius_actions.py` to `set_preferred_gift(player, row.get('Utx8P1Qo'))`, and share the helpers in `gift_update()` in `source/server/exvius_actions_shops.py` (accepting `int` or `str`, rejecting `bool`, validating against `gift_masters()`, persisting `int` to `player.data['profile']['gift_id']` with `player.dirty = True`, and leaving `gift_id` untouched when omitted, invalid, or in frozen mode). Verify with `python3 -m unittest` tests covering valid `int` and `str` gift IDs, persistence across reload, `3oU9Ktb7.Utx8P1Qo` projection, omitted/invalid values preserving existing `gift_id`, and frozen-mode no-op in `source/exvius/test_actions_shops.py` and `source/exvius/test_local_game.py`, plus `UpdateUserInfoRequest` reload persistence in `source/exvius/test_ios_friends.py`.
+- [x] 1.2 Run the existing friend/gift/profile test suites (`source/exvius/test_local_game.py`, `source/exvius/test_actions_shops.py`, `source/exvius/test_ios_friends.py`) and verify all tests pass with no regressions.

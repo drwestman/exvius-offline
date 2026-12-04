@@ -504,3 +504,13 @@ with patch.object(ffbe_friends, 'FRIENDS_FILE', str(yaml)), patch.object(ffbe_fr
     curated = next(r for r in rows if r['m3Wghr1j'] == '900000003')
     assert curated['Utx8P1Qo'] == '70', curated
 ''')
+
+    def test_given_preferred_gift_changed_via_update_user_info_when_reloaded_then_persist(self):
+        self.run_engine('''
+from player_state import PlayerState
+reply = request('UpdateUserInfoRequest', {'MZzST52W': [{'Utx8P1Qo': 20}]})
+assert reply['3oU9Ktb7'][0]['Utx8P1Qo'] == '20', reply['3oU9Ktb7']
+reloaded = PlayerState.load(str(config.state_file), slot='campaign')
+assert reloaded.data['profile']['gift_id'] == 20
+assert reloaded.apply_to_reply({'LhVz6aD2': [{}]})['3oU9Ktb7'][0]['Utx8P1Qo'] == '20'
+''')
