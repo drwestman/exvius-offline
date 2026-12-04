@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import copy
 import time
+from typing import Protocol
 
 from exvius_actions import _node, _refresh, _mst
 from ffbe_friends import load_friends, _friend_list_row, _reinforce_row, _vc_info_row, VCINFO_TAG
@@ -90,7 +91,14 @@ def _save_arena(arena):
         State.player.dirty = True
 
 
-def _arena_rows(arena):
+class ArenaLadderFactory(Protocol):
+    """Provide a request-scoped Arena ladder view for one saved model."""
+
+    def for_model(self, data: dict, model: dict):
+        ...
+
+
+def _arena_rows(arena, ladder_factory: ArenaLadderFactory | None = None):
     sid = arena["season_id"]
     season = _mst("F_RB_SS_MST.ndjson", "6Z9DxQFf").get(sid)
     if not season:
@@ -109,9 +117,12 @@ def _arena_rows(arena):
                "4yT7FUqj": "", "td06MKEX": "0"} for term in (1, 3)]
     from engine_profile import current_profile
     if current_profile().replay is not None:
-        from revival_arena import for_model
         from datetime import timedelta, timezone
-        ladder = for_model(State.player.data, arena)
+        if ladder_factory is not None:
+            ladder = ladder_factory.for_model(State.player.data, arena)
+        else:
+            from revival_arena import for_model
+            ladder = for_model(State.player.data, arena)
         if ladder.enabled:
             user['52ibRBqw'] = str(ladder.rank_of(int(user['UbQ26oH4'])))
             for row in states:

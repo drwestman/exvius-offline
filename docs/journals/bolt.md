@@ -45,3 +45,7 @@
 ## 2026-12-02 - Native rates detail configures the full replay list
 **Learning:** `gacha_rates.page(banner_id)` runs under the native state lock and calls `all_banners()`, which plans and configures every replay-eligible iOS banner before rendering only the requested one. A disposable progressed-campaign baseline measured 15.06 ms median inside `all_banners()` and 24.48 ms for the complete warm native request.
 **Action:** Resolve a detail request from the current `SummonPlan`, configure only the matching eligible banner, and preserve the full-list builder as the serial oracle. Recompute campaign and clock eligibility on every request; do not cache the selected banner.
+
+## 2026-12-04 - Arena ranking repeats one standings pass
+**Learning:** A disposable 200-peer native ranking workload measured a 14.30 ms warm median. One request built two separate `Ladder` objects and evaluated 200 peer scores twice; a throwaway request-local shared-ladder probe measured 9.69 ms while preserving the full decrypted reply, player state, save bytes, dirty flag, and global RNG.
+**Action:** Reuse standings only within the current ranking request, keyed by the user's score, and create a fresh `Ladder` per request so saved state, profile, root, and replay time cannot cross the cache boundary.

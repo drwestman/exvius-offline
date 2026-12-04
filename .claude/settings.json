@@ -7,7 +7,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ -f /Users/david/Projects/OpenLore/dist/cli/index.js ] && [ -f /Users/david/.bun/bin/bun ] || exit 0; /Users/david/.bun/bin/bun /Users/david/Projects/OpenLore/dist/cli/index.js orient --json"
+            "command": "[ -f /opt/homebrew/opt/openlore/libexec/lib/node_modules/openlore/dist/cli/index.js ] && [ -f /opt/homebrew/opt/node/bin/node ] || exit 0; /opt/homebrew/opt/node/bin/node /opt/homebrew/opt/openlore/libexec/lib/node_modules/openlore/dist/cli/index.js orient --json"
           }
         ]
       },
@@ -18,7 +18,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ -f /Users/david/Projects/OpenLore/dist/cli/index.js ] && [ -f /Users/david/.bun/bin/bun ] || exit 0; /Users/david/.bun/bin/bun /Users/david/Projects/OpenLore/dist/cli/index.js hook after-compact",
+            "command": "[ -f /opt/homebrew/opt/openlore/libexec/lib/node_modules/openlore/dist/cli/index.js ] && [ -f /opt/homebrew/opt/node/bin/node ] || exit 0; /opt/homebrew/opt/node/bin/node /opt/homebrew/opt/openlore/libexec/lib/node_modules/openlore/dist/cli/index.js hook after-compact",
             "timeout": 60
           }
         ]
@@ -31,7 +31,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ -f /Users/david/Projects/OpenLore/dist/cli/index.js ] && [ -f /Users/david/.bun/bin/bun ] || exit 0; /Users/david/.bun/bin/bun /Users/david/Projects/OpenLore/dist/cli/index.js orient --inject"
+            "command": "[ -f /opt/homebrew/opt/openlore/libexec/lib/node_modules/openlore/dist/cli/index.js ] && [ -f /opt/homebrew/opt/node/bin/node ] || exit 0; /opt/homebrew/opt/node/bin/node /opt/homebrew/opt/openlore/libexec/lib/node_modules/openlore/dist/cli/index.js orient --inject"
           }
         ]
       }
@@ -44,7 +44,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ -f /Users/david/Projects/OpenLore/dist/cli/hook-read.js ] && [ -f /Users/david/.bun/bin/bun ] || exit 0; /Users/david/.bun/bin/bun /Users/david/Projects/OpenLore/dist/cli/hook-read.js hook after-read",
+            "command": "[ -f /opt/homebrew/opt/openlore/libexec/lib/node_modules/openlore/dist/cli/hook-read.js ] && [ -f /opt/homebrew/opt/node/bin/node ] || exit 0; /opt/homebrew/opt/node/bin/node /opt/homebrew/opt/openlore/libexec/lib/node_modules/openlore/dist/cli/hook-read.js hook after-read",
             "timeout": 10
           }
         ]
@@ -56,7 +56,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ -f /Users/david/Projects/OpenLore/dist/cli/index.js ] && [ -f /Users/david/.bun/bin/bun ] || exit 0; /Users/david/.bun/bin/bun /Users/david/Projects/OpenLore/dist/cli/index.js hook after-tools",
+            "command": "[ -f /opt/homebrew/opt/openlore/libexec/lib/node_modules/openlore/dist/cli/index.js ] && [ -f /opt/homebrew/opt/node/bin/node ] || exit 0; /opt/homebrew/opt/node/bin/node /opt/homebrew/opt/openlore/libexec/lib/node_modules/openlore/dist/cli/index.js hook after-tools",
             "timeout": 30
           }
         ]
@@ -70,7 +70,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ -f /Users/david/Projects/OpenLore/dist/cli/index.js ] && [ -f /Users/david/.bun/bin/bun ] || exit 0; /Users/david/.bun/bin/bun /Users/david/Projects/OpenLore/dist/cli/index.js hook before-edit",
+            "command": "[ -f /opt/homebrew/opt/openlore/libexec/lib/node_modules/openlore/dist/cli/index.js ] && [ -f /opt/homebrew/opt/node/bin/node ] || exit 0; /opt/homebrew/opt/node/bin/node /opt/homebrew/opt/openlore/libexec/lib/node_modules/openlore/dist/cli/index.js hook before-edit",
             "timeout": 15
           }
         ]
@@ -82,7 +82,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ -f /Users/david/Projects/OpenLore/dist/cli/index.js ] && [ -f /Users/david/.bun/bin/bun ] || exit 0; /Users/david/.bun/bin/bun /Users/david/Projects/OpenLore/dist/cli/index.js hook before-subagent",
+            "command": "[ -f /opt/homebrew/opt/openlore/libexec/lib/node_modules/openlore/dist/cli/index.js ] && [ -f /opt/homebrew/opt/node/bin/node ] || exit 0; /opt/homebrew/opt/node/bin/node /opt/homebrew/opt/openlore/libexec/lib/node_modules/openlore/dist/cli/index.js hook before-subagent",
             "timeout": 10
           }
         ]
@@ -96,7 +96,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ -f /Users/david/Projects/OpenLore/dist/cli/index.js ] && [ -f /Users/david/.bun/bin/bun ] || exit 0; /Users/david/.bun/bin/bun /Users/david/Projects/OpenLore/dist/cli/index.js hook after-tools",
+            "command": "[ -f /opt/homebrew/opt/openlore/libexec/lib/node_modules/openlore/dist/cli/index.js ] && [ -f /opt/homebrew/opt/node/bin/node ] || exit 0; /opt/homebrew/opt/node/bin/node /opt/homebrew/opt/openlore/libexec/lib/node_modules/openlore/dist/cli/index.js hook after-tools",
             "timeout": 30
           }
         ]
@@ -110,7 +110,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ -f /Users/david/Projects/OpenLore/dist/cli/index.js ] && [ -f /Users/david/.bun/bin/bun ] || exit 0; /Users/david/.bun/bin/bun /Users/david/Projects/OpenLore/dist/cli/index.js hook before-stop",
+            "command": "[ -f /opt/homebrew/opt/openlore/libexec/lib/node_modules/openlore/dist/cli/index.js ] && [ -f /opt/homebrew/opt/node/bin/node ] || exit 0; /opt/homebrew/opt/node/bin/node /opt/homebrew/opt/openlore/libexec/lib/node_modules/openlore/dist/cli/index.js hook before-stop",
             "timeout": 90
           }
         ]
@@ -124,7 +124,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ -f /Users/david/Projects/OpenLore/dist/cli/index.js ] && [ -f /Users/david/.bun/bin/bun ] || exit 0; /Users/david/.bun/bin/bun /Users/david/Projects/OpenLore/dist/cli/index.js hook subagent-start",
+            "command": "[ -f /opt/homebrew/opt/openlore/libexec/lib/node_modules/openlore/dist/cli/index.js ] && [ -f /opt/homebrew/opt/node/bin/node ] || exit 0; /opt/homebrew/opt/node/bin/node /opt/homebrew/opt/openlore/libexec/lib/node_modules/openlore/dist/cli/index.js hook subagent-start",
             "timeout": 30
           }
         ]

@@ -121,6 +121,18 @@ def entry(spec, request):
     return execute(spec, run, initialize=True)
 
 
+class _LazyLadderFactory:
+    """Memoize one request-local Ladder instance for a single ranking projection."""
+
+    def __init__(self):
+        self._ladder = None
+
+    def for_model(self, data, model):
+        if self._ladder is None:
+            self._ladder = policy.for_model(data, model)
+        return self._ladder
+
+
 def ranking(spec, request):
     def run(model):
         from ffbe_state import State
@@ -130,10 +142,11 @@ def ranking(spec, request):
         term = str((_node(request, 'e7n2P5IJ') or {}).get('3HbFrqo5', ''))
         if not _valid_season(request, model) or term not in ('1', '3'):
             raise ValueError('Unknown ranking season or term.')
-        rows = _arena_rows(model)
+        ladders = _LazyLadderFactory()
+        rows = _arena_rows(model, ladder_factory=ladders)
         if rows is None:
             raise ValueError('No shipped Arena season.')
-        ladder = policy.for_model(State.player.data, model)
+        ladder = ladders.for_model(State.player.data, model)
         party = _party()
         leader = party[0] if party else {'master_id': 0, 'level': 1}
         identity = State.player.data['identity']

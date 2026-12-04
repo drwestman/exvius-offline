@@ -85,6 +85,41 @@ class ArenaPolicyBehavior(unittest.TestCase):
             arena.Ladder(data, NOW)
         self.assertEqual(before, data)
 
+    def test_given_ladder_when_reusing_standings_snapshot_then_keep_parity_immutability_and_one_score_bound(self):
+        from dataclasses import FrozenInstanceError
+        from unittest.mock import patch
+        data = self.data()
+        ladder = arena.Ladder(data, NOW)
+        oracle = arena.Ladder(data, NOW)
+        user = {'id': '777', 'name': 'Rain', 'unit': '100000115', 'unit_level': 80, 'rank': 50}
+        fake_friend = lambda fid: {'friend_id': fid, 'display_name': f'Friend:{fid}', 'rank': 40,
+                                   'emblem_id': '1', 'unit': {'master_id': '100000115', 'level': 80}}
+        with patch.object(ladder, 'points', wraps=ladder.points) as points_spy, \
+             patch.object(ladder.directory, 'by_id', side_effect=fake_friend), \
+             patch.object(oracle.directory, 'by_id', side_effect=fake_friend):
+            first_list = ladder.standings(500)
+            self.assertIsInstance(first_list, list)
+            self.assertEqual(first_list, oracle.standings(500))
+            self.assertEqual(points_spy.call_count, 200)
+            self.assertIsInstance(ladder._snapshot, arena._StandingsSnapshot)
+            self.assertEqual(ladder._snapshot.own_points, 500)
+            self.assertIsInstance(ladder._snapshot.rows, tuple)
+            first_list.pop()
+            self.assertEqual(ladder.rank_of(500), oracle.rank_of(500))
+            self.assertEqual(ladder.ranking_entries(500, user), oracle.ranking_entries(500, user))
+            self.assertEqual(points_spy.call_count, 200)
+            with self.assertRaises(FrozenInstanceError):
+                ladder._snapshot.own_points = 999
+            neg_list = ladder.standings(-1)
+            self.assertEqual(neg_list, oracle.standings(-1))
+            self.assertEqual(ladder._snapshot.own_points, -1)
+            self.assertEqual(points_spy.call_count, 400)
+        for bad in (True, False, '500', 500.0):
+            with self.assertRaises(TypeError):
+                ladder.standings(bad)
+            with self.assertRaises(TypeError):
+                ladder.rank_of(bad)
+
 
 class ArenaIntegration(unittest.TestCase):
     setUp = harness.ReplaySummonIntegration.setUp
@@ -454,3 +489,101 @@ with patch.object(arena, 'clock', return_value=NOW):
     assert player.data['exvius_arena']['lifetime_points'] == 100
     assert player.data['exvius_arena']['user']['UbQ26oH4'] == '0'
 ''')
+
+    def test_given_native_ranking_when_projected_then_reuse_single_lazy_ladder_and_match_serial_oracle(self):
+        self.run_engine('''
+import random
+import revival_arena as arena
+import exvius_actions_arena as arena_actions
+with patch.object(arena, 'clock', return_value=NOW):
+    request('InitializeRequest')
+    entered = request('RbEntryRequest')
+    payload = {'yT12twnc': entered['yT12twnc'], 'e7n2P5IJ': [{'3HbFrqo5': '1'}]}
+    before = copy.deepcopy(player.data)
+    saved = config.state_file.read_bytes()
+    dirty_before = player.dirty
+    rng_before = random.getstate()
+    with patch.object(arena, 'for_model', wraps=arena.for_model) as for_model_spy, \
+         patch.object(arena.Ladder, '_standings_snapshot', wraps=arena.Ladder._standings_snapshot, autospec=True) as snap_spy:
+        reused = request('RbRankingRequest', payload)
+        assert for_model_spy.call_count == 1
+        assert snap_spy.call_count == 2  # called twice (rank_of + ranking_entries) on one Ladder
+    assert player.data == before and player.dirty == dirty_before
+    assert config.state_file.read_bytes() == saved and random.getstate() == rng_before
+    # Serial oracle: force two fresh uncached Ladder instances by disabling snapshot reuse
+    def uncached_snapshot(self, own_points):
+        self._snapshot = None
+        return orig_snapshot(self, own_points)
+    orig_snapshot = arena.Ladder._standings_snapshot
+    with patch.object(arena.Ladder, '_standings_snapshot', uncached_snapshot):
+        oracle = request('RbRankingRequest', payload)
+    assert reused == oracle
+    assert len(reused['YQN6zx3R'][0]['CLg9j1sh'].split(',')) == 101
+    # Default _arena_rows(model) without factory still works for existing callers
+    default_rows = arena_actions._arena_rows(player.data['exvius_arena'])
+    assert default_rows['g4Pu8oUt'][0]['52ibRBqw'] == reused['g4Pu8oUt'][0]['52ibRBqw']
+    # Missing-season laziness: zero Ladder constructions when season is absent
+    with patch.object(arena_actions, '_mst', return_value={}), \
+         patch.object(arena, 'for_model', wraps=arena.for_model) as missing_spy:
+        assert arena_actions._arena_rows(player.data['exvius_arena'], ladder_factory=arena) is None
+        refused = request('RbRankingRequest', payload, allow_empty=True)
+        assert missing_spy.call_count == 0
+        assert refused is None
+''')
+
+    def test_given_ranking_isolation_refusals_and_concurrency_when_queried_then_isolate_state_and_serialize_lock(self):
+        self.run_engine('''
+import threading
+import revival_arena as arena
+with patch.object(arena, 'clock', return_value=NOW):
+    entered = request('RbEntryRequest')
+    payload = {'yT12twnc': entered['yT12twnc'], 'e7n2P5IJ': [{'3HbFrqo5': '1'}]}
+    base_reply = request('RbRankingRequest', payload)
+    # Invalid season and term refuse without mutating state
+    bad_season = copy.deepcopy(payload)
+    bad_season['yT12twnc'][0]['S3rek7hC'] = '999999'
+    bad_term = copy.deepcopy(payload)
+    bad_term['e7n2P5IJ'][0]['3HbFrqo5'] = '2'
+    before, saved = copy.deepcopy(player.data), config.state_file.read_bytes()
+    assert request('RbRankingRequest', bad_season, allow_empty=True) is None
+    assert request('RbRankingRequest', bad_term, allow_empty=True) is None
+    assert player.data == before and config.state_file.read_bytes() == saved
+    # Corrupt week state refuses without repair
+    player.data['exvius_arena']['week_starts'] = 'broken'
+    corrupt_before = copy.deepcopy(player.data)
+    assert request('RbRankingRequest', payload, allow_empty=True) is None
+    assert player.data == corrupt_before
+    player.data['exvius_arena'] = copy.deepcopy(before['exvius_arena'])
+    # Request isolation across changed own score
+    player.data['exvius_arena']['user']['UbQ26oH4'] = '50000'
+    high_score_reply = request('RbRankingRequest', payload)
+    assert high_score_reply['g4Pu8oUt'][0]['52ibRBqw'] == '1'
+    assert high_score_reply != base_reply
+    player.data['exvius_arena']['user']['UbQ26oH4'] = before['exvius_arena']['user']['UbQ26oH4']
+    assert request('RbRankingRequest', payload) == base_reply
+# Request isolation across replay time
+with patch.object(arena, 'clock', return_value=NOW + timedelta(days=3)):
+    later_reply = request('RbRankingRequest', payload)
+    assert later_reply != base_reply
+# Concurrent RbRankingRequest calls serialize under STATE_LOCK with exact oracle parity
+with patch.object(arena, 'clock', return_value=NOW):
+    barrier = threading.Barrier(4)
+    results, errors = [None] * 4, []
+    def worker(idx):
+        try:
+            barrier.wait(timeout=5)
+            results[idx] = request('RbRankingRequest', payload)
+        except BaseException as exc:
+            errors.append(exc)
+    threads = [threading.Thread(target=worker, args=(i,)) for i in range(4)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join(timeout=10)
+    assert not errors, errors
+    assert all(r == base_reply for r in results)
+''')
+
+
+if __name__ == '__main__':
+    unittest.main()

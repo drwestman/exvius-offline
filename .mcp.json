@@ -1,9 +1,9 @@
 {
   "mcpServers": {
     "openlore": {
-      "command": "/Users/david/.bun/bin/bun",
+      "command": "/opt/homebrew/opt/node/bin/node",
       "args": [
-        "/Users/david/Projects/OpenLore/dist/cli/index.js",
+        "/opt/homebrew/opt/openlore/libexec/lib/node_modules/openlore/dist/cli/index.js",
         "mcp",
         "--preset",
         "full"
@@ -13,7 +13,7 @@
   "_openlore": {
     "managed": true,
     "version": 1,
-    "fingerprint": "02044255e8f3e2a4",
+    "fingerprint": "c673e9fc6bbcbb30",
     "paths": [
       "mcpServers.openlore"
     ]

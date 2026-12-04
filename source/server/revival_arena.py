@@ -3,6 +3,7 @@
 One request-local ladder shares the saved calendar and simulated friend pool.
 Only the command adapter initializes settings, settles rewards or resets scores.
 """
+from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from functools import cached_property
 import math
@@ -69,6 +70,14 @@ def clean(name):
     return str(name).replace(':', ' ').replace(',', ' ').replace(';', ' ')
 
 
+@dataclass(frozen=True)
+class _StandingsSnapshot:
+    """Immutable week-bound standings snapshot for one validated score."""
+
+    own_points: int
+    rows: tuple[tuple[int, str | None], ...]
+
+
 class Ladder:
     def __init__(self, data, now=None):
         self.data = data
@@ -77,6 +86,7 @@ class Ladder:
         self.config = configuration(data)
         saved = read_anchor(data)
         self.week = rotation_week(self.now, saved[1]) if saved else rotation_week(self.now)
+        self._snapshot: _StandingsSnapshot | None = None
 
     @property
     def enabled(self):
@@ -123,19 +133,29 @@ class Ladder:
         pace = random.Random(f'arena-pace-{friend_id}-{self.week.number}').uniform(0.7, 1.4)
         return int(self.targets.get(int(friend_id), 0) * done ** pace) // 10 * 10
 
-    def standings(self, own_points):
+    def _standings_snapshot(self, own_points):
+        """Return cached immutable standings rows for one exact integer score."""
+        if not isinstance(own_points, int) or isinstance(own_points, bool):
+            raise TypeError('Arena standings score must be an exact int.')
+        if self._snapshot is not None and self._snapshot.own_points == own_points:
+            return self._snapshot.rows
         rows = sorted(((self.points(fid), fid) for fid in self.directory.ids()),
                       key=lambda row: (-row[0], int(row[1])))
         rank = sum(pts >= own_points for pts, _fid in rows)
         rows.insert(rank, (own_points, None))
-        return rows
+        snapshot = _StandingsSnapshot(own_points=own_points, rows=tuple(rows))
+        self._snapshot = snapshot
+        return snapshot.rows
+
+    def standings(self, own_points):
+        return list(self._standings_snapshot(own_points))
 
     def rank_of(self, own_points):
-        return next(i for i, (_pts, fid) in enumerate(self.standings(own_points), 1) if fid is None)
+        return next(i for i, (_pts, fid) in enumerate(self._standings_snapshot(own_points), 1) if fid is None)
 
     def ranking_entries(self, own_points, user, limit=100):
         out = []
-        for rank, (pts, fid) in enumerate(self.standings(own_points), 1):
+        for rank, (pts, fid) in enumerate(self._standings_snapshot(own_points), 1):
             if fid is None:
                 fields = (user['id'], clean(user['name']), user['unit'], user['unit_level'],
                           pts, rank, user['rank'], 100, 0, 0)
@@ -166,7 +186,7 @@ class Ladder:
         return [(friend, units, rate) for rate, friend, units in scored]
 
     def candidate_entries(self, rows):
-        ranks = {fid: i for i, (_pts, fid) in enumerate(self.standings(-1), 1) if fid is not None}
+        ranks = {fid: i for i, (_pts, fid) in enumerate(self._standings_snapshot(-1), 1) if fid is not None}
         return ','.join(':'.join(map(str, (f['friend_id'], clean(f['display_name']),
             f['unit']['master_id'], f['unit']['level'], self.points(f['friend_id']), ranks[str(f['friend_id'])],
             f['rank'], rate, f['emblem_id'], 0, 0))) for f, _units, rate in rows)
