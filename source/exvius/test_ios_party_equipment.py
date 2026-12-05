@@ -342,6 +342,18 @@ class PartyEquipmentUnitBehavior(unittest.TestCase):
         }
         before = copy.deepcopy(self.player.data)
         spec = {'LhVz6aD2': [{}]}
+        m_policy = party_proj.policy_for('mRPo5n2j')
+        self.assertIsNotNone(m_policy)
+        self.assertTrue(m_policy.suppress_all_player_groups)
+        self.assertTrue(m_policy.skip_group_materialization)
+        for other_id in ('TS5Dx9aZ', 'pB3st6Tg'):
+            other_policy = party_proj.policy_for(other_id)
+            self.assertIsNotNone(other_policy)
+            self.assertFalse(other_policy.suppress_all_player_groups)
+            self.assertFalse(other_policy.skip_group_materialization)
+        self.assertIsNone(party_proj.policy_for(None))
+        self.assertIsNone(party_proj.policy_for('unknown'))
+        self.assertFalse(party_proj.ActionProjectionPolicy(reply_id='custom').skip_group_materialization)
         m_out = party_proj.filter_reply_groups('mRPo5n2j', spec, groups)
         self.assertEqual(m_out, spec)
 
@@ -1483,10 +1495,96 @@ def tracked():
     return real_groups()
 with patch.object(player, 'groups', side_effect=tracked):
     out = player.apply_to_reply(spec)
+    mr_spec = {'LhVz6aD2': [{'9qh17ZUf': 'Old', 'm3Wghr1j': '0'}], '8J1R5PXG': [{'5opcUT9t': '100', 'juA0Z4m7': '00'}]}
+    mr_out = player.apply_to_reply(mr_spec, reply_id='mRPo5n2j')
 assert current_profile().name == 'legacy'
-assert out is spec and calls[0] == 1
+assert out is spec and calls[0] == 2
+assert mr_out['LhVz6aD2'][0]['m3Wghr1j'] == player.friend_id()
 ''', str(self.config.root), str(self.config.data), env={'EXVIUS_ENGINE_PROFILE': 'legacy'})
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_given_warm_mrpo_reply_when_eligible_then_skip_groups_with_exact_parity_and_effects(self):
+        self.run_engine('''
+import copy, time
+from unittest.mock import patch
+import player_state, revival_update
+
+revival_update.initialize(player.data)
+player.data['identity']['friend_id'] = '777888999'
+player.data['identity']['handle_name'] = 'Lasswell'
+player.data['inventory_favourites'] = {
+    'K8pR0Fvb': {'301000100': '1'},
+    'pJ9Eo6cn': {'504000100': '2'},
+}
+player.data['beasts'] = [{
+    'esper_id': '1',
+    'rarity': 1,
+    'level': 1,
+    'exp': 0,
+    'board_mask': '0',
+    'acquired': True,
+}]
+player.groups()  # warm master + guide caches
+
+spec = {
+    '8J1R5PXG': [{'5opcUT9t': '100', 'juA0Z4m7': '00'}],
+    'LhVz6aD2': [{'9qh17ZUf': 'Rain', 'm3Wghr1j': '0', '9Tbns0eI': '100000001'}],
+}
+
+# 1. Exact parity against forced serial groups() oracle, including NRG, beast switches, and update settings.
+player.data['rank']['nrg'] = 1
+player.data['rank']['nrg_regen_anchor_utc'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(1800000000.0 - 600))
+player.data['progress']['switches'].pop('820', None)
+snapshot = copy.deepcopy(player.data)
+
+with patch.object(player, '_can_skip_player_reply_projection', return_value=False), \\
+     patch('time.time', return_value=1800000000.0):
+    oracle_out = player.apply_to_reply(spec, reply_id='mRPo5n2j')
+oracle_data = copy.deepcopy(player.data)
+
+player.data = copy.deepcopy(snapshot)
+calls = [0]
+real_groups = player.groups
+def counted_groups():
+    calls[0] += 1
+    return real_groups()
+
+with patch.object(player, 'groups', side_effect=counted_groups), \\
+     patch('time.time', return_value=1800000000.0):
+    fast_out = player.apply_to_reply(spec, reply_id='mRPo5n2j')
+
+assert calls[0] == 0
+assert fast_out == oracle_out
+assert fast_out['LhVz6aD2'][0]['m3Wghr1j'] == '777888999'
+assert fast_out['LhVz6aD2'][0]['9qh17ZUf'] == 'Lasswell'
+assert 'q7NfU6FH' in fast_out and '8QNSBeP9' in fast_out
+assert player.data == oracle_data
+
+# 2. Validation error on invalid ios_revival_update propagates without masking.
+bad_update = copy.deepcopy(snapshot)
+bad_update['ios_revival_update']['settings']['wiki_drop_rate'] = 999
+player.data = bad_update
+try:
+    player.apply_to_reply(spec, reply_id='mRPo5n2j')
+    raise AssertionError('expected ValueError for invalid ios_revival_update')
+except ValueError:
+    pass
+
+# 3. Cold master cache and malformed state fall back to groups().
+player.data = copy.deepcopy(snapshot)
+player_state._TABLES.clear()
+with patch.object(player, 'groups', side_effect=counted_groups):
+    cold_out = player.apply_to_reply(spec, reply_id='mRPo5n2j')
+assert calls[0] == 1
+assert cold_out == oracle_out
+
+player.data = copy.deepcopy(snapshot)
+player.data['roster'] = 'not-a-list'
+with patch.object(player, 'groups', return_value={'B71MekS8': []}) as mock_groups:
+    malformed_out = player.apply_to_reply(spec, reply_id='mRPo5n2j')
+assert mock_groups.call_count == 1
+assert malformed_out == oracle_out
+''')
 
     def test_given_arena_multi_deck_equip_and_active_deck_when_saved_and_reloaded_then_independent_and_protected(self):
         self.run_engine('''

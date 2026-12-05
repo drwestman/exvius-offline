@@ -22,6 +22,13 @@ from revival_party_domain import (
 )
 
 
+class PlayerReplyPolicy(Protocol):
+    """Narrow reply-boundary policy for skipping player-group materialization."""
+
+    suppress_all_player_groups: bool
+    skip_group_materialization: bool
+
+
 @dataclass(frozen=True)
 class ActionProjectionPolicy:
     """Reply-boundary policy declaring which clear-and-rebuild groups to omit."""
@@ -29,6 +36,7 @@ class ActionProjectionPolicy:
     reply_id: str
     suppress_all_player_groups: bool = False
     suppressed_tags: frozenset[str] = frozenset()
+    skip_group_materialization: bool = False
 
 
 # Client clear-and-rebuild response tags split by domain so a sequential
@@ -59,6 +67,7 @@ IOS_ACTION_PROJECTIONS: dict[str, ActionProjectionPolicy] = {
     'mRPo5n2j': ActionProjectionPolicy(
         reply_id='mRPo5n2j',
         suppress_all_player_groups=True,
+        skip_group_materialization=True,
     ),
     'TS5Dx9aZ': ActionProjectionPolicy(
         reply_id='TS5Dx9aZ',
@@ -69,6 +78,13 @@ IOS_ACTION_PROJECTIONS: dict[str, ActionProjectionPolicy] = {
         suppressed_tags=_PARTY_AND_BEAST_REBUILD_TAGS,
     ),
 }
+
+
+def policy_for(reply_id) -> PlayerReplyPolicy | None:
+    """Return the reply-boundary policy for ``reply_id``, if registered."""
+    if reply_id is None:
+        return None
+    return IOS_ACTION_PROJECTIONS.get(str(reply_id))
 
 
 def filter_reply_groups(reply_id, out: dict, groups: dict) -> dict:

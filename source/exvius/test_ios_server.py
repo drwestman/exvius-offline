@@ -698,6 +698,175 @@ finally:
 ''', str(self.config.root), str(self.config.data))
         self.assertEqual(result.returncode, 0, result.stdout[-3000:] + result.stderr)
 
+    def test_given_warm_update_switch_request_when_eligible_then_skip_groups_with_parity_and_lock_safety(self):
+        static, _ = self.prepared_data()
+        self.write_masters(static / 'mst_decoded')
+        result = self.child('''
+import copy, json, random, sys, threading, time
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path[:0] = sys.argv[1:3]
+import ffbe_crypto as crypto
+import revival_update
+from ios_server.config import Configuration
+from ios_server.engine import Engine
+from local_game import LocalGame
+
+config = Configuration(Path(sys.argv[3]), Path(sys.argv[4]))
+engine = Engine(config, prepared=False)
+try:
+    server = engine.initialize()
+    engine.initialize_campaign()
+    endpoints = json.loads((Path(sys.argv[2]) / 'endpoints.json').read_text())['by_class']
+    player = server.State.player
+
+    def post(class_name, payload=None):
+        ep = endpoints[class_name]
+        key = crypto.key16(ep['encode_key'])
+        body = payload or {}
+        envelope = {
+            'TEAYk6R1': {'z5hB3P01': ep['request_id'], 'ytHoz4E2': '1', '9K0Pzcpd': '1167'},
+            't7n6cVWf': {'qrVcDe48': crypto.cbc_encrypt(key, json.dumps(body).encode(), double_pad=True)},
+        }
+        response = LocalGame.request(engine, 'POST', ep['url'], json.dumps(envelope))
+        outer = json.loads(response.body)
+        raw = crypto.cbc_decrypt(key, outer['t7n6cVWf']['qrVcDe48'])
+        if raw and 1 <= raw[-1] <= 16 and raw[-raw[-1]:] == bytes([raw[-1]]) * raw[-1]:
+            raw = raw[:-raw[-1]]
+        return response.status, outer, raw, json.loads(raw)
+
+    revival_update.initialize(player.data)
+    player.data['inventory_favourites'] = {'K8pR0Fvb': {'301000100': '1'}}
+    player.data['beasts'] = [{
+        'esper_id': '1', 'rarity': 1, 'level': 1, 'exp': 0, 'board_mask': '0', 'acquired': True,
+    }]
+    player.save(str(config.state_file))
+
+    # Warm master + guide caches.
+    import player_state
+    player.groups()
+    for mst in ('F_BEAST_GROW_MST.ndjson', 'F_BEAST_EXP_PATTERN_MST.ndjson', 'F_BEAST_CP_MST.ndjson'):
+        player_state._load_ndjson(mst)
+    assert player._can_skip_player_reply_projection({'LhVz6aD2': [{}]}, 'mRPo5n2j')
+
+    player.data['rank']['nrg'] = 1
+    player.data['rank']['nrg_regen_anchor_utc'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(1800000000.0 - 600))
+    player.data['progress']['switches'].pop('820', None)
+    player.dirty = False
+    server.State.state_dirty = False
+    player.save(str(config.state_file))
+
+    snap_data = copy.deepcopy(player.data)
+    snap_save = config.state_file.read_bytes()
+    snap_dirty = player.dirty
+    snap_state_dirty = server.State.state_dirty
+    snap_rng = random.getstate()
+
+    def restore():
+        player.data = copy.deepcopy(snap_data)
+        player.dirty = snap_dirty
+        server.State.state_dirty = snap_state_dirty
+        config.state_file.write_bytes(snap_save)
+        random.setstate(snap_rng)
+
+    sw_body = {'0jqUZuT1': [{'dIPkNn61': '10000000'}]}
+    with patch.object(player, '_can_skip_player_reply_projection', return_value=False), \\
+         patch('time.time', return_value=1800000000.0):
+        status, _, oracle_raw, oracle_json = post('UpdateSwitchInfoRequest', sw_body)
+    assert status == 200
+    oracle_data = copy.deepcopy(player.data)
+    oracle_save = config.state_file.read_bytes()
+    oracle_dirty = player.dirty
+    oracle_state_dirty = server.State.state_dirty
+    oracle_rng = random.getstate()
+
+    restore()
+    events = []
+    real_groups = player.groups
+    real_apply = player.apply_to_reply
+    real_save = type(player).save
+
+    def tracked_groups():
+        events.append('groups')
+        return real_groups()
+
+    def tracked_apply(spec, reply_id=None):
+        events.append('apply_to_reply')
+        return real_apply(spec, reply_id=reply_id)
+
+    def tracked_save(self_obj, path, force=False):
+        events.append('save')
+        return real_save(self_obj, path, force=force)
+
+    with patch.object(player, 'groups', side_effect=tracked_groups), \\
+         patch.object(player, 'apply_to_reply', side_effect=tracked_apply), \\
+         patch.object(type(player), 'save', tracked_save), \\
+         patch('time.time', return_value=1800000000.0):
+        status, _, fast_raw, fast_json = post('UpdateSwitchInfoRequest', sw_body)
+
+    assert status == 200
+    assert events == ['apply_to_reply', 'save'], events
+    assert fast_raw == oracle_raw
+    assert fast_json == oracle_json
+    assert player.data == oracle_data
+    assert config.state_file.read_bytes() == oracle_save
+    assert player.dirty == oracle_dirty
+    assert server.State.state_dirty == oracle_state_dirty
+    assert random.getstate() == oracle_rng
+
+    # Failed save preserves previous on-disk save bytes and dirty flag; retry persists cleanly.
+    restore()
+    with patch.object(type(player), 'save', return_value=False), \\
+         patch('time.time', return_value=1800000000.0):
+        status, _, fail_raw, _ = post('UpdateSwitchInfoRequest', sw_body)
+    assert status == 200
+    assert fail_raw == oracle_raw
+    assert config.state_file.read_bytes() == snap_save
+    assert player.dirty is True
+
+    with patch('time.time', return_value=1800000000.0):
+        status, _, retry_raw, _ = post('UpdateSwitchInfoRequest', sw_body)
+    assert status == 200
+    assert retry_raw == oracle_raw
+    assert config.state_file.read_bytes() == oracle_save
+    assert player.dirty is False
+
+    # Concurrent UpdateSwitchInfoRequest calls serialize through capture_server.STATE_LOCK.
+    entered = threading.Event()
+    release = threading.Event()
+    order = []
+
+    def blocked_apply(spec, reply_id=None):
+        order.append('first_enter')
+        entered.set()
+        assert release.wait(timeout=5)
+        res = real_apply(spec, reply_id=reply_id)
+        order.append('first_exit')
+        return res
+
+    results = []
+    def second_worker():
+        assert entered.wait(timeout=5)
+        threading.Timer(0.05, release.set).start()
+        with patch('time.time', return_value=1800000000.0):
+            results.append(post('UpdateSwitchInfoRequest', sw_body)[2])
+        order.append('second_done')
+
+    t = threading.Thread(target=second_worker)
+    t.start()
+    with patch.object(player, 'apply_to_reply', side_effect=blocked_apply), \\
+         patch('time.time', return_value=1800000000.0):
+        post('UpdateSwitchInfoRequest', sw_body)
+    t.join(timeout=5)
+    assert not t.is_alive()
+    assert order == ['first_enter', 'first_exit', 'second_done'], order
+    assert results == [oracle_raw]
+finally:
+    engine.close()
+''', str(self.config.root), str(self.config.data))
+        self.assertEqual(result.returncode, 0, result.stdout[-3000:] + result.stderr)
+
 
 if __name__ == '__main__':
     unittest.main()

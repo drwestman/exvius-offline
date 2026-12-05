@@ -5323,13 +5323,18 @@ class PlayerState:
         return revival_guide is not None and revival_guide.caches_warm(data)
 
     def _can_skip_player_reply_projection(self, spec: dict, reply_id) -> bool:
-        """Return True when an untagged iOS reply can skip groups() without losing side effects."""
+        """Return True when an iOS reply can skip groups() without losing side effects."""
         if current_profile().name != "ios-revival":
             return False
         if reply_id is not None and str(reply_id) in self._FAST_REPLY_EXCLUDED_REPLIES:
             return False
         if "LhVz6aD2" in spec or any(tag in self.PLAYER_REPLY_TAGS for tag in spec):
-            return False
+            from revival_party_projections import policy_for
+            policy = policy_for(reply_id)
+            if policy is None or not (
+                policy.suppress_all_player_groups and policy.skip_group_materialization
+            ):
+                return False
         if _GROWTH_TABLE is None or not all(key in _TABLES for key in self._FAST_REPLY_BASE_TABLES):
             return False
         data = self.data
@@ -5360,6 +5365,33 @@ class PlayerState:
             return False
         return True
 
+    def _apply_warm_projection_effects(self) -> None:
+        """Run the state side effects that full groups() materialization performs."""
+        if self.data.get("ios_revival_update") is not None:
+            from revival_update import settings as update_settings
+            update_settings(self.data)
+        self.settle_nrg()
+        for beast in self.data.get("beasts") or ():
+            self._sync_beast_switches(beast)
+
+    def _apply_user_identity_and_favourites(self, spec: dict) -> dict:
+        """Return a copy of ``spec`` with user identity and favourite groups applied."""
+        out = dict(spec)                      # never mutate the loaded payload (State.replies is shared)
+        if "LhVz6aD2" in out:
+            # UserGiftInfoList compares FriendID, independently of UserID.
+            out["LhVz6aD2"] = [dict(row, m3Wghr1j=self.friend_id(),
+                                         **({'9qh17ZUf': self.data['identity']['handle_name']}
+                                            if '9qh17ZUf' in row else {}))
+                                for row in (out["LhVz6aD2"] or [{}])]
+            favourites = self.data.get('inventory_favourites', {})
+            if favourites.get('K8pR0Fvb'):
+                out['q7NfU6FH'] = [{'J1YX9kmM': iid, 'XjLm3Y0r': '0', 'zF6QIY2r': group}
+                                   for iid, group in favourites['K8pR0Fvb'].items()]
+            if favourites.get('pJ9Eo6cn'):
+                out['8QNSBeP9'] = [{'H5jBL0Vf': iid, 'zF6QIY2r': group}
+                                   for iid, group in favourites['pJ9Eo6cn'].items()]
+        return out
+
     def apply_to_reply(self, spec, reply_id=None):
         """Replace the player groups in a reply with their state-derived form.
 
@@ -5377,13 +5409,12 @@ class PlayerState:
         if not isinstance(spec, dict):
             return spec
         if self._can_skip_player_reply_projection(spec, reply_id):
-            if self.data.get("ios_revival_update") is not None:
-                from revival_update import settings as update_settings
-                update_settings(self.data)
-            self.settle_nrg()
-            for beast in self.data.get("beasts") or ():
-                self._sync_beast_switches(beast)
-            return spec
+            self._apply_warm_projection_effects()
+            if "LhVz6aD2" not in spec and not any(tag in self.PLAYER_REPLY_TAGS for tag in spec):
+                return spec
+            out = self._apply_user_identity_and_favourites(spec)
+            from revival_party_projections import filter_reply_groups
+            return filter_reply_groups(reply_id, out, {})
         groups = self.groups()
         if str(reply_id) == '4uCSA3ko':
             # ClsmVsCpuStartScene links espers before ClsmStartRequest
@@ -5435,20 +5466,7 @@ class PlayerState:
             return out
         if "LhVz6aD2" not in spec and not any(tag in spec for tag in groups):
             return spec
-        out = dict(spec)                      # never mutate the loaded payload (State.replies is shared)
-        if "LhVz6aD2" in out:
-            # UserGiftInfoList compares FriendID, independently of UserID.
-            out["LhVz6aD2"] = [dict(row, m3Wghr1j=self.friend_id(),
-                                         **({'9qh17ZUf': self.data['identity']['handle_name']}
-                                            if '9qh17ZUf' in row else {}))
-                                for row in (out["LhVz6aD2"] or [{}])]
-            favourites = self.data.get('inventory_favourites', {})
-            if favourites.get('K8pR0Fvb'):
-                out['q7NfU6FH'] = [{'J1YX9kmM': iid, 'XjLm3Y0r': '0', 'zF6QIY2r': group}
-                                   for iid, group in favourites['K8pR0Fvb'].items()]
-            if favourites.get('pJ9Eo6cn'):
-                out['8QNSBeP9'] = [{'H5jBL0Vf': iid, 'zF6QIY2r': group}
-                                   for iid, group in favourites['pJ9Eo6cn'].items()]
+        out = self._apply_user_identity_and_favourites(spec)
         if current_profile().name == 'ios-revival':
             from revival_party_projections import filter_reply_groups
             return filter_reply_groups(reply_id, out, groups)
