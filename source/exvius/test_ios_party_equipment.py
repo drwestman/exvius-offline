@@ -193,7 +193,7 @@ class PartyEquipmentUnitBehavior(unittest.TestCase):
         req = {
             'Er92Kdhm': [
                 {
-                    'xBi3L6yR': '2',
+                    'xBi3L6yR': '99',
                     'r21y0YzS': '0',
                     '93Y6evuT': '1795309024709:1-999999999@2-0@3-0@4-0@5-0@6-0',
                 },
@@ -217,7 +217,70 @@ class PartyEquipmentUnitBehavior(unittest.TestCase):
             self.player.data['party']['deck_loadouts']['1']['1795309024699']['equipment']['1'],
             '301000200',
         )
-        self.assertTrue(any("xBi3L6yR='2'" in msg and "r21y0YzS='0'" in msg for msg in notes), notes)
+        self.assertTrue(any("xBi3L6yR='99'" in msg and "r21y0YzS='0'" in msg for msg in notes), notes)
+
+    def test_given_arena_party_and_equip_commands_when_applied_then_domain_counts_and_projections_match(self):
+        changed_deck = party_cmd.apply_party_deck_edit(
+            self.player,
+            json.dumps({
+                'CN92arJK': [{'r21y0YzS': '0', 'Isc1ga3G': '-1', 'igrz05CY': '1', 'xBi3L6yR': '2'}],
+                '5Eb0Rig6': [
+                    {'r21y0YzS': '0', 'G4L0YIB2': 'Party 1', '2A6fYiEC': '0:0:1795309024709'},
+                    {'r21y0YzS': '1', 'G4L0YIB2': 'Party 2', '2A6fYiEC': '0:0:1795309024699'},
+                ],
+            }),
+            materia_slots_fn=lambda _u, _s=False: 4,
+        )
+        self.assertTrue(changed_deck)
+        self.assertEqual(str(self.player.data['party']['active_deck']), '0')
+        self.assertEqual(self.player.data['party']['arena_active_deck'], '1')
+        self.assertEqual(party_domain.active_arena_deck_id(self.player.data), '1')
+
+        changed_equip = party_cmd.apply_unit_equip(
+            self.player,
+            {
+                'Er92Kdhm': [{
+                    'xBi3L6yR': '2',
+                    'r21y0YzS': '0;1',
+                    '93Y6evuT': (
+                        '1795309024709:1-404000200@2-0@3-0@4-0@5-0@6-0;'
+                        '1795309024699:1-301000200@2-0@3-404000200@4-0@5-0@6-0'
+                    ),
+                    '80NUYFMJ': (
+                        '1795309024709:1-504000100@2-0@3-0@4-0;'
+                        '1795309024699:1-504000100@2-0@3-0@4-0'
+                    ),
+                }],
+            },
+            parser=self.parser,
+            store=self.store,
+        )
+        self.assertTrue(changed_equip)
+        # Normal roster remains untouched by Arena equip.
+        self.assertEqual(self.player.data['roster'][0]['equipment']['1'], '301000100')
+        self.assertEqual(
+            self.player.data['party']['arena_deck_loadouts']['0']['1795309024709']['equipment']['1'],
+            '404000200',
+        )
+        self.assertEqual(
+            self.player.data['party']['arena_deck_loadouts']['1']['1795309024699']['equipment']['3'],
+            '404000200',
+        )
+
+        _, eq_counts = party_domain.owned_equipment_counts(self.player.data)
+        _, mat_counts = party_domain.owned_materia_counts(self.player.data)
+        worn_eq, worn_mat = party_domain.worn_counts_for_sale(self.player.data)
+        self.assertGreaterEqual(eq_counts['404000200'], 1)
+        self.assertGreaterEqual(mat_counts['504000100'], 1)
+        self.assertEqual(worn_eq['404000200'], 1)
+        self.assertEqual(worn_mat['504000100'], 1)
+
+        arena_rows = party_proj.project_arena_equip_rows(
+            self.player, materia_slots_fn=lambda _u, _s=False: 4,
+        )
+        by_key = {(r['og2GHy49'], r['r21y0YzS']): r for r in arena_rows}
+        self.assertTrue(by_key[('1795309024709', '0')]['93Y6evuT'].startswith('1-404000200@'))
+        self.assertTrue(by_key[('1795309024699', '1')]['93Y6evuT'].startswith('1-301000200@2-0@3-404000200@'))
 
     def test_given_unowned_or_malformed_update_when_applied_then_preserve_state_and_emit_context(self):
         cases = [
@@ -1047,7 +1110,7 @@ assert player.data['party']['deck_loadouts']['0'][u1]['equipment']['1'] == '3010
 assert player.data['party']['deck_loadouts']['1'][u2]['equipment']['3'] == '404000200'
 assert state_coherence_issues(player.data) == []
 
-# Switch active_deck back to Party 2 (deck 1) and enter Arena: IqkX0gV1 remains single-row-per-unit with active gear.
+# Switch active_deck back to Party 2 (deck 1) and enter Arena: IqkX0gV1 projects per-deck Arena rows.
 request('PartyDeckEditRequest', {
     'CN92arJK': [{'r21y0YzS': '1', 'xBi3L6yR': '1'}],
     '5Eb0Rig6': [{'r21y0YzS': '1', 'G4L0YIB2': 'Party 2', '2A6fYiEC': f'0:0:{u2}'}],
@@ -1060,9 +1123,7 @@ if 'ios_revival' not in player.data:
 player.save(str(config.state_file))
 rb_reply = request('RbEntryRequest')
 arena_rows = rb_reply['IqkX0gV1']
-assert len(arena_rows) == len(player.data['roster'])
-arena_u2 = next(r for r in arena_rows if r['og2GHy49'] == u2)
-assert arena_u2['r21y0YzS'] == '1'
+arena_u2 = next(r for r in arena_rows if r['og2GHy49'] == u2 and r['r21y0YzS'] == '1')
 assert arena_u2['93Y6evuT'].startswith('1-0@2-0@3-404000200@'), arena_u2
 
 # Special party w1JG7i9j brave_shift projects in special_party_groups without altering normal roster brave_shift.
@@ -1357,7 +1418,7 @@ for kind in ('7', '8', '11'):
     player.special_party(kind)
 
 all_groups = player.groups()
-assert len(player_state.PLAYER_REPLY_TAGS) == 38
+assert len(player_state.PLAYER_REPLY_TAGS) == 39
 assert set(all_groups.keys()) == player_state.PLAYER_REPLY_TAGS, (
     set(all_groups.keys()) ^ player_state.PLAYER_REPLY_TAGS
 )
@@ -1426,6 +1487,100 @@ assert current_profile().name == 'legacy'
 assert out is spec and calls[0] == 1
 ''', str(self.config.root), str(self.config.data), env={'EXVIUS_ENGINE_PROFILE': 'legacy'})
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_given_arena_multi_deck_equip_and_active_deck_when_saved_and_reloaded_then_independent_and_protected(self):
+        self.run_engine('''
+from player_state import PlayerState, state_coherence_issues
+from revival_party_domain import owned_equipment_counts, owned_materia_counts
+from datetime import datetime, timezone
+from revival_campaign import initialize_campaign
+
+u1 = str(player.grant_unit('100000315')['instance_id'])
+u2 = str(player.grant_unit('100000337')['instance_id'])
+if owned_equipment_counts(player.data)[1].get('301000100', 0) < 1:
+    player.grant_equipment(301000100, 1)
+if owned_equipment_counts(player.data)[1].get('404000200', 0) < 1:
+    player.grant_equipment(404000200, 1)
+if owned_materia_counts(player.data)[1].get('504000100', 0) < 1:
+    player.grant_item(22, 504000100, 1)
+player.data['vision_cards'] = [
+    {'user_vc_id': '9901', 'vc_id': '8000001', 'level': 1},
+]
+
+# 1. Select Arena Party 2 (igrz05CY='1') while Normal Party active_deck stays '0'.
+deck_reply = request('PartyDeckEditRequest', {
+    'CN92arJK': [{'r21y0YzS': '0', 'Isc1ga3G': '-1', 'igrz05CY': '1', 'xBi3L6yR': '2'}],
+    '5Eb0Rig6': [
+        {'r21y0YzS': '0', 'G4L0YIB2': 'Party 1', '2A6fYiEC': f'0:0:{u1}'},
+        {'r21y0YzS': '1', 'G4L0YIB2': 'Party 2', '2A6fYiEC': f'0:0:{u2}'},
+    ],
+})
+assert 'IqkX0gV1' not in deck_reply
+assert str(player.data['party']['active_deck']) == '0'
+assert str(player.data['party']['arena_active_deck']) == '1'
+
+# 2. Equip Normal Party 1 with 301000100 only, and Arena Party 1 & 2 with 404000200 + 504000100.
+request('UnitEquipRequest', {
+    'Er92Kdhm': [{
+        'xBi3L6yR': '1',
+        'r21y0YzS': '0',
+        '93Y6evuT': f'{u1}:1-301000100@2-0@3-0@4-0@5-0@6-0',
+        '80NUYFMJ': f'{u1}:1-0@2-0@3-0@4-0',
+    }],
+})
+equip_reply = request('UnitEquipRequest', {
+    'Er92Kdhm': [{
+        'xBi3L6yR': '2',
+        'r21y0YzS': '0;1',
+        '93Y6evuT': f'{u1}:1-404000200@2-0@3-0@4-0@5-0@6-0;{u2}:1-0@2-0@3-404000200@4-0@5-0@6-0',
+        '80NUYFMJ': f'{u1}:1-504000100@2-0@3-0@4-0;{u2}:1-504000100@2-0@3-0@4-0',
+        'nQ1iAGf3': f'{u1}:0-9901;{u2}:0-9901',
+    }],
+})
+assert 'IqkX0gV1' in equip_reply
+# Normal Party loadouts and roster must remain untouched by Arena edits.
+assert player.data['party']['deck_loadouts']['0'][u1]['equipment']['1'] == '301000100'
+assert player.roster_row(u1)['equipment']['1'] == '301000100'
+assert player.data['party']['arena_deck_loadouts']['0'][u1]['equipment']['1'] == '404000200'
+assert player.data['party']['arena_deck_loadouts']['1'][u2]['equipment']['3'] == '404000200'
+assert state_coherence_issues(player.data) == []
+
+# 3. Arena-equipped items/materia (not worn in Normal Party) are counted and protected from shop sale.
+_, eq_counts = owned_equipment_counts(player.data)
+_, mat_counts = owned_materia_counts(player.data)
+assert eq_counts['404000200'] >= 1
+assert mat_counts['504000100'] >= 1
+before_eq = copy.deepcopy(player.data['inventory']['equipment'])
+before_items = copy.deepcopy(player.data['inventory']['items'])
+request('ItemSellRequest', {'2tHu3Chy': [{'8X7LwE3r': f"21:404000200:{eq_counts['404000200']}", '97h4mIQo': str(10 * eq_counts['404000200'])}]})
+request('ItemSellRequest', {'2tHu3Chy': [{'8X7LwE3r': f"22:504000100:{mat_counts['504000100']}", '97h4mIQo': str(10 * mat_counts['504000100'])}]})
+assert player.data['inventory']['equipment'] == before_eq
+assert player.data['inventory']['items'] == before_items
+
+# 4. Reload from disk: Login (X07iYtp5) and RbEntryRequest project igrz05CY='1' and per-deck IqkX0gV1.
+if 'ios_revival' not in player.data:
+    initialize_campaign(SimpleNamespace(player=player, state_dirty=False), config.state_file,
+                        now=datetime(2026, 11, 9, 3, 0, tzinfo=timezone.utc))
+player.save(str(config.state_file))
+reloaded = PlayerState.load(str(config.state_file))
+assert reloaded.data['party']['arena_active_deck'] == '1'
+assert state_coherence_issues(reloaded.data) == []
+login_groups = reloaded.groups()
+assert login_groups['8PEB5o7G'][0]['igrz05CY'] == '1'
+assert login_groups['8PEB5o7G'][0]['r21y0YzS'] == '0'
+arena_by_key = {(r['og2GHy49'], r['r21y0YzS']): r for r in login_groups['IqkX0gV1']}
+assert arena_by_key[(u1, '0')]['93Y6evuT'].startswith('1-404000200@')
+assert arena_by_key[(u2, '1')]['93Y6evuT'].startswith('1-0@2-0@3-404000200@')
+assert arena_by_key[(u2, '1')]['nQ1iAGf3'] == '0-9901'
+
+# 5. state_coherence_issues catches invalid arena_active_deck and arena_deck_loadouts.
+bad_arena = copy.deepcopy(reloaded.data)
+bad_arena['party']['arena_active_deck'] = '999'
+bad_arena['party']['arena_deck_loadouts']['0']['nonexistent-unit'] = {}
+issues = state_coherence_issues(bad_arena)
+assert any('arena_active_deck' in i for i in issues), issues
+assert any('arena_deck_loadouts' in i for i in issues), issues
+''')
 
 
 if __name__ == '__main__':

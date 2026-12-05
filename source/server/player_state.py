@@ -2062,41 +2062,48 @@ def state_coherence_issues(data: dict) -> list[str]:
         iid = str(member.get("instance_id") or "")
         if iid in by_iid and int(by_iid[iid].get("storage_state", 0) or 0) != 0:
             issues.append(f"active deck {active} contains stored unit {iid}")
-    if "deck_loadouts" in party:
-        deck_loadouts = party.get("deck_loadouts")
-        if not isinstance(deck_loadouts, dict):
-            issues.append("party.deck_loadouts is not an object")
-        else:
-            known_items = _load_ndjson("F_EQUIP_ITEM_MST.ndjson", "J1YX9kmM")
+    if "arena_active_deck" in party:
+        arena_did = party.get("arena_active_deck")
+        if str(arena_did) != "-1" and str(arena_did) not in deck_ids:
+            issues.append(f"party.arena_active_deck references missing deck {arena_did!r}")
+    if "deck_loadouts" in party or "arena_deck_loadouts" in party:
+        known_items = _load_ndjson("F_EQUIP_ITEM_MST.ndjson", "J1YX9kmM")
+        for field_name in ("deck_loadouts", "arena_deck_loadouts"):
+            if field_name not in party:
+                continue
+            deck_loadouts = party.get(field_name)
+            if not isinstance(deck_loadouts, dict):
+                issues.append(f"party.{field_name} is not an object")
+                continue
             for did, entries in deck_loadouts.items():
                 if str(did) not in deck_ids:
-                    issues.append(f"party.deck_loadouts references missing deck {did!r}")
+                    issues.append(f"party.{field_name} references missing deck {did!r}")
                     continue
                 if not isinstance(entries, dict):
-                    issues.append(f"party.deck_loadouts[{did!r}] is not an object")
+                    issues.append(f"party.{field_name}[{did!r}] is not an object")
                     continue
                 for iid, loadout in entries.items():
                     if str(iid) not in by_iid:
-                        issues.append(f"party.deck_loadouts[{did!r}] references non-roster instance {iid!r}")
+                        issues.append(f"party.{field_name}[{did!r}] references non-roster instance {iid!r}")
                         continue
                     if not isinstance(loadout, dict):
-                        issues.append(f"party.deck_loadouts[{did!r}][{iid!r}] is not an object")
+                        issues.append(f"party.{field_name}[{did!r}][{iid!r}] is not an object")
                         continue
                     for field in ("equipment", "shift_equipment"):
                         gear = loadout.get(field)
                         if gear is None:
                             continue
                         if not isinstance(gear, dict):
-                            issues.append(f"party.deck_loadouts[{did!r}][{iid!r}].{field} is not an object")
+                            issues.append(f"party.{field_name}[{did!r}][{iid!r}].{field} is not an object")
                             continue
                         for slot, item_id in gear.items():
                             if str(slot) not in {"1", "2", "3", "4", "5", "6"}:
                                 issues.append(
-                                    f"party.deck_loadouts[{did!r}][{iid!r}].{field} has invalid slot {slot!r}"
+                                    f"party.{field_name}[{did!r}][{iid!r}].{field} has invalid slot {slot!r}"
                                 )
                             if str(item_id) not in ("", "0") and known_items.get(str(item_id)) is None:
                                 issues.append(
-                                    f"party.deck_loadouts[{did!r}][{iid!r}].{field} equips unknown item {item_id}"
+                                    f"party.{field_name}[{did!r}][{iid!r}].{field} equips unknown item {item_id}"
                                 )
 
     counts = data.get("counts") or {}
@@ -3033,13 +3040,14 @@ class PlayerState:
             kept = [m for m in members if str(m.get("instance_id")) not in wanted]
             if len(kept) != len(members):
                 deck["members"] = kept
-        deck_loadouts = (self.data.get("party") or {}).get("deck_loadouts")
-        if isinstance(deck_loadouts, dict):
-            for entries in deck_loadouts.values():
-                if isinstance(entries, dict):
-                    for iid in list(entries):
-                        if str(iid) in wanted:
-                            entries.pop(iid, None)
+        for field_name in ("deck_loadouts", "arena_deck_loadouts"):
+            deck_loadouts = (self.data.get("party") or {}).get(field_name)
+            if isinstance(deck_loadouts, dict):
+                for entries in deck_loadouts.values():
+                    if isinstance(entries, dict):
+                        for iid in list(entries):
+                            if str(iid) in wanted:
+                                entries.pop(iid, None)
         _refresh_derived_counts(self.data)
         self.dirty = True
         return removed
@@ -5094,9 +5102,9 @@ class PlayerState:
 
     # --- served reply groups (the projection) ------------------------------------------------------
     PLAYER_REPLY_TAGS: frozenset[str] = frozenset({
-        # Unconditional base projection groups (12)
+        # Unconditional base projection groups (12) + Arena equipment (ios-revival)
         "B71MekS8", "TJ9eL80N", "5Eb0Rig6", "gP9TW2Bf", "1S8P2u9f", "49rQB3fP",
-        "8PEB5o7G", "3oU9Ktb7", "J3pAG0I5", "Md0N5abE", "0dNXQa3R", "MBPCGT84",
+        "8PEB5o7G", "3oU9Ktb7", "J3pAG0I5", "Md0N5abE", "0dNXQa3R", "MBPCGT84", "IqkX0gV1",
         # Special-party deck/equipment/beast-deck groups for kinds 7, 8, 11 (9)
         "fqTUI1z6", "DW7uH6Mn", "REbh19u0",
         "GV7Ej6n0", "VE7KZ8CY", "qVX5Lab8",
@@ -5141,7 +5149,12 @@ class PlayerState:
             "49rQB3fP": self._beast_deck_rows(),   # UserBeastDeckInfoResponse, deck-list type 1
             # Native -1 selects the active party for both offline battle modes.
             "8PEB5o7G": [{"r21y0YzS": str(self.data["party"]["active_deck"]),
-                          "Isc1ga3G": "-1", "igrz05CY": "-1"}],  # UserActualInfo
+                          "Isc1ga3G": "-1",
+                          "igrz05CY": (
+                              str(self.data["party"].get("arena_active_deck", "-1"))
+                              if current_profile().name == 'ios-revival'
+                              else "-1"
+                          )}],  # UserActualInfo
             "3oU9Ktb7": [self._team_row()],    # UserTeamInfoResponse
             "J3pAG0I5": [{"T7sah9rc": str(self.currencies["lapis_free"]),
                           "cb3WmiD0": str(self.currencies["lapis_paid"])}],     # UserDiamondInfo
@@ -5149,6 +5162,8 @@ class PlayerState:
             "0dNXQa3R": self.item_rows(),             # UserItemInfoResponse mode 0 (clears first): the bag
             "MBPCGT84": self.equip_item_rows(),       # UserEquipItemInfoResponse mode 0: OWNED equipment
         }
+        if current_profile().name == 'ios-revival':
+            out["IqkX0gV1"] = self.arena_equip_rows()
         for kind in tuple(self.data.get('party', {}).get('special', {})):
             if kind in ('7', '8', '11'):
                 out.update(self.special_party_groups(kind))
@@ -5271,13 +5286,14 @@ class PlayerState:
             roster_by_id[str(u.get("instance_id", ""))] = u
             if self._loadout_has_shift(u) and self._unit_has_nv_series(u):
                 return True
-        deck_loadouts = party.get("deck_loadouts")
-        if isinstance(deck_loadouts, dict):
-            for per_deck in deck_loadouts.values():
-                if not isinstance(per_deck, dict):
-                    return True
-                if self._any_saved_shift(per_deck, roster_by_id):
-                    return True
+        for field_name in ("deck_loadouts", "arena_deck_loadouts"):
+            deck_loadouts = party.get(field_name)
+            if isinstance(deck_loadouts, dict):
+                for per_deck in deck_loadouts.values():
+                    if not isinstance(per_deck, dict):
+                        return True
+                    if self._any_saved_shift(per_deck, roster_by_id):
+                        return True
         special = party.get("special")
         if special is not None:
             if not isinstance(special, dict):
@@ -5535,7 +5551,10 @@ class PlayerState:
         return self._build_equip_rows(party=party)
 
     def arena_equip_rows(self) -> list:
-        """Project single-row-per-unit equipment rows for Arena list 2 (``IqkX0gV1``)."""
+        """Project equipment rows for Arena list 2 (``IqkX0gV1``)."""
+        if current_profile().name == 'ios-revival':
+            from revival_party_projections import project_arena_equip_rows
+            return project_arena_equip_rows(self)
         return self._build_equip_rows()
 
     @staticmethod

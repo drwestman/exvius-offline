@@ -584,6 +584,34 @@ with patch.object(arena, 'clock', return_value=NOW):
     assert all(r == base_reply for r in results)
 ''')
 
+    def test_given_arena_party_2_selected_when_matching_starting_and_ending_then_fights_with_party_2(self):
+        self.run_engine(FLOW + '''
+import revival_arena as arena
+u1 = str(player.data['roster'][0]['instance_id'])
+u2 = str(player.data['roster'][1]['instance_id'])
+with patch.object(arena, 'clock', return_value=NOW):
+    request('PartyDeckEditRequest', {
+        'CN92arJK': [{'r21y0YzS': '0', 'Isc1ga3G': '-1', 'igrz05CY': '1', 'xBi3L6yR': '2'}],
+        '5Eb0Rig6': [
+            {'r21y0YzS': '0', 'G4L0YIB2': 'Party 1', '2A6fYiEC': f'0:0:{u1}'},
+            {'r21y0YzS': '1', 'G4L0YIB2': 'Party 2', '2A6fYiEC': f'0:0:{u2}'},
+        ],
+    })
+    entered = enter()
+    assert entered['8PEB5o7G'][0]['igrz05CY'] == '1'
+    assert entered['8PEB5o7G'][0]['r21y0YzS'] == '0'
+    sel = selection(entered)
+    matched = request('RbMatchingRequest', sel)
+    assert matched['8PEB5o7G'][0]['igrz05CY'] == '1'
+    request('RbStartRequest', sel)
+    assert set(player.data['exvius_arena']['active']['own']) == {u2}
+    ended = request('RbEndRequest', report(sel, win=True))
+    assert '42GLsTok' in ended['g3JFd0y7'][0]
+    assert player.data['exvius_arena']['active'] is None
+    assert str(player.data['party']['active_deck']) == '0'
+    assert str(player.data['party']['arena_active_deck']) == '1'
+''')
+
 
 if __name__ == '__main__':
     unittest.main()

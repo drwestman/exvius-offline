@@ -14,6 +14,7 @@ from typing import Callable
 
 PARTY_KIND_MAP: dict[str, str] = {
     '1': '',
+    '2': '2',
     '7': '7',
     '8': '8',
     '11': '11',
@@ -79,6 +80,16 @@ def is_untouched_starter_deck(data: dict, deck: dict) -> bool:
     return member_mids == STARTER_MASTER_PAIR
 
 
+def active_arena_deck_id(data: dict) -> str:
+    """Return the active Arena deck ID, falling back to ``party.active_deck``."""
+    party = data.get('party') or {}
+    deck_ids = {str(d.get('id')) for d in (party.get('decks') or []) if d.get('id') is not None}
+    arena_did = party.get('arena_active_deck')
+    if arena_did is not None and str(arena_did) != '-1' and str(arena_did) in deck_ids:
+        return str(arena_did)
+    return str(party.get('active_deck', 0))
+
+
 def resolve_normal_deck_unit_loadouts(
     data: dict,
     deck: dict,
@@ -112,6 +123,31 @@ def resolve_normal_deck_unit_loadouts(
     return resolved
 
 
+def resolve_arena_deck_unit_loadouts(
+    data: dict,
+    deck: dict,
+    roster_by_id: dict[str, dict],
+) -> list[tuple[str, dict, bool, bool]]:
+    """Resolve ``(uid, saved_loadout, fallback_to_unit, is_member)`` tuples for one Arena deck."""
+    party = data.get('party') or {}
+    arena_loadouts = party.get('arena_deck_loadouts')
+    if not isinstance(arena_loadouts, dict):
+        return resolve_normal_deck_unit_loadouts(data, deck, roster_by_id)
+    did = str(deck.get('id', ''))
+    per_deck = arena_loadouts.get(did) or {}
+    member_ids = [
+        str(m.get('instance_id'))
+        for m in (deck.get('members') or [])
+        if str(m.get('instance_id')) in roster_by_id
+    ]
+    seen = set(member_ids)
+    extra_ids = [uid for uid in per_deck if uid in roster_by_id and uid not in seen]
+    return [
+        (uid, per_deck.get(uid) if isinstance(per_deck.get(uid), dict) else {}, False, is_member)
+        for uid, is_member in [(uid, True) for uid in member_ids] + [(uid, False) for uid in extra_ids]
+    ]
+
+
 def _unit_combined_item_counts(
     unit: dict,
     saved: dict,
@@ -130,39 +166,24 @@ def _unit_combined_item_counts(
     return Counter({iid: qty for iid, qty in combined.items() if iid and iid != '0' and qty > 0})
 
 
-def compute_worn_item_counts(
+def _accumulate_deck_map_worn_counts(
+    decks: list[dict],
+    resolver: Callable[[dict, dict, dict[str, dict]], list[tuple[str, dict, bool, bool]]],
     data: dict,
+    roster_by_id: dict[str, dict],
     normal_key: str,
     shift_key: str,
     *,
     is_dict: bool,
-) -> tuple[Counter[str], list[str], Counter[str]]:
-    """Compute simultaneous worn copies across normal decks plus untracked roster copies.
-
-    Only actual ``deck['members']`` are summed together as simultaneous wearers in
-    a deck. Non-member ``extra_ids`` retained in ``deck_loadouts[did]`` (e.g., a
-    unit swapped out of a party without clearing its slots) contribute at most
-    their own per-unit count so swapping members cannot mint phantom duplicates.
-    """
-    party = data.get('party') or {}
-    roster = data.get('roster') or []
-    roster_by_id = {str(u.get('instance_id')): u for u in roster}
-    deck_loadouts = party.get('deck_loadouts') or {}
-
-    max_per_deck: Counter[str] = Counter()
-    max_extra: Counter[str] = Counter()
-    order: list[str] = []
-    seen: set[str] = set()
-    governed_units: set[str] = {
-        str(uid)
-        for entries in (deck_loadouts.values() if isinstance(deck_loadouts, dict) else ())
-        if isinstance(entries, dict)
-        for uid in entries
-    }
-
-    for deck in sorted(party.get('decks') or [], key=normal_deck_order_key):
+    max_per_deck: Counter[str],
+    max_extra: Counter[str],
+    order: list[str],
+    seen: set[str],
+    governed_units: set[str],
+) -> None:
+    for deck in decks:
         deck_counts: Counter[str] = Counter()
-        for uid, saved, fallback, is_member in resolve_normal_deck_unit_loadouts(data, deck, roster_by_id):
+        for uid, saved, fallback, is_member in resolver(data, deck, roster_by_id):
             governed_units.add(uid)
             combined = _unit_combined_item_counts(
                 roster_by_id[uid], saved, normal_key, shift_key, is_dict=is_dict, fallback=fallback,
@@ -178,6 +199,54 @@ def compute_worn_item_counts(
         for item_id, qty in deck_counts.items():
             if qty > max_per_deck[item_id]:
                 max_per_deck[item_id] = qty
+
+
+def compute_worn_item_counts(
+    data: dict,
+    normal_key: str,
+    shift_key: str,
+    *,
+    is_dict: bool,
+) -> tuple[Counter[str], list[str], Counter[str]]:
+    """Compute simultaneous worn copies across normal and Arena decks plus untracked roster copies.
+
+    Only actual ``deck['members']`` are summed together as simultaneous wearers in
+    a deck. Non-member ``extra_ids`` retained in ``deck_loadouts[did]`` or
+    ``arena_deck_loadouts[did]`` (e.g., a unit swapped out of a party without
+    clearing its slots) contribute at most their own per-unit count so swapping
+    members cannot mint phantom duplicates.
+    """
+    party = data.get('party') or {}
+    roster = data.get('roster') or []
+    roster_by_id = {str(u.get('instance_id')): u for u in roster}
+    deck_loadouts = party.get('deck_loadouts') or {}
+    arena_loadouts = party.get('arena_deck_loadouts')
+
+    max_per_deck: Counter[str] = Counter()
+    max_extra: Counter[str] = Counter()
+    order: list[str] = []
+    seen: set[str] = set()
+    governed_units: set[str] = set()
+    for map_obj in (deck_loadouts, arena_loadouts):
+        if isinstance(map_obj, dict):
+            for entries in map_obj.values():
+                if isinstance(entries, dict):
+                    governed_units.update(str(uid) for uid in entries)
+
+    sorted_decks = sorted(party.get('decks') or [], key=normal_deck_order_key)
+    _accumulate_deck_map_worn_counts(
+        sorted_decks, resolve_normal_deck_unit_loadouts, data, roster_by_id,
+        normal_key, shift_key, is_dict=is_dict,
+        max_per_deck=max_per_deck, max_extra=max_extra,
+        order=order, seen=seen, governed_units=governed_units,
+    )
+    if isinstance(arena_loadouts, dict):
+        _accumulate_deck_map_worn_counts(
+            sorted_decks, resolve_arena_deck_unit_loadouts, data, roster_by_id,
+            normal_key, shift_key, is_dict=is_dict,
+            max_per_deck=max_per_deck, max_extra=max_extra,
+            order=order, seen=seen, governed_units=governed_units,
+        )
 
     simultaneous: Counter[str] = Counter()
     for item_id in seen:
@@ -203,7 +272,7 @@ def compute_worn_item_counts(
 def owned_equipment_counts(data: dict) -> tuple[list[str], dict[str, int]]:
     """Compute authoritative equipment ownership counts from state + worn loadouts."""
     party = data.get('party') or {}
-    if isinstance(party.get('deck_loadouts'), dict):
+    if isinstance(party.get('deck_loadouts'), dict) or isinstance(party.get('arena_deck_loadouts'), dict):
         simultaneous, order, untracked = compute_worn_item_counts(
             data, 'equipment', 'shift_equipment', is_dict=True,
         )
@@ -248,7 +317,7 @@ def owned_materia_counts(data: dict) -> tuple[list[str], dict[str, int]]:
                     counts[iid] = 0
                 counts[iid] = max(counts[iid], qty)
     party = data.get('party') or {}
-    if isinstance(party.get('deck_loadouts'), dict):
+    if isinstance(party.get('deck_loadouts'), dict) or isinstance(party.get('arena_deck_loadouts'), dict):
         simultaneous, extra_order, untracked = compute_worn_item_counts(
             data, 'materia', 'shift_materia', is_dict=False,
         )
@@ -307,6 +376,29 @@ def ensure_deck_loadouts_initialized(data: dict, roster: dict[str, dict]) -> dic
         deck_loadouts[did] = entries
     party['deck_loadouts'] = deck_loadouts
     return deck_loadouts
+
+
+def ensure_arena_deck_loadouts_initialized(data: dict, roster: dict[str, dict]) -> dict[str, dict]:
+    """Initialize ``party.arena_deck_loadouts`` from current effective normal deck loadouts."""
+    party = data['party']
+    existing = party.get('arena_deck_loadouts')
+    if isinstance(existing, dict):
+        return existing
+
+    arena_loadouts: dict[str, dict] = {}
+    for deck in party.get('decks') or []:
+        did = str(deck.get('id', ''))
+        if not did or is_untouched_starter_deck(data, deck):
+            continue
+        entries: dict[str, dict] = {}
+        for uid, saved, fallback, _is_member in resolve_normal_deck_unit_loadouts(data, deck, roster):
+            if saved:
+                entries[uid] = copy.deepcopy(saved)
+            elif fallback and uid in roster:
+                entries[uid] = snapshot_unit_loadout(roster[uid])
+        arena_loadouts[did] = entries
+    party['arena_deck_loadouts'] = arena_loadouts
+    return arena_loadouts
 
 
 def sync_active_deck_to_roster(

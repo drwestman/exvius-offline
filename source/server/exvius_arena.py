@@ -98,7 +98,12 @@ def _friend(target):
 def _party():
     player = State.player
     party = player.data['party']
-    deck = next(d for d in party['decks'] if d['id'] == party['active_deck'])
+    if _ios():
+        from revival_party_domain import active_arena_deck_id
+        target_did = active_arena_deck_id(player.data)
+    else:
+        target_did = str(party['active_deck'])
+    deck = next(d for d in party['decks'] if str(d['id']) == str(target_did))
     roster = {str(u['instance_id']): u for u in player.data['roster']}
     return [roster[str(m['instance_id'])] for m in deck['members']
             if str(m['instance_id']) in roster][:5]

@@ -192,7 +192,10 @@ def _grant(rows, *, earned=False):
 def _worn_equipment_and_materia():
     from engine_profile import current_profile
     party = State.player.data.get("party") or {}
-    if current_profile().name == 'ios-revival' and isinstance(party.get('deck_loadouts'), dict):
+    if current_profile().name == 'ios-revival' and (
+        isinstance(party.get('deck_loadouts'), dict)
+        or isinstance(party.get('arena_deck_loadouts'), dict)
+    ):
         from revival_party_domain import worn_counts_for_sale
         return worn_counts_for_sale(State.player.data)
     worn_gear, worn_materia = Counter(), Counter()

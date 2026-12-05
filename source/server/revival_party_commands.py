@@ -17,7 +17,9 @@ from typing import Callable, Iterator, Protocol
 from ffbe_config import PARTY_DECK_GROUP
 from revival_party_domain import (
     PARTY_KIND_MAP,
+    active_arena_deck_id,
     default_materia_slots,
+    ensure_arena_deck_loadouts_initialized,
     ensure_deck_loadouts_initialized,
     owned_equipment_counts,
     owned_materia_counts,
@@ -98,6 +100,9 @@ def retain_owned_equipment(player) -> dict[str, int]:
 def _read_party_view(player, party_kind: str) -> tuple[str, set[str]]:
     """Read active deck ID and valid deck IDs without creating missing special blocks."""
     base = player.data['party']
+    if party_kind == '2':
+        decks = {str(d.get('id')) for d in base.get('decks') or [] if d.get('id') is not None}
+        return active_arena_deck_id(player.data), decks
     party = (base.get('special', {}).get(party_kind) or base) if party_kind else base
     decks = {str(d.get('id')) for d in party.get('decks') or [] if d.get('id') is not None}
     return str(party.get('active_deck', 0)), decks
@@ -478,8 +483,36 @@ def _current_normal_unit_loadout(player, deck_id: str, unit: dict) -> dict:
     return unit
 
 
+def _current_arena_unit_loadout(player, deck_id: str, unit: dict) -> dict:
+    party = player.data.get('party') or {}
+    arena_loadouts = party.get('arena_deck_loadouts')
+    if isinstance(arena_loadouts, dict):
+        saved = (arena_loadouts.get(deck_id) or {}).get(str(unit['instance_id']))
+        return saved if isinstance(saved, dict) else {}
+    return _current_normal_unit_loadout(player, deck_id, unit)
+
+
+def _changed_deck_segments(
+    player,
+    segments: list[DeckEquipSegment],
+    roster: dict[str, dict],
+    reader_fn: Callable[[object, str, dict], dict],
+) -> list[DeckEquipSegment]:
+    return [
+        seg
+        for seg in segments
+        if any(
+            any(
+                reader_fn(player, seg.deck_id, roster[iid]).get(k) != v
+                for k, v in fields.items()
+            )
+            for iid, fields in seg.unit_loadouts.items()
+        )
+    ]
+
+
 class PerDeckLoadoutStore:
-    """Track B store: normal loadouts live per ``(deck_id, iid)`` under ``party.deck_loadouts``."""
+    """Track B store: normal and Arena loadouts live per ``(deck_id, iid)``."""
 
     def __init__(self, materia_slots_fn: Callable[[dict, bool], int] | None = None):
         self._materia_slots = materia_slots_fn
@@ -493,25 +526,18 @@ class PerDeckLoadoutStore:
     ) -> list[str]:
         roster = {str(unit['instance_id']): unit for unit in player.data['roster']}
         normal_segments = [seg for seg in segments if seg.party_kind == '']
+        arena_segments = [seg for seg in segments if seg.party_kind == '2']
         special_loadouts: dict[str, dict[str, dict]] = {}
         for seg in segments:
-            if seg.party_kind != '':
+            if seg.party_kind not in ('', '2'):
                 target = special_loadouts.setdefault(seg.party_kind, {})
                 for iid, fields in seg.unit_loadouts.items():
                     target.setdefault(iid, {}).update(fields)
 
         applied: list[str] = []
-        changed_normal = [
-            seg
-            for seg in normal_segments
-            if any(
-                any(
-                    _current_normal_unit_loadout(player, seg.deck_id, roster[iid]).get(k) != v
-                    for k, v in fields.items()
-                )
-                for iid, fields in seg.unit_loadouts.items()
-            )
-        ]
+        changed_normal = _changed_deck_segments(
+            player, normal_segments, roster, _current_normal_unit_loadout,
+        )
         if changed_normal:
             retain_owned_equipment(player)
             deck_loadouts = ensure_deck_loadouts_initialized(player.data, roster)
@@ -527,6 +553,23 @@ class PerDeckLoadoutStore:
             sync_active_deck_to_roster(player.data, materia_slots_fn=self._materia_slots)
             player._mutate()
             applied.append(f'normal:{len(changed_decks)}decks')
+
+        changed_arena = _changed_deck_segments(
+            player, arena_segments, roster, _current_arena_unit_loadout,
+        )
+        if changed_arena:
+            retain_owned_equipment(player)
+            arena_loadouts = ensure_arena_deck_loadouts_initialized(player.data, roster)
+            changed_arena_decks: list[str] = []
+            for seg in changed_arena:
+                deck_map = arena_loadouts.setdefault(seg.deck_id, {})
+                for iid, fields in seg.unit_loadouts.items():
+                    entry = deck_map.setdefault(iid, {})
+                    entry.update(copy.deepcopy(fields))
+                if seg.deck_id not in changed_arena_decks:
+                    changed_arena_decks.append(seg.deck_id)
+            player._mutate()
+            applied.append(f'arena:{len(changed_arena_decks)}decks')
 
         applied.extend(
             _apply_special_loadouts(
@@ -875,7 +918,7 @@ def apply_party_deck_edit(
     setting = settings[0] if isinstance(settings, list) and settings and isinstance(settings[0], dict) else {}
     kind = str(setting.get('xBi3L6yR', '1'))
     mapped = PARTY_KIND_MAP.get(kind)
-    special = mapped or None
+    special = mapped if mapped in ('7', '8', '11') else None
     party = candidate.special_party(special) if special else state['party']
     slots = 6 if special else 5
     roster = {str(u.get('instance_id')): u for u in state.get('roster') or []}
@@ -900,6 +943,15 @@ def apply_party_deck_edit(
             candidate.set_active_deck(cand_id)
         if cand_id not in changed:
             changed.append(f'active={cand_id}')
+
+    if not special and 'igrz05CY' in setting:
+        cand_arena = str(setting.get('igrz05CY', ''))
+        if (cand_arena == '-1' or cand_arena in decks) and cand_arena != str(
+            party.get('arena_active_deck', '-1')
+        ):
+            party['arena_active_deck'] = cand_arena
+            candidate._mutate()
+            changed.append(f'arena_active={cand_arena}')
 
     if not special and (active_changed or shift_touched):
         sync_active_deck_to_roster(candidate.data, materia_slots_fn=materia_slots_fn)

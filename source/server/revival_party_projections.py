@@ -11,11 +11,13 @@ from dataclasses import dataclass
 from typing import Callable, Protocol
 
 from revival_party_domain import (
+    active_arena_deck_id,
     default_materia_slots,
     is_untouched_starter_deck as _domain_is_untouched_starter_deck,
     normal_deck_order_key,
     owned_equipment_counts,
     owned_materia_counts,
+    resolve_arena_deck_unit_loadouts,
     resolve_normal_deck_unit_loadouts,
 )
 
@@ -206,6 +208,48 @@ class GlobalRosterEquipmentStrategy:
         )
 
 
+def _project_per_deck_rows(
+    data: dict,
+    resolver: Callable[[dict, dict, dict[str, dict]], list[tuple[str, dict, bool, bool]]],
+    active_did: str,
+    materia_slots_fn: Callable[[dict, bool], int] | None = None,
+) -> list[dict]:
+    normal_party = data.get('party') or {}
+    roster = data.get('roster') or []
+    roster_by_id = {str(u.get('instance_id')): u for u in roster}
+    decks = sorted(normal_party.get('decks') or [], key=normal_deck_order_key)
+    rows: list[dict] = []
+    covered_units: set[str] = set()
+
+    for deck in decks:
+        did = str(deck.get('id', ''))
+        for uid, saved, fallback, _is_member in resolver(data, deck, roster_by_id):
+            covered_units.add(uid)
+            rows.append(
+                format_equip_row(
+                    roster_by_id[uid],
+                    saved,
+                    did,
+                    materia_slots_fn=materia_slots_fn,
+                    fallback_to_unit=fallback,
+                )
+            )
+
+    for unit in roster:
+        uid = str(unit.get('instance_id'))
+        if uid not in covered_units:
+            rows.append(
+                format_equip_row(
+                    unit,
+                    {},
+                    active_did,
+                    materia_slots_fn=materia_slots_fn,
+                    fallback_to_unit=True,
+                )
+            )
+    return rows
+
+
 class PerDeckEquipmentStrategy:
     """Track B strategy: project ``UnitEquipResponse`` rows per ``(unit_id, deck_id)``."""
 
@@ -219,43 +263,12 @@ class PerDeckEquipmentStrategy:
             return build_global_equip_rows(
                 data, party=party, materia_slots_fn=self._materia_slots,
             )
-
-        roster = data.get('roster') or []
-        roster_by_id = {str(u.get('instance_id')): u for u in roster}
-        decks = sorted(normal_party.get('decks') or [], key=normal_deck_order_key)
-        rows: list[dict] = []
-        covered_units: set[str] = set()
-
-        for deck in decks:
-            did = str(deck.get('id', ''))
-            for uid, saved, fallback, _is_member in resolve_normal_deck_unit_loadouts(
-                data, deck, roster_by_id,
-            ):
-                covered_units.add(uid)
-                rows.append(
-                    format_equip_row(
-                        roster_by_id[uid],
-                        saved,
-                        did,
-                        materia_slots_fn=self._materia_slots,
-                        fallback_to_unit=fallback,
-                    )
-                )
-
-        active_did = str(normal_party.get('active_deck', 0))
-        for unit in roster:
-            uid = str(unit.get('instance_id'))
-            if uid not in covered_units:
-                rows.append(
-                    format_equip_row(
-                        unit,
-                        {},
-                        active_did,
-                        materia_slots_fn=self._materia_slots,
-                        fallback_to_unit=True,
-                    )
-                )
-        return rows
+        return _project_per_deck_rows(
+            data,
+            resolve_normal_deck_unit_loadouts,
+            str(normal_party.get('active_deck', 0)),
+            self._materia_slots,
+        )
 
 
 DEFAULT_EQUIPMENT_STRATEGY: EquipmentProjectionStrategy = PerDeckEquipmentStrategy()
@@ -269,6 +282,21 @@ def project_equip_rows(
 ) -> list[dict]:
     """Project ``UnitEquipResponse`` rows read-only using the selected strategy."""
     return strategy.project(player, party=party)
+
+
+def project_arena_equip_rows(
+    player,
+    *,
+    materia_slots_fn: Callable[[dict, bool], int] | None = None,
+) -> list[dict]:
+    """Project Arena ``IqkX0gV1`` rows per ``(unit_id, deck_id)`` read-only."""
+    data = player.data
+    return _project_per_deck_rows(
+        data,
+        resolve_arena_deck_unit_loadouts,
+        active_arena_deck_id(data),
+        materia_slots_fn,
+    )
 
 
 def reconcile_equipped_counts(player) -> list[dict]:
