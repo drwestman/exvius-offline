@@ -19,6 +19,10 @@ DOCUMENTS = ('content/revival_bundles.json', 'content/exbonus_text.json', 'battl
              'content/ios_text_items.json', 'event_archive.json', 'content/permanent_shops.json',
              'content/event_shops.json', 'gacha_deals.json')
 
+# Upstream v0.1.92/v0.1.93 packs ship these inert mst tables that are absent from
+# the stock iOS client's gamedata.xml / CLIENT_REGISTRY.
+IGNORED_TOKENS = frozenset({'gJTPrUcS', '5WJ9MQ3n', 'JS1Yuw4I'})
+
 
 def _sha(raw):
     return hashlib.sha256(raw).hexdigest()
@@ -42,7 +46,11 @@ def collect(config):
                 raise ValueError('Native table folder escapes shared data: ' + str(folder))
             for path in folder.glob('Ver*_*.dat'):
                 match = re.fullmatch(r'Ver([0-9]+)_([A-Za-z0-9]{8})\.dat', path.name)
-                if match is None or match[2] not in tokens:
+                if match is None:
+                    raise ValueError('Unmapped native table source: ' + str(path))
+                if match[2] in IGNORED_TOKENS:
+                    continue
+                if match[2] not in tokens:
                     raise ValueError('Unmapped native table source: ' + str(path))
                 if relative == 'mst':
                     key, version = (root, match[2]), int(match[1])

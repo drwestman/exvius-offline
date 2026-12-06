@@ -153,6 +153,8 @@ def build():
             '6uIYE15X': str(location), 'a3u6d1re': str(gate), 'ECcDwp14': str(sid(end)), 'Y4PER0gB': str(resource_id)})
         packs.append({'resource_id': resource_id, 'folder': folder, 'stem': stem, 'maps': {}, 'dialogue': {}})
     ring, shrine, factory, worker = packs
+    for pack in (ring, shrine):
+        pack['start_position'] = [0, -1, -1]
     ring_terms = [[10077600, 1], [10063003, 1]] + conditions(ring_done=0)
     ring['maps'][19] = actor_events(31000, 1210060, [267, 992], ring_terms,
         [page(ring_terms + conditions(ring_accept=1), [face(31001), wait(), dialogue(91014062), wait()]),
@@ -222,8 +224,9 @@ def encode_page(value, kind):
     return image + flags + cond + b'\0' + struct.pack('>i', len(script)) + script
 
 
-def encode_events(maps):
-    out = bytearray(struct.pack('>6ih', 0, 1014, 0, 0, 0, 0, len(maps)))
+def encode_events(maps, start_position=(0, 0, 0)):
+    # Negative coordinates tell the native loader to keep the base map entrance.
+    out = bytearray(struct.pack('>6ih', 0, 1014, *start_position, 0, len(maps)))
     for mapid, events in maps.items():
         body = bytearray(struct.pack('>hh', int(mapid), len(events)))
         for e in events:
@@ -240,12 +243,18 @@ def pack_bytes(pack):
     from cricodecs import cpk
     result = cpk.create(cpk.CpkPreset.FILENAME, 2048)
     stem = pack['stem'] + '_event'
-    result.add_bytes(encode_events(pack['maps']), stem + '.bin')
+    result.add_bytes(encode_events(pack['maps'], pack.get('start_position', (0, 0, 0))), stem + '.bin')
     result.add_bytes(b'', stem + '_teller.txt')
     result.add_bytes(b'', stem + '_teller_sg.txt')
     result.add_bytes(''.join(f'{key},{text}\r\n' for key, text in pack['dialogue'].items()).encode('utf8'), stem + '_text.txt')
     result.add_bytes(''.join(str(key) + '^' + '^'.join([text] * 8) + '\r\n' for key, text in pack['dialogue'].items()).encode('utf8'),
                      stem + '_text_sg.txt')
+    if pack['resource_id'] == 331201206:
+        # The NPC master loads its filename directly, while the shared player atlas uses a different path.
+        common = cpk.load(str(ROOT / 'data/client/files/common_lang/sd/resources/Ver273_resources_common.cpk'))
+        sprite = next(common.file_bytes(i) for i, entry in enumerate(common.file_infos())
+                      if entry.full_path == 'image/character/map_character4.png')
+        result.add_bytes(sprite, 'character4.png')
     return result.save_bytes()
 
 

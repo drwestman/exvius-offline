@@ -848,6 +848,41 @@
   ]
  },
  "units": {
+  "810001007": {
+   "vision_card": "883000043",
+   "card_name": "Acting Debut!",
+   "unit_name": "SeeD Elite Squall",
+   "source": "https://exvius.fandom.com/wiki/SeeD_Elite_Squall/JP",
+   "revision": 404817
+  },
+  "810001107": {
+   "vision_card": "883000042",
+   "card_name": "True Feelings",
+   "unit_name": "Inherited Sorceress Power Rinoa",
+   "source": "https://exvius.fandom.com/wiki/Inherited_Sorceress_Power_Rinoa/JP",
+   "revision": 404046
+  },
+  "810000607": {
+   "vision_card": "883000071",
+   "card_name": "Festival in the Fire Village",
+   "unit_name": "Careena",
+   "source": "https://exvius.fandom.com/wiki/Careena/JP",
+   "revision": 404665
+  },
+  "810000707": {
+   "vision_card": "883000071",
+   "card_name": "Festival in the Fire Village",
+   "unit_name": "Val",
+   "source": "https://exvius.fandom.com/wiki/Val/JP",
+   "revision": 404666
+  },
+  "810000907": {
+   "vision_card": "883000043",
+   "card_name": "Acting Debut!",
+   "unit_name": "Natural Charisma Laguna",
+   "source": "https://exvius.fandom.com/wiki/Natural_Charisma_Laguna/JP",
+   "revision": 404028
+  },
   "100031007": {
    "vision_card": "100000501",
    "card_name": "In Order to Change the World",

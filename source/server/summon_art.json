@@ -1,6 +1,22 @@
 {
  "version": 1,
  "images": {
+  "global_spd_bn_list_00024.png": [
+   640,
+   240
+  ],
+  "global_spd_bn_list_00027.png": [
+   640,
+   240
+  ],
+  "global_spd_bn_list_00033.png": [
+   640,
+   240
+  ],
+  "global_spd_bn_list_00036.png": [
+   640,
+   240
+  ],
   "1f9315d1a98227a0c6c3184fd090cbf2.png": [
    640,
    160
@@ -477,11 +493,11 @@
    640,
    160
   ],
-  "Gacha-7\u2605-Luneth.png": [
+  "Gacha-7★-Luneth.png": [
    640,
    160
   ],
-  "Gacha-7\u2605-Orlandeau.png": [
+  "Gacha-7★-Orlandeau.png": [
    640,
    160
   ],
@@ -505,11 +521,11 @@
    640,
    160
   ],
-  "Gacha-7\u2605-Reberta.png": [
+  "Gacha-7★-Reberta.png": [
    640,
    160
   ],
-  "Gacha-7\u2605-Trance Terra.png": [
+  "Gacha-7★-Trance Terra.png": [
    640,
    160
   ],
@@ -525,11 +541,11 @@
    640,
    160
   ],
-  "Gacha-7\u2605-Barbariccia.png": [
+  "Gacha-7★-Barbariccia.png": [
    640,
    160
   ],
-  "Gacha-7\u2605-Zargabaath.png": [
+  "Gacha-7★-Zargabaath.png": [
    640,
    160
   ],
@@ -557,11 +573,11 @@
    640,
    160
   ],
-  "Gacha-7\u2605-Balthier.png": [
+  "Gacha-7★-Balthier.png": [
    640,
    160
   ],
-  "Gacha-7\u2605-Loren.png": [
+  "Gacha-7★-Loren.png": [
    640,
    160
   ],
@@ -573,11 +589,11 @@
    640,
    160
   ],
-  "Gacha-7\u2605-Duke.png": [
+  "Gacha-7★-Duke.png": [
    640,
    160
   ],
-  "Gacha-7\u2605-Aranea.png": [
+  "Gacha-7★-Aranea.png": [
    640,
    160
   ],
@@ -605,11 +621,11 @@
    640,
    160
   ],
-  "Gacha-7\u2605-Mediena.png": [
+  "Gacha-7★-Mediena.png": [
    640,
    160
   ],
-  "Gacha-7\u2605-Lila.png": [
+  "Gacha-7★-Lila.png": [
    640,
    160
   ],
@@ -2153,12 +2169,30 @@
    640,
    392
   ],
-  "arus-original-stepup-english.png": [640,320],
-  "arus-original-summon-english.png": [640,327],
-  "yao-poron-original-stepup-english.png": [640,320],
-  "yao-poron-original-summon-english.png": [640,327],
-  "mh-20161222-pickup-english.png": [640,305],
-  "bravely-20170721-pickup-english.png": [640,246],
+  "arus-original-stepup-english.png": [
+   640,
+   320
+  ],
+  "arus-original-summon-english.png": [
+   640,
+   327
+  ],
+  "yao-poron-original-stepup-english.png": [
+   640,
+   320
+  ],
+  "yao-poron-original-summon-english.png": [
+   640,
+   327
+  ],
+  "mh-20161222-pickup-english.png": [
+   640,
+   305
+  ],
+  "bravely-20170721-pickup-english.png": [
+   640,
+   246
+  ],
   "sin-20210906-pickup-english.png": [
    640,
    320
@@ -2171,29 +2205,98 @@
    640,
    392
   ],
-  "saga-20240111-rocbouquet-pickup-english.png": [640,317],
-  "saga-20240111-rocbouquet-stepup-english.png": [640,320],
-  "saga-20240111-albert-pickup-english.png": [640,317],
-  "saga-20240111-albert-stepup-english.png": [640,317],
-  "saga-20240111-ellen-pickup-english.png": [640,318],
-  "saga-20240111-ellen-stepup-english.png": [640,320],
-  "saga-20240111-guaranteed-stepup-english.png": [640,320],
-  "saga-20240119-asellus-pickup-english.png": [640,320],
-  "saga-20240119-asellus-stepup-english.png": [640,320],
-  "saga-20240119-gustave-pickup-english.png": [640,320],
-  "saga-20240119-gustave-stepup-english.png": [640,320],
-  "roto-20240219-alan-pickup-english.png": [640,320],
-  "roto-20240219-alan-stepup-english.png": [640,320],
-  "roto-20240219-caesarion-pickup-english.png": [640,320],
-  "roto-20240219-caesarion-stepup-english.png": [640,320],
-  "roto-20240219-asthea-pickup-english.png": [640,320],
-  "roto-20240219-asthea-stepup-english.png": [640,320],
-  "roto-20240229-hero-arus-pickup-english.png": [640,320],
-  "roto-20240229-hero-arus-stepup-english.png": [640,320],
-  "roto-20240229-imagine-pickup-english.png": [640,320],
-  "roto-20240229-imagine-stepup-english.png": [640,320],
-  "roto-20240219-guaranteed-stepup-english.png": [640,320],
-  "roto-20240229-guaranteed-stepup-english.png": [640,320],
+  "saga-20240111-rocbouquet-pickup-english.png": [
+   640,
+   317
+  ],
+  "saga-20240111-rocbouquet-stepup-english.png": [
+   640,
+   320
+  ],
+  "saga-20240111-albert-pickup-english.png": [
+   640,
+   317
+  ],
+  "saga-20240111-albert-stepup-english.png": [
+   640,
+   317
+  ],
+  "saga-20240111-ellen-pickup-english.png": [
+   640,
+   318
+  ],
+  "saga-20240111-ellen-stepup-english.png": [
+   640,
+   320
+  ],
+  "saga-20240111-guaranteed-stepup-english.png": [
+   640,
+   320
+  ],
+  "saga-20240119-asellus-pickup-english.png": [
+   640,
+   320
+  ],
+  "saga-20240119-asellus-stepup-english.png": [
+   640,
+   320
+  ],
+  "saga-20240119-gustave-pickup-english.png": [
+   640,
+   320
+  ],
+  "saga-20240119-gustave-stepup-english.png": [
+   640,
+   320
+  ],
+  "roto-20240219-alan-pickup-english.png": [
+   640,
+   320
+  ],
+  "roto-20240219-alan-stepup-english.png": [
+   640,
+   320
+  ],
+  "roto-20240219-caesarion-pickup-english.png": [
+   640,
+   320
+  ],
+  "roto-20240219-caesarion-stepup-english.png": [
+   640,
+   320
+  ],
+  "roto-20240219-asthea-pickup-english.png": [
+   640,
+   320
+  ],
+  "roto-20240219-asthea-stepup-english.png": [
+   640,
+   320
+  ],
+  "roto-20240229-hero-arus-pickup-english.png": [
+   640,
+   320
+  ],
+  "roto-20240229-hero-arus-stepup-english.png": [
+   640,
+   320
+  ],
+  "roto-20240229-imagine-pickup-english.png": [
+   640,
+   320
+  ],
+  "roto-20240229-imagine-stepup-english.png": [
+   640,
+   320
+  ],
+  "roto-20240219-guaranteed-stepup-english.png": [
+   640,
+   320
+  ],
+  "roto-20240229-guaranteed-stepup-english.png": [
+   640,
+   320
+  ],
   "roto-20240229-event-nv-ticket-english.png": [
    640,
    170
@@ -2926,7 +3029,10 @@
    640,
    170
   ],
-  "summon_list_711e54aab8e24436.png": [640,213],
+  "summon_list_711e54aab8e24436.png": [
+   640,
+   213
+  ],
   "summon_list_f0cfb7c4c9feaf0b.png": [
    640,
    160
@@ -3123,7 +3229,10 @@
    640,
    160
   ],
-  "summon_list_368edb5ccf14ae23.png": [640,213],
+  "summon_list_368edb5ccf14ae23.png": [
+   640,
+   213
+  ],
   "summon_list_6c6c88ad532b2f95.png": [
    640,
    160
@@ -3156,12 +3265,18 @@
    640,
    160
   ],
-  "summon_list_d9e770df3817101b.png": [640,213],
+  "summon_list_d9e770df3817101b.png": [
+   640,
+   213
+  ],
   "summon_list_862a1cc59a3961af.png": [
    640,
    160
   ],
-  "summon_list_601c469ed156ef2e.png": [640,213],
+  "summon_list_601c469ed156ef2e.png": [
+   640,
+   213
+  ],
   "summon_list_624f8e4d451f5137.png": [
    640,
    160
@@ -3186,7 +3301,10 @@
    640,
    160
   ],
-  "summon_list_a279caa37ee00085.png": [640,213],
+  "summon_list_a279caa37ee00085.png": [
+   640,
+   213
+  ],
   "summon_list_7de0d32fcc040f45.png": [
    640,
    160
@@ -3195,7 +3313,10 @@
    640,
    160
   ],
-  "summon_list_e64459f911a57420.png": [640,213],
+  "summon_list_e64459f911a57420.png": [
+   640,
+   213
+  ],
   "summon_list_f50ee660e7ef64fd.png": [
    640,
    160
@@ -3228,7 +3349,10 @@
    640,
    160
   ],
-  "summon_list_9157656bb75f9b09.png": [640,213],
+  "summon_list_9157656bb75f9b09.png": [
+   640,
+   213
+  ],
   "summon_list_7946196eeca67dbb.png": [
    640,
    160
@@ -3241,8 +3365,14 @@
    640,
    160
   ],
-  "summon_list_44e8235b6d6028ae.png": [640,213],
-  "summon_list_fcfc75c4b9ad076c.png": [640,213],
+  "summon_list_44e8235b6d6028ae.png": [
+   640,
+   213
+  ],
+  "summon_list_fcfc75c4b9ad076c.png": [
+   640,
+   213
+  ],
   "summon_list_ecaf7ad50df833ef.png": [
    640,
    160
@@ -3283,10 +3413,22 @@
    640,
    160
   ],
-  "summon_list_0f7f2e0e59eba8e6.png": [640,213],
-  "summon_list_dcfc3fcc9d821cf3.png": [640,213],
-  "summon_list_d85ecb05462705c9.png": [640,213],
-  "summon_list_2b5fad4a8ee193f2.png": [640,214],
+  "summon_list_0f7f2e0e59eba8e6.png": [
+   640,
+   213
+  ],
+  "summon_list_dcfc3fcc9d821cf3.png": [
+   640,
+   213
+  ],
+  "summon_list_d85ecb05462705c9.png": [
+   640,
+   213
+  ],
+  "summon_list_2b5fad4a8ee193f2.png": [
+   640,
+   214
+  ],
   "summon_list_215dd19512b11006.png": [
    640,
    160
@@ -3426,8 +3568,184 @@
   "summon_detail_730f5d22aca40a58.png": [
    640,
    392
+  ],
+  "roto-20221122-new-nv30-ticket-english.png": [
+   640,
+   322
+  ],
+  "saga-20240111-volcano-box-native-english.png": [
+   640,
+   213
+  ],
+  "roto-20240229-loran-native-box-header-english.png": [
+   640,
+   213
+  ],
+  "saga-202401-new-nv30-native-english.png": [
+   640,
+   320
+  ],
+  "light-202401-ticket-native-english.png": [
+   640,
+   320
+  ],
+  "earth-202401-ticket-native-english.png": [
+   640,
+   320
+  ],
+  "roto-20240219-roto-category-ticket-native-english.png": [
+   640,
+   320
+  ],
+  "roto-20240219-light-category-ticket-native-english.png": [
+   640,
+   320
+  ],
+  "roto-20240219-saviors-category-ticket-native-english.png": [
+   640,
+   320
+  ],
+  "roto-20240219-water-category-ticket-native-english.png": [
+   640,
+   320
+  ],
+  "earth-202403-ticket-native-english.png": [
+   640,
+   320
+  ],
+  "fire-202403-ticket-native-english.png": [
+   640,
+   320
+  ],
+  "resource-summon-800280.png": [
+   640,
+   213
+  ],
+  "resource-summon-9100032.png": [
+   640,
+   213
+  ],
+  "resource-summon-800410.png": [
+   640,
+   213
+  ],
+  "resource-summon-9100045.png": [
+   640,
+   213
+  ],
+  "resource-summon-9600101.png": [
+   640,
+   213
+  ],
+  "resource-summon-9600102.png": [
+   640,
+   213
+  ],
+  "resource-summon-9600103.png": [
+   640,
+   213
+  ],
+  "resource-summon-9600104.png": [
+   640,
+   213
+  ],
+  "resource-summon-178.png": [
+   640,
+   213
+  ],
+  "resource-summon-179.png": [
+   640,
+   213
+  ],
+  "resource-summon-9606080.png": [
+   640,
+   213
+  ],
+  "resource-summon-9600757.png": [
+   640,
+   213
+  ],
+  "resource-summon-9600843.png": [
+   640,
+   213
+  ],
+  "resource-summon-9400159.png": [
+   640,
+   320
+  ],
+  "resource-summon-9400160.png": [
+   640,
+   320
+  ],
+  "event_6150.png": [
+   640,
+   240
+  ],
+  "fma-20230831-edward-stepup-english.png": [
+   640,
+   160
+  ],
+  "fma-20230831-edward-stepup-detail-english.png": [
+   640,
+   392
+  ],
+  "fma-20230831-scar-stepup-english.png": [
+   640,
+   160
+  ],
+  "fma-20230831-scar-stepup-detail-english.png": [
+   640,
+   392
+  ],
+  "fma-20230911-olivier-stepup-english.png": [
+   640,
+   160
+  ],
+  "fma-20230911-olivier-stepup-detail-english.png": [
+   640,
+   392
+  ],
+  "fma-20230911-kimblee-stepup-english.png": [
+   640,
+   160
+  ],
+  "fma-20230911-kimblee-stepup-detail-english.png": [
+   640,
+   392
+  ],
+  "ff0-20230210-cater-stepup-english.png": [
+   640,
+   160
+  ],
+  "ff0-20230210-cater-stepup-detail-english.png": [
+   640,
+   392
+  ],
+  "ff123-20230511-shared-stepup-english.png": [
+   640,
+   160
+  ],
+  "ff123-20230511-shared-stepup-detail-english.png": [
+   640,
+   392
+  ],
+  "ff456-20230620-setzer-rydia-stepup-english.png": [
+   640,
+   160
+  ],
+  "ff456-20230620-setzer-rydia-stepup-detail-english.png": [
+   640,
+   392
+  ],
+  "ffbe-20231031-paladin-grandshelt-stepup-english.png": [
+   640,
+   160
+  ],
+  "ffbe-20231031-paladin-grandshelt-stepup-detail-english.png": [
+   640,
+   392
   ]
- ,"roto-20221122-new-nv30-ticket-english.png":[640,322],"saga-20240111-volcano-box-native-english.png":[640,213],"roto-20240229-loran-native-box-header-english.png":[640,213],"saga-202401-new-nv30-native-english.png":[640,320],"light-202401-ticket-native-english.png":[640,320],"earth-202401-ticket-native-english.png":[640,320],"roto-20240219-roto-category-ticket-native-english.png":[640,320],"roto-20240219-light-category-ticket-native-english.png":[640,320],"roto-20240219-saviors-category-ticket-native-english.png":[640,320],"roto-20240219-water-category-ticket-native-english.png":[640,320],"earth-202403-ticket-native-english.png":[640,320],"fire-202403-ticket-native-english.png":[640,320],"resource-summon-800280.png":[640,213],"resource-summon-9100032.png":[640,213],"resource-summon-800410.png":[640,213],"resource-summon-9100045.png":[640,213],"resource-summon-9600101.png":[640,213],"resource-summon-9600102.png":[640,213],"resource-summon-9600103.png":[640,213],"resource-summon-9600104.png":[640,213],"resource-summon-178.png":[640,213],"resource-summon-179.png":[640,213],"resource-summon-9606080.png":[640,213],"resource-summon-9600757.png":[640,213],"resource-summon-9600843.png":[640,213],"resource-summon-9400159.png":[640,320],"resource-summon-9400160.png":[640,320]},
+ },
  "wide": {
   "2c9fb2294b385e5321fae6368ba7e938_01.png": "2c9fb2294b385e5321fae6368ba7e938.png",
   "164171bef56ba533d6320ca66b0d02b1_01.png": "164171bef56ba533d6320ca66b0d02b1.png",

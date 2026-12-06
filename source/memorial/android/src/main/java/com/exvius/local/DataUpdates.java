@@ -17,7 +17,6 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.lang.ref.WeakReference;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
@@ -32,19 +31,22 @@ public final class DataUpdates {
     private static final String LATEST = "https://raw.githubusercontent.com/Elvlin/exvius-offline/main/data/latest.json";
     private static final String ASSETS = "https://github.com/Elvlin/exvius-offline/releases/download/";
     private static final int MAX_UPDATE_INFO_BYTES = 524288;
+    private static final int STARTUP_CHECK_TIMEOUT_MS = 2500;
     // This native app requires the external rules and content introduced in revision 13 (weapon enhancement pages).
     // Raise it whenever the engine needs files from a newer data revision.
-    private static final long REQUIRED_DATA_REVISION = 13;
+    private static final long REQUIRED_DATA_REVISION = 14;
     private static final AtomicBoolean working = new AtomicBoolean();
     private static volatile Attempt activeAttempt;
     private static boolean retryRequested;
     private static volatile Progress listener;
-    private static WeakReference<Activity> foreground = new WeakReference<>(null);
-    private static boolean initialized, gameOpened, permissionPrompted, installerShown;
+    private static boolean initialized;
+    private static boolean updateDiscoveredThisProcess;
+    private static volatile boolean gameOpened;
 
     public interface Progress {
         void update(String message, long done, long total, boolean retryAvailable);
         void complete();
+        void appReady();
         void failed(String message);
     }
     private DataUpdates() {}
@@ -178,13 +180,8 @@ public final class DataUpdates {
         initialized = true;
         ((Application) context.getApplicationContext()).registerActivityLifecycleCallbacks(
             new Application.ActivityLifecycleCallbacks() {
-                public void onActivityResumed(Activity activity) {
-                    foreground = new WeakReference<>(activity);
-                    maybeInstall(activity);
-                }
-                public void onActivityPaused(Activity activity) {
-                    if (foreground.get() == activity) foreground.clear();
-                }
+                public void onActivityResumed(Activity activity) {}
+                public void onActivityPaused(Activity activity) {}
                 public void onActivityCreated(Activity activity, Bundle state) {
                     if (activity.getClass().getName().equals("com.square_enix.android_googleplay.FFBEWW.Lapis"))
                         gameOpened = true;
@@ -201,10 +198,6 @@ public final class DataUpdates {
     }
     public static File dataRoot(Context context) { return state(context, "static"); }
     public static boolean gameOpened() { return gameOpened; }
-    public static void installerReturned() {
-        installerShown = false;
-        permissionPrompted = false;
-    }
     public static boolean hasPending(Context context) { return state(context, "pending.json").isFile(); }
     public static boolean clientAssetsMissing(Context context) {
         return installedManifestComplete(context) && !GameAssets.archive(context).isFile();
@@ -228,9 +221,10 @@ public final class DataUpdates {
         }
     }
     public static boolean ready(Context context) {
-        return !hasPending(context) &&
-            installedManifestComplete(context) &&
-            GameAssets.archive(context).isFile() &&
+        return !hasPending(context) && installedManifestComplete(context) && requiredFilesPresent(context);
+    }
+    private static boolean requiredFilesPresent(Context context) {
+        return GameAssets.archive(context).isFile() &&
             new File(dataRoot(context), "mst_decoded/F_UNIT_MST.ndjson").isFile() &&
             new File(context.getFilesDir(), "mst/Ver9001_YW9MUm2H.dat").isFile();
     }
@@ -267,7 +261,7 @@ public final class DataUpdates {
         return new String(output.toByteArray(), StandardCharsets.UTF_8);
     }
 
-    private static JSONObject fetchLatest(Context context) throws Exception {
+    private static JSONObject fetchLatest(Context context, boolean checkOnly) throws Exception {
         File updateFolder = context.getExternalFilesDir("updates");
         File copied = updateFolder == null ? null : new File(updateFolder, "latest.json");
         JSONObject manual = null;
@@ -283,15 +277,18 @@ public final class DataUpdates {
         if (preferences(context).getLong("download_latest", -1) >= 0)
             clearDownload(context, "latest", ".json");
         if (manual != null) return manual;
+        if (checkOnly && !online(context)) return null;
+        int attempts = checkOnly ? 1 : 3;
+        int timeout = checkOnly ? STARTUP_CHECK_TIMEOUT_MS : 30000;
         Exception lastError = null;
-        for (int attempt = 1; attempt <= 3; attempt++) {
+        for (int attempt = 1; attempt <= attempts; attempt++) {
             checkCancelled();
             progress(attempt == 1 ? "Checking for game data..." :
                 "Checking for game data... (attempt " + attempt + " of 3)", 0, 0);
             try {
                 HttpURLConnection connection = (HttpURLConnection) new URL(LATEST).openConnection();
-                connection.setConnectTimeout(30000);
-                connection.setReadTimeout(30000);
+                connection.setConnectTimeout(timeout);
+                connection.setReadTimeout(timeout);
                 connection.setInstanceFollowRedirects(true);
                 connection.setRequestProperty("Accept-Encoding", "identity");
                 try {
@@ -313,9 +310,10 @@ public final class DataUpdates {
             } catch (IOException | org.json.JSONException error) {
                 checkCancelled();
                 lastError = error;
-                if (attempt < 3) Thread.sleep(attempt == 1 ? 2000 : 5000);
+                if (attempt < attempts) Thread.sleep(attempt == 1 ? 2000 : 5000);
             }
         }
+        if (checkOnly) throw lastError;
         throw new IOException("The game data check failed after 3 attempts. Check your connection and tap Retry. " +
             lastError.getMessage(), lastError);
     }
@@ -348,8 +346,14 @@ public final class DataUpdates {
         return false;
     }
     private static void validate(JSONObject manifest) throws Exception {
-        if (manifest.getInt("schema") != 1 || manifest.getLong("revision") < 1)
+        if (manifest.getInt("schema") != 1 || manifest.getLong("revision") < 1 ||
+            manifest.getInt("minAppVersionCode") < 1)
             throw new IOException("Unsupported update information");
+        JSONObject app = manifest.optJSONObject("app");
+        if (app != null && (!app.getString("url").startsWith(ASSETS) ||
+            !app.getString("sha256").matches("[a-f0-9]{64}") ||
+            app.getInt("versionCode") < 1 || app.getLong("size") < 1))
+            throw new IOException("Invalid app update information");
         JSONArray packs = manifest.getJSONArray("packs");
         if (packs.length() < 1 || packs.length() > 1000) throw new IOException("Invalid data pack list");
         java.util.HashSet<String> ids = new java.util.HashSet<>();
@@ -528,9 +532,8 @@ public final class DataUpdates {
         downloadFile(context, key, suffix).delete();
         downloadFile(context, key, ".verified").delete();
     }
-    private static void installPending(Context context, boolean repairAssets) throws Exception {
-        JSONObject manifest = new JSONObject(read(state(context, "pending.json")));
-        validate(manifest);
+    private static void installData(Context context, JSONObject manifest, boolean repairAssets) throws Exception {
+        File pendingFile = state(context, "pending.json");
         JSONObject current = installed(context);
         JSONArray packs = manifest.getJSONArray("packs");
         File journalFile = state(context, "install-progress.json");
@@ -558,6 +561,7 @@ public final class DataUpdates {
                 archive = verifiedPack(context, pack, transferred, total, i, packs.length());
             }
             progress("Installing game data (" + (i + 1) + "/" + packs.length() + ")...", i, packs.length());
+            startDataInstall(pendingFile, manifest);
             try {
                 DataPack.extract(archive, context.getFilesDir(), pack.getLong("unpackedSize"));
             } catch (IOException error) {
@@ -570,6 +574,8 @@ public final class DataUpdates {
             write(journalFile, journal.toString());
             clearDownload(context, "data_" + pack.getString("sha256"), ".zip");
         }
+        if (!requiredFilesPresent(context))
+            throw new IOException("The downloaded game data is incomplete");
         File registryFile = state(context, "registry.json");
         JSONObject registry = new JSONObject(read(registryFile));
         SharedPreferences.Editor registryEdit = context.getSharedPreferences("gamedata", Context.MODE_PRIVATE).edit();
@@ -579,18 +585,22 @@ public final class DataUpdates {
             if (!key.startsWith("keyF_")) throw new IOException("Invalid resource registry key");
             registryEdit.putString(key, registry.getString(key));
         }
+        startDataInstall(pendingFile, manifest);
         if (!registryEdit.commit()) throw new IOException("Cannot save game resource versions");
-        if (!new File(dataRoot(context), "mst_decoded/F_UNIT_MST.ndjson").isFile())
-            throw new IOException("The downloaded game data is incomplete");
         write(state(context, "installed.json"), manifest.toString());
-        state(context, "pending.json").delete();
+        if (!pendingFile.delete()) throw new IOException("Cannot finish the game data installation. Please retry.");
         journalFile.delete();
         for (int i = 0; i < packs.length(); i++)
             clearDownload(context, "data_" + packs.getJSONObject(i).getString("sha256"), ".zip");
     }
+    private static void startDataInstall(File pendingFile, JSONObject manifest) throws Exception {
+        checkCancelled();
+        if (gameOpened) throw new IOException("Fully close Exvius and reopen it to install the update.");
+        if (!pendingFile.isFile()) write(pendingFile, manifest.toString());
+    }
     public static synchronized void prepare(Context context, Progress progress, boolean repairAssets) {
         listener = progress;
-        begin(context.getApplicationContext(), true, repairAssets);
+        begin(context.getApplicationContext(), repairAssets);
     }
     public static synchronized void retry(Context context, Progress progress, boolean repairAssets) {
         listener = progress;
@@ -598,15 +608,11 @@ public final class DataUpdates {
             retryRequested = true;
             if (activeAttempt != null) activeAttempt.cancel();
         } else {
-            begin(context.getApplicationContext(), true, repairAssets);
+            begin(context.getApplicationContext(), repairAssets);
         }
     }
     public static void detach(Progress progress) { if (listener == progress) listener = null; }
-    public static synchronized void checkInBackground(Context context) {
-        listener = null;
-        begin(context.getApplicationContext(), false, false);
-    }
-    private static synchronized void begin(Context context, boolean mandatory, boolean repairAssets) {
+    private static synchronized void begin(Context context, boolean repairAssets) {
         if (!working.compareAndSet(false, true)) return;
         new Thread(() -> {
             for (;;) {
@@ -617,51 +623,11 @@ public final class DataUpdates {
                 }
                 attempt.monitor.start();
                 String failure = null;
+                boolean appReady = false;
                 try {
-                    if (repairAssets) {
-                        if (gameOpened) throw new IOException("Close and reopen Exvius to repair the game assets.");
-                        if (!online(context)) throw new IOException("Connect to the internet to repair the game assets.");
-                        if (!hasPending(context)) {
-                            File current = state(context, "installed.json");
-                            String manifest = current.isFile() ? read(current) : fetchLatest(context).toString();
-                            write(state(context, "pending.json"), manifest);
-                        }
-                        installPending(context, true);
-                    } else if (hasPending(context)) {
-                        if (gameOpened)
-                            throw new IOException("An update is ready. Fully close Exvius, then open it again to apply the update.");
-                        if (mandatory) installPending(context, false);
-                    } else {
-                        JSONObject manifest = fetchLatest(context);
-                        JSONObject current = installed(context);
-                        if (manifest.getInt("minAppVersionCode") <= appVersion(context) &&
-                            (!ready(context) || manifest.getLong("revision") > current.optLong("revision"))) {
-                            if (mandatory) {
-                                // First installation needs space for only one downloaded part at a time.
-                                write(state(context, "pending.json"), manifest.toString());
-                                installPending(context, false);
-                            } else {
-                            JSONArray packs = manifest.getJSONArray("packs");
-                            long total = 0, done = 0;
-                            for (int i = 0; i < packs.length(); i++) {
-                                JSONObject pack = packs.getJSONObject(i);
-                                if (!installedPack(current, pack)) total += pack.getLong("size");
-                            }
-                            for (int i = 0; i < packs.length(); i++) {
-                                JSONObject pack = packs.getJSONObject(i);
-                                if (installedPack(current, pack)) continue;
-                                verifiedPack(context, pack, done, total, i, packs.length());
-                                done += pack.getLong("size");
-                            }
-                            write(state(context, "pending.json"), manifest.toString());
-                            // Running games keep their current files. Apply updates on the next launch.
-                            }
-                        }
-                        JSONObject app = manifest.optJSONObject("app");
-                        if (app != null && app.optInt("versionCode") > appVersion(context))
-                            downloadApp(context, app);
-                    }
-                    if (mandatory && !ready(context)) failure = "An app update is required. Install it and reopen Exvius.";
+                    appReady = prepareStartup(context, repairAssets);
+                    if (!appReady && !ready(context))
+                        failure = "The downloaded game data is incomplete. Please retry.";
                 } catch (Exception error) {
                     android.util.Log.w("ExviusUpdates", "Update unavailable: " + error.getClass().getSimpleName());
                     failure = error.getMessage() == null ?
@@ -678,44 +644,108 @@ public final class DataUpdates {
                     Progress current = listener;
                     listener = null;
                     working.set(false);
-                    if (mandatory && current != null) {
-                        if (failure == null) current.complete();
-                        else current.failed(failure);
+                    if (current != null) {
+                        if (failure != null) current.failed(failure);
+                        else if (appReady) current.appReady();
+                        else current.complete();
                     }
                 }
                 return;
             }
         }, "ExviusDataDownload").start();
     }
+    private static boolean prepareStartup(Context context, boolean repairAssets) throws Exception {
+        if (gameOpened) throw new IOException("Fully close Exvius and reopen it to install the update.");
+        cancelLegacyDownloads(context);
+        int version = appVersion(context);
+        String apkHash = pendingApk(context);
+        if (apkHash != null) {
+            File apk = downloadFile(context, "app_" + apkHash, ".apk");
+            if (preferences(context).getInt("pending_apk_version", 0) > version &&
+                apk.isFile() && DataPack.sha256(apk).equals(apkHash)) return true;
+            clearPendingApk(context, apkHash);
+        }
+
+        File available = state(context, "available.json");
+        File pending = state(context, "pending.json");
+        File installedFile = state(context, "installed.json");
+        JSONObject manifest;
+        if (pending.isFile()) {
+            manifest = new JSONObject(read(pending));
+        } else if (repairAssets && installedFile.isFile()) {
+            manifest = new JSONObject(read(installedFile));
+        } else if (available.isFile() && !updateDiscoveredThisProcess) {
+            manifest = new JSONObject(read(available));
+        } else if (!repairAssets && ready(context)) {
+            if (!updateDiscoveredThisProcess) discoverUpdate(context, available, version);
+            return false;
+        } else {
+            manifest = fetchLatest(context, false);
+            write(available, manifest.toString());
+        }
+
+        validate(manifest);
+        JSONObject app = manifest.optJSONObject("app");
+        if (app != null && app.getInt("versionCode") > version) {
+            if (!pending.isFile()) write(available, manifest.toString());
+            downloadApp(context, app);
+            return true;
+        }
+        if (manifest.getInt("minAppVersionCode") > version)
+            throw new IOException("A newer Exvius app is required for this update.");
+        if (repairAssets || !ready(context) || manifest.getLong("revision") > installed(context).optLong("revision"))
+            installData(context, manifest, repairAssets);
+        if (!repairAssets && available.isFile() && !available.delete())
+            throw new IOException("Cannot clear the finished update. Please retry.");
+        return false;
+    }
+    private static void discoverUpdate(Context context, File available, int version) {
+        try {
+            JSONObject manifest = fetchLatest(context, true);
+            if (manifest == null) return;
+            JSONObject app = manifest.optJSONObject("app");
+            int offeredVersion = app == null ? version : app.getInt("versionCode");
+            if (manifest.getInt("minAppVersionCode") > Math.max(version, offeredVersion)) return;
+            if (manifest.getLong("revision") > installed(context).optLong("revision") ||
+                offeredVersion > version) {
+                write(available, manifest.toString());
+                updateDiscoveredThisProcess = true;
+            }
+        } catch (Exception error) {
+            android.util.Log.i("ExviusUpdates", "Startup update check skipped: " + error.getClass().getSimpleName());
+        }
+    }
     private static void downloadApp(Context context, JSONObject app) throws Exception {
         String url = app.getString("url"), hash = app.getString("sha256");
-        if (!url.startsWith(ASSETS) || !hash.matches("[a-f0-9]{64}")) throw new IOException("Invalid app update");
-        pendingApk(context); // Remove legacy installer and downloader keys before reusing the target.
         File apk = resumableDownload(context, "app_" + hash, url, ".apk", 0, app.getLong("size"),
             "Downloading app update...");
         if (apk.length() != app.getLong("size") || !DataPack.sha256(apk).equals(hash)) {
             clearPendingApk(context, hash);
             throw new IOException("App update verification failed. Please retry.");
         }
-        preferences(context).edit().putString("pending_apk", hash).putInt("pending_apk_version", app.getInt("versionCode")).commit();
-        Activity activity = foreground.get();
-        if (activity != null) activity.runOnUiThread(() -> maybeInstall(activity));
+        if (!preferences(context).edit().putString("pending_apk", hash)
+            .putInt("pending_apk_version", app.getInt("versionCode")).commit())
+            throw new IOException("Cannot save the verified app update. Please retry.");
+    }
+    private static void cancelLegacyDownloads(Context context) {
+        SharedPreferences saved = preferences(context);
+        SharedPreferences.Editor edit = null;
+        java.util.HashSet<Long> jobs = new java.util.HashSet<>();
+        for (java.util.Map.Entry<String, ?> entry : saved.getAll().entrySet()) {
+            String key = entry.getKey();
+            if (!(entry.getValue() instanceof Number)) continue;
+            if (!key.startsWith("download_") && !key.equals("pending_apk")) continue;
+            long id = ((Number) entry.getValue()).longValue();
+            if (id >= 0) jobs.add(id);
+            if (edit == null) edit = saved.edit();
+            edit.remove(key);
+            if (key.equals("pending_apk")) edit.remove("pending_apk_version");
+        }
+        for (long id : jobs) downloads(context).remove(id);
+        if (edit != null) edit.commit();
     }
     private static String pendingApk(Context context) {
-        SharedPreferences saved = preferences(context);
-        Object pending = saved.getAll().get("pending_apk");
-        if (pending instanceof Number) {
-            long id = ((Number) pending).longValue();
-            if (id >= 0) downloads(context).remove(id);
-            SharedPreferences.Editor edit = saved.edit().remove("pending_apk").remove("pending_apk_version");
-            // The old installer and downloader stored the same job under both keys.
-            for (java.util.Map.Entry<String, ?> entry : saved.getAll().entrySet()) {
-                if (entry.getKey().startsWith("download_app_") && entry.getValue() instanceof Number &&
-                    ((Number) entry.getValue()).longValue() == id) edit.remove(entry.getKey());
-            }
-            edit.commit();
-            return null;
-        }
+        Object pending = preferences(context).getAll().get("pending_apk");
         return pending instanceof String && ((String) pending).matches("[a-f0-9]{64}") ? (String) pending : null;
     }
     private static void clearPendingApk(Context context, String hash) throws IOException {
@@ -725,37 +755,22 @@ public final class DataUpdates {
         if (hash.equals(saved.getAll().get("pending_apk")))
             saved.edit().remove("pending_apk").remove("pending_apk_version").commit();
     }
-    private static void maybeInstall(Activity activity) {
-        try {
-            SharedPreferences saved = preferences(activity);
-            String hash = pendingApk(activity);
-            if (hash == null) return;
-            if (saved.getInt("pending_apk_version", 0) <= appVersion(activity)) {
-                clearPendingApk(activity, hash);
-                return;
-            }
-            if (activity.isFinishing() || installerShown) return;
-            File apk = downloadFile(activity, "app_" + hash, ".apk");
-            if (!apk.isFile()) {
-                clearPendingApk(activity, hash);
-                return;
-            }
-            if (android.os.Build.VERSION.SDK_INT >= 26 && !activity.getPackageManager().canRequestPackageInstalls()) {
-                if (!permissionPrompted) {
-                    permissionPrompted = true;
-                    activity.startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
-                        Uri.parse("package:" + activity.getPackageName())));
-                }
-                return;
-            }
-            Uri uri = new Uri.Builder().scheme("content").authority(activity.getPackageName() + ".fileprovider")
-                .appendPath("updates").appendPath(apk.getName()).build();
-            installerShown = true;
-            activity.startActivity(new Intent(Intent.ACTION_VIEW).setDataAndType(uri,
-                "application/vnd.android.package-archive").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));
-        } catch (Exception error) {
-            installerShown = false;
-            android.util.Log.w("ExviusUpdates", "Android installer is unavailable");
+    static boolean openInstaller(DataDownloadActivity activity) throws Exception {
+        if (gameOpened || activity.isFinishing()) return false;
+        String hash = pendingApk(activity);
+        if (hash == null || preferences(activity).getInt("pending_apk_version", 0) <= appVersion(activity))
+            throw new IOException("The app update is no longer available. Please retry.");
+        File apk = downloadFile(activity, "app_" + hash, ".apk");
+        if (!apk.isFile()) throw new IOException("The app update file is missing. Please retry.");
+        if (android.os.Build.VERSION.SDK_INT >= 26 && !activity.getPackageManager().canRequestPackageInstalls()) {
+            activity.startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                Uri.parse("package:" + activity.getPackageName())));
+            return true;
         }
+        Uri uri = new Uri.Builder().scheme("content").authority(activity.getPackageName() + ".fileprovider")
+            .appendPath("updates").appendPath(apk.getName()).build();
+        activity.startActivity(new Intent(Intent.ACTION_VIEW).setDataAndType(uri,
+            "application/vnd.android.package-archive").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));
+        return false;
     }
 }

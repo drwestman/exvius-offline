@@ -274,6 +274,43 @@ class VortexPreparation(unittest.TestCase):
         pack = prep.load_prepared(self.config)
         self.assertIn(self.icon, pack.manifest['packs'][art.PACK]['added'])
 
+    def test_given_raid_menu_background_in_common_lang_pack_when_prepared_then_include_it(self):
+        raid_bg = 'liveraid2019.png'
+        self.inner_icons()
+        (self.docs / 'raid_archive.json').write_text(json.dumps({'events': [{'menu_background': raid_bg}]}))
+        raid_cpk = self.icon_pack.parent / 'Ver49_raid1_common.cpk'
+        self.icon_pack.rename(raid_cpk)
+        columns = [('DirName', 0x30, 10, ''), ('FileName', 0x50, 10, 0),
+                   ('FileSize', 0x50, 4, 0), ('ExtractSize', 0x50, 4, 0),
+                   ('FileOffset', 0x50, 6, 0), ('ID', 0x50, 4, 0), ('UserString', 0x30, 10, '<NULL>')]
+        blob = png(42)
+        toc = cpk.encode_table('CpkTocInfo', columns, [{
+            'FileName': raid_bg, 'FileSize': len(blob), 'ExtractSize': len(blob),
+            'FileOffset': 2048, 'ID': 0,
+        }])
+        vals = {'FileSize': 0, 'TotalDataSize': 0, 'ContentOffset': 4096, 'ContentSize': len(blob),
+                'TocOffset': 2048, 'TocSize': len(toc) + 16, 'Files': 1, 'Align': 8,
+                'ItocOffset': 0, 'EnableFileCrc': 0, 'EnabledPackedSize': 0, 'EnabledDataSize': 0}
+        header = cpk.encode_table('CpkHeader', [(n, 0x10 if n in ('FileSize', 'TotalDataSize') else 0x50, 6, 0) for n in vals], [vals])
+        out = b'CPK ' + struct.pack('<IQ', 0, len(header)) + cpk.mask(header)
+        out += b'\0' * (2048 - len(out)) + b'TOC ' + struct.pack('<IQ', 0, len(toc)) + cpk.mask(toc)
+        raid_cpk.write_bytes(out + b'\0' * (4096 - len(out)) + blob)
+        res = rules.BY_NAME['F_RESOURCE_MST']
+        ver = rules.BY_NAME['F_RESOURCE_VERSION_MST_LOCALIZE']
+        chk = art.CHECKSUM
+        res_rows = [r for _, r, _ in master_rows(self.source(res).read_bytes(), res.key, mode=res.cipher)]
+        ver_rows = [r for _, r, _ in master_rows(self.source(ver).read_bytes(), ver.key, mode=ver.cipher)]
+        chk_rows = [r for _, r, _ in master_rows(self.source(chk).read_bytes(), chk.key, mode=chk.cipher)]
+        res_rows.append({'9ZCEWn0z': '99002', '3LHdc6Qa': 'area', 'pJ56sAEo': 'raid1_common.cpk'})
+        ver_rows.append({'9ZCEWn0z': '99002', 'OzT5lSz3': '49', '86SWOBTb': '0'})
+        chk_rows.append({'9ZCEWn0z': '99002', 'JwbkKrjA': str(raid_cpk.stat().st_size), 'MLOSu5E0': '0'})
+        self.source(res).write_bytes(harness.master(res.key, res_rows, mode=res.cipher))
+        self.source(ver).write_bytes(harness.master(ver.key, ver_rows, mode=ver.cipher))
+        self.source(chk).write_bytes(harness.master(chk.key, chk_rows, mode=chk.cipher))
+        prep.prepare_data(self.config, vortex_art=True)
+        pack = prep.load_prepared(self.config)
+        self.assertIn(raid_bg, pack.manifest['packs'][art.PACK]['added'])
+
     def test_given_changed_icon_source_when_verified_then_report_stale_and_refresh_immutably(self):
         self.inner_icons()
         prep.prepare_data(self.config, vortex_art=True)

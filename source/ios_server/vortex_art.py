@@ -119,20 +119,32 @@ def collect(config, sources):
     names.update(row['filename'] for row in docs['event_archive.json']['events'] if row.get('filename'))
     added = {row['filename'] for row in docs['event_history.json']['added'] if row.get('filename')}
     names.update(added)
-    names.update(row['menu_background'] for row in docs['raid_archive.json']['events'] if row.get('menu_background'))
+    raid_bgs = {row['menu_background'] for row in docs['raid_archive.json']['events'] if row.get('menu_background')}
+    names.update(raid_bgs)
     if any(not isinstance(name, str) or not re.fullmatch(r'[A-Za-z0-9_.-]+\.(?:png|jpe?g)', name) for name in names):
         raise ValueError('Invalid Vortex artwork filename')
-    images, records, missing = {}, {}, []
+    images, records, missing, missing_raid = {}, {}, [], []
     for name in sorted(names):
         content, record = read('en/sd/area/' + name)
         if content is None:
             if name.upper() not in present:
-                if name not in added:
+                if name in raid_bgs:
+                    missing_raid.append(name)
+                elif name in added:
+                    missing.append(name)
+                else:
                     raise ValueError('Missing required Vortex image: ' + name)
-                missing.append(name)
             continue
         _image(name, content)
         images[name], records[name] = content, record
+    if missing_raid:
+        from ios_server import vortex_icons
+        raid_images, raid_records, raid_cov = vortex_icons.collect_from_resources(
+            sources, missing_raid, present | {name.upper() for name in images}, read, _image, directories=('area',))
+        if raid_cov['missing']:
+            raise ValueError('Missing required Vortex image: ' + raid_cov['missing'][0])
+        images.update(raid_images)
+        records.update(raid_records)
     coverage = {'named': len(names), 'available': len(names) - len(missing), 'missing_added': missing}
     if INNER_ICONS_ENABLED:
         from ios_server import vortex_icons

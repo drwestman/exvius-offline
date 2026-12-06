@@ -1,0 +1,247 @@
+{
+  "id": "9400246",
+  "detail_id": "94002461",
+  "type": "normal",
+  "name": "Blessing of the Crystals Category NV Guaranteed Ticket Summon (09/2024)",
+  "name_override": true,
+  "exe_type": "primary",
+  "draws": 1,
+  "region": "jp",
+  "release": "2024-08-31",
+  "season": "season4",
+  "tab": "free",
+  "schedule": {
+    "disp_order": 940246,
+    "banner_type": 0,
+    "window": {
+      "from": "2024-08-31 00:00:00",
+      "to": "2099-12-31 23:59:59"
+    }
+  },
+  "art": {
+    "banner": "2cac0c125a8b1286ec21c373fdc5a8dd.png",
+    "detail_banner": "2cac0c125a8b1286ec21c373fdc5a8dd_01.png",
+    "detail_extra": [],
+    "anime_file": "gacha_animation",
+    "anime_name": "gacha_moogle_rare/anime",
+    "img_btn": "gacha_btn_n"
+  },
+  "cost": {
+    "kind": "item",
+    "item_id": 882000434,
+    "amount": 1,
+    "is_coin": false
+  },
+  "img_btn_primary": "gacha_btn_r_ticket",
+  "pool_authored": true,
+  "guarantee": {
+    "rarity": 7,
+    "count": 1
+  },
+  "pool": {
+    "tiers": [
+      {
+        "rarity": 7,
+        "rate": 1.0,
+        "units": [
+          "100031607",
+          "100038007",
+          "100038107",
+          "100038607",
+          "100041307",
+          "100043007",
+          "100043107",
+          "100043207",
+          "100043607",
+          "100043807",
+          "100043907",
+          "100045007",
+          "201000607",
+          "201000807",
+          "203004407",
+          "203004507",
+          "205001607",
+          "205001707",
+          "205001807",
+          "205001907",
+          "215003107",
+          "254002307",
+          "254002407",
+          "254002507",
+          "254002607",
+          "891000000",
+          "891000016",
+          "892000044"
+        ]
+      }
+    ]
+  },
+  "source": "https://altema.jp/ffbe/FFBE9hikubekika#017",
+  "historical_window": {
+    "from": "2024-08-31",
+    "to": null
+  },
+  "campaign_exchange_window_ends": "2024-09-29",
+  "rate_notice": "One ticket summons one NV unit from the Blessing of the Crystals category. Every listed unit has the same rate.",
+  "source_contract": "Japan content/Season 5/prepared-rewards/lost-nation-star-ocean-exchanges.json",
+  "provenance": "approved_offline_adaptation (2026-11-28): independently redeem the exact JP category ticket using equal odds among eligible native NV units whose release is within the dated roster. Original server weights and exact historic redemption closing date are unrecovered.",
+  "eligibility_source": {
+    "source_item_id": "106235570",
+    "category_id": "40000018",
+    "original_name": "【クリスタルの加護】カテゴリ 対象NV確定召喚チケット2024/9",
+    "native_archive": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_UNIT_MST.ndjson",
+    "release_order_list": "logs/reference/summons/jp-unit-list-current-wiki.json",
+    "reference_revision": 405087,
+    "opening_date": "2024-08-31",
+    "catalogue_cutoff_anchor": "100045307",
+    "catalogue_cutoff_unit_number": 2760,
+    "basis": "Rare summon NV base forms match exact original category, original unit number at or before the named published cutoff, and the matching Exvius master form. Dated campaign-native Star Ocean forms may enter only their own June categories.",
+    "approved_member_bindings": {
+      "100031607": {
+        "source_unit_id": "100031607",
+        "archive_unit_no": 2111,
+        "reference": "Sol -Neo Vision-/JP"
+      },
+      "100038007": {
+        "source_unit_id": "100038007",
+        "archive_unit_no": 2357,
+        "reference": "Akstar -The Return-/JP"
+      },
+      "100038107": {
+        "source_unit_id": "100038107",
+        "archive_unit_no": 2358,
+        "reference": "Fina -The Return-/JP"
+      },
+      "100038607": {
+        "source_unit_id": "100038607",
+        "archive_unit_no": 2363,
+        "reference": "Knights of Grandshelt/JP"
+      },
+      "100041307": {
+        "source_unit_id": "100041307",
+        "archive_unit_no": 2474,
+        "reference": "Fina -Dark Lineage-/JP"
+      },
+      "100043007": {
+        "source_unit_id": "100043007",
+        "archive_unit_no": 2605,
+        "reference": "Rain -Esper of Destruction-/JP"
+      },
+      "100043107": {
+        "source_unit_id": "100043107",
+        "archive_unit_no": 2606,
+        "reference": "Lasswell -Esper of Destruction-/JP"
+      },
+      "100043207": {
+        "source_unit_id": "100043207",
+        "archive_unit_no": 2608,
+        "reference": "Fina -Esper of Destruction-/JP"
+      },
+      "100043607": {
+        "source_unit_id": "100043607",
+        "archive_unit_no": 2610,
+        "reference": "Dark Fina -Esper of Destruction-/JP"
+      },
+      "100043807": {
+        "source_unit_id": "100043807",
+        "archive_unit_no": 2616,
+        "reference": "Sophie/JP"
+      },
+      "100043907": {
+        "source_unit_id": "100043907",
+        "archive_unit_no": 2617,
+        "reference": "Paladin of Grandshelt/JP"
+      },
+      "100045007": {
+        "source_unit_id": "100045007",
+        "archive_unit_no": 2704,
+        "reference": "Hero Resurrected Taivas/JP"
+      },
+      "201000607": {
+        "source_unit_id": "201000607",
+        "archive_unit_no": 2376,
+        "reference": "Fledgling Warrior/JP"
+      },
+      "201000807": {
+        "source_unit_id": "201000807",
+        "archive_unit_no": 2542,
+        "reference": "Princess of Cornelia Sarah/JP"
+      },
+      "203004407": {
+        "source_unit_id": "203004407",
+        "archive_unit_no": 2442,
+        "reference": "Red Mage Ingus/JP"
+      },
+      "203004507": {
+        "source_unit_id": "203004507",
+        "archive_unit_no": 2541,
+        "reference": "Evoker/JP"
+      },
+      "205001607": {
+        "source_unit_id": "205001607",
+        "archive_unit_no": 2336,
+        "reference": "Summoner Lenna/JP"
+      },
+      "205001707": {
+        "source_unit_id": "205001707",
+        "archive_unit_no": 2337,
+        "reference": "Warrior of Dawn Dorgann/JP"
+      },
+      "205001807": {
+        "source_unit_id": "205001807",
+        "archive_unit_no": 2459,
+        "reference": "World Wayfarer Bartz/JP"
+      },
+      "205001907": {
+        "source_unit_id": "205001907",
+        "archive_unit_no": 2460,
+        "reference": "White Mage Krile/JP"
+      },
+      "215003107": {
+        "source_unit_id": "215003107",
+        "archive_unit_no": 2577,
+        "reference": "True King Noctis/JP"
+      },
+      "254002307": {
+        "source_unit_id": "254002307",
+        "archive_unit_no": 2498,
+        "reference": "Vermilion Class Zero Ace/JP"
+      },
+      "254002407": {
+        "source_unit_id": "254002407",
+        "archive_unit_no": 2505,
+        "reference": "Vermilion Class Zero Cater/JP"
+      },
+      "254002507": {
+        "source_unit_id": "254002507",
+        "archive_unit_no": 2504,
+        "reference": "Vermilion Class Zero Trey/JP"
+      },
+      "254002607": {
+        "source_unit_id": "254002607",
+        "archive_unit_no": 2499,
+        "reference": "Vermilion Class Zero Deuce/JP"
+      },
+      "891000000": {
+        "source_unit_id": "100045207",
+        "archive_unit_no": 2758,
+        "reference": "Rain -Revenge of the Lost Nation-/JP"
+      },
+      "891000016": {
+        "source_unit_id": "203004607",
+        "archive_unit_no": 2711,
+        "reference": "Light of Hope Onion Knight/JP"
+      },
+      "892000044": {
+        "source_unit_id": "100043407",
+        "archive_unit_no": 2615,
+        "reference": "Neilikka -Esper of Destruction-/JP"
+      }
+    }
+  },
+  "art_presentation": {
+    "presentation": "existing English one-ticket one-NV curated summon art",
+    "asset_reuse": "source/server/summon/full/9200024.json#/art",
+    "reason": "The original ticket-specific English banner art was not recovered. No different dated category-ticket artwork is used."
+  }
+}

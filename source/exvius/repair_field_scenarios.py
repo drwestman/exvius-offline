@@ -689,29 +689,36 @@ def write_field_ai():
     original = source.read_bytes()
     original_index = source.with_name('PCm9K3no.i').read_bytes()
     content = ROOT/'source/server/content/battle/ai_repairs.json'
+    wanted = definition['tables']['F_AI_MST']['rows']
     if content.exists():
         prior = json.loads(content.read_text(encoding='utf8'))
+        wanted.extend(row for row in prior['tables']['F_AI_MST']['rows']
+                      if row['8a6gAwN9'] != '204171001')
+        definition['provenance'] = {**prior['provenance'], **definition['provenance']}
         files = prior.get('native_overlay',{}).get('files',[])
         checked = prior.get('validation',{})
+        authored_hash = hashlib.sha256(json.dumps(wanted, sort_keys=True).encode()).hexdigest()
         if (prior.get('tables')==definition['tables'] and prior.get('provenance')==definition['provenance']
+                and checked.get('authored_rows_sha256')==authored_hash
                 and checked.get('source_master_sha256')==hashlib.sha256(original).hexdigest()
                 and checked.get('original_index_sha256')==hashlib.sha256(original_index).hexdigest()
                 and {r['path']for r in files}=={'mst/Ver335_PCm9K3no.dat','mst/PCm9K3no.i'}
                 and all((ROOT/'data/overlay'/r['path']).is_file() and
                     hashlib.sha256((ROOT/'data/overlay'/r['path']).read_bytes()).hexdigest()==r['sha256']for r in files)):
-            print('CHECKPOINT preserved verified own Tantarian AI ciphertext and paired index')
+            print('CHECKPOINT preserved verified field AI ciphertext and paired index')
             return
     if build_index('F_AI_MST',original,info['key'],335) != original_index:
         raise ValueError('Original native AI pair-key index did not reproduce byte for byte')
     _, original_rows = decode(original,info['key'])
-    if any(r['8a6gAwN9']=='204171001'for r in original_rows):
-        raise ValueError('Original Tantarian AI unexpectedly exists; do not replace preserved behavior')
+    authored_ids = {r['8a6gAwN9'] for r in wanted}
+    if any(r['8a6gAwN9'] in authored_ids for r in original_rows):
+        raise ValueError('Authored field AI collides with preserved behavior')
     target = ROOT/'data/overlay/mst'/source.name
     raw = target.read_bytes() if target.exists() else original
     if not raw.startswith(original):
         raise ValueError('Native AI overlay changed an unrelated original ciphertext line')
     _, active_rows = decode(raw,info['key'])
-    if any(r['8a6gAwN9']!='204171001'for r in active_rows[len(original_rows):]):
+    if any(r['8a6gAwN9'] not in authored_ids for r in active_rows[len(original_rows):]):
         raise ValueError('Native AI overlay has another task addition; coordinate before changing it')
     output, stats = patch_native(raw,info['key'],['8a6gAwN9'],
         definition['tables']['F_AI_MST']['rows'],operation='replace_groups')
@@ -731,6 +738,7 @@ def write_field_ai():
         'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}for p in (target,index_target)]}
     definition['validation'] = {'original_ciphertext_lines_unchanged':len(original_rows),
         'own_ai_rules':len(definition['tables']['F_AI_MST']['rows']),
+        'authored_rows_sha256':hashlib.sha256(json.dumps(wanted, sort_keys=True).encode()).hexdigest(),
         'original_index_sha256':hashlib.sha256(original_index).hexdigest(),
         'pair_key':'8a6gAwN9,w7VR6ypY','group_key':'8a6gAwN9',
         'source_master_sha256':hashlib.sha256(original).hexdigest(),
@@ -739,7 +747,7 @@ def write_field_ai():
     serialized = json.dumps(definition,ensure_ascii=False,indent=2)+'\n'
     if not content.exists() or content.read_text(encoding='utf8')!=serialized:
         content.write_text(serialized,encoding='utf8')
-    print('CHECKPOINT restored own Tantarian AI rule and original-proven paired native index')
+    print('CHECKPOINT authored field AI and original-proven paired native index')
 
 
 def build():

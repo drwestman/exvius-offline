@@ -23,6 +23,7 @@ public final class LocalGameBridge {
 
     public static String titleProfiles() { return SaveSlots.titleProfiles(); }
     public static String titleInsets() { return SaveSlots.titleInsets(); }
+    public static String uiTestSurfaceBounds() { return SaveSlots.uiTestSurfaceBounds(); }
     public static boolean profileAction(String action, String id) { return SaveSlots.profileAction(action, id); }
     public static boolean openSaveTransfer() { return SaveTransferActivity.openSaveTransfer(); }
 
@@ -166,7 +167,11 @@ public final class LocalGameBridge {
         try {
             HttpURLConnection connection = openConnection(address);
             int status = connection.getResponseCode();
-            String mime = URLConnection.guessContentTypeFromName(new URL(address).getPath());
+            String path = new URL(address).getPath();
+            String mime = URLConnection.guessContentTypeFromName(path);
+            if (status == 200 && path.equals("/lapisProd/app/php/web/statics/wave_reward.php")) {
+                mime = "text/html";
+            }
             if (mime == null) mime = "application/octet-stream";
             java.io.InputStream stream = status >= 400 ? connection.getErrorStream() : connection.getInputStream();
             if (stream == null) stream = new ByteArrayInputStream(new byte[0]);

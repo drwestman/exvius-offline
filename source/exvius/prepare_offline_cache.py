@@ -172,7 +172,8 @@ def event_skill_sets(source, target, key):
     additions = json.loads((PROJECT / 'source/server/event_battles.json').read_text(
         encoding='utf8'))['native_master_additions']['F_MONSTER_SKILL_SET_MST']
     encounters = json.loads((PROJECT / 'source/server/event_encounters.json').read_text(encoding='utf8'))['missions']
-    needed = {row['A5x02C6a'] for entry in encounters.values() for row in entry['bundle']['bV34YIJQ']}
+    needed = {row['A5x02C6a'] for entry in encounters.values()
+              for row in entry['bundle'].get('bV34YIJQ', ())}
     additions += [row for row in map(json.loads,
         (PROJECT / 'Japan content/Shared sources/memorial_battle_decoded/F_MONSTER_SKILL_SET_MST.ndjson').read_text(encoding='utf8').splitlines())
                   if row['A5x02C6a'] in needed]

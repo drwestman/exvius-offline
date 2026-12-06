@@ -172,7 +172,7 @@ class QuestChainRepairs(unittest.TestCase):
             relative = 'common_lang/sd/' + pack['folder'] + '/Ver1_' + pack['stem'] + '.cpk'
             cpk = Cpk((ROOT / 'data/overlay' / relative).read_bytes())
             raw = cpk.read(pack['stem'] + '_event.bin')
-            self.assertEqual(raw, encode_events(pack['maps']))
+            self.assertEqual(raw, encode_events(pack['maps'], pack.get('start_position', (0, 0, 0))))
             version, maps = parse_map(raw, False)
             self.assertEqual(version, 1014)
             for mapid, row in maps.items():

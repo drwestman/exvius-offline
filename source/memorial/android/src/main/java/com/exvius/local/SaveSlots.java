@@ -310,13 +310,49 @@ public final class SaveSlots {
         try {
             android.view.View content = activity().findViewById(android.R.id.content);
             android.view.WindowInsets insets = content.getRootWindowInsets(); int[] position = new int[2]; content.getLocationOnScreen(position);
-            int top = 0;
+            int top = 0, bottom = 0;
             if (insets != null) {
                 top = Math.max(insets.getSystemWindowInsetTop(), insets.getStableInsetTop());
-                if (android.os.Build.VERSION.SDK_INT >= 28 && insets.getDisplayCutout() != null) top = Math.max(top, insets.getDisplayCutout().getSafeInsetTop());
+                bottom = Math.max(insets.getSystemWindowInsetBottom(), insets.getStableInsetBottom());
+                if (android.os.Build.VERSION.SDK_INT >= 28 && insets.getDisplayCutout() != null) {
+                    top = Math.max(top, insets.getDisplayCutout().getSafeInsetTop());
+                    bottom = Math.max(bottom, insets.getDisplayCutout().getSafeInsetBottom());
+                }
             }
-            return new JSONObject().put("top", Math.max(0, top - position[1])).put("height", content.getHeight()).toString();
+            int below = 0;
+            android.view.View root = content.getRootView();
+            if (root != null) {
+                int[] rootPosition = new int[2]; root.getLocationOnScreen(rootPosition);
+                below = Math.max(0, (rootPosition[1] + root.getHeight()) - (position[1] + content.getHeight()));
+            }
+            return new JSONObject().put("top", Math.max(0, top - position[1]))
+                .put("bottom", Math.max(0, bottom - below)).put("height", content.getHeight()).toString();
         } catch (Exception error) { Log.e("SaveSlots", "SaveSlots handled " + error.getClass().getName() + ": " + error.getMessage(), error); return ""; }
+    }
+
+    public static String uiTestSurfaceBounds() {
+        try {
+            android.view.View surface = gameSurface(activity().findViewById(android.R.id.content));
+            if (surface == null || surface.getWidth() <= 0 || surface.getHeight() <= 0) return "";
+            int[] origin = new int[2];
+            surface.getLocationOnScreen(origin);
+            return origin[0] + "," + origin[1] + "," + surface.getWidth() + "," + surface.getHeight();
+        } catch (Exception error) {
+            return "";
+        }
+    }
+
+    private static android.view.View gameSurface(android.view.View view) {
+        if (view == null || view.getVisibility() != android.view.View.VISIBLE) return null;
+        if (view instanceof android.opengl.GLSurfaceView) return view;
+        if (view instanceof android.view.ViewGroup) {
+            android.view.ViewGroup group = (android.view.ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); ++i) {
+                android.view.View surface = gameSurface(group.getChildAt(i));
+                if (surface != null) return surface;
+            }
+        }
+        return null;
     }
 
     static void flushPreferences(Context c) throws IOException {

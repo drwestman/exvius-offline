@@ -48,7 +48,12 @@ def decode(raw, password, mode='cbc'):
         else:
             plain = cbc_decrypt(key16(password), line)
             padding = int.from_bytes(plain[-1:], 'big', signed=True)
-            if padding > 0 and padding != 16 - (len(plain) - padding) % 16:
+            if 1 <= padding <= 16 and padding == 16 - (len(plain) - padding) % 16 and plain[-padding:] == bytes([padding]) * padding:
+                plain = plain[:len(plain) - padding]
+            elif plain.startswith(b'{') and plain.endswith(b'}'):
+                # Single-padded JSON row: already complete after cbc_decrypt.
+                pass
+            elif padding > 0 and padding != 16 - (len(plain) - padding) % 16:
                 plain = b'\0'
             elif padding >= 0:
                 plain = plain[:len(plain) - padding]

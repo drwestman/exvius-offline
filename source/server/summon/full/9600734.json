@@ -1,0 +1,143 @@
+{
+ "id": "9600734",
+ "name": "King Mog Raid Summon",
+ "name_override": true,
+ "type": "normal",
+ "release": "2017-06-29",
+ "season": "season1",
+ "detail_id": "96007341",
+ "raid_event_id": "734",
+ "raid_currency_id": 106301500,
+ "cost": {
+  "kind": "item",
+  "item_id": 106301500,
+  "amount": 100,
+  "is_coin": true
+ },
+ "draws": 1,
+ "exe_type": "primary",
+ "art": {
+  "banner": "King_Mog_Raid_Summon_640x160.png",
+  "detail_banner": "Gacha-Kig Mog Raid.png",
+  "anime_file": "gacha_animation",
+  "anime_name": "gacha_moogle_normal/anime",
+  "img_btn": "gacha_btn_n"
+ },
+ "reward_pool": [
+  {
+   "kind": 10,
+   "id": 100008804,
+   "count": 1,
+   "rate": 0.03
+  },
+  {
+   "kind": 10,
+   "id": 900010401,
+   "count": 1,
+   "rate": 0.005
+  },
+  {
+   "kind": 10,
+   "id": 900010301,
+   "count": 1,
+   "rate": 0.0175
+  },
+  {
+   "kind": 10,
+   "id": 900010201,
+   "count": 1,
+   "rate": 0.025
+  },
+  {
+   "kind": 10,
+   "id": 900010101,
+   "count": 1,
+   "rate": 0.03
+  },
+  {
+   "kind": 10,
+   "id": 900020401,
+   "count": 1,
+   "rate": 0.005
+  },
+  {
+   "kind": 10,
+   "id": 900020301,
+   "count": 1,
+   "rate": 0.0175
+  },
+  {
+   "kind": 10,
+   "id": 900020201,
+   "count": 1,
+   "rate": 0.025
+  },
+  {
+   "kind": 10,
+   "id": 900020101,
+   "count": 1,
+   "rate": 0.03
+  },
+  {
+   "kind": 20,
+   "id": 212000100,
+   "count": 1,
+   "rate": 0.225
+  },
+  {
+   "kind": 20,
+   "id": 212000200,
+   "count": 1,
+   "rate": 0.15
+  },
+  {
+   "kind": 20,
+   "id": 212000400,
+   "count": 1,
+   "rate": 0.08
+  },
+  {
+   "kind": 20,
+   "id": 212000300,
+   "count": 1,
+   "rate": 0.08
+  },
+  {
+   "kind": 20,
+   "id": 212000500,
+   "count": 1,
+   "rate": 0.08
+  },
+  {
+   "kind": 20,
+   "id": 107000100,
+   "count": 1,
+   "rate": 0.02
+  },
+  {
+   "kind": 20,
+   "id": 107000200,
+   "count": 1,
+   "rate": 0.02
+  },
+  {
+   "kind": 20,
+   "id": 1209000809,
+   "count": 1,
+   "rate": 0.15
+  },
+  {
+   "kind": 20,
+   "id": 1209000828,
+   "count": 1,
+   "rate": 0.01
+  }
+ ],
+ "rate_notice": "Rates from the published drop-rate survey for this raid (Moogle 3%; 4*/3*/2*/1* Gil Snapper 0.5/1.75/2.5/3; Metal Minituar family 0.5/1.75/2.5/3; White Tail 22.5; Dew Blossom 15; White Drake's Feather 8; White Metal 8; White Tome 8; Magicite Shard 2; Magicite 2; Random Magicite 15; Random Megacite 1). No filler added.",
+ "rate_source": {
+  "url": "https://exvius.fandom.com/wiki/One_Year_Anniversary,_Kupo!",
+  "revision": 305406,
+  "scope": "Raid-specific rewards and published finite quantities; unlimited probabilities locally estimated."
+ },
+ "activation_ready": true
+}

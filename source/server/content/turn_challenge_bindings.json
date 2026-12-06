@@ -229,7 +229,7 @@
           {
             "phase": "1",
             "group": "1700000973",
-            "basis": "This original mission has one combat wave and one original party-turn target; bind only its exact served battle group."
+            "basis": "Global challenge 98101021 targets battle group 741010101; bind to the single-wave formation 1700000973 served for mission 9810102."
           }
         ],
         "original_conditions": [
@@ -381,7 +381,7 @@
         "aliases": [
           {
             "phase": "1",
-            "group": "1910001361",
+            "group": "900011255",
             "basis": "This original mission has one combat wave and one original party-turn target; bind only its exact served battle group."
           }
         ],
@@ -2019,6 +2019,23 @@
           {
             "challenge": "992801022",
             "condition": "77:900011466:5"
+          }
+        ]
+      }
+    },
+    "7630103": {
+      "763010303": {
+        "aliases": [
+          {
+            "phase": "3",
+            "group": "1700001573",
+            "basis": "Global challenge 76301032 targets wave 3 boss battle group 763010303; bind to wave 3 formation 1700001573 served for mission 7630103."
+          }
+        ],
+        "original_conditions": [
+          {
+            "challenge": "76301032",
+            "condition": "77:763010303:5"
           }
         ]
       }

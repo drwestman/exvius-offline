@@ -24,7 +24,8 @@ def client_assets(output, tag, rules_apk=None):
                 if Path(entry.filename).name in {'native_content.zip', 'native_content.json',
                                                  'save_profile.json', 'testsave.json'}:
                     raise ValueError('Private fixture or embedded repair archive in approved rules')
-                approved_rules.append((entry, approved.read(entry.filename)))
+                body = approved.read(entry.filename)
+                approved_rules.append((entry, body))
         if not approved_rules:
             raise ValueError('The prepared main client has no approved rules to move into the data pack')
     output.mkdir(parents=True, exist_ok=True)
@@ -87,11 +88,13 @@ def inputs():
                 relative = path.relative_to(base)
                 if relative.parts[0] in CONTENT:
                     files['native/' + relative.as_posix()] = path
+        print('   listed data/%s: %d files so far' % (folder, len(files)), flush=True)
     for folder in ('mst_decoded', 'text_decoded', 'prepared_tables', 'cpk_extract', 'gacha_community/art'):
         base = ROOT / 'data' / folder
         for path in sorted(base.rglob('*')):
             if path.is_file() and not path.is_symlink():
                 files['static/' + path.relative_to(ROOT / 'data').as_posix()] = path
+        print('   listed data/%s: %d files so far' % (folder, len(files)), flush=True)
     rewards = ROOT / 'source/server/content/omitted_global_mission_rewards.json'
     if rewards.is_file():
         files['static/mst_decoded/omitted_global_mission_rewards.json'] = rewards
@@ -112,6 +115,7 @@ def inputs():
     files['metadata/registry.json'] = json.dumps(registry, sort_keys=True).encode()
     from native_master_index import (COMPLEX_SCHEMAS, SCHEMAS, build_index,
                                      client_manifest, validate_release_indexes)
+    print('   building game table indexes...', flush=True)
     for info in client_manifest(ROOT / 'repository snapshots/FFBE-Global-v9.0.0-original.apk').values():
         if info['table'] not in SCHEMAS and info['table'] not in COMPLEX_SCHEMAS:
             continue
@@ -121,7 +125,9 @@ def inputs():
             source = files[name]
             raw = source.read_bytes() if isinstance(source, Path) else source
             files['native/mst/' + info['token'] + '.i'] = build_index(info['table'], raw, info['key'], version)
+    print('   checking game table indexes...', flush=True)
     validate_release_indexes(files, ROOT, registry)
+    print('   data folder listed: %d files' % len(files), flush=True)
     return files
 
 
