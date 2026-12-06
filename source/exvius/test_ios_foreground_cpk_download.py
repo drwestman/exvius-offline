@@ -226,7 +226,7 @@ class ForegroundCpkPreparation(unittest.TestCase):
         self.assertEqual(r2['version_reuse']['tables'], {'reused': 361, 'bumped': 3})
 
         g2 = prep.load_prepared(self.config)
-        self.assertEqual(g2.manifest['pipeline_version'], 8)
+        self.assertEqual(g2.manifest['pipeline_version'], rules.PIPELINE_VERSION)
         self.assertEqual(g2.manifest['upfront_packs']['900:JwbkKrjA']['version'], g1.manifest['upfront_packs']['900:JwbkKrjA']['version'])
         self.assertEqual(g2.manifest['upfront_packs']['900:JwbkKrjA']['version_generation'], 1)
         self.assertEqual(g2.manifest['upfront_packs']['901:JwbkKrjA']['version_generation'], 2)
@@ -280,7 +280,7 @@ class ForegroundCpkPreparation(unittest.TestCase):
         self.assertEqual(r2['version_reuse']['tables'], {'reused': 363, 'bumped': 1})
 
         g2 = prep.load_prepared(self.config)
-        self.assertEqual(g2.manifest['pipeline_version'], 8)
+        self.assertEqual(g2.manifest['pipeline_version'], rules.PIPELINE_VERSION)
         bumped_tables = {
             name for name, entry in g2.manifest['tables'].items()
             if entry['version_generation'] == 2

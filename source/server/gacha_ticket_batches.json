@@ -61,6 +61,66 @@
       "kind": "item",
       "item_id": "1209000967",
       "limit": 10
+    },
+    "9400219": {
+      "kind": "item",
+      "item_id": "882000031",
+      "limit": 10,
+      "provenance": "Exvius one-ticket, one-draw category NV offer. Existing category banner 9200024 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400220": {
+      "kind": "item",
+      "item_id": "882000032",
+      "limit": 10,
+      "provenance": "Exvius one-ticket, one-draw category NV offer. Existing category banner 9200024 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400221": {
+      "kind": "item",
+      "item_id": "882000045",
+      "limit": 10,
+      "provenance": "Exvius one-ticket, one-draw category NV offer. Existing category banner 9200024 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400222": {
+      "kind": "item",
+      "item_id": "882000046",
+      "limit": 10,
+      "provenance": "Exvius one-ticket, one-draw category NV offer. Existing category banner 9200024 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400223": {
+      "kind": "item",
+      "item_id": "882000053",
+      "limit": 10,
+      "provenance": "Exvius one-ticket, one-draw category NV offer. Existing category banner 9200024 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400244": {
+      "kind": "item",
+      "item_id": "882000431",
+      "limit": 10,
+      "provenance": "Exvius one-ticket, one-draw category NV offer. Existing category banner 9200024 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400245": {
+      "kind": "item",
+      "item_id": "882000432",
+      "limit": 10,
+      "provenance": "Exvius one-ticket, one-draw category NV offer. Existing category banner 9200024 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400246": {
+      "kind": "item",
+      "item_id": "882000434",
+      "limit": 10,
+      "provenance": "Exvius one-ticket, one-draw category NV offer. Existing category banner 9200024 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400247": {
+      "kind": "item",
+      "item_id": "882000435",
+      "limit": 10,
+      "provenance": "Exvius one-ticket, one-draw category NV offer. Existing category banner 9200024 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400248": {
+      "kind": "item",
+      "item_id": "882000438",
+      "limit": 10,
+      "provenance": "Exvius one-ticket, one-draw category NV offer. Existing category banner 9200024 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
     }
   }
 }

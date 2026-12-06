@@ -80,6 +80,37 @@ class NativeTableCodec(unittest.TestCase):
         raw=master('abcdefgh',[{'id':'1'}])
         with self.assertRaises(ValueError): master_rows(raw[:4]+b'!'+raw[4:],'abcdefgh')
 
+    def test_given_plaintext_master_and_text_when_decoded_and_patched_then_emit_encrypted_parity(self):
+        from ios_server.table_codec import BatchedMasterRowDecoder, SerialMasterRowDecoder, normalize_master
+        plain_master = (
+            '{"id":"1","name":"Riko"}\n'
+            '{"id":"2","name":"Marquis de Léon"}\n'
+        ).encode('utf-8')
+        serial = list(SerialMasterRowDecoder().iter_rows(plain_master, 'abcdefgh'))
+        batched = list(BatchedMasterRowDecoder().iter_rows(plain_master, 'abcdefgh'))
+        self.assertEqual(serial, batched)
+        self.assertEqual([r[2] for r in batched], [True, True])
+        ecb_batched = list(BatchedMasterRowDecoder().iter_rows(plain_master, 'abcdefgh', mode='ecb'))
+        self.assertEqual([r[2] for r in ecb_batched], [False, False])
+        self.assertEqual([r[1]['name'] for r in batched], ['Riko', 'Marquis de Léon'])
+        normalized = normalize_master(plain_master, 'abcdefgh')
+        self.assertEqual([r[1] for r in master_rows(normalized, 'abcdefgh')], [r[1] for r in batched])
+        self.assertEqual([r[2] for r in master_rows(normalized, 'abcdefgh')], [True, True])
+        patched, changed = patch_master(plain_master, 'abcdefgh', lambda r: {**r, 'name': 'Updated'} if r['id'] == '1' else r)
+        self.assertEqual(changed, 1)
+        self.assertEqual([r[1]['name'] for r in master_rows(patched, 'abcdefgh')], ['Updated', 'Marquis de Léon'])
+
+        plain_text = 'MST_KEY_1^One^One\nMST_KEY_2^Two^Two\n'.encode('utf-8')
+        lines = text_lines(plain_text, 'abcdefgh')
+        self.assertEqual(lines[0][1], ['MST_KEY_1^One^One', 'MST_KEY_2^Two^Two'])
+        self.assertEqual(lines[0][2], 1)
+        patched_text, text_changed = patch_text(plain_text, 'abcdefgh', {'MST_KEY_2': 'Dos', 'MST_KEY_3': 'Tres'})
+        self.assertEqual(text_changed, 2)
+        decoded_text = text_lines(patched_text, 'abcdefgh')
+        self.assertEqual(decoded_text[0][1], ['MST_KEY_1^One^One', 'MST_KEY_2^Dos^Dos'])
+        self.assertEqual(decoded_text[1][1], ['MST_KEY_3^Tres^Tres'])
+        self.assertEqual([row[2] for row in decoded_text], [1, 1])
+
 
 class NativePreparation(unittest.TestCase):
     def setUp(self):
@@ -339,6 +370,13 @@ class NativePreparation(unittest.TestCase):
             self.pointer().write_text(json.dumps(ref))
             self.assertFalse(prep.verify_data(self.config)['ok'])
             with self.assertRaises(ValueError): prep.prepare_data(self.config)
+
+    def test_given_unregistered_native_table_in_mst_when_prepared_then_skip_without_error(self):
+        self.fixture()
+        (self.config.data / 'client/files/mst/Ver10_gJTPrUcS.dat').write_text('{"TzvJwA60":"bundle"}\n')
+        result = prep.prepare_data(self.config)
+        self.assertTrue(result['prepared'])
+        self.assertTrue(prep.verify_data(self.config)['ok'])
 
     def test_given_real_entrypoint_when_preparing_and_verifying_then_stdout_is_one_json_document(self):
         self.fixture()

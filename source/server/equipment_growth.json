@@ -609,7 +609,9 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 200,
+            "kill_bonus": []
           },
           {
             "floor": 2,
@@ -1178,7 +1180,9 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 300,
+            "kill_bonus": []
           },
           {
             "floor": 3,
@@ -1747,7 +1751,9 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": []
           },
           {
             "floor": 4,
@@ -2316,7 +2322,9 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": []
           },
           {
             "floor": 5,
@@ -2885,7 +2893,9 @@
               }
             ],
             "rare_chance": 0.012,
-            "unique_chance": 0.012
+            "unique_chance": 0.012,
+            "points": 600,
+            "kill_bonus": []
           },
           {
             "floor": 6,
@@ -3454,7 +3464,9 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 700,
+            "kill_bonus": []
           },
           {
             "floor": 7,
@@ -4023,7 +4035,9 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 700,
+            "kill_bonus": []
           },
           {
             "floor": 8,
@@ -4592,7 +4606,9 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 800,
+            "kill_bonus": []
           },
           {
             "floor": 9,
@@ -5161,7 +5177,9 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 900,
+            "kill_bonus": []
           },
           {
             "floor": 10,
@@ -5730,7 +5748,9 @@
               }
             ],
             "rare_chance": 0.04650000000000001,
-            "unique_chance": 0.04650000000000001
+            "unique_chance": 0.04650000000000001,
+            "points": 1000,
+            "kill_bonus": []
           }
         ]
       },
@@ -5928,7 +5948,8 @@
         "generic_weights": "Authored reconstruction, ordered tiers per own-page family: lower half weight=11-floor, upper half weight=floor. Not historical disclosed probabilities.",
         "unique_chance": "Authored reconstruction after full wiki and JP/official-source search: own edition per-floor rare chance reused as unique base chance; own unit bonus multiplies unique chance. Zero when no unique pool."
       },
-      "region": "JP"
+      "region": "JP",
+      "points_source": "no floor table in source; standard Global fixed points 200-1000"
     },
     {
       "id": "3055",
@@ -6579,7 +6600,9 @@
               }
             ],
             "rare_chance": 0.012,
-            "unique_chance": 0.012
+            "unique_chance": 0.012,
+            "points": 200,
+            "kill_bonus": []
           },
           {
             "floor": 2,
@@ -7188,7 +7211,9 @@
               }
             ],
             "rare_chance": 0.012,
-            "unique_chance": 0.012
+            "unique_chance": 0.012,
+            "points": 300,
+            "kill_bonus": []
           },
           {
             "floor": 3,
@@ -7797,7 +7822,9 @@
               }
             ],
             "rare_chance": 0.018000000000000002,
-            "unique_chance": 0.018000000000000002
+            "unique_chance": 0.018000000000000002,
+            "points": 500,
+            "kill_bonus": []
           },
           {
             "floor": 4,
@@ -8406,7 +8433,9 @@
               }
             ],
             "rare_chance": 0.018000000000000002,
-            "unique_chance": 0.018000000000000002
+            "unique_chance": 0.018000000000000002,
+            "points": 500,
+            "kill_bonus": []
           },
           {
             "floor": 5,
@@ -9015,7 +9044,9 @@
               }
             ],
             "rare_chance": 0.024,
-            "unique_chance": 0.024
+            "unique_chance": 0.024,
+            "points": 600,
+            "kill_bonus": []
           },
           {
             "floor": 6,
@@ -9624,7 +9655,9 @@
               }
             ],
             "rare_chance": 0.03018,
-            "unique_chance": 0.03018
+            "unique_chance": 0.03018,
+            "points": 700,
+            "kill_bonus": []
           },
           {
             "floor": 7,
@@ -10233,7 +10266,9 @@
               }
             ],
             "rare_chance": 0.03018,
-            "unique_chance": 0.03018
+            "unique_chance": 0.03018,
+            "points": 700,
+            "kill_bonus": []
           },
           {
             "floor": 8,
@@ -10842,7 +10877,9 @@
               }
             ],
             "rare_chance": 0.06024,
-            "unique_chance": 0.06024
+            "unique_chance": 0.06024,
+            "points": 800,
+            "kill_bonus": []
           },
           {
             "floor": 9,
@@ -11451,7 +11488,9 @@
               }
             ],
             "rare_chance": 0.06024,
-            "unique_chance": 0.06024
+            "unique_chance": 0.06024,
+            "points": 900,
+            "kill_bonus": []
           },
           {
             "floor": 10,
@@ -12060,7 +12099,9 @@
               }
             ],
             "rare_chance": 0.0906,
-            "unique_chance": 0.0906
+            "unique_chance": 0.0906,
+            "points": 1000,
+            "kill_bonus": []
           }
         ]
       },
@@ -12380,7 +12421,8 @@
         "generic_weights": "Authored reconstruction, ordered tiers per own-page family: lower half weight=11-floor, upper half weight=floor. Not historical disclosed probabilities.",
         "unique_chance": "Authored reconstruction after full wiki and JP/official-source search: own edition per-floor rare chance reused as unique base chance; own unit bonus multiplies unique chance. Zero when no unique pool."
       },
-      "region": "JP"
+      "region": "JP",
+      "points_source": "no floor table in source; standard Global fixed points 200-1000"
     },
     {
       "id": "3076",
@@ -12975,7 +13017,9 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 200,
+            "kill_bonus": [100]
           },
           {
             "floor": 2,
@@ -13528,7 +13572,9 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 300,
+            "kill_bonus": [300]
           },
           {
             "floor": 3,
@@ -14081,7 +14127,9 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [150]
           },
           {
             "floor": 4,
@@ -14634,7 +14682,9 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [150]
           },
           {
             "floor": 5,
@@ -15187,7 +15237,9 @@
               }
             ],
             "rare_chance": 0.012,
-            "unique_chance": 0.012
+            "unique_chance": 0.012,
+            "points": 600,
+            "kill_bonus": [600]
           },
           {
             "floor": 6,
@@ -15740,7 +15792,9 @@
               }
             ],
             "rare_chance": 0.01509,
-            "unique_chance": 0.01509
+            "unique_chance": 0.01509,
+            "points": 700,
+            "kill_bonus": [300]
           },
           {
             "floor": 7,
@@ -16293,7 +16347,9 @@
               }
             ],
             "rare_chance": 0.01509,
-            "unique_chance": 0.01509
+            "unique_chance": 0.01509,
+            "points": 700,
+            "kill_bonus": [300]
           },
           {
             "floor": 8,
@@ -16846,7 +16902,9 @@
               }
             ],
             "rare_chance": 0.03012,
-            "unique_chance": 0.03012
+            "unique_chance": 0.03012,
+            "points": 800,
+            "kill_bonus": [1000]
           },
           {
             "floor": 9,
@@ -17399,7 +17457,9 @@
               }
             ],
             "rare_chance": 0.03012,
-            "unique_chance": 0.03012
+            "unique_chance": 0.03012,
+            "points": 900,
+            "kill_bonus": [1200]
           },
           {
             "floor": 10,
@@ -17952,7 +18012,9 @@
               }
             ],
             "rare_chance": 0.0453,
-            "unique_chance": 0.0453
+            "unique_chance": 0.0453,
+            "points": 1000,
+            "kill_bonus": [1500]
           }
         ]
       },
@@ -18011,7 +18073,8 @@
         "rules": "Own JP collaboration rare/unique abilities corroborated by matching Global historical revision; generic/chance schedule reconstructed from exact same collaboration edition type.",
         "release": "2019-12 own Dengeki2019-12-17 coverage; day16 reconstructed from event/update cadence. Not November."
       },
-      "region": "JP"
+      "region": "JP",
+      "points_source": "no floor table in source; standard Global fixed points 200-1000"
     },
     {
       "id": "3094",
@@ -18604,7 +18667,9 @@
             ],
             "unique": [],
             "rare_chance": 0.006,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 200,
+            "kill_bonus": []
           },
           {
             "floor": 2,
@@ -19155,7 +19220,9 @@
             ],
             "unique": [],
             "rare_chance": 0.006,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 300,
+            "kill_bonus": []
           },
           {
             "floor": 3,
@@ -19706,7 +19773,9 @@
             ],
             "unique": [],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 500,
+            "kill_bonus": []
           },
           {
             "floor": 4,
@@ -20257,7 +20326,9 @@
             ],
             "unique": [],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 500,
+            "kill_bonus": []
           },
           {
             "floor": 5,
@@ -20808,7 +20879,9 @@
             ],
             "unique": [],
             "rare_chance": 0.012,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 600,
+            "kill_bonus": []
           },
           {
             "floor": 6,
@@ -21359,7 +21432,9 @@
             ],
             "unique": [],
             "rare_chance": 0.015,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 700,
+            "kill_bonus": []
           },
           {
             "floor": 7,
@@ -21910,7 +21985,9 @@
             ],
             "unique": [],
             "rare_chance": 0.015,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 700,
+            "kill_bonus": []
           },
           {
             "floor": 8,
@@ -22461,7 +22538,9 @@
             ],
             "unique": [],
             "rare_chance": 0.033,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 800,
+            "kill_bonus": []
           },
           {
             "floor": 9,
@@ -23012,7 +23091,9 @@
             ],
             "unique": [],
             "rare_chance": 0.033,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 900,
+            "kill_bonus": []
           },
           {
             "floor": 10,
@@ -23563,7 +23644,9 @@
             ],
             "unique": [],
             "rare_chance": 0.04650000000000001,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 1000,
+            "kill_bonus": []
           }
         ]
       },
@@ -23579,7 +23662,8 @@
         "generic_weights": "Authored reconstruction, ordered tiers per own-page family: lower half weight=11-floor, upper half weight=floor. Not historical disclosed probabilities.",
         "unique_chance": "Authored reconstruction after full wiki and JP/official-source search: own edition per-floor rare chance reused as unique base chance; own unit bonus multiplies unique chance. Zero when no unique pool."
       },
-      "region": "JP"
+      "region": "JP",
+      "points_source": "no floor table in source; standard Global fixed points 200-1000"
     },
     {
       "id": "3127",
@@ -24198,7 +24282,9 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 200,
+            "kill_bonus": [200]
           },
           {
             "floor": 2,
@@ -24775,7 +24861,9 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 300,
+            "kill_bonus": [300]
           },
           {
             "floor": 3,
@@ -25352,7 +25440,9 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [500]
           },
           {
             "floor": 4,
@@ -25929,7 +26019,9 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [500]
           },
           {
             "floor": 5,
@@ -26506,7 +26598,9 @@
               }
             ],
             "rare_chance": 0.012,
-            "unique_chance": 0.012
+            "unique_chance": 0.012,
+            "points": 600,
+            "kill_bonus": [600]
           },
           {
             "floor": 6,
@@ -27083,7 +27177,9 @@
               }
             ],
             "rare_chance": 0.01509,
-            "unique_chance": 0.01509
+            "unique_chance": 0.01509,
+            "points": 700,
+            "kill_bonus": [700]
           },
           {
             "floor": 7,
@@ -27660,7 +27756,9 @@
               }
             ],
             "rare_chance": 0.01509,
-            "unique_chance": 0.01509
+            "unique_chance": 0.01509,
+            "points": 700,
+            "kill_bonus": [700]
           },
           {
             "floor": 8,
@@ -28237,7 +28335,9 @@
               }
             ],
             "rare_chance": 0.03012,
-            "unique_chance": 0.03012
+            "unique_chance": 0.03012,
+            "points": 800,
+            "kill_bonus": [800]
           },
           {
             "floor": 9,
@@ -28814,7 +28914,9 @@
               }
             ],
             "rare_chance": 0.03012,
-            "unique_chance": 0.03012
+            "unique_chance": 0.03012,
+            "points": 900,
+            "kill_bonus": [900]
           },
           {
             "floor": 10,
@@ -29391,7 +29493,9 @@
               }
             ],
             "rare_chance": 0.0453,
-            "unique_chance": 0.0453
+            "unique_chance": 0.0453,
+            "points": 1000,
+            "kill_bonus": [1000]
           }
         ]
       },
@@ -29539,7 +29643,8 @@
         "unique_chance": "Authored reconstruction after full wiki and JP/official-source search: own edition per-floor rare chance reused as unique base chance; own unit bonus multiplies unique chance. Zero when no unique pool.",
         "rules": "Own JP collaboration rare/unique abilities corroborated by matching Global historical revision; generic/chance schedule reconstructed from exact same collaboration edition type."
       },
-      "region": "JP"
+      "region": "JP",
+      "points_source": "no floor table in source; standard Global fixed points 200-1000"
     },
     {
       "id": "3024",
@@ -30326,7 +30431,11 @@
               }
             ],
             "rare_chance": 0.012,
-            "unique_chance": 0.012
+            "unique_chance": 0.012,
+            "points": 200,
+            "kill_bonus": [
+              400
+            ]
           },
           {
             "floor": 2,
@@ -31071,7 +31180,11 @@
               }
             ],
             "rare_chance": 0.012,
-            "unique_chance": 0.012
+            "unique_chance": 0.012,
+            "points": 300,
+            "kill_bonus": [
+              400
+            ]
           },
           {
             "floor": 3,
@@ -31816,7 +31929,11 @@
               }
             ],
             "rare_chance": 0.018000000000000002,
-            "unique_chance": 0.018000000000000002
+            "unique_chance": 0.018000000000000002,
+            "points": 500,
+            "kill_bonus": [
+              600
+            ]
           },
           {
             "floor": 4,
@@ -32561,7 +32678,11 @@
               }
             ],
             "rare_chance": 0.018000000000000002,
-            "unique_chance": 0.018000000000000002
+            "unique_chance": 0.018000000000000002,
+            "points": 500,
+            "kill_bonus": [
+              600
+            ]
           },
           {
             "floor": 5,
@@ -33306,7 +33427,11 @@
               }
             ],
             "rare_chance": 0.024,
-            "unique_chance": 0.024
+            "unique_chance": 0.024,
+            "points": 600,
+            "kill_bonus": [
+              600
+            ]
           },
           {
             "floor": 6,
@@ -34051,7 +34176,11 @@
               }
             ],
             "rare_chance": 0.03018,
-            "unique_chance": 0.03018
+            "unique_chance": 0.03018,
+            "points": 700,
+            "kill_bonus": [
+              1200
+            ]
           },
           {
             "floor": 7,
@@ -34796,7 +34925,11 @@
               }
             ],
             "rare_chance": 0.03018,
-            "unique_chance": 0.03018
+            "unique_chance": 0.03018,
+            "points": 700,
+            "kill_bonus": [
+              1200
+            ]
           },
           {
             "floor": 8,
@@ -35541,7 +35674,11 @@
               }
             ],
             "rare_chance": 0.06024,
-            "unique_chance": 0.06024
+            "unique_chance": 0.06024,
+            "points": 800,
+            "kill_bonus": [
+              1900
+            ]
           },
           {
             "floor": 9,
@@ -36286,7 +36423,11 @@
               }
             ],
             "rare_chance": 0.06024,
-            "unique_chance": 0.06024
+            "unique_chance": 0.06024,
+            "points": 900,
+            "kill_bonus": [
+              1900
+            ]
           },
           {
             "floor": 10,
@@ -37031,7 +37172,11 @@
               }
             ],
             "rare_chance": 0.0906,
-            "unique_chance": 0.0906
+            "unique_chance": 0.0906,
+            "points": 1000,
+            "kill_bonus": [
+              2700
+            ]
           }
         ]
       },
@@ -37645,7 +37790,8 @@
         "rare_chance": "Own full wiki floor table, probability among three offers.",
         "generic_weights": "Authored reconstruction, ordered tiers per own-page family: lower half weight=11-floor, upper half weight=floor. Not historical disclosed probabilities.",
         "unique_chance": "Authored reconstruction after full wiki and JP/official-source search: own edition per-floor rare chance reused as unique base chance; own unit bonus multiplies unique chance. Zero when no unique pool."
-      }
+      },
+      "points_source": "wiki: The_Aery-raw.txt"
     },
     {
       "id": "1010",
@@ -38424,7 +38570,11 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 200,
+            "kill_bonus": [
+              100
+            ]
           },
           {
             "floor": 2,
@@ -39161,7 +39311,11 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 300,
+            "kill_bonus": [
+              100
+            ]
           },
           {
             "floor": 3,
@@ -39898,7 +40052,11 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              300
+            ]
           },
           {
             "floor": 4,
@@ -40635,7 +40793,12 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 5,
@@ -41372,7 +41535,11 @@
               }
             ],
             "rare_chance": 0.012,
-            "unique_chance": 0.012
+            "unique_chance": 0.012,
+            "points": 600,
+            "kill_bonus": [
+              300
+            ]
           },
           {
             "floor": 6,
@@ -42109,7 +42276,12 @@
               }
             ],
             "rare_chance": 0.01509,
-            "unique_chance": 0.01509
+            "unique_chance": 0.01509,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600
+            ]
           },
           {
             "floor": 7,
@@ -42846,7 +43018,13 @@
               }
             ],
             "rare_chance": 0.01509,
-            "unique_chance": 0.01509
+            "unique_chance": 0.01509,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600,
+              900
+            ]
           },
           {
             "floor": 8,
@@ -43583,7 +43761,11 @@
               }
             ],
             "rare_chance": 0.03012,
-            "unique_chance": 0.03012
+            "unique_chance": 0.03012,
+            "points": 800,
+            "kill_bonus": [
+              1000
+            ]
           },
           {
             "floor": 9,
@@ -44320,7 +44502,11 @@
               }
             ],
             "rare_chance": 0.03012,
-            "unique_chance": 0.03012
+            "unique_chance": 0.03012,
+            "points": 900,
+            "kill_bonus": [
+              1200
+            ]
           },
           {
             "floor": 10,
@@ -45057,7 +45243,11 @@
               }
             ],
             "rare_chance": 0.0453,
-            "unique_chance": 0.0453
+            "unique_chance": 0.0453,
+            "points": 1000,
+            "kill_bonus": [
+              1500
+            ]
           }
         ]
       },
@@ -46033,7 +46223,8 @@
         "rare_chance": "Own full wiki floor table, probability among three offers.",
         "generic_weights": "Authored reconstruction, ordered tiers per own-page family: lower half weight=11-floor, upper half weight=floor. Not historical disclosed probabilities.",
         "unique_chance": "Authored reconstruction after full wiki and JP/official-source search: own edition per-floor rare chance reused as unique base chance; own unit bonus multiplies unique chance. Zero when no unique pool."
-      }
+      },
+      "points_source": "wiki: Collaboration_Festival-raw.txt"
     },
     {
       "id": "3110",
@@ -46628,7 +46819,11 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 200,
+            "kill_bonus": [
+              100
+            ]
           },
           {
             "floor": 2,
@@ -47181,7 +47376,11 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 300,
+            "kill_bonus": [
+              300
+            ]
           },
           {
             "floor": 3,
@@ -47734,7 +47933,11 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              150
+            ]
           },
           {
             "floor": 4,
@@ -48287,7 +48490,11 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              300
+            ]
           },
           {
             "floor": 5,
@@ -48840,7 +49047,11 @@
               }
             ],
             "rare_chance": 0.012,
-            "unique_chance": 0.012
+            "unique_chance": 0.012,
+            "points": 600,
+            "kill_bonus": [
+              600
+            ]
           },
           {
             "floor": 6,
@@ -49393,7 +49604,11 @@
               }
             ],
             "rare_chance": 0.01509,
-            "unique_chance": 0.01509
+            "unique_chance": 0.01509,
+            "points": 700,
+            "kill_bonus": [
+              300
+            ]
           },
           {
             "floor": 7,
@@ -49946,7 +50161,11 @@
               }
             ],
             "rare_chance": 0.01509,
-            "unique_chance": 0.01509
+            "unique_chance": 0.01509,
+            "points": 700,
+            "kill_bonus": [
+              1800
+            ]
           },
           {
             "floor": 8,
@@ -50499,7 +50718,11 @@
               }
             ],
             "rare_chance": 0.03012,
-            "unique_chance": 0.03012
+            "unique_chance": 0.03012,
+            "points": 800,
+            "kill_bonus": [
+              1000
+            ]
           },
           {
             "floor": 9,
@@ -51052,7 +51275,11 @@
               }
             ],
             "rare_chance": 0.03012,
-            "unique_chance": 0.03012
+            "unique_chance": 0.03012,
+            "points": 900,
+            "kill_bonus": [
+              1200
+            ]
           },
           {
             "floor": 10,
@@ -51605,7 +51832,11 @@
               }
             ],
             "rare_chance": 0.0453,
-            "unique_chance": 0.0453
+            "unique_chance": 0.0453,
+            "points": 1000,
+            "kill_bonus": [
+              1500
+            ]
           }
         ]
       },
@@ -51877,7 +52108,8 @@
         "rare_chance": "Own full wiki floor table, probability among three offers.",
         "generic_weights": "Authored reconstruction, ordered tiers per own-page family: lower half weight=11-floor, upper half weight=floor. Not historical disclosed probabilities.",
         "unique_chance": "Authored reconstruction after full wiki and JP/official-source search: own edition per-floor rare chance reused as unique base chance; own unit bonus multiplies unique chance. Zero when no unique pool."
-      }
+      },
+      "points_source": "wiki: FFRK_Equipment_Enhancement_Event-raw.txt"
     },
     {
       "id": "1043",
@@ -52552,7 +52784,11 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 200,
+            "kill_bonus": [
+              100
+            ]
           },
           {
             "floor": 2,
@@ -53185,7 +53421,13 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 300,
+            "kill_bonus": [
+              300,
+              200,
+              300
+            ]
           },
           {
             "floor": 3,
@@ -53818,7 +54060,12 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 4,
@@ -54451,7 +54698,12 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 5,
@@ -55084,7 +55336,13 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 600,
+            "kill_bonus": [
+              400,
+              500,
+              600
+            ]
           },
           {
             "floor": 6,
@@ -55717,7 +55975,12 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600
+            ]
           },
           {
             "floor": 7,
@@ -56350,7 +56613,13 @@
               }
             ],
             "rare_chance": 0.01509,
-            "unique_chance": 0.01509
+            "unique_chance": 0.01509,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600,
+              900
+            ]
           },
           {
             "floor": 8,
@@ -56983,7 +57252,11 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 800,
+            "kill_bonus": [
+              1000
+            ]
           },
           {
             "floor": 9,
@@ -57616,7 +57889,11 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 900,
+            "kill_bonus": [
+              1200
+            ]
           },
           {
             "floor": 10,
@@ -58249,7 +58526,11 @@
               }
             ],
             "rare_chance": 0.04650000000000001,
-            "unique_chance": 0.04650000000000001
+            "unique_chance": 0.04650000000000001,
+            "points": 1000,
+            "kill_bonus": [
+              1500
+            ]
           }
         ]
       },
@@ -58879,7 +59160,8 @@
         "rare_chance": "Own full wiki floor table, probability among three offers.",
         "generic_weights": "Authored reconstruction, ordered tiers per own-page family: lower half weight=11-floor, upper half weight=floor. Not historical disclosed probabilities.",
         "unique_chance": "Authored reconstruction after full wiki and JP/official-source search: own edition per-floor rare chance reused as unique base chance; own unit bonus multiplies unique chance. Zero when no unique pool."
-      }
+      },
+      "points_source": "wiki: New_Year's_Equipment_Enhancement_Event-raw.txt"
     },
     {
       "id": "1050",
@@ -59506,7 +59788,11 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 200,
+            "kill_bonus": [
+              200
+            ]
           },
           {
             "floor": 2,
@@ -60091,7 +60377,11 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 300,
+            "kill_bonus": [
+              300
+            ]
           },
           {
             "floor": 3,
@@ -60676,7 +60966,11 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              500
+            ]
           },
           {
             "floor": 4,
@@ -61261,7 +61555,11 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              500
+            ]
           },
           {
             "floor": 5,
@@ -61846,7 +62144,11 @@
               }
             ],
             "rare_chance": 0.012,
-            "unique_chance": 0.012
+            "unique_chance": 0.012,
+            "points": 600,
+            "kill_bonus": [
+              600
+            ]
           },
           {
             "floor": 6,
@@ -62431,7 +62733,11 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 700,
+            "kill_bonus": [
+              700
+            ]
           },
           {
             "floor": 7,
@@ -63016,7 +63322,11 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 700,
+            "kill_bonus": [
+              700
+            ]
           },
           {
             "floor": 8,
@@ -63601,7 +63911,11 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 800,
+            "kill_bonus": [
+              800
+            ]
           },
           {
             "floor": 9,
@@ -64186,7 +64500,11 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 900,
+            "kill_bonus": [
+              900
+            ]
           },
           {
             "floor": 10,
@@ -64771,7 +65089,11 @@
               }
             ],
             "rare_chance": 0.04650000000000001,
-            "unique_chance": 0.04650000000000001
+            "unique_chance": 0.04650000000000001,
+            "points": 1000,
+            "kill_bonus": [
+              1000
+            ]
           }
         ]
       },
@@ -64951,7 +65273,8 @@
         "rare_chance": "Own full wiki floor table, probability among three offers.",
         "generic_weights": "Authored reconstruction, ordered tiers per own-page family: lower half weight=11-floor, upper half weight=floor. Not historical disclosed probabilities.",
         "unique_chance": "Authored reconstruction after full wiki and JP/official-source search: own edition per-floor rare chance reused as unique base chance; own unit bonus multiplies unique chance. Zero when no unique pool."
-      }
+      },
+      "points_source": "wiki: WOTV_FFBE_Equipment_Enhancement_Event-raw.txt"
     },
     {
       "id": "1058",
@@ -65578,7 +65901,11 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 200,
+            "kill_bonus": [
+              100
+            ]
           },
           {
             "floor": 2,
@@ -66163,7 +66490,13 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 300,
+            "kill_bonus": [
+              300,
+              200,
+              300
+            ]
           },
           {
             "floor": 3,
@@ -66748,7 +67081,12 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 4,
@@ -67333,7 +67671,12 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 5,
@@ -67918,7 +68261,13 @@
               }
             ],
             "rare_chance": 0.012,
-            "unique_chance": 0.012
+            "unique_chance": 0.012,
+            "points": 600,
+            "kill_bonus": [
+              400,
+              500,
+              600
+            ]
           },
           {
             "floor": 6,
@@ -68503,7 +68852,12 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600
+            ]
           },
           {
             "floor": 7,
@@ -69088,7 +69442,13 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600,
+              900
+            ]
           },
           {
             "floor": 8,
@@ -69673,7 +70033,11 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 800,
+            "kill_bonus": [
+              1000
+            ]
           },
           {
             "floor": 9,
@@ -70258,7 +70622,11 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 900,
+            "kill_bonus": [
+              1200
+            ]
           },
           {
             "floor": 10,
@@ -70843,7 +71211,11 @@
               }
             ],
             "rare_chance": 0.04650000000000001,
-            "unique_chance": 0.04650000000000001
+            "unique_chance": 0.04650000000000001,
+            "points": 1000,
+            "kill_bonus": [
+              1500
+            ]
           }
         ]
       },
@@ -71437,7 +71809,8 @@
         "rare_chance": "Own full wiki floor table, probability among three offers.",
         "generic_weights": "Authored reconstruction, ordered tiers per own-page family: lower half weight=11-floor, upper half weight=floor. Not historical disclosed probabilities.",
         "unique_chance": "Authored reconstruction after full wiki and JP/official-source search: own edition per-floor rare chance reused as unique base chance; own unit bonus multiplies unique chance. Zero when no unique pool."
-      }
+      },
+      "points_source": "wiki: spring-raw.txt"
     },
     {
       "id": "1064",
@@ -72064,7 +72437,11 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 200,
+            "kill_bonus": [
+              100
+            ]
           },
           {
             "floor": 2,
@@ -72649,7 +73026,13 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 300,
+            "kill_bonus": [
+              300,
+              200,
+              300
+            ]
           },
           {
             "floor": 3,
@@ -73234,7 +73617,12 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 4,
@@ -73819,7 +74207,12 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 5,
@@ -74404,7 +74797,13 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 600,
+            "kill_bonus": [
+              400,
+              500,
+              600
+            ]
           },
           {
             "floor": 6,
@@ -74989,7 +75388,12 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600
+            ]
           },
           {
             "floor": 7,
@@ -75574,7 +75978,13 @@
               }
             ],
             "rare_chance": 0.01509,
-            "unique_chance": 0.01509
+            "unique_chance": 0.01509,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600,
+              900
+            ]
           },
           {
             "floor": 8,
@@ -76159,7 +76569,11 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 800,
+            "kill_bonus": [
+              1000
+            ]
           },
           {
             "floor": 9,
@@ -76744,7 +77158,11 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 900,
+            "kill_bonus": [
+              1200
+            ]
           },
           {
             "floor": 10,
@@ -77329,7 +77747,11 @@
               }
             ],
             "rare_chance": 0.04650000000000001,
-            "unique_chance": 0.04650000000000001
+            "unique_chance": 0.04650000000000001,
+            "points": 1000,
+            "kill_bonus": [
+              1500
+            ]
           }
         ]
       },
@@ -77875,7 +78297,8 @@
         "rare_chance": "Own full wiki floor table, probability among three offers.",
         "generic_weights": "Authored reconstruction, ordered tiers per own-page family: lower half weight=11-floor, upper half weight=floor. Not historical disclosed probabilities.",
         "unique_chance": "Authored reconstruction after full wiki and JP/official-source search: own edition per-floor rare chance reused as unique base chance; own unit bonus multiplies unique chance. Zero when no unique pool."
-      }
+      },
+      "points_source": "wiki: June_Equipment_Enhancement_Event-raw.txt"
     },
     {
       "id": "1069",
@@ -78502,7 +78925,11 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 200,
+            "kill_bonus": [
+              100
+            ]
           },
           {
             "floor": 2,
@@ -79087,7 +79514,13 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 300,
+            "kill_bonus": [
+              300,
+              200,
+              300
+            ]
           },
           {
             "floor": 3,
@@ -79672,7 +80105,12 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 4,
@@ -80257,7 +80695,12 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 5,
@@ -80842,7 +81285,13 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 600,
+            "kill_bonus": [
+              400,
+              500,
+              600
+            ]
           },
           {
             "floor": 6,
@@ -81427,7 +81876,12 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600
+            ]
           },
           {
             "floor": 7,
@@ -82012,7 +82466,13 @@
               }
             ],
             "rare_chance": 0.01509,
-            "unique_chance": 0.01509
+            "unique_chance": 0.01509,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600,
+              900
+            ]
           },
           {
             "floor": 8,
@@ -82597,7 +83057,11 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 800,
+            "kill_bonus": [
+              1000
+            ]
           },
           {
             "floor": 9,
@@ -83182,7 +83646,11 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 900,
+            "kill_bonus": [
+              1200
+            ]
           },
           {
             "floor": 10,
@@ -83767,7 +84235,11 @@
               }
             ],
             "rare_chance": 0.04650000000000001,
-            "unique_chance": 0.04650000000000001
+            "unique_chance": 0.04650000000000001,
+            "points": 1000,
+            "kill_bonus": [
+              1500
+            ]
           }
         ]
       },
@@ -84385,7 +84857,8 @@
         "rare_chance": "Own full wiki floor table, probability among three offers.",
         "generic_weights": "Authored reconstruction, ordered tiers per own-page family: lower half weight=11-floor, upper half weight=floor. Not historical disclosed probabilities.",
         "unique_chance": "Authored reconstruction after full wiki and JP/official-source search: own edition per-floor rare chance reused as unique base chance; own unit bonus multiplies unique chance. Zero when no unique pool."
-      }
+      },
+      "points_source": "wiki: July_Equipment_Enhancement_Event-raw.txt"
     },
     {
       "id": "1076",
@@ -85020,7 +85493,11 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 200,
+            "kill_bonus": [
+              100
+            ]
           },
           {
             "floor": 2,
@@ -85613,7 +86090,13 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 300,
+            "kill_bonus": [
+              300,
+              200,
+              300
+            ]
           },
           {
             "floor": 3,
@@ -86206,7 +86689,12 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 4,
@@ -86799,7 +87287,12 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 5,
@@ -87392,7 +87885,13 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 600,
+            "kill_bonus": [
+              400,
+              500,
+              600
+            ]
           },
           {
             "floor": 6,
@@ -87985,7 +88484,12 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600
+            ]
           },
           {
             "floor": 7,
@@ -88578,7 +89082,13 @@
               }
             ],
             "rare_chance": 0.01509,
-            "unique_chance": 0.01509
+            "unique_chance": 0.01509,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600,
+              900
+            ]
           },
           {
             "floor": 8,
@@ -89171,7 +89681,11 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 800,
+            "kill_bonus": [
+              1000
+            ]
           },
           {
             "floor": 9,
@@ -89764,7 +90278,11 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 900,
+            "kill_bonus": [
+              1200
+            ]
           },
           {
             "floor": 10,
@@ -90357,7 +90875,11 @@
               }
             ],
             "rare_chance": 0.04650000000000001,
-            "unique_chance": 0.04650000000000001
+            "unique_chance": 0.04650000000000001,
+            "points": 1000,
+            "kill_bonus": [
+              1500
+            ]
           }
         ]
       },
@@ -91021,7 +91543,8 @@
         "rare_chance": "Own full wiki floor table, probability among three offers.",
         "generic_weights": "Authored reconstruction, ordered tiers per own-page family: lower half weight=11-floor, upper half weight=floor. Not historical disclosed probabilities.",
         "unique_chance": "Authored reconstruction after full wiki and JP/official-source search: own edition per-floor rare chance reused as unique base chance; own unit bonus multiplies unique chance. Zero when no unique pool."
-      }
+      },
+      "points_source": "wiki: August_Equipment_Enhancement_Event-raw.txt"
     },
     {
       "id": "1077",
@@ -91632,7 +92155,11 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 200,
+            "kill_bonus": [
+              100
+            ]
           },
           {
             "floor": 2,
@@ -92201,7 +92728,13 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 300,
+            "kill_bonus": [
+              300,
+              200,
+              300
+            ]
           },
           {
             "floor": 3,
@@ -92770,7 +93303,12 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 4,
@@ -93339,7 +93877,12 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 5,
@@ -93908,7 +94451,13 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 600,
+            "kill_bonus": [
+              400,
+              500,
+              600
+            ]
           },
           {
             "floor": 6,
@@ -94477,7 +95026,12 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600
+            ]
           },
           {
             "floor": 7,
@@ -95046,7 +95600,13 @@
               }
             ],
             "rare_chance": 0.01509,
-            "unique_chance": 0.01509
+            "unique_chance": 0.01509,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600,
+              900
+            ]
           },
           {
             "floor": 8,
@@ -95615,7 +96175,11 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 800,
+            "kill_bonus": [
+              1000
+            ]
           },
           {
             "floor": 9,
@@ -96184,7 +96748,11 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 900,
+            "kill_bonus": [
+              1200
+            ]
           },
           {
             "floor": 10,
@@ -96753,7 +97321,11 @@
               }
             ],
             "rare_chance": 0.04650000000000001,
-            "unique_chance": 0.04650000000000001
+            "unique_chance": 0.04650000000000001,
+            "points": 1000,
+            "kill_bonus": [
+              1500
+            ]
           }
         ]
       },
@@ -97321,7 +97893,8 @@
         "rare_chance": "Own full wiki floor table, probability among three offers.",
         "generic_weights": "Authored reconstruction, ordered tiers per own-page family: lower half weight=11-floor, upper half weight=floor. Not historical disclosed probabilities.",
         "unique_chance": "Authored reconstruction after full wiki and JP/official-source search: own edition per-floor rare chance reused as unique base chance; own unit bonus multiplies unique chance. Zero when no unique pool."
-      }
+      },
+      "points_source": "wiki: September_Equipment_Enhancement_Event-raw.txt"
     },
     {
       "id": "1086",
@@ -97907,7 +98480,11 @@
             ],
             "unique": [],
             "rare_chance": 0.006,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 200,
+            "kill_bonus": [
+              100
+            ]
           },
           {
             "floor": 2,
@@ -98451,7 +99028,13 @@
             ],
             "unique": [],
             "rare_chance": 0.006,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 300,
+            "kill_bonus": [
+              300,
+              200,
+              300
+            ]
           },
           {
             "floor": 3,
@@ -98995,7 +99578,12 @@
             ],
             "unique": [],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 4,
@@ -99539,7 +100127,12 @@
             ],
             "unique": [],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 5,
@@ -100083,7 +100676,13 @@
             ],
             "unique": [],
             "rare_chance": 0.015,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 600,
+            "kill_bonus": [
+              400,
+              500,
+              600
+            ]
           },
           {
             "floor": 6,
@@ -100627,7 +101226,12 @@
             ],
             "unique": [],
             "rare_chance": 0.015,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600
+            ]
           },
           {
             "floor": 7,
@@ -101171,7 +101775,13 @@
             ],
             "unique": [],
             "rare_chance": 0.01509,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600,
+              900
+            ]
           },
           {
             "floor": 8,
@@ -101715,7 +102325,11 @@
             ],
             "unique": [],
             "rare_chance": 0.033,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 800,
+            "kill_bonus": [
+              1000
+            ]
           },
           {
             "floor": 9,
@@ -102259,7 +102873,11 @@
             ],
             "unique": [],
             "rare_chance": 0.033,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 900,
+            "kill_bonus": [
+              1200
+            ]
           },
           {
             "floor": 10,
@@ -102803,7 +103421,11 @@
             ],
             "unique": [],
             "rare_chance": 0.04650000000000001,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 1000,
+            "kill_bonus": [
+              1500
+            ]
           }
         ]
       },
@@ -102817,7 +103439,8 @@
         "rare_chance": "Own full wiki floor table, probability among three offers.",
         "generic_weights": "Authored reconstruction, ordered tiers per own-page family: lower half weight=11-floor, upper half weight=floor. Not historical disclosed probabilities.",
         "unique_chance": "Authored reconstruction after full wiki and JP/official-source search: own edition per-floor rare chance reused as unique base chance; own unit bonus multiplies unique chance. Zero when no unique pool."
-      }
+      },
+      "points_source": "wiki: October_Equipment_Enhancement_Event-raw.txt"
     },
     {
       "id": "1087",
@@ -103403,7 +104026,11 @@
             ],
             "unique": [],
             "rare_chance": 0.006,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 200,
+            "kill_bonus": [
+              100
+            ]
           },
           {
             "floor": 2,
@@ -103947,7 +104574,13 @@
             ],
             "unique": [],
             "rare_chance": 0.006,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 300,
+            "kill_bonus": [
+              300,
+              200,
+              300
+            ]
           },
           {
             "floor": 3,
@@ -104491,7 +105124,12 @@
             ],
             "unique": [],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 4,
@@ -105035,7 +105673,12 @@
             ],
             "unique": [],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 5,
@@ -105579,7 +106222,13 @@
             ],
             "unique": [],
             "rare_chance": 0.015,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 600,
+            "kill_bonus": [
+              400,
+              500,
+              600
+            ]
           },
           {
             "floor": 6,
@@ -106123,7 +106772,12 @@
             ],
             "unique": [],
             "rare_chance": 0.015,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600
+            ]
           },
           {
             "floor": 7,
@@ -106667,7 +107321,13 @@
             ],
             "unique": [],
             "rare_chance": 0.01509,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600,
+              900
+            ]
           },
           {
             "floor": 8,
@@ -107211,7 +107871,11 @@
             ],
             "unique": [],
             "rare_chance": 0.033,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 800,
+            "kill_bonus": [
+              1000
+            ]
           },
           {
             "floor": 9,
@@ -107755,7 +108419,11 @@
             ],
             "unique": [],
             "rare_chance": 0.033,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 900,
+            "kill_bonus": [
+              1200
+            ]
           },
           {
             "floor": 10,
@@ -108299,7 +108967,11 @@
             ],
             "unique": [],
             "rare_chance": 0.04650000000000001,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 1000,
+            "kill_bonus": [
+              1500
+            ]
           }
         ]
       },
@@ -108314,7 +108986,8 @@
         "generic_weights": "Authored reconstruction, ordered tiers per own-page family: lower half weight=11-floor, upper half weight=floor. Not historical disclosed probabilities.",
         "unique_chance": "Authored reconstruction after full wiki and JP/official-source search: own edition per-floor rare chance reused as unique base chance; own unit bonus multiplies unique chance. Zero when no unique pool.",
         "release": "Retained archive/update date2021-11-18 overrides ownwiki Sunday2021-11-14 transcription."
-      }
+      },
+      "points_source": "wiki: November_Equipment_Enhancement_Event-raw.txt"
     },
     {
       "id": "1094",
@@ -108900,7 +109573,11 @@
             ],
             "unique": [],
             "rare_chance": 0.006,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 200,
+            "kill_bonus": [
+              100
+            ]
           },
           {
             "floor": 2,
@@ -109444,7 +110121,13 @@
             ],
             "unique": [],
             "rare_chance": 0.006,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 300,
+            "kill_bonus": [
+              300,
+              200,
+              300
+            ]
           },
           {
             "floor": 3,
@@ -109988,7 +110671,12 @@
             ],
             "unique": [],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 4,
@@ -110532,7 +111220,12 @@
             ],
             "unique": [],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 5,
@@ -111076,7 +111769,13 @@
             ],
             "unique": [],
             "rare_chance": 0.015,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 600,
+            "kill_bonus": [
+              400,
+              500,
+              600
+            ]
           },
           {
             "floor": 6,
@@ -111620,7 +112319,12 @@
             ],
             "unique": [],
             "rare_chance": 0.015,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600
+            ]
           },
           {
             "floor": 7,
@@ -112164,7 +112868,13 @@
             ],
             "unique": [],
             "rare_chance": 0.01509,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600,
+              900
+            ]
           },
           {
             "floor": 8,
@@ -112708,7 +113418,11 @@
             ],
             "unique": [],
             "rare_chance": 0.033,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 800,
+            "kill_bonus": [
+              1000
+            ]
           },
           {
             "floor": 9,
@@ -113252,7 +113966,11 @@
             ],
             "unique": [],
             "rare_chance": 0.033,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 900,
+            "kill_bonus": [
+              1200
+            ]
           },
           {
             "floor": 10,
@@ -113796,7 +114514,11 @@
             ],
             "unique": [],
             "rare_chance": 0.04650000000000001,
-            "unique_chance": 0
+            "unique_chance": 0,
+            "points": 1000,
+            "kill_bonus": [
+              1500
+            ]
           }
         ]
       },
@@ -113810,7 +114532,8 @@
         "rare_chance": "Own full wiki floor table, probability among three offers.",
         "generic_weights": "Authored reconstruction, ordered tiers per own-page family: lower half weight=11-floor, upper half weight=floor. Not historical disclosed probabilities.",
         "unique_chance": "Authored reconstruction after full wiki and JP/official-source search: own edition per-floor rare chance reused as unique base chance; own unit bonus multiplies unique chance. Zero when no unique pool."
-      }
+      },
+      "points_source": "wiki: December_Equipment_Enhancement_Event-raw.txt"
     },
     {
       "id": "1099",
@@ -114286,7 +115009,11 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 200,
+            "kill_bonus": [
+              100
+            ]
           },
           {
             "floor": 2,
@@ -114720,7 +115447,13 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 300,
+            "kill_bonus": [
+              300,
+              200,
+              300
+            ]
           },
           {
             "floor": 3,
@@ -115154,7 +115887,12 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 4,
@@ -115588,7 +116326,12 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 5,
@@ -116022,7 +116765,13 @@
               }
             ],
             "rare_chance": 0.012,
-            "unique_chance": 0.012
+            "unique_chance": 0.012,
+            "points": 600,
+            "kill_bonus": [
+              400,
+              500,
+              600
+            ]
           },
           {
             "floor": 6,
@@ -116456,7 +117205,12 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600
+            ]
           },
           {
             "floor": 7,
@@ -116890,7 +117644,13 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600,
+              900
+            ]
           },
           {
             "floor": 8,
@@ -117324,7 +118084,11 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 800,
+            "kill_bonus": [
+              1000
+            ]
           },
           {
             "floor": 9,
@@ -117758,7 +118522,11 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 900,
+            "kill_bonus": [
+              1200
+            ]
           },
           {
             "floor": 10,
@@ -118192,7 +118960,11 @@
               }
             ],
             "rare_chance": 0.04650000000000001,
-            "unique_chance": 0.04650000000000001
+            "unique_chance": 0.04650000000000001,
+            "points": 1000,
+            "kill_bonus": [
+              1500
+            ]
           }
         ]
       },
@@ -122014,7 +122786,8 @@
           "chance_bonus": 50,
           "stat_bonus": 50
         }
-      ]
+      ],
+      "points_source": "wiki: February_Equipment_Enhancement_Event-raw.txt"
     },
     {
       "id": "1101",
@@ -122490,7 +123263,11 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 200,
+            "kill_bonus": [
+              100
+            ]
           },
           {
             "floor": 2,
@@ -122924,7 +123701,13 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 300,
+            "kill_bonus": [
+              300,
+              200,
+              300
+            ]
           },
           {
             "floor": 3,
@@ -123358,7 +124141,12 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 4,
@@ -123792,7 +124580,12 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 5,
@@ -124226,7 +125019,13 @@
               }
             ],
             "rare_chance": 0.012,
-            "unique_chance": 0.012
+            "unique_chance": 0.012,
+            "points": 600,
+            "kill_bonus": [
+              400,
+              500,
+              600
+            ]
           },
           {
             "floor": 6,
@@ -124660,7 +125459,12 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600
+            ]
           },
           {
             "floor": 7,
@@ -125094,7 +125898,13 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600,
+              900
+            ]
           },
           {
             "floor": 8,
@@ -125528,7 +126338,11 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 800,
+            "kill_bonus": [
+              1000
+            ]
           },
           {
             "floor": 9,
@@ -125962,7 +126776,11 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 900,
+            "kill_bonus": [
+              1200
+            ]
           },
           {
             "floor": 10,
@@ -126396,7 +127214,11 @@
               }
             ],
             "rare_chance": 0.04650000000000001,
-            "unique_chance": 0.04650000000000001
+            "unique_chance": 0.04650000000000001,
+            "points": 1000,
+            "kill_bonus": [
+              1500
+            ]
           }
         ]
       },
@@ -130218,7 +131040,8 @@
           "chance_bonus": 50,
           "stat_bonus": 50
         }
-      ]
+      ],
+      "points_source": "wiki: March_Equipment_Enhancement_Event-raw.txt"
     },
     {
       "id": "1102",
@@ -130694,7 +131517,11 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 200,
+            "kill_bonus": [
+              100
+            ]
           },
           {
             "floor": 2,
@@ -131128,7 +131955,13 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 300,
+            "kill_bonus": [
+              300,
+              200,
+              300
+            ]
           },
           {
             "floor": 3,
@@ -131562,7 +132395,12 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 4,
@@ -131996,7 +132834,12 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 5,
@@ -132430,7 +133273,13 @@
               }
             ],
             "rare_chance": 0.012,
-            "unique_chance": 0.012
+            "unique_chance": 0.012,
+            "points": 600,
+            "kill_bonus": [
+              400,
+              500,
+              600
+            ]
           },
           {
             "floor": 6,
@@ -132864,7 +133713,12 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600
+            ]
           },
           {
             "floor": 7,
@@ -133298,7 +134152,13 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600,
+              900
+            ]
           },
           {
             "floor": 8,
@@ -133732,7 +134592,11 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 800,
+            "kill_bonus": [
+              1000
+            ]
           },
           {
             "floor": 9,
@@ -134166,7 +135030,11 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 900,
+            "kill_bonus": [
+              1200
+            ]
           },
           {
             "floor": 10,
@@ -134600,7 +135468,11 @@
               }
             ],
             "rare_chance": 0.04650000000000001,
-            "unique_chance": 0.04650000000000001
+            "unique_chance": 0.04650000000000001,
+            "points": 1000,
+            "kill_bonus": [
+              1500
+            ]
           }
         ]
       },
@@ -138422,7 +139294,8 @@
           "chance_bonus": 50,
           "stat_bonus": 50
         }
-      ]
+      ],
+      "points_source": "wiki: April_Equipment_Enhancement_Event-raw.txt"
     },
     {
       "id": "1103",
@@ -138898,7 +139771,11 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 200,
+            "kill_bonus": [
+              100
+            ]
           },
           {
             "floor": 2,
@@ -139332,7 +140209,13 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 300,
+            "kill_bonus": [
+              300,
+              200,
+              300
+            ]
           },
           {
             "floor": 3,
@@ -139766,7 +140649,12 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 4,
@@ -140200,7 +141088,12 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 5,
@@ -140634,7 +141527,13 @@
               }
             ],
             "rare_chance": 0.012,
-            "unique_chance": 0.012
+            "unique_chance": 0.012,
+            "points": 600,
+            "kill_bonus": [
+              400,
+              500,
+              600
+            ]
           },
           {
             "floor": 6,
@@ -141068,7 +141967,12 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600
+            ]
           },
           {
             "floor": 7,
@@ -141502,7 +142406,13 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600,
+              900
+            ]
           },
           {
             "floor": 8,
@@ -141936,7 +142846,11 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 800,
+            "kill_bonus": [
+              1000
+            ]
           },
           {
             "floor": 9,
@@ -142370,7 +143284,11 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 900,
+            "kill_bonus": [
+              1200
+            ]
           },
           {
             "floor": 10,
@@ -142804,7 +143722,11 @@
               }
             ],
             "rare_chance": 0.04650000000000001,
-            "unique_chance": 0.04650000000000001
+            "unique_chance": 0.04650000000000001,
+            "points": 1000,
+            "kill_bonus": [
+              1500
+            ]
           }
         ]
       },
@@ -146626,7 +147548,8 @@
           "chance_bonus": 50,
           "stat_bonus": 50
         }
-      ]
+      ],
+      "points_source": "wiki: May_Equipment_Enhancement_Event-raw.txt"
     },
     {
       "id": "1109",
@@ -147102,7 +148025,11 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 200,
+            "kill_bonus": [
+              100
+            ]
           },
           {
             "floor": 2,
@@ -147536,7 +148463,13 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 300,
+            "kill_bonus": [
+              300,
+              200,
+              300
+            ]
           },
           {
             "floor": 3,
@@ -147970,7 +148903,12 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 4,
@@ -148404,7 +149342,12 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 5,
@@ -148838,7 +149781,13 @@
               }
             ],
             "rare_chance": 0.012,
-            "unique_chance": 0.012
+            "unique_chance": 0.012,
+            "points": 600,
+            "kill_bonus": [
+              400,
+              500,
+              600
+            ]
           },
           {
             "floor": 6,
@@ -149272,7 +150221,12 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600
+            ]
           },
           {
             "floor": 7,
@@ -149706,7 +150660,13 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600,
+              900
+            ]
           },
           {
             "floor": 8,
@@ -150140,7 +151100,11 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 800,
+            "kill_bonus": [
+              1000
+            ]
           },
           {
             "floor": 9,
@@ -150574,7 +151538,11 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 900,
+            "kill_bonus": [
+              1200
+            ]
           },
           {
             "floor": 10,
@@ -151008,7 +151976,11 @@
               }
             ],
             "rare_chance": 0.04650000000000001,
-            "unique_chance": 0.04650000000000001
+            "unique_chance": 0.04650000000000001,
+            "points": 1000,
+            "kill_bonus": [
+              1500
+            ]
           }
         ]
       },
@@ -154830,7 +155802,8 @@
           "chance_bonus": 50,
           "stat_bonus": 50
         }
-      ]
+      ],
+      "points_source": "wiki: 6th_Anniversary_Equipment_Enhancement_Event-raw.txt"
     },
     {
       "id": "9904",
@@ -155306,7 +156279,11 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 200,
+            "kill_bonus": [
+              100
+            ]
           },
           {
             "floor": 2,
@@ -155740,7 +156717,13 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 300,
+            "kill_bonus": [
+              300,
+              200,
+              300
+            ]
           },
           {
             "floor": 3,
@@ -156174,7 +157157,12 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 4,
@@ -156608,7 +157596,12 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 5,
@@ -157042,7 +158035,13 @@
               }
             ],
             "rare_chance": 0.012,
-            "unique_chance": 0.012
+            "unique_chance": 0.012,
+            "points": 600,
+            "kill_bonus": [
+              400,
+              500,
+              600
+            ]
           },
           {
             "floor": 6,
@@ -157476,7 +158475,12 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600
+            ]
           },
           {
             "floor": 7,
@@ -157910,7 +158914,13 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600,
+              900
+            ]
           },
           {
             "floor": 8,
@@ -158344,7 +159354,11 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 800,
+            "kill_bonus": [
+              1000
+            ]
           },
           {
             "floor": 9,
@@ -158778,7 +159792,11 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 900,
+            "kill_bonus": [
+              1200
+            ]
           },
           {
             "floor": 10,
@@ -159212,7 +160230,11 @@
               }
             ],
             "rare_chance": 0.04650000000000001,
-            "unique_chance": 0.04650000000000001
+            "unique_chance": 0.04650000000000001,
+            "points": 1000,
+            "kill_bonus": [
+              1500
+            ]
           }
         ]
       },
@@ -163034,7 +164056,8 @@
           "chance_bonus": 50,
           "stat_bonus": 50
         }
-      ]
+      ],
+      "points_source": "wiki: July22_Equipment_Enhancement_Event-raw.txt"
     },
     {
       "id": "9903",
@@ -163542,7 +164565,11 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 200,
+            "kill_bonus": [
+              200
+            ]
           },
           {
             "floor": 2,
@@ -164008,7 +165035,11 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 300,
+            "kill_bonus": [
+              300
+            ]
           },
           {
             "floor": 3,
@@ -164474,7 +165505,11 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              500
+            ]
           },
           {
             "floor": 4,
@@ -164940,7 +165975,11 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              500
+            ]
           },
           {
             "floor": 5,
@@ -165406,7 +166445,11 @@
               }
             ],
             "rare_chance": 0.012,
-            "unique_chance": 0.012
+            "unique_chance": 0.012,
+            "points": 600,
+            "kill_bonus": [
+              600
+            ]
           },
           {
             "floor": 6,
@@ -165872,7 +166915,11 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 700,
+            "kill_bonus": [
+              700
+            ]
           },
           {
             "floor": 7,
@@ -166338,7 +167385,11 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 700,
+            "kill_bonus": [
+              700
+            ]
           },
           {
             "floor": 8,
@@ -166804,7 +167855,11 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 800,
+            "kill_bonus": [
+              800
+            ]
           },
           {
             "floor": 9,
@@ -167270,7 +168325,11 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 900,
+            "kill_bonus": [
+              900
+            ]
           },
           {
             "floor": 10,
@@ -167736,7 +168795,11 @@
               }
             ],
             "rare_chance": 0.04650000000000001,
-            "unique_chance": 0.04650000000000001
+            "unique_chance": 0.04650000000000001,
+            "points": 1000,
+            "kill_bonus": [
+              1000
+            ]
           }
         ]
       },
@@ -168438,7 +169501,8 @@
         "rare_chance": "Own full wiki floor table, probability among three offers.",
         "generic_weights": "Authored reconstruction, ordered tiers per own-page family: lower half weight=11-floor, upper half weight=floor. Not historical disclosed probabilities.",
         "unique_chance": "Authored reconstruction after full wiki and JP/official-source search: own edition per-floor rare chance reused as unique base chance; own unit bonus multiplies unique chance. Zero when no unique pool."
-      }
+      },
+      "points_source": "wiki: WOTV_FFBE_Equipment_Enhancement_Event_(August_2022)-raw.txt"
     },
     {
       "id": "9912",
@@ -168914,7 +169978,11 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 200,
+            "kill_bonus": [
+              100
+            ]
           },
           {
             "floor": 2,
@@ -169348,7 +170416,13 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 300,
+            "kill_bonus": [
+              300,
+              200,
+              300
+            ]
           },
           {
             "floor": 3,
@@ -169782,7 +170856,12 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 4,
@@ -170216,7 +171295,12 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": [
+              150,
+              300
+            ]
           },
           {
             "floor": 5,
@@ -170650,7 +171734,13 @@
               }
             ],
             "rare_chance": 0.012,
-            "unique_chance": 0.012
+            "unique_chance": 0.012,
+            "points": 600,
+            "kill_bonus": [
+              400,
+              500,
+              600
+            ]
           },
           {
             "floor": 6,
@@ -171084,7 +172174,12 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600
+            ]
           },
           {
             "floor": 7,
@@ -171518,7 +172613,13 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 700,
+            "kill_bonus": [
+              300,
+              600,
+              900
+            ]
           },
           {
             "floor": 8,
@@ -171952,7 +173053,11 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 800,
+            "kill_bonus": [
+              1000
+            ]
           },
           {
             "floor": 9,
@@ -172386,7 +173491,11 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 900,
+            "kill_bonus": [
+              1200
+            ]
           },
           {
             "floor": 10,
@@ -172820,7 +173929,11 @@
               }
             ],
             "rare_chance": 0.04650000000000001,
-            "unique_chance": 0.04650000000000001
+            "unique_chance": 0.04650000000000001,
+            "points": 1000,
+            "kill_bonus": [
+              1500
+            ]
           }
         ]
       },
@@ -173338,7 +174451,8 @@
         "rare_chance": "Own full wiki floor table, probability among three offers.",
         "generic_weights": "Authored reconstruction, ordered tiers per own-page family: lower half weight=11-floor, upper half weight=floor. Not historical disclosed probabilities.",
         "unique_chance": "Authored reconstruction after full wiki and JP/official-source search: own edition per-floor rare chance reused as unique base chance; own unit bonus multiplies unique chance. Zero when no unique pool."
-      }
+      },
+      "points_source": "wiki: September_Equipment_Enhancement_Event_(2022)-raw.txt"
     },
     {
       "id": "786",
@@ -173852,7 +174966,9 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 300,
+            "kill_bonus": []
           },
           {
             "floor": 2,
@@ -174323,7 +175439,9 @@
               }
             ],
             "rare_chance": 0.006,
-            "unique_chance": 0.006
+            "unique_chance": 0.006,
+            "points": 400,
+            "kill_bonus": []
           },
           {
             "floor": 3,
@@ -174794,7 +175912,9 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 500,
+            "kill_bonus": []
           },
           {
             "floor": 4,
@@ -175265,7 +176385,9 @@
               }
             ],
             "rare_chance": 0.009000000000000001,
-            "unique_chance": 0.009000000000000001
+            "unique_chance": 0.009000000000000001,
+            "points": 600,
+            "kill_bonus": []
           },
           {
             "floor": 5,
@@ -175736,7 +176858,9 @@
               }
             ],
             "rare_chance": 0.012,
-            "unique_chance": 0.012
+            "unique_chance": 0.012,
+            "points": 700,
+            "kill_bonus": []
           },
           {
             "floor": 6,
@@ -176207,7 +177331,9 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 900,
+            "kill_bonus": []
           },
           {
             "floor": 7,
@@ -176678,7 +177804,9 @@
               }
             ],
             "rare_chance": 0.015,
-            "unique_chance": 0.015
+            "unique_chance": 0.015,
+            "points": 1100,
+            "kill_bonus": []
           },
           {
             "floor": 8,
@@ -177149,7 +178277,9 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 1350,
+            "kill_bonus": []
           },
           {
             "floor": 9,
@@ -177620,7 +178750,9 @@
               }
             ],
             "rare_chance": 0.033,
-            "unique_chance": 0.033
+            "unique_chance": 0.033,
+            "points": 1650,
+            "kill_bonus": []
           },
           {
             "floor": 10,
@@ -178091,7 +179223,9 @@
               }
             ],
             "rare_chance": 0.04650000000000001,
-            "unique_chance": 0.04650000000000001
+            "unique_chance": 0.04650000000000001,
+            "points": 2500,
+            "kill_bonus": []
           }
         ]
       },
@@ -178228,7 +179362,8 @@
         "unique_chance": "Authored reconstruction after full wiki and JP/official-source search: own edition per-floor rare chance reused as unique base chance; own unit bonus multiplies unique chance. Zero when no unique pool.",
         "release": "Retained full Global update schedule: permanent equipment enhancement began2022-10-06."
       },
-      "permanent": true
+      "permanent": true,
+      "points_source": "wiki: Steel_Castle_Melfikya-raw.txt"
     }
   ],
   "default_edition_id": "786",

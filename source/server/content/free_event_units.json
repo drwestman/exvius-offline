@@ -436,7 +436,7 @@
   {
    "unit": "306001005",
    "root": "306001005",
-   "name": "Marquis de L\u00e9on",
+   "name": "Marquis de Léon",
    "mail_id": "9800306001005",
    "acquisition": "Raid Summon",
    "source": "https://exvius.fandom.com/wiki/Unit_List"
@@ -680,6 +680,22 @@
    "mail_id": "9800206000113",
    "acquisition": "Star Quartz Units",
    "source": "https://exvius.fandom.com/wiki/Unit_List"
+  },
+  {
+   "unit": "256000101",
+   "root": "256000101",
+   "name": "Riko",
+   "mail_id": "9800256000101",
+   "acquisition": "Promotional Gift (FFBE Manga Volume 1)",
+   "source": "https://magazine.jp.square-enix.com/top/comics/detail/9784757557994/"
+  },
+  {
+   "unit": "257000104",
+   "root": "257000104",
+   "name": "Lann & Reynn",
+   "mail_id": "9800257000104",
+   "acquisition": "Promotional Gift (WOFF Maxima Collaboration All-Player Gift, 2018-11-06)",
+   "source": "https://www.4gamer.net/games/282/G028200/20181107003/"
   }
  ]
 }

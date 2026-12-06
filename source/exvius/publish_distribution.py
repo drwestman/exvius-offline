@@ -1,4 +1,4 @@
-"""Publish a clean source snapshot and release assets to the private review repository."""
+"""Stage or publish the approved public source and release assets."""
 import argparse
 import json
 from pathlib import Path
@@ -9,8 +9,11 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[2]
 REPO = 'Elvlin/exvius-offline'
 STAGE = ROOT / 'source/build/distribution/repository'
-SKIP = {'.git', '.gradle', '.idea', '__pycache__', 'build', 'out', 'node_modules'}
+SKIP = {'.git', '.gradle', '.idea', '.pytest_cache', '__pycache__', 'build', 'out', 'node_modules'}
 PRIVATE_SUFFIXES = {'.jks', '.keystore', '.p12', '.pfx', '.pem', '.key', '.apk', '.zip', '.pyc'}
+PUBLIC_SOURCE_FOLDERS = ('exvius', 'server', 'memorial', 'harness', 'docs', 'server_app')
+NATIVE_SOURCE_SUFFIXES = {'.c', '.cc', '.cpp', '.cxx', '.h', '.hh', '.hpp', '.hxx', '.inc'}
+NATIVE_BUILD_SUFFIXES = {'.so', '.a', '.o', '.obj', '.elf', '.dylib', '.dll'}
 SENSITIVE = re.compile(rb'(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-proj-[A-Za-z0-9_-]{30,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----)')
 
 
@@ -21,32 +24,60 @@ def run(*args, capture=False):
     return result.stdout if capture else ''
 
 
+def public_source_entries():
+    selected = []
+    for folder in PUBLIC_SOURCE_FOLDERS:
+        for source in sorted((ROOT / 'source' / folder).rglob('*')):
+            relative = source.relative_to(ROOT)
+            parts = {part.casefold() for part in relative.parts}
+            if not source.is_file() or source.is_symlink() or parts & (SKIP | {'custom-engine', 'native-engine'}):
+                continue
+            if 'libgame' in source.name.casefold() or source.suffix.lower() in NATIVE_SOURCE_SUFFIXES | NATIVE_BUILD_SUFFIXES:
+                continue
+            if source.suffix.lower() in PRIVATE_SUFFIXES or source.name in {'.env', 'local.properties', 'key.properties'}:
+                continue
+            selected.append((source, relative))
+    selected.append((ROOT / 'source/README.md', Path('source/README.md')))
+    return selected
+
+
+def copy_entries(stage, selected):
+    for source, relative in selected:
+        if source.stat().st_size >= 95 * 1024 * 1024:
+            raise ValueError('Large file belongs in release assets: ' + str(relative))
+        if source.suffix.lower() not in {'.png', '.jpg', '.jpeg', '.jar'} and SENSITIVE.search(source.read_bytes()):
+            raise ValueError('Possible private credential in: ' + str(relative))
+    for source, relative in selected:
+        target = stage / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+
+
+def prepare_public_source(stage):
+    stage = stage.resolve()
+    main_releases = (ROOT / 'build/release/main').resolve()
+    if stage == main_releases or not stage.is_relative_to(main_releases):
+        raise ValueError('Public source staging must be inside a main release directory')
+    if (stage / 'source').exists():
+        raise ValueError('Public source staging already exists: ' + str(stage / 'source'))
+    selected = public_source_entries()
+    copy_entries(stage, selected)
+    print(f'Prepared {len(selected)} public source files in {stage / "source"}.', flush=True)
+
+
 def prepare():
     assert STAGE.resolve().is_relative_to((ROOT / 'source/build/distribution').resolve())
     STAGE.mkdir(parents=True, exist_ok=True)
     for folder in ('source', 'release', 'data'):
         target = STAGE / folder
         if target.exists():
+            if target.resolve().parent != STAGE.resolve():
+                raise ValueError('Unexpected staging directory: ' + str(target))
             shutil.rmtree(target)
-    selected = []
-    for folder in ('exvius', 'server', 'memorial', 'harness', 'docs', 'server_app'):
-        for source in sorted((ROOT / 'source' / folder).rglob('*')):
-            relative = source.relative_to(ROOT)
-            if not source.is_file() or source.is_symlink() or any(part in SKIP for part in relative.parts):
-                continue
-            if source.suffix.lower() in PRIVATE_SUFFIXES or source.name in {'.env', 'local.properties', 'key.properties'}:
-                continue
-            selected.append((source, relative))
-    selected.extend((ROOT / path, Path(path)) for path in ('README.md', 'source/README.md', 'data/README.md', 'data/latest.json'))
+    selected = public_source_entries()
+    selected.extend((ROOT / path, Path(path)) for path in ('README.md', 'data/README.md', 'data/latest.json'))
     selected.extend((path, path.relative_to(ROOT)) for path in (ROOT / 'release').rglob('*') if path.is_file())
-    for source, relative in selected:
-        if source.stat().st_size >= 95 * 1024 * 1024:
-            raise ValueError('Large file belongs in release assets: ' + str(relative))
-        if source.suffix.lower() not in {'.png', '.jpg', '.jpeg', '.jar'} and SENSITIVE.search(source.read_bytes()):
-            raise ValueError('Possible private credential in: ' + str(relative))
-        target = STAGE / relative
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source, target)
+    copy_entries(STAGE, selected)
     (STAGE / '.gitignore').write_text('''/logs/
 /tools/vendor/
 /repository snapshots/
@@ -123,9 +154,14 @@ if __name__ == '__main__':
     parser.add_argument('--version', default='0.1.1')
     parser.add_argument('--upload', action='store_true')
     parser.add_argument('--stage-only', action='store_true')
+    parser.add_argument('--source-only-output', type=Path, help='Stage only public source inside build/release/main.')
     parser.add_argument('--allow-public', action='store_true', help='Allow uploads to an already public repository. Does not change visibility.')
     args = parser.parse_args()
-    if args.stage_only:
+    if args.source_only_output:
+        if args.upload or args.stage_only:
+            parser.error('--source-only-output stages public source only')
+        prepare_public_source(args.source_only_output)
+    elif args.stage_only:
         prepare()
     else:
         publish(args.version, args.upload, args.allow_public)

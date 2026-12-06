@@ -68,11 +68,43 @@ public final class PreparedGameTables {
         }
     }
 
+    /** A plaintext table is returned as it is. Encrypted tables are lines of Base64 only; any other byte in the
+     *  first row (JSON braces/quotes, the ^ of text tables) marks the file as plaintext. */
+    public static String readPlaintext(String path) throws IOException {
+        File file = new File(path);
+        long length = file.length();
+        if (length <= 0 || length > Integer.MAX_VALUE - 8) return null;
+        byte[] bytes = new byte[(int) length];
+        try (FileInputStream input = new FileInputStream(file)) {
+            int offset = 0, count;
+            while (offset < bytes.length && (count = input.read(bytes, offset, bytes.length - offset)) != -1)
+                offset += count;
+            if (offset != bytes.length) throw new IOException("Table changed while reading");
+        }
+        int i = 0;
+        while (i < bytes.length && (bytes[i] == '\r' || bytes[i] == '\n')) i++;
+        for (; i < bytes.length && bytes[i] != '\r' && bytes[i] != '\n'; i++) {
+            int b = bytes[i] & 255;
+            boolean base64 = (b >= 'A' && b <= 'Z') || (b >= 'a' && b <= 'z') || (b >= '0' && b <= '9')
+                || b == '+' || b == '/' || b == '=';
+            if (!base64) return new String(bytes, StandardCharsets.UTF_8);
+        }
+        return null;
+    }
+
     public static String decodeGameTable(String path, String password, String iv) throws Exception {
+        String plain = readPlaintext(path);
+        if (plain != null) return plain;
         String prepared = readPrepared(path, password, iv);
         if (prepared != null) return prepared;
         android.util.Log.i("ExviusTables", "TABLE_FALLBACK path=" + path);
-        return decodeEncrypted(path, password, iv);
+        try {
+            return decodeEncrypted(path, password, iv);
+        } catch (Exception failure) {
+            android.util.Log.e("ExviusTables", "TABLE_DECODE_FAILED path=" + path
+                + " error=" + failure.getClass().getName() + ": " + failure.getMessage());
+            throw failure;
+        }
     }
 
     private static String decodeEncrypted(String path, String password, String iv) throws Exception {

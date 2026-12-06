@@ -234,15 +234,18 @@ class FlatIncrementalAndNormalizationTests(unittest.TestCase):
         self.assertNotIn('client/files/mst/Ver1_OLD99999.dat', receipt['files'])
 
         # Now update: base is UNCHANGED, patch is CHANGED (superseding Ver1_ZQqB38Ns or another .dat), and extra is NEW.
+        # Also verify static/client/game-assets.apk is accepted from newer delta packs (e.g., trust-reward-ids-r39).
         # Add an allowed mst file in patch v1b and replace it in patch v2 to verify superseded .dat cleanup.
         mst_token = rules.RESOURCE.token  # ZQqB38Ns
         patch_v1b = {
             f'native/mst/Ver99_{mst_token}.dat': b'superseded-mst',
             'native/en/shared.dat': b'v1b',
+            'static/client/game-assets.apk': b'apk-bytes-r39',
         }
-        self._write_manifest(2, '2026.11.21.2', [('client-assets', client_assets), ('base', base_files), ('patch', patch_v1b)])
+        self._write_manifest(2, '2026.11.21.2', [('client-assets', client_assets), ('base', base_files), ('trust-reward-ids-r39', patch_v1b)])
         handler.execute(self.config, self.manifest, archive_dir=self.archives, emit=lambda _m: None)
         self.assertTrue((self.config.data / f'client/files/mst/Ver99_{mst_token}.dat').is_file())
+        self.assertEqual((self.config.data / 'client/game-assets.apk').read_bytes(), b'apk-bytes-r39')
 
         patch_v2 = {'native/en/shared.dat': b'v2'}
         extra_v2 = {'native/exvius/equipment-enhancement/1010/top.html': b'<html>ok</html>'}

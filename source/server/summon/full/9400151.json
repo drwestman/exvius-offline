@@ -8,7 +8,9 @@
  "draws": 1,
  "release": "2022-11-22",
  "season": "collaborations",
- "tab": "limited",
+ "tab": "pay",
+ "raid_event_id": "6210",
+ "raid_currency_id": 106318300,
  "schedule": {
   "disp_order": 940151,
   "banner_type": 0,

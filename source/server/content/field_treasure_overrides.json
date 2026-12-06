@@ -8,6 +8,12 @@
  "note": "Previously verified Global map ownership and retail reward overrides. These take precedence over the preserved database.",
  "treasures": [
   {
+   "id": 9001009,
+   "rewards": "21:409010700:1",
+   "original_rewards": "21:403040300:1",
+   "recovery_note": "Farplane chest replacement approved by the user. Pays the existing Golden Hairpin."
+  },
+  {
    "id": 111010401,
    "mission": 1110104,
    "resource": "111010100",

@@ -14,8 +14,8 @@ import struct
 import zipfile
 
 from decode_client_data import client_manifest, decode
-from native_master_index import (COMPLEX_SCHEMAS, SCHEMAS, build_index,
-                                 row_identity, schema)
+from native_master_index import (COMPLEX_SCHEMAS, SCHEMAS, build_index, build_index_plain,
+                                 plain_rows, row_identity, schema)
 
 PROJECT = Path(__file__).resolve().parents[2]
 DAT_NAME = re.compile(r'Ver(\d+)_([A-Za-z0-9]{8})\.dat')
@@ -23,6 +23,20 @@ DAT_NAME = re.compile(r'Ver(\d+)_([A-Za-z0-9]{8})\.dat')
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
+
+
+def is_plaintext(raw):
+    """A plaintext table starts with its JSON row or text row; cipher lines are Base64 only."""
+    for line in raw.splitlines():
+        if not line.strip():
+            continue
+        return not all(chr(b) in 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=' for b in line)
+    return False
+
+
+def rows_for(raw, key):
+    """Rows of the file the client reads: plaintext is parsed as it is, ciphertext is decrypted."""
+    return plain_rows(raw) if is_plaintext(raw) else decode(raw, key)[1]
 
 
 class MasterInputs:
@@ -139,9 +153,16 @@ class IndexChecker:
             return self.cache[cache_key]
         self.original_proof(token)
         supported = table in SCHEMAS or table in COMPLEX_SCHEMAS
+        plain = is_plaintext(raw)
         if supported:
-            if build_index(table, raw, info['key'], version) != index:
+            built = build_index_plain(table, raw, version) if plain else build_index(table, raw, info['key'], version)
+            if built != index:
                 raise ValueError('Stale or missing index: ' + table)
+        elif plain:
+            # Unknown schema: the index is the original one with only its direct offsets moved to the
+            # plaintext rows (native_master_index.rewire_index). Keys, groups and header are unchanged, and
+            # the row-boundary checks below verify every offset against the plaintext file.
+            pass
         else:
             if index != self.build_for_source(token, raw, version):
                 raise ValueError('Stale index header or bytes: ' + table)
@@ -149,7 +170,7 @@ class IndexChecker:
             raise ValueError('Invalid native index markers: ' + table)
         if struct.unpack_from('<I', index, 4)[0] != version:
             raise ValueError('Index version differs from data filename: ' + table)
-        _, rows = decode(raw, info['key'])
+        rows = rows_for(raw, info['key'])
         lines = raw.splitlines(keepends=True)
         if len(rows) != len(lines) or b''.join(lines) != raw:
             raise ValueError('Unexpected physical row framing: ' + table)
@@ -202,7 +223,7 @@ class IndexChecker:
                 raise ValueError('Indexed key differs from decrypted row identity: ' + table)
             # Independently decode the result of each seek, including every row
             # of every changed table, rather than trusting the serializer.
-            if decode(found, info['key'])[1] != [row]:
+            if (plain_rows(found) if plain else decode(found, info['key'])[1]) != [row]:
                 raise ValueError('Indexed read decodes to a different row: ' + table)
             indexed_rows.add(ordinal)
         shadowed = len(rows) - len(indexed_rows)
@@ -221,7 +242,11 @@ class IndexChecker:
         table = info['table']
         self.original_proof(token)
         if table in SCHEMAS or table in COMPLEX_SCHEMAS:
+            if is_plaintext(raw):
+                return build_index_plain(table, raw, version)
             return build_index(table, raw, info['key'], version)
+        if is_plaintext(raw):
+            raise ValueError('Plaintext master of an unknown schema: rewire its ciphertext index: ' + table)
         if raw != info['dat'].read_bytes():
             raise ValueError('Changed master needs a reviewed schema: ' + table)
         # Ciphertext-identical copies need only the existing filename version in

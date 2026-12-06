@@ -1,0 +1,511 @@
+{
+  "id": "9400247",
+  "detail_id": "94002471",
+  "type": "normal",
+  "name": "The Guardians Category NV Guaranteed Ticket Summon (09/2024)",
+  "name_override": true,
+  "exe_type": "primary",
+  "draws": 1,
+  "region": "jp",
+  "release": "2024-08-31",
+  "season": "season4",
+  "tab": "free",
+  "schedule": {
+    "disp_order": 940247,
+    "banner_type": 0,
+    "window": {
+      "from": "2024-08-31 00:00:00",
+      "to": "2099-12-31 23:59:59"
+    }
+  },
+  "art": {
+    "banner": "2cac0c125a8b1286ec21c373fdc5a8dd.png",
+    "detail_banner": "2cac0c125a8b1286ec21c373fdc5a8dd_01.png",
+    "detail_extra": [],
+    "anime_file": "gacha_animation",
+    "anime_name": "gacha_moogle_rare/anime",
+    "img_btn": "gacha_btn_n"
+  },
+  "cost": {
+    "kind": "item",
+    "item_id": 882000435,
+    "amount": 1,
+    "is_coin": false
+  },
+  "img_btn_primary": "gacha_btn_r_ticket",
+  "pool_authored": true,
+  "guarantee": {
+    "rarity": 7,
+    "count": 1
+  },
+  "pool": {
+    "tiers": [
+      {
+        "rarity": 7,
+        "rate": 1.0,
+        "units": [
+          "100031007",
+          "100032607",
+          "100032707",
+          "100033007",
+          "100033107",
+          "100033207",
+          "100033407",
+          "100033907",
+          "100034107",
+          "100035307",
+          "100035907",
+          "100037307",
+          "100037607",
+          "100037907",
+          "100038007",
+          "100038207",
+          "100038307",
+          "100038607",
+          "100038907",
+          "100039007",
+          "100039807",
+          "100040307",
+          "100040807",
+          "100040907",
+          "100041107",
+          "100041207",
+          "100041707",
+          "100041907",
+          "100042007",
+          "100042407",
+          "100042807",
+          "100042907",
+          "100043007",
+          "100043107",
+          "100043907",
+          "100044807",
+          "100044907",
+          "100045007",
+          "100045107",
+          "201000607",
+          "202002407",
+          "205001707",
+          "205002207",
+          "206002507",
+          "207002307",
+          "207002607",
+          "207002707",
+          "208002107",
+          "208002507",
+          "209003407",
+          "209003507",
+          "210002107",
+          "210002407",
+          "210002507",
+          "210002607",
+          "210002707",
+          "210002807",
+          "210002907",
+          "210003007",
+          "211001707",
+          "213001407",
+          "213001707",
+          "215003207",
+          "215003307",
+          "215003407",
+          "216000107",
+          "216000307",
+          "891000002",
+          "891000024",
+          "891000034",
+          "892000004",
+          "892000030"
+        ]
+      }
+    ]
+  },
+  "source": "https://altema.jp/ffbe/FFBE9hikubekika#017",
+  "historical_window": {
+    "from": "2024-08-31",
+    "to": null
+  },
+  "campaign_exchange_window_ends": "2024-09-29",
+  "rate_notice": "One ticket summons one NV unit from the The Guardians category. Every listed unit has the same rate.",
+  "source_contract": "Japan content/Season 5/prepared-rewards/lost-nation-star-ocean-exchanges.json",
+  "provenance": "approved_offline_adaptation (2026-11-28): independently redeem the exact JP category ticket using equal odds among eligible native NV units whose release is within the dated roster. Original server weights and exact historic redemption closing date are unrecovered.",
+  "eligibility_source": {
+    "source_item_id": "106235580",
+    "category_id": "40000026",
+    "original_name": "【守りし者たち】カテゴリ 対象NV確定召喚チケット2024/9",
+    "native_archive": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_UNIT_MST.ndjson",
+    "release_order_list": "logs/reference/summons/jp-unit-list-current-wiki.json",
+    "reference_revision": 405087,
+    "opening_date": "2024-08-31",
+    "catalogue_cutoff_anchor": "100045307",
+    "catalogue_cutoff_unit_number": 2760,
+    "basis": "Rare summon NV base forms match exact original category, original unit number at or before the named published cutoff, and the matching Exvius master form. Dated campaign-native Star Ocean forms may enter only their own June categories.",
+    "approved_member_bindings": {
+      "100031007": {
+        "source_unit_id": "100031007",
+        "archive_unit_no": 2089,
+        "reference": "Rain -Neo Vision-/JP"
+      },
+      "100032607": {
+        "source_unit_id": "100032607",
+        "archive_unit_no": 2173,
+        "reference": "Lasswell -Neo Vision-/JP"
+      },
+      "100032707": {
+        "source_unit_id": "100032707",
+        "archive_unit_no": 2185,
+        "reference": "Rain & Fina/JP"
+      },
+      "100033007": {
+        "source_unit_id": "100033007",
+        "archive_unit_no": 2191,
+        "reference": "Dark Fina & Sol/JP"
+      },
+      "100033107": {
+        "source_unit_id": "100033107",
+        "archive_unit_no": 2192,
+        "reference": "Akstar & Cleome/JP"
+      },
+      "100033207": {
+        "source_unit_id": "100033207",
+        "archive_unit_no": 2208,
+        "reference": "Mazurka/JP"
+      },
+      "100033407": {
+        "source_unit_id": "100033407",
+        "archive_unit_no": 2221,
+        "reference": "Melo/JP"
+      },
+      "100033907": {
+        "source_unit_id": "100033907",
+        "archive_unit_no": 2254,
+        "reference": "Chorale/JP"
+      },
+      "100034107": {
+        "source_unit_id": "100034107",
+        "archive_unit_no": 2255,
+        "reference": "Diverti/JP"
+      },
+      "100035307": {
+        "source_unit_id": "100035307",
+        "archive_unit_no": 2303,
+        "reference": "Paus/JP"
+      },
+      "100035907": {
+        "source_unit_id": "100035907",
+        "archive_unit_no": 2333,
+        "reference": "Taivas/JP"
+      },
+      "100037307": {
+        "source_unit_id": "100037307",
+        "archive_unit_no": 2334,
+        "reference": "Tulien/JP"
+      },
+      "100037607": {
+        "source_unit_id": "100037607",
+        "archive_unit_no": 2353,
+        "reference": "Haveh/JP"
+      },
+      "100037907": {
+        "source_unit_id": "100037907",
+        "archive_unit_no": 2355,
+        "reference": "Raegen -The Return-/JP"
+      },
+      "100038007": {
+        "source_unit_id": "100038007",
+        "archive_unit_no": 2357,
+        "reference": "Akstar -The Return-/JP"
+      },
+      "100038207": {
+        "source_unit_id": "100038207",
+        "archive_unit_no": 2359,
+        "reference": "Nichol -The Return-/JP"
+      },
+      "100038307": {
+        "source_unit_id": "100038307",
+        "archive_unit_no": 2360,
+        "reference": "Sakura -The Return-/JP"
+      },
+      "100038607": {
+        "source_unit_id": "100038607",
+        "archive_unit_no": 2363,
+        "reference": "Knights of Grandshelt/JP"
+      },
+      "100038907": {
+        "source_unit_id": "100038907",
+        "archive_unit_no": 2381,
+        "reference": "Kall/JP"
+      },
+      "100039007": {
+        "source_unit_id": "100039007",
+        "archive_unit_no": 2382,
+        "reference": "Ilmatalle/JP"
+      },
+      "100039807": {
+        "source_unit_id": "100039807",
+        "archive_unit_no": 2405,
+        "reference": "Rhus/JP"
+      },
+      "100040307": {
+        "source_unit_id": "100040307",
+        "archive_unit_no": 2451,
+        "reference": "Taivas & Yshe/JP"
+      },
+      "100040807": {
+        "source_unit_id": "100040807",
+        "archive_unit_no": 2470,
+        "reference": "Lasswell -Dark Lineage-/JP"
+      },
+      "100040907": {
+        "source_unit_id": "100040907",
+        "archive_unit_no": 2467,
+        "reference": "Roca -Dark Lineage-/JP"
+      },
+      "100041107": {
+        "source_unit_id": "100041107",
+        "archive_unit_no": 2472,
+        "reference": "Sakura -Dark Lineage-/JP"
+      },
+      "100041207": {
+        "source_unit_id": "100041207",
+        "archive_unit_no": 2473,
+        "reference": "Flaring Aether Rain/JP"
+      },
+      "100041707": {
+        "source_unit_id": "100041707",
+        "archive_unit_no": 2495,
+        "reference": "Blades of Black Flame Raegen/JP"
+      },
+      "100041907": {
+        "source_unit_id": "100041907",
+        "archive_unit_no": 2508,
+        "reference": "Snovlinka/JP"
+      },
+      "100042007": {
+        "source_unit_id": "100042007",
+        "archive_unit_no": 2509,
+        "reference": "Riddar/JP"
+      },
+      "100042407": {
+        "source_unit_id": "100042407",
+        "archive_unit_no": 2535,
+        "reference": "Deity of War Taivas/JP"
+      },
+      "100042807": {
+        "source_unit_id": "100042807",
+        "archive_unit_no": 2531,
+        "reference": "Dragonlord Rhus/JP"
+      },
+      "100042907": {
+        "source_unit_id": "100042907",
+        "archive_unit_no": 2537,
+        "reference": "Bewitching Warrior Yshe/JP"
+      },
+      "100043007": {
+        "source_unit_id": "100043007",
+        "archive_unit_no": 2605,
+        "reference": "Rain -Esper of Destruction-/JP"
+      },
+      "100043107": {
+        "source_unit_id": "100043107",
+        "archive_unit_no": 2606,
+        "reference": "Lasswell -Esper of Destruction-/JP"
+      },
+      "100043907": {
+        "source_unit_id": "100043907",
+        "archive_unit_no": 2617,
+        "reference": "Paladin of Grandshelt/JP"
+      },
+      "100044807": {
+        "source_unit_id": "100044807",
+        "archive_unit_no": 2702,
+        "reference": "Crimson Knight Rain/JP"
+      },
+      "100044907": {
+        "source_unit_id": "100044907",
+        "archive_unit_no": 2706,
+        "reference": "Azure Knight Lasswell/JP"
+      },
+      "100045007": {
+        "source_unit_id": "100045007",
+        "archive_unit_no": 2704,
+        "reference": "Hero Resurrected Taivas/JP"
+      },
+      "100045107": {
+        "source_unit_id": "100045107",
+        "archive_unit_no": 2708,
+        "reference": "Azure and Crimson Blades Rhus/JP"
+      },
+      "201000607": {
+        "source_unit_id": "201000607",
+        "archive_unit_no": 2376,
+        "reference": "Fledgling Warrior/JP"
+      },
+      "202002407": {
+        "source_unit_id": "202002407",
+        "archive_unit_no": 2401,
+        "reference": "Ricard & Wyvern/JP"
+      },
+      "205001707": {
+        "source_unit_id": "205001707",
+        "archive_unit_no": 2337,
+        "reference": "Warrior of Dawn Dorgann/JP"
+      },
+      "205002207": {
+        "source_unit_id": "205002207",
+        "archive_unit_no": 2553,
+        "reference": "King of Bal Galuf/JP"
+      },
+      "206002507": {
+        "source_unit_id": "206002507",
+        "archive_unit_no": 2164,
+        "reference": "Terra -Neo Vision-/JP"
+      },
+      "207002307": {
+        "source_unit_id": "207002307",
+        "archive_unit_no": 2275,
+        "reference": "Avalanche's Tifa/JP"
+      },
+      "207002607": {
+        "source_unit_id": "207002607",
+        "archive_unit_no": 2482,
+        "reference": "Young Hero Zack/JP"
+      },
+      "207002707": {
+        "source_unit_id": "207002707",
+        "archive_unit_no": 2483,
+        "reference": "Angeal/JP"
+      },
+      "208002107": {
+        "source_unit_id": "208002107",
+        "archive_unit_no": 2364,
+        "reference": "Rinoa & Angelo/JP"
+      },
+      "208002507": {
+        "source_unit_id": "208002507",
+        "archive_unit_no": 2490,
+        "reference": "Sorceress's Knight Squall/JP"
+      },
+      "209003407": {
+        "source_unit_id": "209003407",
+        "archive_unit_no": 2511,
+        "reference": "Thief of Tantalus Zidane/JP"
+      },
+      "209003507": {
+        "source_unit_id": "209003507",
+        "archive_unit_no": 2515,
+        "reference": "Knights of Pluto Captain Steiner/JP"
+      },
+      "210002107": {
+        "source_unit_id": "210002107",
+        "archive_unit_no": 2319,
+        "reference": "Summoner Yuna/JP"
+      },
+      "210002407": {
+        "source_unit_id": "210002407",
+        "archive_unit_no": 2417,
+        "reference": "New Guardian Tidus/JP"
+      },
+      "210002507": {
+        "source_unit_id": "210002507",
+        "archive_unit_no": 2418,
+        "reference": "Besaid Mage Lulu/JP"
+      },
+      "210002607": {
+        "source_unit_id": "210002607",
+        "archive_unit_no": 2420,
+        "reference": "Fabled Guardian Jecht/JP"
+      },
+      "210002707": {
+        "source_unit_id": "210002707",
+        "archive_unit_no": 2423,
+        "reference": "Ronso Warrior Kimahri/JP"
+      },
+      "210002807": {
+        "source_unit_id": "210002807",
+        "archive_unit_no": 2638,
+        "reference": "Blitzball Legend Jecht/JP"
+      },
+      "210002907": {
+        "source_unit_id": "210002907",
+        "archive_unit_no": 2639,
+        "reference": "Devoted Summoner Yuna/JP"
+      },
+      "210003007": {
+        "source_unit_id": "210003007",
+        "archive_unit_no": 2642,
+        "reference": "Bewitching Black Mage Lulu/JP"
+      },
+      "211001707": {
+        "source_unit_id": "211001707",
+        "archive_unit_no": 2476,
+        "reference": "Lion/JP"
+      },
+      "213001407": {
+        "source_unit_id": "213001407",
+        "archive_unit_no": 2523,
+        "reference": "Wondrous Flash Lightning/JP"
+      },
+      "213001707": {
+        "source_unit_id": "213001707",
+        "archive_unit_no": 2526,
+        "reference": "Denial of Focus Vanille/JP"
+      },
+      "215003207": {
+        "source_unit_id": "215003207",
+        "archive_unit_no": 2580,
+        "reference": "Chosen King's Shield Gladiolus/JP"
+      },
+      "215003307": {
+        "source_unit_id": "215003307",
+        "archive_unit_no": 2579,
+        "reference": "Chosen King's Tactician Ignis/JP"
+      },
+      "215003407": {
+        "source_unit_id": "215003407",
+        "archive_unit_no": 2578,
+        "reference": "Chosen King's Friend Prompto/JP"
+      },
+      "216000107": {
+        "source_unit_id": "216000107",
+        "archive_unit_no": 2692,
+        "reference": "Clive Rosfield/JP"
+      },
+      "216000307": {
+        "source_unit_id": "216000307",
+        "archive_unit_no": 2697,
+        "reference": "Cidolfus Telamon/JP"
+      },
+      "891000002": {
+        "source_unit_id": "100045307",
+        "archive_unit_no": 2760,
+        "reference": "Lasswell -Revenge of the Lost Nation-/JP"
+      },
+      "891000024": {
+        "source_unit_id": "206003607",
+        "archive_unit_no": 2716,
+        "reference": "Esper's Hidden Power Terra/JP"
+      },
+      "891000034": {
+        "source_unit_id": "207003607",
+        "archive_unit_no": 2688,
+        "reference": "Star Traveller Tifa/JP"
+      },
+      "892000004": {
+        "source_unit_id": "206004007",
+        "archive_unit_no": 2718,
+        "reference": "Nameless Shadow/JP"
+      },
+      "892000030": {
+        "source_unit_id": "215003907",
+        "archive_unit_no": 2750,
+        "reference": "Chosen King's Guide Lunafreya/JP"
+      }
+    }
+  },
+  "art_presentation": {
+    "presentation": "existing English one-ticket one-NV curated summon art",
+    "asset_reuse": "source/server/summon/full/9200024.json#/art",
+    "reason": "The original ticket-specific English banner art was not recovered. No different dated category-ticket artwork is used."
+  }
+}

@@ -430,6 +430,7 @@
   "packs": [
     {
       "resource_id": 331201206,
+      "start_position": [0, -1, -1],
       "folder": "event/sub31",
       "stem": "131010416",
       "maps": {
@@ -786,6 +787,7 @@
     },
     {
       "resource_id": 331209201,
+      "start_position": [0, -1, -1],
       "folder": "event/sub32",
       "stem": "132010916",
       "maps": {
@@ -1476,11 +1478,11 @@
       },
       {
         "path": "common_lang/sd/event/sub31/Ver1_131010416.cpk",
-        "sha256": "8c8b2eeeaec9df3392741101ecb5e8f3ff5a0c1ffa7475acf88e6fe67410a265"
+        "sha256": "3c78f580d17201a6bf05679ce3740f771ed1644cb38ead409ce30c3014972450"
       },
       {
         "path": "common_lang/sd/event/sub32/Ver1_132010916.cpk",
-        "sha256": "65c53bc2827b237878270c9f001bca2fb4df28e77244438550cc7ef675f79e04"
+        "sha256": "145f88a844648254b0d52d101ec2919470b46dba7cdcedfe5fd93bfb0a98b18b"
       },
       {
         "path": "common_lang/sd/event2/sub02/Ver1_550220413.cpk",

@@ -1,0 +1,107 @@
+{
+  "id": "9400207",
+  "detail_id": "94002071",
+  "region": "jp",
+  "type": "normal",
+  "name": "June 2019 Summon Festival Guaranteed Summon",
+  "name_override": true,
+  "exe_type": "primary",
+  "draws": 1,
+  "release": "2019-06-21",
+  "season": "season2",
+  "tab": "free",
+  "cost": {
+    "kind": "item",
+    "item_id": 106211650,
+    "amount": 1
+  },
+  "preview_units": [
+    "204002205",
+    "203001605",
+    "215002005",
+    "215002105",
+    "204002605",
+    "100023305",
+    "100023005",
+    "100023205",
+    "100023605"
+  ],
+  "art": {
+    "banner": "ffbe-20190621-ffiv-after-years-festival-ticket-english.png",
+    "detail_banner": "ffbe-20190621-ffiv-after-years-festival-ticket-english.png",
+    "anime_file": "gacha_animation",
+    "anime_name": "gacha_moogle_rare/anime",
+    "img_btn": "gacha_btn_n"
+  },
+  "schedule": {
+    "disp_order": 400207,
+    "banner_type": 0,
+    "window": {
+      "from": "2019-06-21 17:00:00",
+      "to": "2099-12-31 23:59:59"
+    }
+  },
+  "historical_window": {
+    "from": "2019-06-21 17:00:00",
+    "to": "2019-07-05 23:59:59",
+    "timezone": "JST"
+  },
+  "source": "https://jp.finalfantasy.com/news/2564/",
+  "sources": [
+    "https://jp.finalfantasy.com/news/2564/",
+    "https://altema.jp/ffbe/ff4seodoahikubekika"
+  ],
+  "campaign_identity": "jp:2019-06-21:ffiv-the-after-years:festival-ticket",
+  "activation_ready": true,
+  "pool": [
+    {
+      "unit_id": "204002205",
+      "rarity": 5,
+      "rate": 0.1111111111111111
+    },
+    {
+      "unit_id": "203001605",
+      "rarity": 5,
+      "rate": 0.1111111111111111
+    },
+    {
+      "unit_id": "215002005",
+      "rarity": 5,
+      "rate": 0.1111111111111111
+    },
+    {
+      "unit_id": "215002105",
+      "rarity": 5,
+      "rate": 0.1111111111111111
+    },
+    {
+      "unit_id": "204002605",
+      "rarity": 5,
+      "rate": 0.1111111111111111
+    },
+    {
+      "unit_id": "100023305",
+      "rarity": 5,
+      "rate": 0.1111111111111111
+    },
+    {
+      "unit_id": "100023005",
+      "rarity": 5,
+      "rate": 0.1111111111111111
+    },
+    {
+      "unit_id": "100023205",
+      "rarity": 5,
+      "rate": 0.1111111111111111
+    },
+    {
+      "unit_id": "100023605",
+      "rarity": 5,
+      "rate": 0.1111111111111111
+    }
+  ],
+  "img_btn_primary": "gacha_btn_r_ticket",
+  "pool_authored": true,
+  "rate_notice": "This ticket is guaranteed to summon one of the nine featured June 2019 Summon Festival units. Each has the same chance.",
+  "provenance": "approved_offline_adaptation (2026-11-28): The nine-unit eligible roster and guaranteed ticket are retained from the publisher notice and original festival ticket banner; original intra-roster weights were unrecovered, so all nine have equal probability."
+}

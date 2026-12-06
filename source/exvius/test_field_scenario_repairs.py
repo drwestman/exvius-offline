@@ -47,7 +47,7 @@ class FieldScenarioRepairTests(unittest.TestCase):
         patched = (ROOT/'data/overlay/mst/Ver335_PCm9K3no.dat').read_bytes()
         self.assertTrue(patched.startswith(original))
         _, new_rows = decode(patched[len(original):],info['key'])
-        self.assertEqual(new_rows,[rule])
+        self.assertEqual(new_rows,content['tables']['F_AI_MST']['rows'])
         self.assertEqual(build_index('F_AI_MST',patched,info['key'],335),
                          (ROOT/'data/overlay/mst/PCm9K3no.i').read_bytes())
         for entry in content['native_overlay']['files']:

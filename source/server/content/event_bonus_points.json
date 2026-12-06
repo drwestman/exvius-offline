@@ -1,5 +1,120 @@
 {
+  "reward_ladders": {
+    "11030": {
+      "name": "Land Swarming with Omega Spawn",
+      "ordinary_unit_bonus_percent": 30,
+      "ex_unit_groups": ["100045007", "100045027", "100044807", "100044827", "100044907", "100044927", "100045107", "100045127", "401016707", "401016727"],
+      "ex_point_bonus_percent": [0, 10, 15, 20],
+      "source": "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson, event 11030; data/mst_decoded/F_UNIT_MST.ndjson; https://exvius.fandom.com/wiki/Land_Swarming_with_Omega_Spawn?action=raw",
+      "provenance": "approved_offline_adaptation 2026-11-27; ordinary 30% bonus applied to EP in Exvius"
+    }
+  },
   "missions": {
+    "45400101": {
+      "event": "11030",
+      "target": "454001",
+      "points": 100,
+      "source": "https://exvius.fandom.com/wiki/Land_Swarming_with_Omega_Spawn#Land_Swarming_with_Omega_Spawn_Lvl._1"
+    },
+    "45400102": {
+      "event": "11030",
+      "target": "454001",
+      "points": 300,
+      "provenance": "approved_offline_adaptation 2026-11-27; Path of Vengeance mission 45300102 in this file"
+    },
+    "45400103": {
+      "event": "11030",
+      "target": "454001",
+      "points": 600,
+      "provenance": "approved_offline_adaptation 2026-11-27; Path of Vengeance mission 45300103 in this file"
+    },
+    "45400104": {
+      "event": "11030",
+      "target": "454001",
+      "points": 800,
+      "provenance": "approved_offline_adaptation 2026-11-27; Path of Vengeance mission 45300104 in this file"
+    },
+    "45400105": {
+      "event": "11030",
+      "target": "454001",
+      "points": 1000,
+      "provenance": "approved_offline_adaptation 2026-11-27; Path of Vengeance mission 45300105 in this file"
+    },
+    "10590101": {
+      "event": "990001055",
+      "target": "105501",
+      "points": 3500,
+      "once_daily": true,
+      "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations#Brawler_Unbound"
+    },
+    "10630101": {
+      "event": "990001062",
+      "target": "106201",
+      "points": 3500,
+      "once_daily": true,
+      "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations#Celestial_Nova"
+    },
+    "10600101": {
+     "event": "990001060",
+     "target": "106001",
+     "points": 300,
+     "source": "https://exvius.fandom.com/wiki/Winged_Wisdom"
+    },
+    "10600102": {
+     "event": "990001060",
+     "target": "106001",
+     "points": 350,
+     "source": "https://exvius.fandom.com/wiki/Winged_Wisdom"
+    },
+    "10600103": {
+     "event": "990001060",
+     "target": "106001",
+     "points": 475,
+     "source": "https://exvius.fandom.com/wiki/Winged_Wisdom"
+    },
+    "10600104": {
+     "event": "990001060",
+     "target": "106001",
+     "points": 550,
+     "source": "https://exvius.fandom.com/wiki/Winged_Wisdom"
+    },
+    "10600105": {
+     "event": "990001060",
+     "target": "106001",
+     "points": 600,
+     "source": "https://exvius.fandom.com/wiki/Winged_Wisdom"
+    },
+    "10600106": {
+     "event": "990001060",
+     "target": "106001",
+     "points": 700,
+     "source": "https://exvius.fandom.com/wiki/Winged_Wisdom"
+    },
+    "10600107": {
+     "event": "990001060",
+     "target": "106001",
+     "points": 800,
+     "source": "https://exvius.fandom.com/wiki/Winged_Wisdom"
+    },
+    "10600108": {
+     "event": "990001060",
+     "target": "106001",
+     "points": 950,
+     "source": "https://exvius.fandom.com/wiki/Winged_Wisdom"
+    },
+    "10600109": {
+     "event": "990001060",
+     "target": "106001",
+     "points": 1200,
+     "source": "https://exvius.fandom.com/wiki/Winged_Wisdom"
+    },
+    "10610101": {
+     "event": "990001060",
+     "target": "106001",
+     "points": 3500,
+     "once_daily": true,
+     "source": "https://exvius.fandom.com/wiki/Winged_Terror"
+    },
     "40000101": {
       "event": "990004000",
       "target": "400001",
@@ -1687,5 +1802,5 @@
       "source": "https://web.archive.org/web/20240808223021id_/https://exvius.fandom.com/wiki/Path_of_Vengeance",
       "source_sha256": "5242dc0fa226b8d4d2464b9f0ca095477e5e962f3a3f9362cc5cae040521922b"
     }
-  }
+  ,"119690201":{"event":"990001055","target":"1196902","points":300,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"966ab9924a221978688479ebdc5d80a37f18151ea9a08785469e3a1a6886e3a7","original_mission":"10550101"},"119690202":{"event":"990001055","target":"1196902","points":350,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"966ab9924a221978688479ebdc5d80a37f18151ea9a08785469e3a1a6886e3a7","original_mission":"10550102"},"119690203":{"event":"990001055","target":"1196902","points":475,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"966ab9924a221978688479ebdc5d80a37f18151ea9a08785469e3a1a6886e3a7","original_mission":"10550103"},"119690204":{"event":"990001055","target":"1196902","points":550,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"966ab9924a221978688479ebdc5d80a37f18151ea9a08785469e3a1a6886e3a7","original_mission":"10550104"},"119690205":{"event":"990001055","target":"1196902","points":600,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"966ab9924a221978688479ebdc5d80a37f18151ea9a08785469e3a1a6886e3a7","original_mission":"10550105"},"119690206":{"event":"990001055","target":"1196902","points":700,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"966ab9924a221978688479ebdc5d80a37f18151ea9a08785469e3a1a6886e3a7","original_mission":"10550106"},"119690207":{"event":"990001055","target":"1196902","points":800,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"966ab9924a221978688479ebdc5d80a37f18151ea9a08785469e3a1a6886e3a7","original_mission":"10550107"},"119690208":{"event":"990001055","target":"1196902","points":950,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"966ab9924a221978688479ebdc5d80a37f18151ea9a08785469e3a1a6886e3a7","original_mission":"10550108"},"119690209":{"event":"990001055","target":"1196902","points":1200,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"966ab9924a221978688479ebdc5d80a37f18151ea9a08785469e3a1a6886e3a7","original_mission":"10550109"},"119690301":{"event":"990001055","target":"1196902","points":3500,"once_daily":true,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","original_mission":"10590101"},"119690401":{"event":"990001062","target":"1196904","points":300,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"ca89bb2931265f43fe370f3bbb4a121ed6e834960aabbc51d4ebed58377c0aa4","original_mission":"10620101"},"119690402":{"event":"990001062","target":"1196904","points":350,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"ca89bb2931265f43fe370f3bbb4a121ed6e834960aabbc51d4ebed58377c0aa4","original_mission":"10620102"},"119690403":{"event":"990001062","target":"1196904","points":475,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"ca89bb2931265f43fe370f3bbb4a121ed6e834960aabbc51d4ebed58377c0aa4","original_mission":"10620103"},"119690404":{"event":"990001062","target":"1196904","points":550,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"ca89bb2931265f43fe370f3bbb4a121ed6e834960aabbc51d4ebed58377c0aa4","original_mission":"10620104"},"119690405":{"event":"990001062","target":"1196904","points":600,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"ca89bb2931265f43fe370f3bbb4a121ed6e834960aabbc51d4ebed58377c0aa4","original_mission":"10620105"},"119690406":{"event":"990001062","target":"1196904","points":700,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"ca89bb2931265f43fe370f3bbb4a121ed6e834960aabbc51d4ebed58377c0aa4","original_mission":"10620106"},"119690407":{"event":"990001062","target":"1196904","points":800,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"ca89bb2931265f43fe370f3bbb4a121ed6e834960aabbc51d4ebed58377c0aa4","original_mission":"10620107"},"119690408":{"event":"990001062","target":"1196904","points":950,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"ca89bb2931265f43fe370f3bbb4a121ed6e834960aabbc51d4ebed58377c0aa4","original_mission":"10620108"},"119690409":{"event":"990001062","target":"1196904","points":1200,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"ca89bb2931265f43fe370f3bbb4a121ed6e834960aabbc51d4ebed58377c0aa4","original_mission":"10620109"},"119690501":{"event":"990001062","target":"1196904","points":3500,"once_daily":true,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","original_mission":"10630101"},"119690601":{"event":"990001060","target":"1196906","points":300,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","original_mission":"10600101"},"119690602":{"event":"990001060","target":"1196906","points":350,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","original_mission":"10600102"},"119690603":{"event":"990001060","target":"1196906","points":475,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","original_mission":"10600103"},"119690604":{"event":"990001060","target":"1196906","points":550,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","original_mission":"10600104"},"119690605":{"event":"990001060","target":"1196906","points":600,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","original_mission":"10600105"},"119690606":{"event":"990001060","target":"1196906","points":700,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","original_mission":"10600106"},"119690607":{"event":"990001060","target":"1196906","points":800,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","original_mission":"10600107"},"119690608":{"event":"990001060","target":"1196906","points":950,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","original_mission":"10600108"},"119690609":{"event":"990001060","target":"1196906","points":1200,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","original_mission":"10600109"},"119690701":{"event":"990001060","target":"1196906","points":3500,"once_daily":true,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","original_mission":"10610101"}}
 }

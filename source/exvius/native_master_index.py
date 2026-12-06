@@ -3,6 +3,7 @@
 The integer, pair-key and grouped-vector layouts are from the original GL9 readers.
 Each supported schema must reproduce its preserved original index exactly.
 """
+import json
 import re
 import struct
 from pathlib import Path
@@ -71,11 +72,35 @@ def row_identity(identity, row, ordinal):
     return tuple(int(row[field]) for field in fields)
 
 
+def plain_rows(raw):
+    """Rows of a plaintext indexed master: one JSON object per line, exactly as the client's row parser reads it."""
+    rows = []
+    for line in raw.splitlines():
+        if not line.strip():
+            raise ValueError('Native indexed master contains blank lines.')
+        row = json.loads(line.decode('utf-8'))
+        if not isinstance(row, dict) or not row:
+            raise ValueError('Plaintext indexed master row is not a JSON object.')
+        rows.append(row)
+    if not rows:
+        raise ValueError('Plaintext indexed master is empty.')
+    return rows
+
+
 def build_index(table, raw, key, version):
     """Keep native first-record lookup and ordered duplicate group membership."""
+    _, rows = decode(raw, key)
+    return _build_index(table, raw, rows, version)
+
+
+def build_index_plain(table, raw, version):
+    """Same native index over a plaintext master: each offset addresses the plaintext row bytes."""
+    return _build_index(table, raw, plain_rows(raw), version)
+
+
+def _build_index(table, raw, rows, version):
     identity, group_fields = schema(table)
     key_format = '<' + 'i' * (1 if identity is None or isinstance(identity, str) else len(identity))
-    _, rows = decode(raw, key)
     direct, groups, offset = {}, [{} for _ in group_fields], 0
     lines = [line for line in raw.splitlines(keepends=True) if line.strip()]
     if len(lines) != len(rows):
@@ -133,6 +158,61 @@ def build_index(table, raw, key, version):
         for values in mission_types.values():
             out += short_count(len(values)) + struct.pack('<' + 'i' * len(values), *values)
     return bytes(out + TRAILER)
+
+
+def rewire_index(index, cipher, plain, width=None):
+    """Move an existing index's direct offsets from ciphertext rows to the plaintext rows of the same ordinals.
+
+    Keys, group sections, header and trailer stay byte-identical; only each direct entry's (start, size) changes.
+    Row count and order must be identical, which the plaintext conversion guarantees. The direct entry width is
+    inferred from the ciphertext row boundaries, the same way check_master_indexes verifies an unknown schema.
+    """
+    if index[:4] != HEADER or index[-4:] != TRAILER:
+        raise ValueError('Invalid native index markers.')
+    count = struct.unpack_from('<H', index, 8)[0]
+    cipher_lines = cipher.splitlines(keepends=True)
+    plain_lines = plain.splitlines(keepends=True)
+    if len(cipher_lines) != len(plain_lines):
+        raise ValueError('Plaintext row count differs from the ciphertext.')
+    cipher_ordinal, offset = {}, 0
+    for ordinal, line in enumerate(cipher_lines):
+        cipher_ordinal[offset] = ordinal
+        offset += len(line)
+    plain_start, plain_size, offset = [], [], 0
+    for line in plain_lines:
+        plain_start.append(offset)
+        plain_size.append(len(line.rstrip(b'\r\n')))
+        offset += len(line)
+    if width is None:
+        widths = []
+        for candidate in range(1, 5):
+            entry_size = candidate * 4 + 8
+            if 10 + count * entry_size + 4 > len(index):
+                continue
+            fits = True
+            for n in range(count):
+                start, size = struct.unpack_from('<II', index, 10 + n * entry_size + candidate * 4)
+                ordinal = cipher_ordinal.get(start)
+                if ordinal is None or size != len(cipher_lines[ordinal].rstrip(b'\r\n')):
+                    fits = False
+                    break
+            if fits:
+                widths.append(candidate)
+        if len(widths) != 1:
+            raise ValueError('Ambiguous preserved direct layout.')
+        width = widths[0]
+    entry_size = width * 4 + 8
+    out = bytearray(index)
+    for n in range(count):
+        at = 10 + n * entry_size + width * 4
+        start, size = struct.unpack_from('<II', out, at)
+        if start not in cipher_ordinal:
+            raise ValueError('Index does not seek to a record boundary.')
+        ordinal = cipher_ordinal[start]
+        if size != len(cipher_lines[ordinal].rstrip(b'\r\n')):
+            raise ValueError('Index entry size differs from the ciphertext row.')
+        struct.pack_into('<II', out, at, plain_start[ordinal], plain_size[ordinal])
+    return bytes(out)
 
 
 def paired_index(table, target, raw, key):

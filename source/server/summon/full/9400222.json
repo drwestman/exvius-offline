@@ -1,0 +1,284 @@
+{
+  "id": "9400222",
+  "detail_id": "94002221",
+  "region": "jp",
+  "type": "normal",
+  "name": "Light Guaranteed NV Ticket Summon (12/2024)",
+  "name_override": true,
+  "release": "2024-11-30",
+  "tab": "free",
+  "exe_type": "primary",
+  "draws": 1,
+  "art": {
+    "banner": "2cac0c125a8b1286ec21c373fdc5a8dd.png",
+    "detail_banner": "2cac0c125a8b1286ec21c373fdc5a8dd_01.png",
+    "anime_file": "gacha_animation",
+    "anime_name": "gacha_moogle_rare/anime",
+    "img_btn": "gacha_btn_n"
+  },
+  "preview_units": [],
+  "schedule": {
+    "disp_order": 400222,
+    "banner_type": 0,
+    "window": {
+      "from": "2024-11-30 17:00:00",
+      "to": "2099-12-31 23:59:59"
+    }
+  },
+  "cost": {
+    "kind": "item",
+    "amount": 1,
+    "item_id": 882000046
+  },
+  "img_btn_primary": "gacha_btn_r_ticket",
+  "season": "season4",
+  "source": "https://altema.jp/ffbe/ff8hikubekika2",
+  "sources": [
+    "https://altema.jp/ffbe/ff8hikubekika2",
+    "Japan content/Season 5/prepared-summons/mana-ffviii-2024.json#/ticket_and_coin_redemption_routes/9400222",
+    "Japan content/Season 5/summon-preparation.json#/pools/pool-f76827ef22a30ec774a522e6",
+    "logs/reference/summons/jp-unit-list-current-wiki.json",
+    "Japan content/Banners/units.csv",
+    "Japan content/Banners/banners.csv"
+  ],
+  "art_presentation": {
+    "presentation": "existing_english_generic_single_nv_ticket",
+    "donor": "source/server/summon/full/9200024.json#/art",
+    "runtime_art_files": [
+      "data/client/files/en/sd/static_banner/gacha/main/2cac0c125a8b1286ec21c373fdc5a8dd.png",
+      "data/client/files/en/sd/static_banner/gacha/sub/2cac0c125a8b1286ec21c373fdc5a8dd_01.png"
+    ]
+  },
+  "pool": [
+    {
+      "unit_id": "100031707",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "100035307",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "100037907",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "100038107",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "100038607",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "100042407",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "100042607",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "100043207",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "100044907",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "201000607",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "201000807",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "202001907",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "203004207",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "204003307",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "207001507",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "207002207",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "208002507",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "208002607",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "209003207",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "210002107",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "210002907",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "211001707",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "215002407",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "215002907",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "215003107",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "215003407",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "254002307",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "254002607",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "810000607",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "810000707",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "810000907",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "810001007",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "891000000",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "891000004",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "891000008",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "891000016",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "891000024",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "891000034",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "891000056",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "891000060",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "892000000",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    },
+    {
+      "unit_id": "892000030",
+      "rarity": 7,
+      "rate": 0.023809523809523808
+    }
+  ],
+  "pool_authored": true,
+  "rate_notice": "This ticket summons one guaranteed NV unit from Light. Each eligible unit has the same chance.",
+  "historical_window": {
+    "from": null,
+    "to": "2024-12-30 23:59:59",
+    "timezone": "JST"
+  },
+  "eligibility_source": {
+    "category": "Light",
+    "category_master_id": "10000007",
+    "current_membership": "data/mst_decoded/F_UNIT_MST.ndjson#/GPUkhv72",
+    "current_roots": "Approved installed acquisition roots in the prepared positive pool and authored Mana/FFVIII pickups, narrowed by exact Exvius category.",
+    "historical_release_date": "2024-11-30",
+    "jp_unit_list_revision": 405087,
+    "headliner_cutoff_source_id": "208003007",
+    "headliner_cutoff_jp_unit_number": 2797,
+    "cutoff_policy": "Use exact saved release dates where known. Other included roots must be at or before the same campaign headliner in the dated JP release sequence.",
+    "original_server_pool_recovered": false
+  },
+  "provenance": "approved_offline_adaptation (2026-11-28): Original exchange-shop ticket, category and NV-only draw retained. Source-checked matching Exvius members at the original campaign cutoff share equal unpublished rates."
+}

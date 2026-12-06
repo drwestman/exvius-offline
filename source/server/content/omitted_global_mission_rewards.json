@@ -9,6 +9,30 @@
   "original_master_sha256": "e726dd17c6b2b963bb8b1c18900bf70da09c53b21b94e152dad1d22b873e3f63",
   "clear_reward_policy": "Own fixed clear bonuses once per mission clear history; enemy drops, gil and challenge awards use their existing independent paths. The intentional replayable challenge Lapis policy is unchanged.",
   "missions": {
+    "61500101": {
+      "area": "6150",
+      "original_mission_clear_reward": "50:0:100:100",
+      "first_clear_reward": "",
+      "authority": "The retained 100-Lapis clear reward uses the existing one-time acquisition path."
+    },
+    "61500102": {
+      "area": "6150",
+      "original_mission_clear_reward": "50:0:100:100",
+      "first_clear_reward": "",
+      "authority": "The retained 100-Lapis clear reward uses the existing one-time acquisition path."
+    },
+    "61500103": {
+      "area": "6150",
+      "original_mission_clear_reward": "50:0:100:100",
+      "first_clear_reward": "",
+      "authority": "The retained 100-Lapis clear reward uses the existing one-time acquisition path."
+    },
+    "8560101": {
+     "area": "856",
+     "original_mission_clear_reward": "50:0:300:100",
+     "first_clear_reward": "",
+     "authority": "The retained clear reward uses the existing one-time acquisition rule for this promotion."
+    },
     "3080108": {
       "area": "308",
       "original_mission_clear_reward": "",
