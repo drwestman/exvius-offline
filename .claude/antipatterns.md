@@ -91,3 +91,10 @@
 - **Symptom**: Upgrading during a pending exploration preserves an existing collection receipt whose empty reward placeholders suppress first-clear Lapis and Gil.
 - **Rule**: Initialize optional-feature snapshots independently of base receipts; exercise enabling the feature during a pending operation, preserving existing rolls and authoritative snapshots.
 - **Discovered**: 2026-11-17 via pending-exploration upgrade reward regression.
+
+## AP-014 — Hardcoding PKCS#7 padding layers when re-encrypting plaintext native tables
+
+- **Class**: contract
+- **Symptom**: Stock iOS client fails at startup with `MST_LOAD_FAILED` after preparing tables from plaintext `.dat` inputs because CBC master tables were single-padded (`double_pad=False`) and localized text tables were double-padded (`layers=2`).
+- **Rule**: When encrypting plaintext native `.dat` inputs for the stock iOS client, use `double_pad=(mode == 'cbc')` for master tables (2 layers for CBC, 1 for ECB) and `layers=1` for localized text tables; assert exact padding shapes in `table_codec` unit tests and bump `PIPELINE_VERSION` whenever wire encoding changes.
+- **Discovered**: 2026-12-05 via `MST_LOAD_FAILED` on iOS after PR #25 r39 plaintext table migration.

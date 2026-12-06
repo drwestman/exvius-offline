@@ -57,6 +57,7 @@ def _encrypt_master_row(row, key, mode, double):
 
 
 def _iter_plaintext_master_rows(raw, key, mode):
+    double = mode == 'cbc'
     found = False
     for line in _master_lines(raw, encoding='utf-8'):
         stripped = line.strip()
@@ -66,7 +67,7 @@ def _iter_plaintext_master_rows(raw, key, mode):
         if not isinstance(row, dict):
             raise ValueError('Native master row must be a JSON object.')
         found = True
-        yield _encrypt_master_row(row, key, mode, False), row, False
+        yield _encrypt_master_row(row, key, mode, double), row, double
     if not found:
         raise ValueError('Native master table has no rows.')
 
@@ -281,7 +282,7 @@ def text_lines(raw, key):
         records = [line for line in raw.decode('utf-8').splitlines() if line.strip()]
         if not records or any(len(record.split('^')) < 2 or not record.split('^')[0] for record in records):
             raise ValueError('Invalid native text record.')
-        layers = 2
+        layers = 1
         encrypted = base64.b64encode(_ecb(key, _pad(('\n'.join(records) + '\n').encode('utf-8'), layers), True)).decode('ascii')
         return [(encrypted, records, layers)]
     rows = []

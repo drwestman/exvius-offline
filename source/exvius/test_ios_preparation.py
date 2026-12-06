@@ -89,9 +89,13 @@ class NativeTableCodec(unittest.TestCase):
         serial = list(SerialMasterRowDecoder().iter_rows(plain_master, 'abcdefgh'))
         batched = list(BatchedMasterRowDecoder().iter_rows(plain_master, 'abcdefgh'))
         self.assertEqual(serial, batched)
+        self.assertEqual([r[2] for r in batched], [True, True])
+        ecb_batched = list(BatchedMasterRowDecoder().iter_rows(plain_master, 'abcdefgh', mode='ecb'))
+        self.assertEqual([r[2] for r in ecb_batched], [False, False])
         self.assertEqual([r[1]['name'] for r in batched], ['Riko', 'Marquis de Léon'])
         normalized = normalize_master(plain_master, 'abcdefgh')
         self.assertEqual([r[1] for r in master_rows(normalized, 'abcdefgh')], [r[1] for r in batched])
+        self.assertEqual([r[2] for r in master_rows(normalized, 'abcdefgh')], [True, True])
         patched, changed = patch_master(plain_master, 'abcdefgh', lambda r: {**r, 'name': 'Updated'} if r['id'] == '1' else r)
         self.assertEqual(changed, 1)
         self.assertEqual([r[1]['name'] for r in master_rows(patched, 'abcdefgh')], ['Updated', 'Marquis de Léon'])
@@ -99,11 +103,13 @@ class NativeTableCodec(unittest.TestCase):
         plain_text = 'MST_KEY_1^One^One\nMST_KEY_2^Two^Two\n'.encode('utf-8')
         lines = text_lines(plain_text, 'abcdefgh')
         self.assertEqual(lines[0][1], ['MST_KEY_1^One^One', 'MST_KEY_2^Two^Two'])
+        self.assertEqual(lines[0][2], 1)
         patched_text, text_changed = patch_text(plain_text, 'abcdefgh', {'MST_KEY_2': 'Dos', 'MST_KEY_3': 'Tres'})
         self.assertEqual(text_changed, 2)
         decoded_text = text_lines(patched_text, 'abcdefgh')
         self.assertEqual(decoded_text[0][1], ['MST_KEY_1^One^One', 'MST_KEY_2^Dos^Dos'])
         self.assertEqual(decoded_text[1][1], ['MST_KEY_3^Tres^Tres'])
+        self.assertEqual([row[2] for row in decoded_text], [1, 1])
 
 
 class NativePreparation(unittest.TestCase):
