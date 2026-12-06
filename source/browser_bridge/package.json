@@ -16,7 +16,7 @@
     "@yume-chan/adb-scrcpy": "2.3.2",
     "@yume-chan/adb-server-node-tcp": "2.5.2",
     "@yume-chan/scrcpy": "2.3.0",
-    "@yume-chan/scrcpy-decoder-webcodecs": "2.5.0",
+    "@yume-chan/scrcpy-decoder-webcodecs": "2.5.3",
     "ws": "8.23.1",
     "@yume-chan/stream-extra": "2.6.1"
   },
