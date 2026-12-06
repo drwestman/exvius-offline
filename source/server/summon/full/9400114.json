@@ -8,7 +8,9 @@
  "draws": 1,
  "release": "2017-07-21",
  "season": "collaborations",
- "tab": "limited",
+ "tab": "pay",
+ "raid_event_id": "771",
+ "raid_currency_id": 106303700,
  "schedule": {
   "disp_order": 940114,
   "banner_type": 0,

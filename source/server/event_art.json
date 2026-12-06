@@ -1,6 +1,66 @@
 {
  "version": 1,
  "events": {
+  "893": {
+   "name": "The Lost Mirror Image",
+   "filename": "event_893.png",
+   "source_page": "https://altema.jp/ffbe/ushinawaretakyouzou",
+   "source_url": "https://img.altema.jp/ffbe/uploads/2019/06/2019y06m06d_1236006869.jpg",
+   "source_file": "Japan content/Earlier JP crossovers/Sources/original-art/2019y06m06d_1236006869.jpg",
+   "source_sha256": "3d08233d8bb5b2f680d48c2f17f5a54feb2e59a7128e56225a9cd5f968f8654e",
+   "runtime_file": "data/overlay/en/sd/area/event_893.png",
+   "runtime_sha256": "b81fe3a3d457f0b286de9946c7c58f02cc085c7cd15d80c7ca35ee5f253f01df",
+   "size": [
+    480,
+    165
+   ],
+   "native_icon_id": 8930101,
+   "conversion": "Original event artwork with English lettering from one Codex CLI ImageGen edit on 2026-11-28. All pixels outside the lettering areas preserved."
+  },
+  "3020": {
+   "name": "A Daydream of the Roaring Sea",
+   "filename": "event_3020.png",
+   "source_page": "https://altema.jp/ffbe/shiosaidaydream",
+   "source_url": "https://img.altema.jp/ffbe/uploads/2019/08/2019y08m08d_1144479345.jpg",
+   "source_file": "Japan content/Earlier JP crossovers/Sources/original-art/2019y08m08d_1144479345.jpg",
+   "source_sha256": "3aa4b1df8b12cdab1a2b752dbfbf604b2687d407dc1a99020e149576d5fa96da",
+   "runtime_file": "data/overlay/en/sd/area/event_3020.png",
+   "runtime_sha256": "a345fa277d2894cdcec937da2c5eeca237a9948e8797d8c8962da575899d8bb6",
+   "size": [
+    480,
+    179
+   ],
+   "native_icon_id": 9230200,
+   "conversion": "Original event artwork with English lettering from one Codex CLI ImageGen edit on 2026-11-28. All pixels outside the lettering areas preserved."
+  },
+  "764": {
+   "name": "Glaive Castle - Exploration",
+   "filename": "event_764.png",
+   "source_page": "https://ffbe.gorillawiki.jp/entry/10712",
+   "source_url": "https://gorillawiki.s3.ap-northeast-1.amazonaws.com/ffbe/upload/origin/2019/07/20190711002345844.png",
+   "source_file": "data/state/backups/originals/events/79424953b86bfa96057dff126a739a5ef72263c1.image",
+   "source_sha256": "0934670f7f35fb14ca46aa8b2b69592e50b3093367cdd7c8e362119456e92224",
+   "runtime_file": "data/overlay/en/sd/area/event_764.png",
+   "runtime_sha256": "cc38030b25f76a76df3c193ee51cfecffe6e39603b0789751e59ba8386e2948b",
+   "size": [
+    440,
+    165
+   ],
+   "native_icon_id": 7640101,
+   "conversion": "Original event artwork with English lettering from one Codex CLI ImageGen edit on 2026-11-28. All pixels outside the lettering areas preserved.",
+   "original_icon": "spd_20170608_bn_list_seiken_02.png"
+  },
+  "701": {
+   "name": "The Spearmaiden",
+   "filename": "event_701.png",
+   "source_page": "https://ffbe.gamerch.com/%E3%80%8ETERRA%20BATTLE%E3%80%8F%E3%82%B3%E3%83%A9%E3%83%9C%E3%83%80%E3%83%B3%E3%82%B8%E3%83%A7%E3%83%B3%E7%99%BB%E5%A0%B4%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B",
+   "source_url": "https://cdn.img-conv.gamerch.com/img.gamerch.com/ffbe/1451289356.jpg",
+   "source_sha256": "d811ce742b037cb7c564820a78a3d8af38b7ca0ec8742f76b37c6b3cf6bf0e94",
+   "runtime_file": "data/overlay/en/sd/area/event_701.png",
+   "runtime_sha256": "8ae5c0a26c5cf219c2c675e02ddde0a1216982a245463344d3f1a83463e600bd",
+   "conversion": "Original Japanese banner with its two text lines localized by one Codex CLI ImageGen edit on 2026-11-28. The English lettering is composited into the original text areas at native dimensions.",
+   "size": [451, 150]
+  },
   "734": {
    "name": "One Year Anniversary, Kupo!",
    "filename": "Banner-One_Year_Celebration_Kupo.png",
@@ -3215,6 +3275,22 @@
     240
    ],
    "conversion": "Original pixels and dimensions retained. PNG encoding only."
+  },
+  "11949": {
+   "name": "Red Hot Music",
+   "filename": "event_11949.png",
+   "source_page": "https://exvius.fandom.com/wiki/Red_Hot_Music",
+   "source_url": "https://static.wikia.nocookie.net/exvius_gamepedia_en/images/5/56/Banner-Red_Hot_Music.png/revision/latest?cb=20181212064151&format=original",
+   "source_file": "data/overlay/en/sd/area/event_11949.png",
+   "source_sha256": "6ff2a30dddfcb86f2e0e1b9e8c30d287643f112cc554d5e6da5d9ec64700017c",
+   "runtime_file": "data/overlay/en/sd/area/event_11949.png",
+   "runtime_sha256": "6ff2a30dddfcb86f2e0e1b9e8c30d287643f112cc554d5e6da5d9ec64700017c",
+   "size": [
+    640,
+    240
+   ],
+   "conversion": "Original Global PNG, unchanged.",
+   "native_icon_id": "92311949"
   },
   "967": {
    "name": "Pop Hits",
@@ -14598,6 +14674,20 @@
   }
  },
  "dungeons": {
+  "406102": {
+   "name": "A Spring of Memories (Update)",
+   "filename": "spd_20220411_bn_list_FF10_Reprint.png",
+   "original_image": "",
+   "source_page": "https://exvius.fandom.com/wiki/A_Spring_of_Memories_(Update)",
+   "source_url": "https://exvius.fandom.com/wiki/File:Banner-A_Spring_of_Memories-2.png",
+   "source_file": "data/cpk_extract/en/area/Ver461_spdungeon1/spd_20220411_bn_list_FF10_Reprint.png",
+   "source_sha256": "425882e85824583b1ddb110ba74f469c066aff3d2e5f2220ee12a0f8a9374766",
+   "native_cpk": "en/sd/area/Ver461_spdungeon1.cpk",
+   "size": [
+    640,
+    240
+   ]
+  },
   "21102": {
    "name": "Chamber of Creation",
    "filename": "event_224.png",
@@ -19416,10 +19506,10 @@
   },
   "90005": {
    "name": "A Frosty Offensive",
-   "filename": "event_905.png",
+   "filename": "global_spd_bn_list_00007.png",
    "original_image": "",
-   "source_page": "https://exvius.fandom.com/wiki/Chamber_of_Challenges",
-   "fallback": "Same campaign original English artwork with the original English stage caption."
+   "source_page": "https://exvius.fandom.com/wiki/A_Frosty_Offensive",
+   "fallback": "Original English banner in the retained native area CPK."
   },
   "90006": {
    "name": "Dread Frost Arrives",
@@ -20813,6 +20903,12 @@
    "original_image": "",
    "source_page": "https://exvius.fandom.com/wiki/Vault_of_Hidden_Treasures_(1_Year_Anniversary_Dungeon)",
    "fallback": "Same campaign original English artwork with the original English stage caption."
+  },
+  "1194901": {
+   "name": "Red Hot Music",
+   "filename": "event_11949.png",
+   "original_image": "event_11949.png",
+   "source_page": "https://exvius.fandom.com/wiki/Red_Hot_Music"
   },
   "96701": {
    "name": "Pop Hits",
@@ -27101,6 +27197,340 @@
   }
  },
  "native_events": {
+  "11955": {
+   "name": "Eternal Winter",
+   "filename": "global_spd_bn_list_00025.png",
+   "size": [
+    640,
+    240
+   ],
+   "source_file": "data/cpk_extract/en/area/Ver461_spdungeon1/global_spd_bn_list_00025.png",
+   "source_sha256": "d2897a4c55199484b75d2dc6936a134d0f8b6796b517bc7dcf7a822e4bf12216",
+   "native_cpk": "en/sd/area/Ver461_spdungeon1.cpk"
+  },
+  "11953": {
+   "name": "Trials of Love",
+   "filename": "global_spd_bn_list_00011.png",
+   "size": [
+    640,
+    240
+   ],
+   "source_file": "data/cpk_extract/en/area/Ver461_spdungeon1/global_spd_bn_list_00011.png",
+   "source_sha256": "8c0a09567097cc12ab2e1aca42ca7796621dac1338235273e1c4e18a2fe5799e",
+   "native_cpk": "en/sd/area/Ver461_spdungeon1.cpk"
+  },
+  "9935": {"name":"Fundamental Forces: Orphan Arc","filename":"global_spd_bn_list_00324.png","size":[640,240],"source_file":"data/cpk_extract/en/area/Ver461_spdungeon1/global_spd_bn_list_00324.png","source_sha256":"a0ee40a0bf821777a9973e4d3f9fd2b72c22a8481c6958d24b342fad143bd4bd","native_cpk":"en/sd/area/Ver461_spdungeon1.cpk"},
+  "9943": {"name":"Fundamental Forces: Orphan Arc","filename":"global_spd_bn_list_00324.png","size":[640,240],"source_file":"data/cpk_extract/en/area/Ver461_spdungeon1/global_spd_bn_list_00324.png","source_sha256":"a0ee40a0bf821777a9973e4d3f9fd2b72c22a8481c6958d24b342fad143bd4bd","native_cpk":"en/sd/area/Ver461_spdungeon1.cpk"},
+  "9947": {
+   "name": "Hidden Beneath the Mask",
+   "filename": "global_spd_bn_list_00331.png",
+   "size": [
+    640,
+    240
+   ],
+   "source_file": "data/cpk_extract/en/area/Ver461_spdungeon1/global_spd_bn_list_00331.png",
+   "source_sha256": "d98d0556f2d80ea971fd495b10f998e63f5e9a5a91c64457de53f6a55ebb2893",
+   "native_cpk": "en/sd/area/Ver461_spdungeon1.cpk"
+  },
+  "9951": {
+   "name": "Hidden Beneath the Mask",
+   "filename": "global_spd_bn_list_00331.png",
+   "size": [
+    640,
+    240
+   ],
+   "source_file": "data/cpk_extract/en/area/Ver461_spdungeon1/global_spd_bn_list_00331.png",
+   "source_sha256": "d98d0556f2d80ea971fd495b10f998e63f5e9a5a91c64457de53f6a55ebb2893",
+   "native_cpk": "en/sd/area/Ver461_spdungeon1.cpk"
+  },
+  "1022": {
+   "name": "FFBE 4th Anniversary Livestream - Man in Black Attack",
+   "filename": "global_spd_bn_list_00134.png",
+   "size": [
+    640,
+    240
+   ],
+   "source_file": "data/cpk_extract/en/area/Ver461_spdungeon1/global_spd_bn_list_00134.png",
+   "source_sha256": "9ba6df2425fb0fea6f80251c48e0e98cb90accf42bfcbc76bb16733ce3e2c042",
+   "native_cpk": "en/sd/area/Ver461_spdungeon1.cpk"
+  },
+  "1023": {
+   "name": "FFBE 4th Anniversary Livestream - Rainbow Hood of Doom",
+   "filename": "global_spd_bn_list_00135.png",
+   "size": [
+    640,
+    240
+   ],
+   "source_file": "data/cpk_extract/en/area/Ver461_spdungeon1/global_spd_bn_list_00135.png",
+   "source_sha256": "e8189e6dbd7ea184da138ad98fcf22eceaaccb033b755eb8c1f710ac18d89295",
+   "native_cpk": "en/sd/area/Ver461_spdungeon1.cpk"
+  },
+  "1024": {
+   "name": "FFBE 4th Anniversary Livestream - Double Producer Bruiser",
+   "filename": "global_spd_bn_list_00136.png",
+   "size": [
+    640,
+    240
+   ],
+   "source_file": "data/cpk_extract/en/area/Ver461_spdungeon1/global_spd_bn_list_00136.png",
+   "source_sha256": "a9b5cac8369a908b69373d8c05261a4de432e5f135f494ecffff167eb0851759",
+   "native_cpk": "en/sd/area/Ver461_spdungeon1.cpk"
+  },
+  "11962": {
+   "name": "Deus Ex: Mankind Divided",
+   "filename": "global_spd_bn_list_00036.png",
+   "size": [
+    640,
+    240
+   ],
+   "source_file": "data/cpk_extract/en/area/Ver461_spdungeon1/global_spd_bn_list_00036.png",
+   "source_sha256": "b2c6fd27ae6774a7502c440dc8950e8fa03aaa00134aeec76de3b2275bb4d95b",
+   "native_cpk": "en/sd/area/Ver461_spdungeon1.cpk"
+  },
+  "11967": {
+   "name": "Winter Mayhem",
+   "filename": "global_spd_bn_list_00047.png",
+   "size": [
+    640,
+    240
+   ],
+   "source_file": "data/cpk_extract/en/area/Ver461_spdungeon1/global_spd_bn_list_00047.png",
+   "source_sha256": "21545d8b6dc7b5da4926df59cb50f113d81fb6cf82b3adc752fefc48f3a3b21f",
+   "native_cpk": "en/sd/area/Ver461_spdungeon1.cpk"
+  },
+  "11961": {
+   "name": "Sun, Sand, and Sea",
+   "filename": "global_spd_bn_list_00038.png",
+   "size": [
+    640,
+    240
+   ],
+   "source_file": "data/cpk_extract/en/area/Ver461_spdungeon1/global_spd_bn_list_00038.png",
+   "source_sha256": "f6d403208878d7104366c2258ac2c79d24078e37be2e45b7270cbd54cfd49d89",
+   "native_cpk": "en/sd/area/Ver461_spdungeon1.cpk"
+  },
+  "11966": {
+   "name": "Revelations of Darkness",
+   "filename": "global_spd_bn_list_00043.png",
+   "size": [
+    640,
+    240
+   ],
+   "source_file": "data/cpk_extract/en/area/Ver461_spdungeon1/global_spd_bn_list_00043.png",
+   "source_sha256": "61ee84f087ff4c26eeff5115249d62790316c5fdb7073774f12d73b344a18824",
+   "native_cpk": "en/sd/area/Ver461_spdungeon1.cpk"
+  },
+  "11970": {
+   "name": "Challenge the Great Count",
+   "filename": "global_spd_bn_list_00042.png",
+   "size": [
+    640,
+    240
+   ],
+   "source_file": "data/cpk_extract/en/area/Ver461_spdungeon1/global_spd_bn_list_00042.png",
+   "source_sha256": "5f4c65a7c3b6948a173fce1a3efc4bb9297d4faaa673906371fb09dcf4a3ec72",
+   "native_cpk": "en/sd/area/Ver461_spdungeon1.cpk"
+  },
+  "11960": {
+   "name": "The Son of Medici",
+   "filename": "global_spd_bn_list_00033.png",
+   "size": [
+    640,
+    240
+   ],
+   "source_file": "data/cpk_extract/en/area/Ver461_spdungeon1/global_spd_bn_list_00033.png",
+   "source_sha256": "0b767f966cd00c2efba468d100eccac6d162bf27c5f2c8580f19b195310c7ee8",
+   "native_cpk": "en/sd/area/Ver461_spdungeon1.cpk"
+  },
+  "11954": {
+   "name": "Dark Symphony",
+   "filename": "global_spd_bn_list_00024.png",
+   "size": [
+    640,
+    240
+   ],
+   "source_file": "data/cpk_extract/en/area/Ver461_spdungeon1/global_spd_bn_list_00024.png",
+   "source_sha256": "450906699754e8e0d5a5db5441c0b1433edfd5852b7d5701164bdfb705421c1b",
+   "native_cpk": "en/sd/area/Ver461_spdungeon1.cpk"
+  },
+  "11956": {
+   "name": "The Giant Gingerbread Man",
+   "filename": "global_spd_bn_list_00028.png",
+   "size": [
+    640,
+    240
+   ],
+   "source_file": "data/cpk_extract/en/area/Ver461_spdungeon1/global_spd_bn_list_00028.png",
+   "source_sha256": "b8338f19d758a283d001f025c5938f7a1bbfc8d438cb5366d2b69c8f5e250ca9",
+   "native_cpk": "en/sd/area/Ver461_spdungeon1.cpk"
+  },
+  "11958": {
+   "name": "Festival of Love",
+   "filename": "global_spd_bn_list_00029.png",
+   "size": [
+    640,
+    240
+   ],
+   "source_file": "data/cpk_extract/en/area/Ver461_spdungeon1/global_spd_bn_list_00029.png",
+   "source_sha256": "30e3250c6e8283683483e477894cb11dd2257d96f63befef6bcbbbfec0099827",
+   "native_cpk": "en/sd/area/Ver461_spdungeon1.cpk"
+  },
+  "9001": {
+   "name": "Demons Unleashed",
+   "filename": "global_spd_bn_list_00002.png",
+   "size": [
+    640,
+    240
+   ],
+   "source_file": "data/cpk_extract/en/area/Ver461_spdungeon1/global_spd_bn_list_00002.png",
+   "source_sha256": "b25a13cf7dcc76ba2433bbc9e043823c879664f9b87bdc8e1c108c89585f3053",
+   "native_cpk": "en/sd/area/Ver461_spdungeon1.cpk"
+  },
+  "900": {
+   "name": "Expedition - Into the Abyss",
+   "filename": "global_spd_bn_list_00003.png",
+   "size": [
+    640,
+    240
+   ],
+   "source_file": "data/cpk_extract/en/area/Ver461_spdungeon1/global_spd_bn_list_00003.png",
+   "source_sha256": "fc87a0d5ab888de72bedf1a00eba1300c93124bc62a42de965a8457c8ec953cd",
+   "native_cpk": "en/sd/area/Ver461_spdungeon1.cpk"
+  },
+  "6150": {
+   "name": "The Unsent Fiend",
+   "filename": "spd_20220411_bn_list_FF10_01.png",
+   "size": [
+    640,
+    240
+   ],
+   "source_file": "data/cpk_extract/en/area/Ver461_spdungeon1/spd_20220411_bn_list_FF10_01.png",
+   "source_url": "https://exvius.fandom.com/wiki/File:Banner-The_Unsent_Fiend.png",
+   "source_sha256": "a9f511d6f5cb03b2115461ee4206c99eec10af0fe260a8d8bb5bab356319bc55",
+   "native_cpk": "en/sd/area/Ver461_spdungeon1.cpk"
+  },
+  "947": {
+   "name": "Trial of Vengeance",
+   "filename": "global_spd_bn_list_00044.png",
+   "size": [
+    640,
+    240
+   ],
+   "source_file": "data/cpk_extract/en/area/Ver461_spdungeon1/global_spd_bn_list_00044.png",
+   "source_sha256": "00e8da970ecd657ff50db5259a5d73556a4c67d844d1232113e8096671a5058d",
+   "native_cpk": "en/sd/area/Ver461_spdungeon1.cpk"
+  },
+  "11959": {
+   "name": "Kanshou and Bakuya",
+   "filename": "global_spd_bn_list_00030.png",
+   "size": [
+    640,
+    240
+   ],
+   "source_file": "data/cpk_extract/en/area/Ver461_spdungeon1/global_spd_bn_list_00030.png",
+   "source_sha256": "8991edbc0f1f8dcd03dbe9231c63b4a580556cef8210496b0a1ee08dda38c0a5",
+   "native_cpk": "en/sd/area/Ver461_spdungeon1.cpk"
+  },
+  "11964": {
+   "name": "An Eerie Invitation",
+   "filename": "global_spd_bn_list_00041.png",
+   "size": [
+    640,
+    240
+   ],
+   "source_file": "data/cpk_extract/en/area/Ver461_spdungeon1/global_spd_bn_list_00041.png",
+   "source_sha256": "5044df054c92506b29ed14ad7d350de3378f4231409f575e5802a780ca4c6c67",
+   "native_cpk": "en/sd/area/Ver461_spdungeon1.cpk"
+  },
+  "11969": {"name":"Return of the Cruelest Creations","filename":"global_spd_bn_list_00216.png","size":[640,240],"source_file":"data/cpk_extract/en/area/Ver461_spdungeon1/global_spd_bn_list_00216.png","source_sha256":"31caa03078d30b6d7b9124027e41d6247d155b1e24e0d578fc6739b43106956c","native_cpk":"en/sd/area/Ver461_spdungeon1.cpk"},
+  "11963": {
+   "name": "Hasiko's Revenge",
+   "filename": "global_spd_bn_list_00040.png",
+   "size": [
+    640,
+    240
+   ],
+   "source_file": "data/cpk_extract/en/area/Ver461_spdungeon1/global_spd_bn_list_00040.png",
+   "source_sha256": "d1b803566eb225baa689fae323bd6e7276347db34e01235cfa73e2de4e1b7358",
+   "native_cpk": "en/sd/area/Ver461_spdungeon1.cpk"
+  },
+  "5150": {
+   "name": "Dark Lineage: The Awakening of the Darkness",
+   "filename": "spd_20230120_bn_list_FFBE_01.png",
+   "size": [
+    640,
+    240
+   ],
+   "source_file": "data/cpk_extract/en/area/Ver461_spdungeon1/spd_20230120_bn_list_FFBE_01.png",
+   "source_sha256": "2d4c744e65c0d9cbf83ca84c072bce784687bf295245d95011ee0d4ca0ec6a64",
+   "native_cpk": "en/sd/area/Ver461_spdungeon1.cpk"
+  },
+  "5151": {
+   "name": "Dark Lineage: The Awakening of the Darkness",
+   "filename": "spd_20230120_bn_list_FFBE_01.png",
+   "size": [
+    640,
+    240
+   ],
+   "source_file": "data/cpk_extract/en/area/Ver461_spdungeon1/spd_20230120_bn_list_FFBE_01.png",
+   "source_sha256": "2d4c744e65c0d9cbf83ca84c072bce784687bf295245d95011ee0d4ca0ec6a64",
+   "native_cpk": "en/sd/area/Ver461_spdungeon1.cpk"
+  },
+  "11952": {
+   "name": "A Frosty Offensive",
+   "filename": "global_spd_bn_list_00007.png",
+   "size": [
+    640,
+    240
+   ],
+   "source_file": "data/cpk_extract/en/area/Ver461_spdungeon1/global_spd_bn_list_00007.png",
+   "source_sha256": "a68dafaf1b91a5b30567edc8454a806e99545270e977cd2305470bc25a4b079a",
+   "native_cpk": "en/sd/area/Ver461_spdungeon1.cpk"
+  },
+  "856": {
+   "name": "35 Million Downloads Raffle",
+   "filename": "spd_35Mill_Lottery.png",
+   "size": [
+    640,
+    240
+   ],
+   "source_file": "data/cpk_extract/en/area/Ver461_spdungeon1/spd_35Mill_Lottery.png",
+   "source_sha256": "4b02737f65630bdd799b846bf98199c5421929cda81f5d9d66d0f54c8055e039",
+   "native_cpk": "Ver461_spdungeon1.cpk"
+  },
+  "832": {
+   "name": "Dwarven Castle",
+   "filename": "spd_20180629_bn_list_FF4_02.png",
+   "size": [
+    640,
+    240
+   ],
+   "source_file": "data/cpk_extract/en/area/Ver461_spdungeon1/spd_20180629_bn_list_FF4_02.png",
+   "source_sha256": "c3c5869713752b7cc0c0228d65beac121c8158c7ba42ef989f4f1fa5a657d883",
+   "native_cpk": "en/sd/area/Ver461_spdungeon1.cpk"
+  },
+  "1060": {
+   "name": "Winged Wisdom",
+   "filename": "global_spd_bn_list_00186.png",
+   "size": [
+    640,
+    240
+   ],
+   "source_file": "data/cpk_extract/en/area/Ver461_spdungeon1/global_spd_bn_list_00186.png",
+   "source_sha256": "15236f0f87dbba7ac1194fbbc69d81e1c25fe66883583252c9a13df54f1424ed",
+   "native_cpk": "en/sd/area/Ver461_spdungeon1.cpk"
+  },
+  "1061": {
+   "name": "Winged Terror",
+   "filename": "global_spd_bn_list_00187.png",
+   "size": [
+    640,
+    240
+   ],
+   "source_file": "data/cpk_extract/en/area/Ver461_spdungeon1/global_spd_bn_list_00187.png",
+   "source_sha256": "235107415f45b99d4551cd5bcae34344609f0169494c565025de5fbb9cad2ca6",
+   "native_cpk": "en/sd/area/Ver461_spdungeon1.cpk"
+  },
   "7150": {
    "name": "Chronicle Battle",
    "filename": "spd_20201231_bn_list_Chronicle_FF15.png",
@@ -27321,5 +27751,5 @@
    "source_sha256": "a8e18e06eab20664fc49add5c66fd1a2f6a42bd29e0b6d16fe2c3d687d7f70a0",
    "native_cpk": "en/sd/area/Ver461_spdungeon1.cpk"
   }
- }
+ ,"11957":{"name":"Conqueror of Izander","filename":"global_spd_bn_list_00027.png","size":[640,240],"source_file":"data/cpk_extract/en/area/Ver461_spdungeon1/global_spd_bn_list_00027.png","source_sha256":"c817ba4ba779205ce644b1281e2c3a7e0d07f4e6ba46e9ca788e01963aae69ef","native_cpk":"en/sd/area/Ver461_spdungeon1.cpk","art_edition":"Retained rerun edition. Launch art unavailable in owned native files."}}
 }

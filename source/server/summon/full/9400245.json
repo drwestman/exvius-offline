@@ -1,0 +1,289 @@
+{
+  "id": "9400245",
+  "detail_id": "94002451",
+  "type": "normal",
+  "name": "Light Category NV Guaranteed Ticket Summon (06/2024)",
+  "name_override": true,
+  "exe_type": "primary",
+  "draws": 1,
+  "region": "jp",
+  "release": "2024-06-20",
+  "season": "collaborations",
+  "tab": "free",
+  "schedule": {
+    "disp_order": 940245,
+    "banner_type": 0,
+    "window": {
+      "from": "2024-06-20 00:00:00",
+      "to": "2099-12-31 23:59:59"
+    }
+  },
+  "art": {
+    "banner": "2cac0c125a8b1286ec21c373fdc5a8dd.png",
+    "detail_banner": "2cac0c125a8b1286ec21c373fdc5a8dd_01.png",
+    "detail_extra": [],
+    "anime_file": "gacha_animation",
+    "anime_name": "gacha_moogle_rare/anime",
+    "img_btn": "gacha_btn_n"
+  },
+  "cost": {
+    "kind": "item",
+    "item_id": 882000432,
+    "amount": 1,
+    "is_coin": false
+  },
+  "img_btn_primary": "gacha_btn_r_ticket",
+  "pool_authored": true,
+  "guarantee": {
+    "rarity": 7,
+    "count": 1
+  },
+  "pool": {
+    "tiers": [
+      {
+        "rarity": 7,
+        "rate": 1.0,
+        "units": [
+          "100031707",
+          "100035307",
+          "100037907",
+          "100038107",
+          "100038607",
+          "100042407",
+          "100042607",
+          "100043207",
+          "100044807",
+          "100044907",
+          "100045007",
+          "201000607",
+          "201000807",
+          "204003307",
+          "207001507",
+          "207002207",
+          "208002507",
+          "208002607",
+          "209003207",
+          "210002107",
+          "210002907",
+          "211001707",
+          "212002807",
+          "215003107",
+          "215003407",
+          "254002307",
+          "254002607",
+          "891000016",
+          "891000024",
+          "891000034",
+          "891000056",
+          "891000060",
+          "892000000",
+          "892000040",
+          "892000044"
+        ]
+      }
+    ]
+  },
+  "source": "https://altema.jp/ffbe/sogachahikubekika#017",
+  "historical_window": {
+    "from": "2024-06-20",
+    "to": null
+  },
+  "campaign_exchange_window_ends": "2024-07-07",
+  "rate_notice": "One ticket summons one NV unit from the Light category. Every listed unit has the same rate.",
+  "source_contract": "Japan content/Season 5/prepared-rewards/lost-nation-star-ocean-exchanges.json",
+  "provenance": "approved_offline_adaptation (2026-11-28): independently redeem the exact JP category ticket using equal odds among eligible native NV units whose release is within the dated roster. Original server weights and exact historic redemption closing date are unrecovered.",
+  "eligibility_source": {
+    "source_item_id": "106234940",
+    "category_id": "10000007",
+    "original_name": "【光】カテゴリ 対象NV確定召喚チケット2024/6",
+    "native_archive": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_UNIT_MST.ndjson",
+    "release_order_list": "logs/reference/summons/jp-unit-list-current-wiki.json",
+    "reference_revision": 405087,
+    "opening_date": "2024-06-20",
+    "catalogue_cutoff_anchor": "317000407",
+    "catalogue_cutoff_unit_number": 2728,
+    "basis": "Rare summon NV base forms match exact original category, original unit number at or before the named published cutoff, and the matching Exvius master form. Dated campaign-native Star Ocean forms may enter only their own June categories.",
+    "approved_member_bindings": {
+      "100031707": {
+        "source_unit_id": "100031707",
+        "archive_unit_no": 2132,
+        "reference": "Shoreline Fina & Daisy/JP"
+      },
+      "100035307": {
+        "source_unit_id": "100035307",
+        "archive_unit_no": 2303,
+        "reference": "Paus/JP"
+      },
+      "100037907": {
+        "source_unit_id": "100037907",
+        "archive_unit_no": 2355,
+        "reference": "Raegen -The Return-/JP"
+      },
+      "100038107": {
+        "source_unit_id": "100038107",
+        "archive_unit_no": 2358,
+        "reference": "Fina -The Return-/JP"
+      },
+      "100038607": {
+        "source_unit_id": "100038607",
+        "archive_unit_no": 2363,
+        "reference": "Knights of Grandshelt/JP"
+      },
+      "100042407": {
+        "source_unit_id": "100042407",
+        "archive_unit_no": 2535,
+        "reference": "Deity of War Taivas/JP"
+      },
+      "100042607": {
+        "source_unit_id": "100042607",
+        "archive_unit_no": 2536,
+        "reference": "Petite Jewel Lehftia/JP"
+      },
+      "100043207": {
+        "source_unit_id": "100043207",
+        "archive_unit_no": 2608,
+        "reference": "Fina -Esper of Destruction-/JP"
+      },
+      "100044807": {
+        "source_unit_id": "100044807",
+        "archive_unit_no": 2702,
+        "reference": "Crimson Knight Rain/JP"
+      },
+      "100044907": {
+        "source_unit_id": "100044907",
+        "archive_unit_no": 2706,
+        "reference": "Azure Knight Lasswell/JP"
+      },
+      "100045007": {
+        "source_unit_id": "100045007",
+        "archive_unit_no": 2704,
+        "reference": "Hero Resurrected Taivas/JP"
+      },
+      "201000607": {
+        "source_unit_id": "201000607",
+        "archive_unit_no": 2376,
+        "reference": "Fledgling Warrior/JP"
+      },
+      "201000807": {
+        "source_unit_id": "201000807",
+        "archive_unit_no": 2542,
+        "reference": "Princess of Cornelia Sarah/JP"
+      },
+      "204003307": {
+        "source_unit_id": "204003307",
+        "archive_unit_no": 2437,
+        "reference": "White Mage of Benediction Rosa/JP"
+      },
+      "207001507": {
+        "source_unit_id": "207001507",
+        "archive_unit_no": 2274,
+        "reference": "Cetra Descendant Aerith/JP"
+      },
+      "207002207": {
+        "source_unit_id": "207002207",
+        "archive_unit_no": 2097,
+        "reference": "Aerith (FFVII REMAKE)/JP"
+      },
+      "208002507": {
+        "source_unit_id": "208002507",
+        "archive_unit_no": 2490,
+        "reference": "Sorceress's Knight Squall/JP"
+      },
+      "208002607": {
+        "source_unit_id": "208002607",
+        "archive_unit_no": 2491,
+        "reference": "SeeD's Blue Mage Quistis/JP"
+      },
+      "209003207": {
+        "source_unit_id": "209003207",
+        "archive_unit_no": 2429,
+        "reference": "Planet Destroyer Kuja/JP"
+      },
+      "210002107": {
+        "source_unit_id": "210002107",
+        "archive_unit_no": 2319,
+        "reference": "Summoner Yuna/JP"
+      },
+      "210002907": {
+        "source_unit_id": "210002907",
+        "archive_unit_no": 2639,
+        "reference": "Devoted Summoner Yuna/JP"
+      },
+      "211001707": {
+        "source_unit_id": "211001707",
+        "archive_unit_no": 2476,
+        "reference": "Lion/JP"
+      },
+      "212002807": {
+        "source_unit_id": "212002807",
+        "archive_unit_no": 2658,
+        "reference": "Spirited Friend Penelo/JP"
+      },
+      "215003107": {
+        "source_unit_id": "215003107",
+        "archive_unit_no": 2577,
+        "reference": "True King Noctis/JP"
+      },
+      "215003407": {
+        "source_unit_id": "215003407",
+        "archive_unit_no": 2578,
+        "reference": "Chosen King's Friend Prompto/JP"
+      },
+      "254002307": {
+        "source_unit_id": "254002307",
+        "archive_unit_no": 2498,
+        "reference": "Vermilion Class Zero Ace/JP"
+      },
+      "254002607": {
+        "source_unit_id": "254002607",
+        "archive_unit_no": 2499,
+        "reference": "Vermilion Class Zero Deuce/JP"
+      },
+      "891000016": {
+        "source_unit_id": "203004607",
+        "archive_unit_no": 2711,
+        "reference": "Light of Hope Onion Knight/JP"
+      },
+      "891000024": {
+        "source_unit_id": "206003607",
+        "archive_unit_no": 2716,
+        "reference": "Esper's Hidden Power Terra/JP"
+      },
+      "891000034": {
+        "source_unit_id": "207003607",
+        "archive_unit_no": 2688,
+        "reference": "Star Traveller Tifa/JP"
+      },
+      "891000056": {
+        "source_unit_id": "317000207",
+        "archive_unit_no": 2724,
+        "reference": "Traveler from the Blue Planet Claude/JP"
+      },
+      "891000060": {
+        "source_unit_id": "317000307",
+        "archive_unit_no": 2726,
+        "reference": "Girl with Healing Powers Rena/JP"
+      },
+      "892000000": {
+        "source_unit_id": "206003707",
+        "archive_unit_no": 2722,
+        "reference": "Traitor to the Empire Celes/JP"
+      },
+      "892000040": {
+        "source_unit_id": "207003707",
+        "archive_unit_no": 2685,
+        "reference": "Noble Descendant Red XIII/JP"
+      },
+      "892000044": {
+        "source_unit_id": "100043407",
+        "archive_unit_no": 2615,
+        "reference": "Neilikka -Esper of Destruction-/JP"
+      }
+    }
+  },
+  "art_presentation": {
+    "presentation": "existing English one-ticket one-NV curated summon art",
+    "asset_reuse": "source/server/summon/full/9200024.json#/art",
+    "reason": "The original ticket-specific English banner art was not recovered. No different dated category-ticket artwork is used."
+  }
+}

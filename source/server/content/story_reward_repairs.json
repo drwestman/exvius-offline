@@ -2,6 +2,41 @@
  "note": "Recovered acquisition bindings whose original retired-server reward response is absent. Each binding uses preserved acquisition evidence and the matching final story mission, not a replacement challenge.",
  "rewards": [
   {
+   "mission": "61500101",
+   "reward": "50:0:100:100",
+   "evidence": {
+    "acquisition": "The Unsent Fiend first-clear Lapis for mission 61500101",
+    "source": "https://exvius.fandom.com/wiki/The_Unsent_Fiend",
+    "original_master": "data/mst_decoded/F_MISSION_MST.ndjson"
+   }
+  },
+  {
+   "mission": "61500102",
+   "reward": "50:0:100:100",
+   "evidence": {
+    "acquisition": "The Unsent Fiend first-clear Lapis for mission 61500102",
+    "source": "https://exvius.fandom.com/wiki/The_Unsent_Fiend",
+    "original_master": "data/mst_decoded/F_MISSION_MST.ndjson"
+   }
+  },
+  {
+   "mission": "61500103",
+   "reward": "50:0:100:100",
+   "evidence": {
+    "acquisition": "The Unsent Fiend first-clear Lapis for mission 61500103",
+    "source": "https://exvius.fandom.com/wiki/The_Unsent_Fiend",
+    "original_master": "data/mst_decoded/F_MISSION_MST.ndjson"
+   }
+  },
+  {
+   "mission": "9002801",
+   "reward": "50:0:100:100",
+   "evidence": {
+    "acquisition": "100 Lapis for the first clear of the standalone Global challenge",
+    "source": "https://exvius.fandom.com/wiki/Kanshou_and_Bakuya"
+   }
+  },
+  {
    "mission": "1110703",
    "reward": "60:901000500:1",
    "evidence": {
@@ -94,6 +129,14 @@
     "unit": "100037407",
     "acquisition": "Heroic Quest: clear Trail to Yorte - Underground Nest",
     "source": "https://exvius.fandom.com/wiki/General_Quests#Heroic_Quests"
+   }
+  },
+  {
+   "mission": "8560101",
+   "reward": "50:0:300:100",
+   "evidence": {
+    "acquisition": "300 Lapis on first clear",
+    "source": "https://exvius.fandom.com/wiki/35_Million_Downloads_Raffle"
    }
   }
  ]

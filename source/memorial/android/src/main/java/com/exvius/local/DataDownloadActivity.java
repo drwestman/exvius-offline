@@ -10,27 +10,32 @@ import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
-/** First-install data download; subsequent launches go straight to the game. */
+/** Checks for and applies updates before entering the game. */
 public final class DataDownloadActivity extends Activity implements DataUpdates.Progress {
     private TextView status;
     private ProgressBar progress;
-    private Button retry;
+    private Button retry, playOffline;
     private boolean repairAssets;
+    private boolean appReady, resumed, installerPrompted;
+    private boolean awaitingInstallerPermission;
     private volatile int displayAttempt;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        if (DataUpdates.ready(this)) {
-            openGame(true);
-            return;
-        }
-        if (DataUpdates.hasPending(this) && DataUpdates.gameOpened()) {
-            showDownloadPage();
-            failed("An update is ready. Fully close Exvius, then open it again to apply the update.");
+        installerPrompted = state != null && state.getBoolean("installerPrompted");
+        awaitingInstallerPermission = state != null && state.getBoolean("awaitingInstallerPermission");
+        if (DataUpdates.gameOpened()) {
+            if (DataUpdates.ready(this)) openGame();
+            else {
+                showDownloadPage();
+                status.setText("Fully close Exvius and reopen it to finish installing game data.");
+                progress.setIndeterminate(false);
+            }
             return;
         }
         repairAssets = DataUpdates.clientAssetsMissing(this);
         showDownloadPage();
+        if (DataUpdates.ready(this)) status.setText("Checking for updates...");
         DataUpdates.prepare(this, this, repairAssets);
     }
 
@@ -59,16 +64,28 @@ public final class DataDownloadActivity extends Activity implements DataUpdates.
         retry.setText("Retry");
         retry.setVisibility(View.GONE);
         retry.setOnClickListener(view -> {
+            if (appReady) {
+                requestInstall();
+                return;
+            }
             displayAttempt++;
             retry.setVisibility(View.GONE);
+            playOffline.setVisibility(View.GONE);
             status.setText("Checking for game data...");
             DataUpdates.retry(this, this, repairAssets);
         });
         page.addView(retry);
+        playOffline = new Button(this);
+        playOffline.setText("Play offline");
+        playOffline.setVisibility(View.GONE);
+        playOffline.setOnClickListener(view -> {
+            if (!repairAssets && DataUpdates.ready(this)) openGame();
+        });
+        page.addView(playOffline);
         setContentView(page);
     }
 
-    private void openGame(boolean checkForUpdates) {
+    private void openGame() {
         try {
             GameAssets.attach(getApplicationContext());
         } catch (IllegalStateException error) {
@@ -78,7 +95,6 @@ public final class DataDownloadActivity extends Activity implements DataUpdates.
             failed("The game assets could not be opened. Connect to the internet and tap Retry to repair them.");
             return;
         }
-        if (checkForUpdates) DataUpdates.checkInBackground(this);
         Intent game = new Intent();
         game.setClassName(getPackageName(), "com.square_enix.android_googleplay.FFBEWW.Lapis");
         startActivity(game);
@@ -90,13 +106,49 @@ public final class DataDownloadActivity extends Activity implements DataUpdates.
     }
     @Override public void onResume() {
         super.onResume();
-        DataUpdates.installerReturned();
+        resumed = true;
+        promptForInstall();
+    }
+    @Override public void onPause() {
+        resumed = false;
+        super.onPause();
+    }
+    @Override protected void onSaveInstanceState(Bundle state) {
+        state.putBoolean("installerPrompted", installerPrompted);
+        state.putBoolean("awaitingInstallerPermission", awaitingInstallerPermission);
+        super.onSaveInstanceState(state);
+    }
+
+    private void promptForInstall() {
+        if (!appReady || !resumed || isFinishing() || isDestroyed()) return;
+        if (awaitingInstallerPermission) {
+            awaitingInstallerPermission = false;
+            if (android.os.Build.VERSION.SDK_INT >= 26 && getPackageManager().canRequestPackageInstalls())
+                requestInstall();
+            return;
+        }
+        if (installerPrompted) return;
+        requestInstall();
+    }
+    private void requestInstall() {
+        installerPrompted = true;
+        try {
+            awaitingInstallerPermission = DataUpdates.openInstaller(this);
+        } catch (Exception error) {
+            failed("Android could not open the app installer. Please retry.");
+        }
+    }
+    private void showOfflineOption() {
+        playOffline.setVisibility(!repairAssets && DataUpdates.ready(this) ? View.VISIBLE : View.GONE);
+    }
+    private boolean showingAttempt(int attempt) {
+        return !isFinishing() && !isDestroyed() && attempt == displayAttempt;
     }
 
     @Override public void update(String message, long done, long total, boolean retryAvailable) {
         int attempt = displayAttempt;
         runOnUiThread(() -> {
-            if (isFinishing() || attempt != displayAttempt) return;
+            if (!showingAttempt(attempt)) return;
             status.setText(message);
             retry.setVisibility(retryAvailable ? View.VISIBLE : View.GONE);
             progress.setIndeterminate(total <= 0);
@@ -105,15 +157,31 @@ public final class DataDownloadActivity extends Activity implements DataUpdates.
     }
     @Override public void complete() {
         int attempt = displayAttempt;
-        runOnUiThread(() -> { if (!isFinishing() && attempt == displayAttempt) openGame(false); });
+        runOnUiThread(() -> { if (showingAttempt(attempt)) openGame(); });
+    }
+    @Override public void appReady() {
+        int attempt = displayAttempt;
+        runOnUiThread(() -> {
+            if (!showingAttempt(attempt)) return;
+            appReady = true;
+            status.setText("App update ready. Install it, then reopen Exvius.");
+            progress.setIndeterminate(false);
+            retry.setText("Install app update");
+            retry.setVisibility(View.VISIBLE);
+            showOfflineOption();
+            promptForInstall();
+        });
     }
     @Override public void failed(String message) {
         int attempt = displayAttempt;
         runOnUiThread(() -> {
-            if (isFinishing() || attempt != displayAttempt) return;
+            if (!showingAttempt(attempt)) return;
+            appReady = false;
             status.setText(message);
             progress.setIndeterminate(false);
+            retry.setText("Retry");
             retry.setVisibility(View.VISIBLE);
+            showOfflineOption();
         });
     }
 }

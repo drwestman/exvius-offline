@@ -66,6 +66,7 @@ public final class SaveTransferActivity extends Activity {
         Context c = SaveSlots.activity(); JSONArray rows = new JSONArray(); String title;
         if (action.equals("open")) {
             title = "Manage saves";
+            rows.put(new JSONObject().put("label", "New save").put("action", "new"));
             rows.put(new JSONObject().put("label", "Export save").put("action", "exports"));
             rows.put(new JSONObject().put("label", "Import save").put("action", "pick"));
             rows.put(new JSONObject().put("label", "Rename save").put("action", "renames"));
@@ -83,6 +84,7 @@ public final class SaveTransferActivity extends Activity {
     private static void perform(String action, JSONObject row) throws Exception {
         Activity a = SaveSlots.activity();
         if (action.equals("open")) { finishInstalled(a); choices(action); }
+        else if (action.equals("new")) SaveSlots.profileAction("new", String.valueOf(new JSONObject(SaveSlots.titleProfiles()).getInt("new_id")));
         else if (action.equals("exports") || action.equals("renames") || action.equals("deletes") || action.equals("destinations")) choices(action);
         else if (action.equals("pick")) a.runOnUiThread(() -> a.startActivity(new Intent(a, SaveTransferActivity.class)));
         else if (action.equals("export")) {

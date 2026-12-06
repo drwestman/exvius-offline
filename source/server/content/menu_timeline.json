@@ -1,6 +1,243 @@
 {
   "schema": 1,
+  "fragment_shop_summon_only": [
+    1209001288,
+    1209001289,
+    1209001290,
+    1209001295,
+    1209001296,
+    1209001297,
+    1209001298,
+    1209001302,
+    1209001303,
+    1209001304,
+    1209001316,
+    1209001317,
+    1209001318,
+    1209001330,
+    1209001332,
+    1209001333,
+    1209001340,
+    1209001341,
+    1209001342,
+    1209001353,
+    1209001356,
+    1209001360,
+    1209001381,
+    1209001383,
+    1209001385,
+    1209001398,
+    1209001400,
+    1209001404,
+    1209001418,
+    1209001420,
+    1209001449,
+    1209001455,
+    1209001460,
+    1209001462,
+    1209001479,
+    1209001481,
+    1209001494,
+    1209001496,
+    1209001514,
+    1209001516,
+    1209001532,
+    1209001560,
+    1209001584,
+    1209001588,
+    1209001595,
+    1209001597,
+    1209001599,
+    1209001608,
+    1209001610,
+    1209001612,
+    1209001615,
+    1209001630,
+    1209001633,
+    1209001638,
+    1209001641,
+    1209001643,
+    1209001650,
+    1209001659,
+    1209001666,
+    1209001668,
+    1209001672,
+    1209001674,
+    1209001676,
+    1209001678,
+    1209001695,
+    1209001698,
+    1209001700,
+    1209001723,
+    1209001726,
+    1209001728,
+    1209001744,
+    1209001758,
+    1209001762,
+    1209001769,
+    1209001780,
+    1209001789,
+    1209001793,
+    1209001804,
+    1209001810,
+    1209001818,
+    1209001828,
+    1209001835,
+    1209001837,
+    1209001842,
+    1209001846,
+    1209001877,
+    1209001879,
+    1209001884,
+    1209001887,
+    1209001893,
+    1209001899,
+    1209001912,
+    1209001919,
+    1209001936,
+    1209001938,
+    1209001955,
+    1209001958,
+    1209001961,
+    1209001972,
+    1209001979,
+    1209002006,
+    1209002008,
+    1209002023,
+    1209002028,
+    1209002035,
+    1209002038,
+    1209002056,
+    1209002079,
+    1209002080,
+    1209002084,
+    1209002100,
+    1209002126,
+    1209002128,
+    1209002138,
+    1209002141,
+    1209002143,
+    1209001814,
+    1209001820,
+    1209001839,
+    1209001930,
+    1209002050,
+    1209001859,
+    1209001904,
+    1209001926,
+    1209001963,
+    1209001969,
+    1209001258,
+    1209001280,
+    1209001300,
+    1209001307,
+    1209001324,
+    1209001326,
+    1209001347,
+    1209001350,
+    1209001396,
+    1209001406,
+    1209001441,
+    1209001453,
+    1209001466,
+    1209001489,
+    1209001505,
+    1209001509,
+    1209001522,
+    1209001536,
+    1209001547,
+    1209001573,
+    1209001574,
+    1209001577,
+    1209001579,
+    1209001580,
+    1209001605,
+    1209001624,
+    1209001632,
+    1209001653,
+    1209001665,
+    1209001670
+  ],
   "shops": {
+    "850001037": {
+      "name": "Visions of Mana Special Exchange (11/2024)",
+      "release": "2024-11-20",
+      "group": "collaborations",
+      "permanent": false,
+      "source": "https://altema.jp/ffbe/seikenhikubekika"
+    },
+    "850001038": {
+      "name": "FFVIII Special Exchange (12/2024)",
+      "release": "2024-11-30",
+      "group": "season4",
+      "permanent": false,
+      "source": "https://altema.jp/ffbe/ff8hikubekika2"
+    },
+    "850001039": {
+      "name": "FFVIII Special Exchange (12/9/2024)",
+      "release": "2024-12-09",
+      "group": "season4",
+      "permanent": false,
+      "source": "https://altema.jp/ffbe/ff8hikubekika3"
+    },
+    "850001040": {
+      "name": "Star Ocean The Second Story R Collaboration Special Exchange (2024/6)",
+      "release": "2024-06-20",
+      "group": "collaborations",
+      "permanent": false,
+      "source": "https://altema.jp/ffbe/sogachahikubekika#017"
+    },
+    "850001041": {
+      "name": "FFBE Special Exchange (2024/9)",
+      "release": "2024-08-31",
+      "group": "season4",
+      "permanent": false,
+      "source": "https://altema.jp/ffbe/FFBE9hikubekika#017"
+    },
+    "850001042": {
+      "name": "FFBE Special Exchange (2024/9/11)",
+      "release": "2024-09-11",
+      "group": "season4",
+      "permanent": false,
+      "source": "https://altema.jp/ffbe/FFBE9hikubekika2#017"
+    },
+    "850001043": {
+      "name": "FFBE Special Exchange (2024/9/20)",
+      "release": "2024-09-20",
+      "group": "season4",
+      "permanent": false,
+      "source": "https://altema.jp/ffbe/FFBE9hikubekika3#017"
+    },
+    "7000009": {
+      "group": "season2",
+      "season": "season2",
+      "permanent": false,
+      "release": "2018-10-19",
+      "source": "https://exvius.fandom.com/wiki/An_Eerie_Invitation"
+    },
+    "7000011": {
+      "group": "season2",
+      "season": "season2",
+      "permanent": false,
+      "release": "2018-12-21",
+      "source": "https://web.archive.org/web/20220725052944id_/https://lapis-prod-staticnews-gumi-sg.akamaized.net/prod//en/img/WinterMayhem.jpg"
+    },
+    "7000459": {
+      "permanent": true,
+      "release": "2023-02-02",
+      "source": "https://web.archive.org/web/20230131130604/https://lapis-prod-staticnews-gumi-sg.akamaized.net/prod//en/content/20230131h8LogQuartzExchange.html"
+    },
+    "7000019": {
+      "group": "other",
+      "season": "season2",
+      "permanent": false,
+      "release": "2019-06-28",
+      "name": "3rd Anniversary Medal Exchange",
+      "basis": "Opening date in the original Gumi countdown announcement",
+      "sources": [
+        "https://web.archive.org/web/20191115160051/https://lapis-prod-staticnews-gumi-sg.akamaized.net/prod/en/content/201906103rdAnniversaryCountdown2.html"
+      ]
+    },
     "7000152": {
       "permanent": true,
       "source": "https://exvius.fandom.com/wiki/NV_Select_Ticket"
@@ -15586,9 +15823,202 @@
       "sources": [
         "https://exvius.fandom.com/wiki/Chamber_of_Seals"
       ]
+    },
+    "7000434": {
+      "permanent": true,
+      "release": "2021-08-31",
+      "name": "Mystery Crystal Exchange",
+      "currency": "Mystery Crystal",
+      "source": "https://www.jp.square-enix.com/FFBE/blog/2021/09/update0831.html"
     }
   },
   "summons": {
+    "9400209": {
+      "source": "https://altema.jp/ffbe/seikenhikubekika",
+      "unit_ids": [
+        "810000707"
+      ],
+      "collaboration": "Visions of Mana"
+    },
+    "9400211": {
+      "source": "https://altema.jp/ffbe/seikenhikubekika",
+      "unit_ids": [
+        "810000607"
+      ],
+      "collaboration": "Visions of Mana"
+    },
+    "9400212": {
+      "source": "https://altema.jp/ffbe/seikenhikubekika",
+      "unit_ids": [
+        "810000607"
+      ],
+      "collaboration": "Visions of Mana"
+    },
+    "9400213": {
+      "source": "https://altema.jp/ffbe/ff8hikubekika2",
+      "unit_ids": [
+        "810001007"
+      ]
+    },
+    "9400214": {
+      "source": "https://altema.jp/ffbe/ff8hikubekika2",
+      "unit_ids": [
+        "810001007"
+      ]
+    },
+    "9400215": {
+      "source": "https://altema.jp/ffbe/ff8hikubekika2",
+      "unit_ids": [
+        "810000907"
+      ]
+    },
+    "9400216": {
+      "source": "https://altema.jp/ffbe/ff8hikubekika2",
+      "unit_ids": [
+        "810000907"
+      ]
+    },
+    "9400217": {
+      "source": "https://altema.jp/ffbe/ff8hikubekika3",
+      "unit_ids": [
+        "810001107"
+      ]
+    },
+    "9400218": {
+      "source": "https://altema.jp/ffbe/ff8hikubekika3",
+      "unit_ids": [
+        "810001107"
+      ]
+    },
+    "9400219": {
+      "source": "https://altema.jp/ffbe/seikenhikubekika",
+      "unit_ids": [],
+      "collaboration": "Visions of Mana"
+    },
+    "9400220": {
+      "source": "https://altema.jp/ffbe/seikenhikubekika",
+      "unit_ids": [],
+      "collaboration": "Visions of Mana"
+    },
+    "9400221": {
+      "source": "https://altema.jp/ffbe/ff8hikubekika2",
+      "unit_ids": []
+    },
+    "9400222": {
+      "source": "https://altema.jp/ffbe/ff8hikubekika2",
+      "unit_ids": []
+    },
+    "9400223": {
+      "source": "https://altema.jp/ffbe/ff8hikubekika3",
+      "unit_ids": []
+    },
+    "9400225": {
+      "source": "https://altema.jp/ffbe/sogachahikubekika#019",
+      "unit_ids": [
+        "891000056"
+      ],
+      "collaboration": "Star Ocean The Second Story R"
+    },
+    "9400226": {
+      "source": "https://altema.jp/ffbe/sogachahikubekika#014",
+      "unit_ids": [
+        "891000056"
+      ],
+      "collaboration": "Star Ocean The Second Story R"
+    },
+    "9400227": {
+      "source": "https://altema.jp/ffbe/sogachahikubekika#019",
+      "unit_ids": [
+        "891000060",
+        "891000064"
+      ],
+      "collaboration": "Star Ocean The Second Story R"
+    },
+    "9400228": {
+      "source": "https://altema.jp/ffbe/sogachahikubekika#014",
+      "unit_ids": [
+        "891000060",
+        "891000064"
+      ],
+      "collaboration": "Star Ocean The Second Story R"
+    },
+    "9400229": {
+      "source": "https://altema.jp/ffbe/FFBE9hikubekika#019",
+      "unit_ids": [
+        "891000000"
+      ]
+    },
+    "9400230": {
+      "source": "https://altema.jp/ffbe/FFBE9hikubekika#014",
+      "unit_ids": [
+        "891000000"
+      ]
+    },
+    "9400231": {
+      "source": "https://altema.jp/ffbe/FFBE9hikubekika#019",
+      "unit_ids": [
+        "891000002"
+      ]
+    },
+    "9400232": {
+      "source": "https://altema.jp/ffbe/FFBE9hikubekika#014",
+      "unit_ids": [
+        "891000002"
+      ]
+    },
+    "9400233": {
+      "source": "https://altema.jp/ffbe/FFBE9hikubekika2#019",
+      "unit_ids": [
+        "891000004"
+      ]
+    },
+    "9400234": {
+      "source": "https://altema.jp/ffbe/FFBE9hikubekika2#014",
+      "unit_ids": [
+        "891000004"
+      ]
+    },
+    "9400235": {
+      "source": "https://altema.jp/ffbe/FFBE9hikubekika3#019",
+      "unit_ids": [
+        "891000008"
+      ]
+    },
+    "9400236": {
+      "source": "https://altema.jp/ffbe/FFBE9hikubekika3#014",
+      "unit_ids": [
+        "891000008"
+      ]
+    },
+    "9400244": {
+      "source": "https://altema.jp/ffbe/sogachahikubekika#017",
+      "unit_ids": [],
+      "collaboration": "Star Ocean The Second Story R"
+    },
+    "9400245": {
+      "source": "https://altema.jp/ffbe/sogachahikubekika#017",
+      "unit_ids": [],
+      "collaboration": "Star Ocean The Second Story R"
+    },
+    "9400246": {
+      "source": "https://altema.jp/ffbe/FFBE9hikubekika#017",
+      "unit_ids": []
+    },
+    "9400247": {
+      "source": "https://altema.jp/ffbe/FFBE9hikubekika#017",
+      "unit_ids": []
+    },
+    "9400248": {
+      "source": "https://altema.jp/ffbe/FFBE9hikubekika3#017",
+      "unit_ids": []
+    },
+    "9400210": {
+      "source": "https://altema.jp/ffbe/seikenhikubekika",
+      "unit_ids": [
+        "810000707"
+      ],
+      "collaboration": "Visions of Mana"
+    },
     "40001": {
       "collaboration": "Crystal Defenders",
       "source": "https://exvius.fandom.com/wiki/Unit_List",
@@ -17198,6 +17628,175 @@
         "337000205",
         "337000305"
       ]
+    },
+    "9400180": {
+      "collaboration": "Dragon Quest",
+      "unit_ids": [
+        "337000105",
+        "337000205",
+        "337000305",
+        "337000405",
+        "337000905",
+        "337001205",
+        "337001305"
+      ]
+    },
+    "9400181": {
+      "collaboration": "Dragon Quest",
+      "unit_ids": [
+        "337000105",
+        "337000205",
+        "337000305",
+        "337000405",
+        "337000905",
+        "337001205",
+        "337001305"
+      ]
+    },
+    "9400182": {
+      "collaboration": "Fullmetal Alchemist",
+      "unit_ids": [
+        "338001007"
+      ]
+    },
+    "9400183": {
+      "collaboration": "Fullmetal Alchemist",
+      "unit_ids": [
+        "338001207"
+      ]
+    },
+    "9400184": {
+      "collaboration": "Fullmetal Alchemist",
+      "unit_ids": [
+        "338001107"
+      ]
+    },
+    "9400185": {
+      "collaboration": "Fullmetal Alchemist",
+      "unit_ids": [
+        "338001307"
+      ]
+    },
+    "9400193": {
+      "collaboration": "World of Final Fantasy",
+      "unit_ids": [
+        "257000205",
+        "257000305",
+        "257000104"
+      ]
+    },
+    "9400195": {
+      "source": "https://altema.jp/ffbe/hagaren3hikubekika",
+      "unit_ids": [
+        "338001007"
+      ],
+      "collaboration": "Fullmetal Alchemist"
+    },
+    "9400196": {
+      "source": "https://altema.jp/ffbe/hagaren3hikubekika",
+      "unit_ids": [
+        "338001207"
+      ],
+      "collaboration": "Fullmetal Alchemist"
+    },
+    "9400197": {
+      "source": "https://altema.jp/ffbe/hagaren4hikubekika",
+      "unit_ids": [
+        "338001107"
+      ],
+      "collaboration": "Fullmetal Alchemist"
+    },
+    "9400198": {
+      "source": "https://altema.jp/ffbe/hagaren4hikubekika",
+      "unit_ids": [
+        "338001307"
+      ],
+      "collaboration": "Fullmetal Alchemist"
+    },
+    "9400199": {
+      "source": "https://altema.jp/ffbe/toreikeitohikubekika",
+      "unit_ids": [
+        "254002407"
+      ]
+    },
+    "9400200": {
+      "source": "https://altema.jp/ffbe/ff1ff2ff3hikubekika",
+      "unit_ids": [
+        "201000807",
+        "202002507",
+        "203004507"
+      ]
+    },
+    "9400201": {
+      "source": "https://altema.jp/ffbe/settuaridiahikubekika",
+      "unit_ids": [
+        "206003507",
+        "204003407"
+      ]
+    },
+    "9400202": {
+      "source": "https://altema.jp/ffbe/hametugacha4hikubeki",
+      "unit_ids": [
+        "100043907"
+      ]
+    },
+    "9400203": {
+      "source": "https://www.youtube.com/watch?v=EDdw32FJbeA",
+      "unit_ids": [
+        "100039207",
+        "100039107"
+      ]
+    },
+    "9400204": {
+      "source": "https://jp.finalfantasy.com/news/2564/",
+      "unit_ids": [
+        "204002705",
+        "204002805"
+      ]
+    },
+    "9400205": {
+      "source": "https://jp.finalfantasy.com/news/2564/",
+      "unit_ids": [
+        "204002705",
+        "204002805"
+      ]
+    },
+    "9400206": {
+      "source": "https://jp.finalfantasy.com/news/2564/",
+      "unit_ids": [
+        "204002705",
+        "204002805"
+      ],
+      "stock_source": "https://altema.jp/ffbe/ff4seodoahikubekika"
+    },
+    "9400207": {
+      "source": "https://jp.finalfantasy.com/news/2564/",
+      "unit_ids": [
+        "204002205",
+        "203001605",
+        "215002005",
+        "215002105",
+        "204002605",
+        "100023305",
+        "100023005",
+        "100023205",
+        "100023605"
+      ]
+    },
+    "9400208": {
+      "source": "https://jp.finalfantasy.com/news/2564/",
+      "unit_ids": [
+        "204002805",
+        "204002705",
+        "204002605",
+        "204002205",
+        "204001805",
+        "204001705",
+        "204001605",
+        "204001505",
+        "204000115"
+      ],
+      "eligibility_source": "logs/reference/summons/jp-unit-list-20200501-wiki.json"
     }
   }
 }

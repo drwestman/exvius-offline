@@ -38,11 +38,482 @@
     }
   ],
   "parents": {
+    "campaign_11955": {
+      "area_id": "11955",
+      "label": "Eternal Winter",
+      "campaign": true,
+      "children": [
+        {
+          "area_id": "11955",
+          "dungeon_id": "90023",
+          "label": "Ice Cave and Snow Village",
+          "filename": "global_spd_bn_list_00025.png",
+          "release": "2017-12-22",
+          "season": "season2",
+          "source": "season2",
+          "order": 59
+        },
+        {
+          "area_id": "11955",
+          "dungeon_id": "1195503",
+          "label": "Eternal Winter Stories",
+          "filename": "global_spd_bn_list_00026.png",
+          "release": "2017-12-22",
+          "season": "season2",
+          "source": "season2",
+          "order": 60
+        },
+        {
+          "area_id": "11956",
+          "dungeon_id": "1195601",
+          "label": "The Giant Gingerbread Man",
+          "filename": "global_spd_bn_list_00028.png",
+          "release": "2017-12-29",
+          "season": "season2",
+          "source": "season2",
+          "order": 85
+        }
+      ],
+      "filename": "global_spd_bn_list_00025.png"
+    },
+    "campaign_1022": {
+      "area_id": "1022",
+      "label": "FFBE 4th Anniversary Livestream",
+      "campaign": true,
+      "children": [
+        {
+          "area_id": "1022",
+          "dungeon_id": "102201",
+          "label": "Man in Black Attack",
+          "filename": "global_spd_bn_list_00134.png",
+          "release": "2020-08-16",
+          "season": "season3",
+          "source": "season3",
+          "order": 277
+        },
+        {
+          "area_id": "1023",
+          "dungeon_id": "102301",
+          "label": "Rainbow Hood of Doom",
+          "filename": "global_spd_bn_list_00135.png",
+          "release": "2020-08-16",
+          "season": "season3",
+          "source": "season3",
+          "order": 278
+        },
+        {
+          "area_id": "1024",
+          "dungeon_id": "102401",
+          "label": "Double Producer Bruiser",
+          "filename": "global_spd_bn_list_00136.png",
+          "release": "2020-08-16",
+          "season": "season3",
+          "source": "season3",
+          "order": 279
+        }
+      ],
+      "filename": "global_spd_bn_list_00134.png"
+    },
+    "campaign_6150": {
+      "area_id": "6150",
+      "label": "The Unsent Fiend",
+      "campaign": true,
+      "children": [
+        {
+          "area_id": "6150",
+          "dungeon_id": "615001",
+          "label": "The Unsent Fiend",
+          "filename": "spd_20220411_bn_list_FF10_01.png",
+          "release": "2022-09-08",
+          "season": "season4",
+          "source": "season4",
+          "order": 534
+        },
+        {
+          "area_id": "6152",
+          "dungeon_id": "615201",
+          "label": "Isaaru's Aeons",
+          "filename": "event_6152.png",
+          "release": "2022-09-08",
+          "season": "season4",
+          "source": "season4",
+          "order": 535
+        },
+        {
+          "area_id": "6151",
+          "dungeon_id": "615101",
+          "label": "The Lingering Dissident",
+          "filename": "event_6151.png",
+          "release": "2022-09-08",
+          "season": "season4",
+          "source": "season4",
+          "order": 536
+        },
+        {
+          "area_id": "4061",
+          "dungeon_id": "406102",
+          "label": "A Spring of Memories (Update)",
+          "filename": "spd_20220411_bn_list_FF10_Reprint.png",
+          "release": "2022-09-08",
+          "season": "season4",
+          "source": "season4",
+          "order": 537
+        }
+      ],
+      "filename": "spd_20220411_bn_list_FF10_01.png"
+    },
+    "campaign_940": {
+      "area_id": "940",
+      "label": "Darkness Awakens",
+      "campaign": true,
+      "children": [
+        {
+          "area_id": "940",
+          "dungeon_id": "94001",
+          "label": "Darkness Awakens",
+          "filename": "event_940.png",
+          "release": "2018-09-28",
+          "season": "season2",
+          "source": "season2",
+          "order": 104
+        },
+        {
+          "area_id": "11963",
+          "dungeon_id": "1196301",
+          "label": "Hasiko's Revenge",
+          "filename": "global_spd_bn_list_00040.png",
+          "release": "2018-10-05",
+          "season": "season2",
+          "source": "season2",
+          "order": 105
+        }
+      ],
+      "filename": "event_940.png"
+    },
+    "campaign_5151": {
+      "area_id": "5151",
+      "label": "Dark Lineage: The Awakening of the Darkness",
+      "campaign": true,
+      "children": [
+        {
+          "area_id": "5151",
+          "dungeon_id": "515101",
+          "entry_area_id": "5151",
+          "label": "The Awakening of the Darkness",
+          "filename": "spd_20230120_bn_list_FFBE_01.png",
+          "release": "2023-05-11",
+          "season": "season4",
+          "source": "season4",
+          "order": 1
+        },
+        {
+          "area_id": "5152",
+          "dungeon_id": "515201",
+          "parent_id": "campaign_5152",
+          "label": "The Dragon King's Intervention",
+          "filename": "event_5152.png",
+          "release": "2023-05-11",
+          "season": "season4",
+          "source": "season4",
+          "order": 2
+        },
+        {
+          "area_id": "5153",
+          "dungeon_id": "515301",
+          "parent_id": "campaign_5153",
+          "label": "A War Machine of Visionary Magic",
+          "filename": "event_5153.png",
+          "release": "2023-05-11",
+          "season": "season4",
+          "source": "season4",
+          "order": 3
+        },
+        {
+          "area_id": "5154",
+          "dungeon_id": "515401",
+          "parent_id": "campaign_5154",
+          "label": "The Key to Weapon",
+          "filename": "event_5154.png",
+          "release": "2023-05-11",
+          "season": "season4",
+          "source": "season4",
+          "order": 4
+        }
+      ],
+      "filename": "spd_20230120_bn_list_FFBE_01.png"
+    },
+    "campaign_11958": {
+      "area_id": "11958",
+      "label": "Festival of Love",
+      "campaign": true,
+      "children": [
+        {
+          "area_id": "11958",
+          "dungeon_id": "1195801",
+          "label": "Festival of Love",
+          "filename": "global_spd_bn_list_00029.png",
+          "release": "2018-02-09",
+          "season": "season2",
+          "source": "season2",
+          "order": 1
+        },
+        {
+          "area_id": "11958",
+          "dungeon_id": "1195802",
+          "label": "Festival of Love Stories",
+          "filename": "global_spd_bn_list_00029.png",
+          "release": "2018-02-09",
+          "season": "season2",
+          "source": "season2",
+          "order": 2
+        },
+        {
+          "area_id": "11959",
+          "dungeon_id": "90028",
+          "label": "Kanshou and Bakuya",
+          "filename": "global_spd_bn_list_00030.png",
+          "release": "2018-02-16",
+          "season": "season2",
+          "source": "season2",
+          "order": 3
+        }
+      ],
+      "filename": "global_spd_bn_list_00029.png"
+    },
+    "campaign_11969": {
+      "area_id": "11969",
+      "label": "Return of the Cruelest Creations",
+      "campaign": true,
+      "children": [
+        {
+          "area_id": "11969",
+          "dungeon_id": "1196902",
+          "label": "Brawler from Below the Depths",
+          "filename": "event_1055.png",
+          "release": "2021-08-26",
+          "season": "season3",
+          "source": "season3",
+          "order": 1,
+          "campaign_id": "campaign_11969"
+        },
+        {
+          "area_id": "11969",
+          "dungeon_id": "1196903",
+          "label": "Brawler Unbound",
+          "filename": "event_1059.png",
+          "release": "2021-08-26",
+          "season": "season3",
+          "source": "season3",
+          "order": 2,
+          "campaign_id": "campaign_11969"
+        },
+        {
+          "area_id": "11969",
+          "dungeon_id": "1196904",
+          "label": "Gluttonous Consumer of the Cosmos",
+          "filename": "event_1062.png",
+          "release": "2021-09-02",
+          "season": "season3",
+          "source": "season3",
+          "order": 3,
+          "campaign_id": "campaign_11969"
+        },
+        {
+          "area_id": "11969",
+          "dungeon_id": "1196905",
+          "label": "Celestial Nova",
+          "filename": "event_1063.png",
+          "release": "2021-09-02",
+          "season": "season3",
+          "source": "season3",
+          "order": 4,
+          "campaign_id": "campaign_11969"
+        },
+        {
+          "area_id": "11969",
+          "dungeon_id": "1196906",
+          "label": "Winged Wisdom",
+          "filename": "global_spd_bn_list_00186.png",
+          "release": "2021-09-09",
+          "season": "season3",
+          "source": "season3",
+          "order": 5,
+          "campaign_id": "campaign_11969"
+        },
+        {
+          "area_id": "11969",
+          "dungeon_id": "1196907",
+          "label": "Winged Terror",
+          "filename": "global_spd_bn_list_00187.png",
+          "release": "2021-09-09",
+          "season": "season3",
+          "source": "season3",
+          "order": 6,
+          "campaign_id": "campaign_11969"
+        }
+      ],
+      "filename": "global_spd_bn_list_00216.png"
+    },
+    "campaign_9923": {
+      "area_id": "9923",
+      "label": "Fighting Back Memories",
+      "campaign": true,
+      "children": [
+        {
+          "area_id": "4071",
+          "dungeon_id": "407101",
+          "label": "Omega Spawn Rush",
+          "filename": "event_4071.png",
+          "release": "2023-02-02",
+          "season": "season4",
+          "source": "season4",
+          "order": 1
+        },
+        {
+          "area_id": "4081",
+          "dungeon_id": "408101",
+          "label": "The Looming Wall",
+          "filename": "event_4081.png",
+          "release": "2023-02-02",
+          "season": "season4",
+          "source": "season4",
+          "order": 2
+        },
+        {
+          "area_id": "7180",
+          "dungeon_id": "718001",
+          "label": "Fort Vorn Sealed Sector Super-Foe Rush",
+          "filename": "event_7180.png",
+          "release": "2023-02-02",
+          "season": "season4",
+          "source": "season4",
+          "order": 3
+        },
+        {
+          "area_id": "4091",
+          "dungeon_id": "409101",
+          "label": "Behold the Dark Calamity",
+          "filename": "event_4091.png",
+          "release": "2023-02-02",
+          "season": "season4",
+          "source": "season4",
+          "order": 4
+        },
+        {
+          "area_id": "4092",
+          "dungeon_id": "409201",
+          "label": "The Enigmatic Assailant",
+          "filename": "event_4092.png",
+          "release": "2023-02-02",
+          "season": "season4",
+          "source": "season4",
+          "order": 5
+        }
+      ],
+      "filename": "global_spd_bn_list_00311.png"
+    },
+    "campaign_9924": {
+      "area_id": "9924",
+      "label": "Fighting Back Memories II",
+      "campaign": true,
+      "children": [
+        {
+          "area_id": "6081",
+          "dungeon_id": "608101",
+          "label": "The Exostars",
+          "filename": "event_6081.png",
+          "release": "2023-02-16",
+          "season": "season4",
+          "source": "season4",
+          "order": 1
+        },
+        {
+          "area_id": "4101",
+          "dungeon_id": "410101",
+          "label": "Ancient Dinosaur",
+          "filename": "event_4101.png",
+          "release": "2023-02-16",
+          "season": "season4",
+          "source": "season4",
+          "order": 2
+        },
+        {
+          "area_id": "4121",
+          "dungeon_id": "412101",
+          "label": "Earth, Fire, Water, and Wind Fiends Rush",
+          "filename": "event_4121.png",
+          "release": "2023-02-16",
+          "season": "season4",
+          "source": "season4",
+          "order": 3
+        },
+        {
+          "area_id": "4141",
+          "dungeon_id": "414101",
+          "label": "The Spectral Treasure Warden",
+          "filename": "event_4141.png",
+          "release": "2023-02-16",
+          "season": "season4",
+          "source": "season4",
+          "order": 4
+        },
+        {
+          "area_id": "6101",
+          "dungeon_id": "610101",
+          "label": "The Kingdom's Mightiest Warrior",
+          "filename": "event_6101.png",
+          "release": "2023-02-16",
+          "season": "season4",
+          "source": "season4",
+          "order": 5
+        }
+      ],
+      "filename": "global_spd_bn_list_00312.png"
+    },
+    "campaign_11952": {
+      "area_id": "11952",
+      "label": "A Frosty Offensive",
+      "campaign": true,
+      "children": [
+        {
+          "area_id": "11952",
+          "dungeon_id": "90005",
+          "label": "A Frosty Offensive",
+          "filename": "global_spd_bn_list_00007.png",
+          "release": "2016-12-23",
+          "season": "season1",
+          "source": "season1",
+          "order": 8
+        },
+        {
+          "area_id": "906",
+          "dungeon_id": "90006",
+          "label": "Dread Frost Arrives",
+          "filename": "event_906.png",
+          "release": "2016-12-30",
+          "season": "season1",
+          "source": "season1",
+          "order": 9
+        }
+      ],
+      "filename": "global_spd_bn_list_00007.png"
+    },
     "story": {
       "area_id": "725",
       "label": "Story Events",
       "filename": "story-events.png",
       "children": [
+        {
+          "area_id": "5151",
+          "dungeon_id": "515101",
+          "parent_id": "campaign_5151",
+          "label": "Dark Lineage: The Awakening of the Darkness",
+          "filename": "spd_20230120_bn_list_FFBE_01.png",
+          "release": "2023-05-11",
+          "season": "season4",
+          "source": "season4",
+          "order": 640
+        },
         {
           "area_id": "725",
           "dungeon_id": "72501",
@@ -308,6 +779,16 @@
           "order": 149
         },
         {
+          "area_id": "893",
+          "dungeon_id": "89301",
+          "parent_id": "campaign_893",
+          "label": "The Lost Mirror Image",
+          "release": "2019-06-07",
+          "season": "season3",
+          "source": "season3",
+          "order": 149
+        },
+        {
           "area_id": "849",
           "dungeon_id": "84901",
           "parent_id": "campaign_849",
@@ -317,6 +798,16 @@
           "season": "season2",
           "source": "season2",
           "order": 157
+        },
+        {
+          "area_id": "3020",
+          "dungeon_id": "302001",
+          "parent_id": "campaign_3020",
+          "label": "A Daydream of the Roaring Sea",
+          "release": "2019-08-08",
+          "season": "season3",
+          "source": "season3",
+          "order": 166
         },
         {
           "area_id": "855",
@@ -528,17 +1019,6 @@
           "order": 348
         },
         {
-          "area_id": "3220",
-          "dungeon_id": "322001",
-          "parent_id": "campaign_3220",
-          "label": "Craft Material Quest (3220, 2021-02-04)",
-          "filename": "event_3219.png",
-          "release": "2021-02-04",
-          "season": "season3",
-          "source": "season3",
-          "order": 350
-        },
-        {
           "area_id": "3233",
           "dungeon_id": "323301",
           "parent_id": "campaign_3233",
@@ -548,17 +1028,6 @@
           "season": "season3",
           "source": "season3",
           "order": 360
-        },
-        {
-          "area_id": "3234",
-          "dungeon_id": "323401",
-          "parent_id": "campaign_3234",
-          "label": "Craft Material Quest (3234, 2021-03-04)",
-          "filename": "event_3233.png",
-          "release": "2021-03-04",
-          "season": "season3",
-          "source": "season3",
-          "order": 363
         },
         {
           "area_id": "3244",
@@ -572,17 +1041,6 @@
           "order": 374
         },
         {
-          "area_id": "3245",
-          "dungeon_id": "324501",
-          "parent_id": "campaign_3245",
-          "label": "Craft Material Quest (3245, 2021-04-08)",
-          "filename": "event_3244.png",
-          "release": "2021-04-08",
-          "season": "season3",
-          "source": "season3",
-          "order": 377
-        },
-        {
           "area_id": "5010",
           "dungeon_id": "501001",
           "parent_id": "campaign_5010",
@@ -592,17 +1050,6 @@
           "season": "season3",
           "source": "season3",
           "order": 396
-        },
-        {
-          "area_id": "5011",
-          "dungeon_id": "501101",
-          "parent_id": "campaign_5011",
-          "label": "Craft Material Quest (5011, 2021-06-10)",
-          "filename": "event_5010.png",
-          "release": "2021-06-10",
-          "season": "season3",
-          "source": "season3",
-          "order": 397
         },
         {
           "area_id": "1066",
@@ -671,17 +1118,6 @@
           "order": 546
         },
         {
-          "area_id": "5111",
-          "dungeon_id": "511101",
-          "parent_id": "campaign_5111",
-          "label": "Craft Material Quest (5111, 2022-10-13)",
-          "filename": "event_5110.png",
-          "release": "2022-10-13",
-          "season": "season4",
-          "source": "season4",
-          "order": 547
-        },
-        {
           "area_id": "5120",
           "dungeon_id": "512001",
           "parent_id": "campaign_5120",
@@ -724,6 +1160,28 @@
           "season": "season4",
           "source": "season4",
           "order": 754
+        },
+        {
+          "area_id": "9943",
+          "dungeon_id": "994301",
+          "entry_area_id": "9943",
+          "label": "Fundamental Forces: Orphan Arc",
+          "filename": "global_spd_bn_list_00324.png",
+          "release": "2023-06-29",
+          "season": "season4",
+          "source": "season4",
+          "order": 610
+        },
+        {
+          "area_id": "9951",
+          "dungeon_id": "995101",
+          "entry_area_id": "9951",
+          "label": "Hidden Beneath the Mask",
+          "filename": "global_spd_bn_list_00331.png",
+          "release": "2023-11-23",
+          "season": "season4",
+          "source": "season4",
+          "order": 641
         }
       ]
     },
@@ -733,9 +1191,48 @@
       "filename": "raids.png",
       "children": [
         {
+          "area_id": "11954",
+          "dungeon_id": "1195401",
+          "label": "Dark Symphony",
+          "filename": "global_spd_bn_list_00024.png",
+          "release": "2017-11-17",
+          "season": "season2",
+          "source": "collaborations",
+          "order": 51
+        },
+        {
+          "area_id": "11957",
+          "dungeon_id": "1195701",
+          "label": "Conqueror of Izander",
+          "filename": "global_spd_bn_list_00027.png",
+          "release": "2018-01-05",
+          "season": "season2",
+          "source": "collaborations",
+          "order": 59
+        },
+        {
+          "area_id": "11960",
+          "dungeon_id": "90033",
+          "label": "The Son of Medici",
+          "filename": "global_spd_bn_list_00033.png",
+          "release": "2018-06-22",
+          "season": "season2",
+          "source": "collaborations",
+          "order": 86
+        },
+        {
+          "area_id": "11962",
+          "dungeon_id": "1196201",
+          "label": "Deus Ex: Mankind Divided",
+          "filename": "global_spd_bn_list_00036.png",
+          "release": "2018-08-24",
+          "season": "season2",
+          "source": "collaborations",
+          "order": 95
+        },
+        {
           "area_id": "738",
           "dungeon_id": "73801",
-          "parent_id": "campaign_738",
           "label": "Assault! Nef-Garmat!",
           "filename": "jp_event_738_en.png",
           "release": "2016-12-22",
@@ -746,7 +1243,6 @@
         {
           "area_id": "742",
           "dungeon_id": "74201",
-          "parent_id": "campaign_742",
           "label": "The Four Sinistrals Attack!",
           "filename": "jp_event_742_en.png",
           "release": "2017-01-20",
@@ -757,7 +1253,6 @@
         {
           "area_id": "722",
           "dungeon_id": "72201",
-          "parent_id": "campaign_722",
           "label": "March on Ifrit",
           "filename": "event_722.png",
           "release": "2017-03-17",
@@ -768,7 +1263,6 @@
         {
           "area_id": "222",
           "dungeon_id": "22201",
-          "parent_id": "campaign_222",
           "label": "Vision of Bahamut",
           "filename": "event_222.png",
           "release": "2017-05-12",
@@ -779,7 +1273,6 @@
         {
           "area_id": "751",
           "dungeon_id": "75101",
-          "parent_id": "campaign_751",
           "label": "March on Titan",
           "filename": "event_751.png",
           "release": "2017-06-02",
@@ -790,7 +1283,6 @@
         {
           "area_id": "734",
           "dungeon_id": "73401",
-          "parent_id": "campaign_734",
           "label": "One Year Anniversary, Kupo!",
           "filename": "Banner-One_Year_Celebration_Kupo.png",
           "release": "2017-06-29",
@@ -801,7 +1293,6 @@
         {
           "area_id": "771",
           "dungeon_id": "77101",
-          "parent_id": "campaign_771",
           "label": "Luxendarc, Land of Light and Shadow",
           "filename": "jp_event_771_en.png",
           "release": "2017-07-21",
@@ -823,7 +1314,6 @@
         {
           "area_id": "730",
           "dungeon_id": "73001",
-          "parent_id": "campaign_730",
           "label": "The Shadow Lord Invades",
           "filename": "event_730.png",
           "release": "2017-09-15",
@@ -834,7 +1324,6 @@
         {
           "area_id": "747",
           "dungeon_id": "74701",
-          "parent_id": "campaign_747",
           "label": "King of Darkness",
           "filename": "event_747.png",
           "release": "2017-12-08",
@@ -845,7 +1334,6 @@
         {
           "area_id": "766",
           "dungeon_id": "76601",
-          "parent_id": "campaign_766",
           "label": "Imperial Infiltration",
           "filename": "event_766.png",
           "release": "2018-02-23",
@@ -856,7 +1344,6 @@
         {
           "area_id": "813",
           "dungeon_id": "81301",
-          "parent_id": "campaign_813",
           "label": "Tomb of the Silversmith",
           "filename": "event_813.png",
           "release": "2018-03-09",
@@ -867,7 +1354,6 @@
         {
           "area_id": "761",
           "dungeon_id": "76101",
-          "parent_id": "campaign_761",
           "label": "March on Garuda",
           "filename": "event_761.png",
           "release": "2018-04-20",
@@ -878,7 +1364,6 @@
         {
           "area_id": "797",
           "dungeon_id": "79701",
-          "parent_id": "campaign_797",
           "label": "Dracotaur Lancer",
           "filename": "event_797.png",
           "release": "2018-05-25",
@@ -889,7 +1374,6 @@
         {
           "area_id": "781",
           "dungeon_id": "78101",
-          "parent_id": "campaign_781",
           "label": "Vanquish Jie Revorse!",
           "filename": "event_781.png",
           "release": "2018-07-27",
@@ -900,7 +1384,6 @@
         {
           "area_id": "792",
           "dungeon_id": "79201",
-          "parent_id": "campaign_792",
           "label": "Estark's Challenge",
           "filename": "event_792.png",
           "release": "2018-09-07",
@@ -911,18 +1394,17 @@
         {
           "area_id": "940",
           "dungeon_id": "94001",
-          "parent_id": "campaign_940",
           "label": "Darkness Awakens",
           "filename": "event_940.png",
           "release": "2018-09-28",
           "season": "season2",
           "source": "season2",
-          "order": 104
+          "order": 104,
+          "parent_id": "campaign_940"
         },
         {
           "area_id": "802",
           "dungeon_id": "80201",
-          "parent_id": "campaign_802",
           "label": "Lost City of Dipan",
           "filename": "event_802.png",
           "release": "2018-10-26",
@@ -933,7 +1415,6 @@
         {
           "area_id": "948",
           "dungeon_id": "94801",
-          "parent_id": "campaign_948",
           "label": "Fan Festa 2018 Raid",
           "filename": "event_948.png",
           "release": "2018-12-08",
@@ -944,7 +1425,6 @@
         {
           "area_id": "862",
           "dungeon_id": "86201",
-          "parent_id": "campaign_862",
           "label": "Heartless: Guard Armor",
           "filename": "event_862.png",
           "release": "2018-12-28",
@@ -955,7 +1435,6 @@
         {
           "area_id": "958",
           "dungeon_id": "95801",
-          "parent_id": "campaign_958",
           "label": "Darkness Apocalypse",
           "filename": "event_958.png",
           "release": "2019-02-22",
@@ -966,7 +1445,6 @@
         {
           "area_id": "819",
           "dungeon_id": "81901",
-          "parent_id": "campaign_819",
           "label": "Elements' Formation",
           "filename": "event_819.png",
           "release": "2019-03-29",
@@ -977,7 +1455,6 @@
         {
           "area_id": "824",
           "dungeon_id": "82401",
-          "parent_id": "campaign_824",
           "label": "First and Last",
           "filename": "event_824.png",
           "release": "2019-04-26",
@@ -988,7 +1465,6 @@
         {
           "area_id": "829",
           "dungeon_id": "82901",
-          "parent_id": "campaign_829",
           "label": "The Orders and the Magitek Ruins",
           "filename": "event_829.png",
           "release": "2019-05-17",
@@ -999,7 +1475,6 @@
         {
           "area_id": "807",
           "dungeon_id": "80701",
-          "parent_id": "campaign_807",
           "label": "The Mana Beast",
           "filename": "event_807.png",
           "release": "2019-06-21",
@@ -1010,7 +1485,6 @@
         {
           "area_id": "972",
           "dungeon_id": "97201",
-          "parent_id": "campaign_972",
           "label": "The Fighting Pits",
           "filename": "event_972.png",
           "release": "2019-06-29",
@@ -1021,7 +1495,6 @@
         {
           "area_id": "839",
           "dungeon_id": "83901",
-          "parent_id": "campaign_839",
           "label": "Da-chao Statue",
           "filename": "event_839.png",
           "release": "2019-07-12",
@@ -1032,7 +1505,6 @@
         {
           "area_id": "851",
           "dungeon_id": "85101",
-          "parent_id": "campaign_851",
           "label": "Golden Bomb Rush!",
           "filename": "event_851.png",
           "release": "2019-07-26",
@@ -1043,7 +1515,6 @@
         {
           "area_id": "834",
           "dungeon_id": "83401",
-          "parent_id": "campaign_834",
           "label": "Brigands' Den",
           "filename": "event_834.png",
           "release": "2019-08-23",
@@ -1054,7 +1525,6 @@
         {
           "area_id": "3022",
           "dungeon_id": "302201",
-          "parent_id": "campaign_3022",
           "label": "Heartless: Large Body",
           "filename": "event_3022.png",
           "release": "2019-09-20",
@@ -1065,7 +1535,6 @@
         {
           "area_id": "857",
           "dungeon_id": "85701",
-          "parent_id": "campaign_857",
           "label": "Barrier Tower",
           "filename": "event_857.png",
           "release": "2019-10-11",
@@ -1076,7 +1545,6 @@
         {
           "area_id": "868",
           "dungeon_id": "86801",
-          "parent_id": "campaign_868",
           "label": "Floating Continent: Skies",
           "filename": "event_868.png",
           "release": "2019-10-31",
@@ -1098,7 +1566,6 @@
         {
           "area_id": "3045",
           "dungeon_id": "304501",
-          "parent_id": "campaign_3045",
           "label": "Vs. Mordegon",
           "filename": "event_3045.png",
           "release": "2019-11-21",
@@ -1109,7 +1576,6 @@
         {
           "area_id": "889",
           "dungeon_id": "88901",
-          "parent_id": "campaign_889",
           "label": "Homecoming",
           "filename": "event_889.png",
           "release": "2020-01-09",
@@ -1120,7 +1586,6 @@
         {
           "area_id": "1004",
           "dungeon_id": "100401",
-          "parent_id": "campaign_1004",
           "label": "No Bed of Roses",
           "filename": "event_1004.png",
           "release": "2020-02-13",
@@ -1131,7 +1596,6 @@
         {
           "area_id": "3034",
           "dungeon_id": "303401",
-          "parent_id": "campaign_3034",
           "label": "Vanquish Lady Lilith",
           "filename": "event_3034.png",
           "release": "2020-03-05",
@@ -1142,7 +1606,6 @@
         {
           "area_id": "3067",
           "dungeon_id": "306701",
-          "parent_id": "campaign_3067",
           "label": "The First Homunculus",
           "filename": "event_3067.png",
           "release": "2020-03-26",
@@ -1153,7 +1616,6 @@
         {
           "area_id": "3014",
           "dungeon_id": "301401",
-          "parent_id": "campaign_3014",
           "label": "Asgard Hill",
           "filename": "event_3014.png",
           "release": "2020-04-30",
@@ -1164,7 +1626,6 @@
         {
           "area_id": "3078",
           "dungeon_id": "307801",
-          "parent_id": "campaign_3078",
           "label": "Guiding Hands",
           "filename": "event_3078.png",
           "release": "2020-05-28",
@@ -1175,7 +1636,6 @@
         {
           "area_id": "3095",
           "dungeon_id": "309501",
-          "parent_id": "campaign_3095",
           "label": "Deling City Gateway",
           "filename": "event_3095.png",
           "release": "2020-06-25",
@@ -1186,7 +1646,6 @@
         {
           "area_id": "3111",
           "dungeon_id": "311101",
-          "parent_id": "campaign_3111",
           "label": "Battle with the Vision of Dark Bahamut",
           "filename": "event_3111.png",
           "release": "2020-07-16",
@@ -1197,7 +1656,6 @@
         {
           "area_id": "3128",
           "dungeon_id": "312801",
-          "parent_id": "campaign_3128",
           "label": "Sochen Cave Palace",
           "filename": "event_3128.png",
           "release": "2020-08-13",
@@ -1208,7 +1666,6 @@
         {
           "area_id": "3171",
           "dungeon_id": "317101",
-          "parent_id": "campaign_3171",
           "label": "High-Speed Aerial Weapon: The Valkyrie",
           "filename": "event_3171.png",
           "release": "2020-09-03",
@@ -1219,7 +1676,6 @@
         {
           "area_id": "3187",
           "dungeon_id": "318701",
-          "parent_id": "campaign_3187",
           "label": "The Great Crystal",
           "filename": "event_3187.png",
           "release": "2020-10-01",
@@ -1230,7 +1686,6 @@
         {
           "area_id": "3202",
           "dungeon_id": "320201",
-          "parent_id": "campaign_3202",
           "label": "Morze's Soiree and the Fountain of Power",
           "filename": "event_3202.png",
           "release": "2020-10-15",
@@ -1241,7 +1696,6 @@
         {
           "area_id": "3210",
           "dungeon_id": "321001",
-          "parent_id": "campaign_3210",
           "label": "Eternal Wind",
           "filename": "event_3210.png",
           "release": "2020-11-19",
@@ -1252,7 +1706,6 @@
         {
           "area_id": "3222",
           "dungeon_id": "322201",
-          "parent_id": "campaign_3222",
           "label": "Resurrection of the Eight Legendary Dragons",
           "filename": "event_3222.png",
           "release": "2020-12-17",
@@ -1263,7 +1716,6 @@
         {
           "area_id": "3231",
           "dungeon_id": "323101",
-          "parent_id": "campaign_3231",
           "label": "Battle with Bahamut & Asura",
           "filename": "event_3231.png",
           "release": "2021-01-28",
@@ -1274,7 +1726,6 @@
         {
           "area_id": "3242",
           "dungeon_id": "324201",
-          "parent_id": "campaign_3242",
           "label": "Grand Chaos",
           "filename": "event_3242.png",
           "release": "2021-03-11",
@@ -1285,7 +1736,6 @@
         {
           "area_id": "6000",
           "dungeon_id": "600001",
-          "parent_id": "campaign_6000",
           "label": "Sacrifices",
           "filename": "event_6000.png",
           "release": "2021-04-29",
@@ -1296,7 +1746,6 @@
         {
           "area_id": "3249",
           "dungeon_id": "324901",
-          "parent_id": "campaign_3249",
           "label": "The Promised Day",
           "filename": "event_3249.png",
           "release": "2021-05-13",
@@ -1307,7 +1756,6 @@
         {
           "area_id": "6010",
           "dungeon_id": "601001",
-          "parent_id": "campaign_6010",
           "label": "Nashmeira's Plea",
           "filename": "event_6010.png",
           "release": "2021-06-24",
@@ -1318,7 +1766,6 @@
         {
           "area_id": "6020",
           "dungeon_id": "602001",
-          "parent_id": "campaign_6020",
           "label": "Destiny's Crossroads",
           "filename": "event_6020.png",
           "release": "2021-08-05",
@@ -1329,7 +1776,6 @@
         {
           "area_id": "6030",
           "dungeon_id": "603001",
-          "parent_id": "campaign_6030",
           "label": "The Kingdom's Final Hours",
           "filename": "event_6030.png",
           "release": "2021-09-16",
@@ -1351,7 +1797,6 @@
         {
           "area_id": "6050",
           "dungeon_id": "605001",
-          "parent_id": "campaign_6050",
           "label": "Operation Mi'ihen",
           "filename": "event_6050.png",
           "release": "2021-12-02",
@@ -1362,7 +1807,6 @@
         {
           "area_id": "6040",
           "dungeon_id": "604001",
-          "parent_id": "campaign_6040",
           "label": "Monster Mash",
           "filename": "event_6040.png",
           "release": "2021-12-16",
@@ -1373,7 +1817,6 @@
         {
           "area_id": "6060",
           "dungeon_id": "606001",
-          "parent_id": "campaign_6060",
           "label": "Library of the Ancients",
           "filename": "event_6060.png",
           "release": "2022-01-20",
@@ -1384,7 +1827,6 @@
         {
           "area_id": "6070",
           "dungeon_id": "607001",
-          "parent_id": "campaign_6070",
           "label": "The Rage of Men",
           "filename": "event_6070.png",
           "release": "2022-03-03",
@@ -1395,7 +1837,6 @@
         {
           "area_id": "6080",
           "dungeon_id": "608001",
-          "parent_id": "campaign_6080",
           "label": "Counterattack of the Exostars",
           "filename": "event_6080.png",
           "release": "2022-04-14",
@@ -1406,7 +1847,6 @@
         {
           "area_id": "6090",
           "dungeon_id": "609001",
-          "parent_id": "campaign_6090",
           "label": "The First Shoot",
           "filename": "event_6090.png",
           "release": "2022-05-05",
@@ -1417,7 +1857,6 @@
         {
           "area_id": "6110",
           "dungeon_id": "611001",
-          "parent_id": "campaign_6110",
           "label": "Decisive Battle at Sovereign Rock Castle!",
           "filename": "event_6110.png",
           "release": "2022-06-02",
@@ -1428,7 +1867,6 @@
         {
           "area_id": "6100",
           "dungeon_id": "610001",
-          "parent_id": "campaign_6100",
           "label": "A Culling Mission for Yshe's Elites",
           "filename": "event_6100.png",
           "release": "2022-06-23",
@@ -1439,7 +1877,6 @@
         {
           "area_id": "6120",
           "dungeon_id": "612001",
-          "parent_id": "campaign_6120",
           "label": "Search and Destroy: Flora Omega Spawn",
           "filename": "event_6120.png",
           "release": "2022-07-28",
@@ -1450,7 +1887,6 @@
         {
           "area_id": "6140",
           "dungeon_id": "614001",
-          "parent_id": "campaign_6140",
           "label": "In Search of the Sun-Cryst",
           "filename": "event_6140.png",
           "release": "2022-08-12",
@@ -1459,9 +1895,19 @@
           "order": 526
         },
         {
+          "area_id": "6150",
+          "dungeon_id": "615001",
+          "label": "The Unsent Fiend",
+          "filename": "spd_20220411_bn_list_FF10_01.png",
+          "release": "2022-09-08",
+          "season": "season4",
+          "source": "season4",
+          "order": 534,
+          "parent_id": "campaign_6150"
+        },
+        {
           "area_id": "6160",
           "dungeon_id": "616001",
-          "parent_id": "campaign_6160",
           "label": "The Road to Terra",
           "filename": "event_6160.png",
           "release": "2022-09-29",
@@ -1472,7 +1918,6 @@
         {
           "area_id": "6170",
           "dungeon_id": "617001",
-          "parent_id": "campaign_6170",
           "label": "Forbidden Land of Slumbering Power",
           "filename": "event_6170.png",
           "release": "2022-11-11",
@@ -1483,7 +1928,6 @@
         {
           "area_id": "6210",
           "dungeon_id": "621001",
-          "parent_id": "campaign_6210",
           "label": "Fierce Battle on the Aliahan Plain!",
           "filename": "jp_event_6210_en.png",
           "release": "2022-11-22",
@@ -1494,7 +1938,6 @@
         {
           "area_id": "9913",
           "dungeon_id": "991301",
-          "parent_id": "campaign_9913",
           "label": "Destroy the Machine Lifeform (2022)",
           "filename": "event_9913.png",
           "release": "2022-11-24",
@@ -1505,7 +1948,6 @@
         {
           "area_id": "9920",
           "dungeon_id": "992001",
-          "parent_id": "campaign_9920",
           "label": "Get Ready to Crumble!",
           "filename": "event_9920.png",
           "release": "2022-12-22",
@@ -1516,7 +1958,6 @@
         {
           "area_id": "6180",
           "dungeon_id": "618001",
-          "parent_id": "campaign_6180",
           "label": "Defender of the Main Pillar",
           "filename": "event_6180.png",
           "release": "2023-01-12",
@@ -1527,7 +1968,6 @@
         {
           "area_id": "6190",
           "dungeon_id": "619001",
-          "parent_id": "campaign_6190",
           "label": "Big Bridge Showdown",
           "filename": "event_6190.png",
           "release": "2023-02-09",
@@ -1538,7 +1978,6 @@
         {
           "area_id": "6370",
           "dungeon_id": "637001",
-          "parent_id": "campaign_6370",
           "label": "The Power of Destruction",
           "filename": "event_6370.png",
           "release": "2023-03-28",
@@ -1549,7 +1988,6 @@
         {
           "area_id": "6200",
           "dungeon_id": "620001",
-          "parent_id": "campaign_6200",
           "label": "Intercepting the Invincible",
           "filename": "event_6200.png",
           "release": "2023-03-30",
@@ -1560,7 +1998,6 @@
         {
           "area_id": "6220",
           "dungeon_id": "622001",
-          "parent_id": "campaign_6220",
           "label": "The Hunted S Cells",
           "filename": "event_6220.png",
           "release": "2023-04-27",
@@ -1571,7 +2008,6 @@
         {
           "area_id": "6230",
           "dungeon_id": "623001",
-          "parent_id": "campaign_6230",
           "label": "The Grudge-Filled Ruins",
           "filename": "event_6230.png",
           "release": "2023-05-25",
@@ -1582,7 +2018,6 @@
         {
           "area_id": "6240",
           "dungeon_id": "624001",
-          "parent_id": "campaign_6240",
           "label": "A Fog-Laden Foray",
           "filename": "event_6240.png",
           "release": "2023-06-22",
@@ -1593,7 +2028,6 @@
         {
           "area_id": "6260",
           "dungeon_id": "626001",
-          "parent_id": "campaign_6260",
           "label": "The Sealed Volcano",
           "filename": "event_6260.png",
           "release": "2023-07-27",
@@ -1604,7 +2038,6 @@
         {
           "area_id": "6270",
           "dungeon_id": "627001",
-          "parent_id": "campaign_6270",
           "label": "Escape's End",
           "filename": "event_6270.png",
           "release": "2023-09-14",
@@ -1615,7 +2048,6 @@
         {
           "area_id": "6290",
           "dungeon_id": "629001",
-          "parent_id": "campaign_6290",
           "label": "Heart of Vearn Palace",
           "filename": "event_6290.png",
           "release": "2023-11-02",
@@ -1626,7 +2058,6 @@
         {
           "area_id": "6310",
           "dungeon_id": "631001",
-          "parent_id": "campaign_6310",
           "label": "Glittering Desert Sand's Temptation",
           "filename": "event_6310.png",
           "release": "2023-11-30",
@@ -1637,13 +2068,34 @@
         {
           "area_id": "6410",
           "dungeon_id": "641001",
-          "parent_id": "campaign_6410",
           "label": "Half-Human, Half-Mystic Fate",
           "filename": "jp_event_6410_en.png",
           "release": "2024-01-19",
           "season": "season4",
           "source": "collaborations",
           "order": 728
+        },
+        {
+          "area_id": "920",
+          "parent_id": "family_dark_visions",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions.png",
+          "release": "2020-04-23",
+          "season": "season3",
+          "source": "family",
+          "order": 0,
+          "dungeon_id": "92001"
+        },
+        {
+          "area_id": "11952",
+          "dungeon_id": "90005",
+          "label": "A Frosty Offensive",
+          "filename": "global_spd_bn_list_00007.png",
+          "release": "2016-12-23",
+          "season": "season1",
+          "source": "season1",
+          "order": 8,
+          "parent_id": "campaign_11952"
         }
       ]
     },
@@ -1653,14 +2105,65 @@
       "filename": "farming-events.png",
       "children": [
         {
+          "area_id": "11955",
+          "dungeon_id": "90023",
+          "label": "Eternal Winter",
+          "filename": "global_spd_bn_list_00025.png",
+          "release": "2017-12-22",
+          "season": "season2",
+          "source": "season2",
+          "order": 59,
+          "parent_id": "campaign_11955"
+        },
+        {
+          "area_id": "11967",
+          "dungeon_id": "1196701",
+          "label": "Winter Mayhem",
+          "filename": "global_spd_bn_list_00047.png",
+          "release": "2018-12-21",
+          "season": "season2",
+          "source": "season2",
+          "order": 128
+        },
+        {
+          "area_id": "9001",
+          "dungeon_id": "90001",
+          "label": "Demons Unleashed",
+          "filename": "global_spd_bn_list_00002.png",
+          "release": "2016-08-01",
+          "season": "season1",
+          "source": "season1",
+          "order": -1
+        },
+        {
+          "area_id": "11966",
+          "dungeon_id": "1196601",
+          "label": "Revelations of Darkness",
+          "filename": "global_spd_bn_list_00043.png",
+          "release": "2018-11-16",
+          "season": "season2",
+          "source": "season2",
+          "order": 112
+        },
+        {
+          "area_id": "11964",
+          "dungeon_id": "1196401",
+          "label": "An Eerie Invitation",
+          "filename": "global_spd_bn_list_00041.png",
+          "release": "2018-10-19",
+          "season": "season2",
+          "source": "season2",
+          "order": 108
+        },
+        {
           "area_id": "1029",
           "dungeon_id": "102901",
-          "parent_id": "campaign_1029",
+          "parent_id": "family_enhancement_material",
           "label": "Enhancement Material Collection Quest",
           "filename": "event_1029.png",
           "release": "",
           "season": "permanent",
-          "source": "permanent",
+          "source": "family",
           "order": 1
         },
         {
@@ -2115,6 +2618,17 @@
           "order": 146
         },
         {
+          "area_id": "11949",
+          "dungeon_id": "1194901",
+          "parent_id": "campaign_11949",
+          "label": "Red Hot Music",
+          "filename": "event_11949.png",
+          "release": "2018-12-12",
+          "season": "season2",
+          "source": "collaborations",
+          "order": 150
+        },
+        {
           "area_id": "967",
           "dungeon_id": "96701",
           "parent_id": "campaign_967",
@@ -2381,12 +2895,12 @@
         {
           "area_id": "1008",
           "dungeon_id": "100801",
-          "parent_id": "campaign_1008",
+          "parent_id": "family_cave_of_crystals",
           "label": "Cave of Crystals",
           "filename": "event_1008.png",
           "release": "2020-05-21",
           "season": "season3",
-          "source": "season3",
+          "source": "family",
           "order": 247
         },
         {
@@ -2410,17 +2924,6 @@
           "season": "season3",
           "source": "season3",
           "order": 259
-        },
-        {
-          "area_id": "3091",
-          "dungeon_id": "309101",
-          "parent_id": "campaign_3091",
-          "label": "Companion Battle - VS Lone Lion Squall",
-          "filename": "event_3083.png",
-          "release": "2020-06-25",
-          "season": "season3",
-          "source": "season3",
-          "order": 263
         },
         {
           "area_id": "3103",
@@ -3303,12 +3806,35 @@
           "order": 758
         },
         {
-          "area_id": "786",
-          "dungeon_id": "78601",
-          "parent_id": "weapons",
-          "label": "Weapon Enhancement",
-          "order": 91,
-          "filename": "event_9917.png"
+          "area_id": "301",
+          "parent_id": "family_vault",
+          "label": "Vault of Hidden Treasures",
+          "filename": "event_301.png",
+          "release": "2017-06-29",
+          "season": "season1",
+          "source": "family",
+          "order": 0,
+          "dungeon_id": "30101"
+        },
+        {
+          "area_id": "816",
+          "label": "Doga's Grotto - Exploration",
+          "filename": "event_816.png",
+          "release": "",
+          "season": "",
+          "source": "catalogue",
+          "order": 0,
+          "dungeon_id": "81601"
+        },
+        {
+          "area_id": "61000",
+          "label": "Lands of Plenty",
+          "filename": "event_61000.png",
+          "release": "",
+          "season": "season1",
+          "source": "catalogue",
+          "order": 0,
+          "dungeon_id": "6100000"
         }
       ]
     },
@@ -3318,14 +3844,65 @@
       "filename": "challenges.png",
       "children": [
         {
+          "area_id": "1022",
+          "dungeon_id": "102201",
+          "label": "FFBE 4th Anniversary Livestream",
+          "filename": "global_spd_bn_list_00134.png",
+          "release": "2020-08-16",
+          "season": "season3",
+          "source": "season3",
+          "order": 277,
+          "parent_id": "campaign_1022"
+        },
+        {
+          "area_id": "11959",
+          "dungeon_id": "90028",
+          "label": "Kanshou and Bakuya",
+          "filename": "global_spd_bn_list_00030.png",
+          "release": "2018-02-16",
+          "season": "season2",
+          "source": "season2",
+          "order": 73
+        },
+        {
+          "area_id": "11956",
+          "dungeon_id": "1195601",
+          "label": "The Giant Gingerbread Man",
+          "filename": "global_spd_bn_list_00028.png",
+          "release": "2017-12-29",
+          "season": "season2",
+          "source": "season2",
+          "order": 85
+        },
+        {
+          "area_id": "11963",
+          "dungeon_id": "1196301",
+          "label": "Hasiko's Revenge",
+          "filename": "global_spd_bn_list_00040.png",
+          "release": "2018-10-05",
+          "season": "season2",
+          "source": "season2",
+          "order": 105
+        },
+        {
+          "area_id": "856",
+          "dungeon_id": "85601",
+          "label": "35 Million Downloads Raffle",
+          "filename": "spd_35Mill_Lottery.png",
+          "release": "2018-11-02",
+          "season": "season2",
+          "source": "season2",
+          "order": 111
+        },
+        {
           "area_id": "902",
-          "dungeon_id": "90002",
-          "parent_id": "campaign_902",
+          "dungeon_id": "90201",
+          "parent_id": "family_chamber_challenges",
           "label": "Chamber of Challenges",
           "filename": "event_902.png",
           "release": "",
           "season": "permanent",
-          "source": "permanent",
+          "source": "family",
           "order": 0
         },
         {
@@ -3339,6 +3916,7 @@
           "source": "permanent",
           "order": 3
         },
+        {"area_id":"701","dungeon_id":"70101","filename":"event_701.png","release":"2015-12-29","season":"season1","source":"collaborations","order":4,"parent_id":"campaign_701","label":"The Spearmaiden"},
         {
           "area_id": "702",
           "dungeon_id": "70201",
@@ -3619,7 +4197,7 @@
           "dungeon_id": "94701",
           "parent_id": "campaign_947",
           "label": "Trial of Vengeance",
-          "filename": "event_947.png",
+          "filename": "global_spd_bn_list_00044.png",
           "release": "2018-11-23",
           "season": "season2",
           "source": "season2",
@@ -3893,12 +4471,12 @@
           "area_id": "986",
           "dungeon_id": "98601",
           "parent_id": "campaign_986",
-          "label": "Mean Ghouls",
+          "label": "Mean Ghouls (Update)",
           "filename": "event_986.png",
-          "release": "2019-10-31",
-          "season": "season2",
-          "source": "season2",
-          "order": 192
+          "release": "2020-10-29",
+          "season": "season3",
+          "source": "season3",
+          "order": 316
         },
         {
           "area_id": "869",
@@ -3939,9 +4517,9 @@
           "parent_id": "campaign_993",
           "label": "Sleigh the Grinch",
           "filename": "event_993.png",
-          "release": "2019-12-26",
-          "season": "season2",
-          "source": "season2",
+          "release": "2020-12-31",
+          "season": "season3",
+          "source": "season3",
           "order": 207
         },
         {
@@ -4055,17 +4633,6 @@
           "order": 234
         },
         {
-          "area_id": "920",
-          "dungeon_id": "92001",
-          "parent_id": "campaign_920",
-          "label": "Dark Visions",
-          "filename": "event_dark_visions.png",
-          "release": "2020-04-23",
-          "season": "season3",
-          "source": "season3",
-          "order": 239
-        },
-        {
           "area_id": "3015",
           "dungeon_id": "301501",
           "parent_id": "campaign_3015",
@@ -4077,17 +4644,6 @@
           "order": 242
         },
         {
-          "area_id": "922",
-          "dungeon_id": "92201",
-          "parent_id": "campaign_922",
-          "label": "Dark Visions",
-          "filename": "event_dark_visions.png",
-          "release": "2020-05-28",
-          "season": "season3",
-          "source": "season3",
-          "order": 253
-        },
-        {
           "area_id": "3079",
           "dungeon_id": "307901",
           "parent_id": "campaign_3079",
@@ -4097,17 +4653,6 @@
           "season": "season3",
           "source": "season3",
           "order": 256
-        },
-        {
-          "area_id": "924",
-          "dungeon_id": "92401",
-          "parent_id": "campaign_924",
-          "label": "Dark Visions",
-          "filename": "event_dark_visions.png",
-          "release": "2020-06-25",
-          "season": "season3",
-          "source": "season3",
-          "order": 260
         },
         {
           "area_id": "308",
@@ -4154,17 +4699,6 @@
           "order": 267
         },
         {
-          "area_id": "925",
-          "dungeon_id": "92501",
-          "parent_id": "campaign_925",
-          "label": "Dark Visions",
-          "filename": "event_dark_visions.png",
-          "release": "2020-07-16",
-          "season": "season3",
-          "source": "season3",
-          "order": 269
-        },
-        {
           "area_id": "3124",
           "dungeon_id": "312401",
           "parent_id": "campaign_3124",
@@ -4207,17 +4741,6 @@
           "season": "season3",
           "source": "season3",
           "order": 280
-        },
-        {
-          "area_id": "926",
-          "dungeon_id": "92601",
-          "parent_id": "campaign_926",
-          "label": "Dark Visions",
-          "filename": "event_dark_visions.png",
-          "release": "2020-08-20",
-          "season": "season3",
-          "source": "season3",
-          "order": 281
         },
         {
           "area_id": "3129",
@@ -4306,17 +4829,6 @@
           "season": "season3",
           "source": "season3",
           "order": 297
-        },
-        {
-          "area_id": "927",
-          "dungeon_id": "92701",
-          "parent_id": "campaign_927",
-          "label": "Dark Visions",
-          "filename": "event_dark_visions.png",
-          "release": "2020-09-24",
-          "season": "season3",
-          "source": "season3",
-          "order": 298
         },
         {
           "area_id": "1030",
@@ -4429,17 +4941,6 @@
           "order": 313
         },
         {
-          "area_id": "928",
-          "dungeon_id": "92801",
-          "parent_id": "campaign_928",
-          "label": "Dark Visions",
-          "filename": "event_dark_visions.png",
-          "release": "2020-10-29",
-          "season": "season3",
-          "source": "season3",
-          "order": 315
-        },
-        {
           "area_id": "1034",
           "dungeon_id": "103401",
           "parent_id": "campaign_1034",
@@ -4493,17 +4994,6 @@
           "season": "season3",
           "source": "season3",
           "order": 322
-        },
-        {
-          "area_id": "929",
-          "dungeon_id": "92901",
-          "parent_id": "campaign_929",
-          "label": "Dark Visions",
-          "filename": "event_dark_visions.png",
-          "release": "2020-11-26",
-          "season": "season3",
-          "source": "season3",
-          "order": 323
         },
         {
           "area_id": "3204",
@@ -4572,17 +5062,6 @@
           "order": 334
         },
         {
-          "area_id": "934",
-          "dungeon_id": "93401",
-          "parent_id": "campaign_934",
-          "label": "Dark Visions",
-          "filename": "event_dark_visions.png",
-          "release": "2020-12-24",
-          "season": "season3",
-          "source": "season3",
-          "order": 335
-        },
-        {
           "area_id": "1040",
           "dungeon_id": "104001",
           "parent_id": "campaign_1040",
@@ -4625,17 +5104,6 @@
           "season": "season3",
           "source": "season3",
           "order": 343
-        },
-        {
-          "area_id": "935",
-          "dungeon_id": "93501",
-          "parent_id": "campaign_935",
-          "label": "Dark Visions",
-          "filename": "event_dark_visions.png",
-          "release": "2021-01-28",
-          "season": "season3",
-          "source": "season3",
-          "order": 344
         },
         {
           "area_id": "3232",
@@ -4702,17 +5170,6 @@
           "season": "season3",
           "source": "season3",
           "order": 355
-        },
-        {
-          "area_id": "936",
-          "dungeon_id": "93601",
-          "parent_id": "campaign_936",
-          "label": "Dark Visions",
-          "filename": "event_dark_visions.png",
-          "release": "2021-02-25",
-          "season": "season3",
-          "source": "season3",
-          "order": 356
         },
         {
           "area_id": "3237",
@@ -4792,17 +5249,6 @@
           "order": 370
         },
         {
-          "area_id": "938",
-          "dungeon_id": "93801",
-          "parent_id": "campaign_938",
-          "label": "Dark Visions",
-          "filename": "event_dark_visions.png",
-          "release": "2021-03-25",
-          "season": "season3",
-          "source": "season3",
-          "order": 371
-        },
-        {
           "area_id": "1057",
           "dungeon_id": "105701",
           "parent_id": "campaign_1057",
@@ -4834,17 +5280,6 @@
           "season": "season3",
           "source": "season3",
           "order": 379
-        },
-        {
-          "area_id": "939",
-          "dungeon_id": "93901",
-          "parent_id": "campaign_939",
-          "label": "Dark Visions",
-          "filename": "event_dark_visions.png",
-          "release": "2021-04-22",
-          "season": "season3",
-          "source": "season3",
-          "order": 380
         },
         {
           "area_id": "1059",
@@ -4913,17 +5348,6 @@
           "order": 390
         },
         {
-          "area_id": "941",
-          "dungeon_id": "94101",
-          "parent_id": "campaign_941",
-          "label": "Dark Visions",
-          "filename": "event_dark_visions.png",
-          "release": "2021-05-27",
-          "season": "season3",
-          "source": "season3",
-          "order": 392
-        },
-        {
           "area_id": "1063",
           "dungeon_id": "106301",
           "parent_id": "campaign_1063",
@@ -4944,6 +5368,28 @@
           "season": "season3",
           "source": "season3",
           "order": 394
+        },
+        {
+          "area_id": "1060",
+          "dungeon_id": "106001",
+          "parent_id": "campaign_1060",
+          "label": "Winged Wisdom",
+          "filename": "global_spd_bn_list_00186.png",
+          "release": "2021-06-17",
+          "season": "season3",
+          "source": "season3",
+          "order": 396
+        },
+        {
+          "area_id": "1061",
+          "dungeon_id": "106101",
+          "parent_id": "campaign_1061",
+          "label": "Winged Terror",
+          "filename": "global_spd_bn_list_00187.png",
+          "release": "2021-06-17",
+          "season": "season3",
+          "source": "season3",
+          "order": 397
         },
         {
           "area_id": "6011",
@@ -4988,17 +5434,6 @@
           "season": "season3",
           "source": "season3",
           "order": 404
-        },
-        {
-          "area_id": "942",
-          "dungeon_id": "94201",
-          "parent_id": "campaign_942",
-          "label": "Dark Visions",
-          "filename": "event_dark_visions.png",
-          "release": "2021-07-22",
-          "season": "season3",
-          "source": "season3",
-          "order": 407
         },
         {
           "area_id": "4031",
@@ -5067,17 +5502,6 @@
           "order": 417
         },
         {
-          "area_id": "944",
-          "dungeon_id": "94401",
-          "parent_id": "campaign_944",
-          "label": "Dark Visions",
-          "filename": "event_dark_visions.png",
-          "release": "2021-08-26",
-          "season": "season3",
-          "source": "season3",
-          "order": 419
-        },
-        {
           "area_id": "6031",
           "dungeon_id": "603101",
           "parent_id": "campaign_6031",
@@ -5142,17 +5566,6 @@
           "season": "season3",
           "source": "season3",
           "order": 430
-        },
-        {
-          "area_id": "945",
-          "dungeon_id": "94501",
-          "parent_id": "campaign_945",
-          "label": "Dark Visions",
-          "filename": "event_dark_visions.png",
-          "release": "2021-10-07",
-          "season": "season3",
-          "source": "season3",
-          "order": 431
         },
         {
           "area_id": "4051",
@@ -5232,17 +5645,6 @@
           "order": 443
         },
         {
-          "area_id": "946",
-          "dungeon_id": "94601",
-          "parent_id": "campaign_946",
-          "label": "Dark Visions",
-          "filename": "event_dark_visions.png",
-          "release": "2021-12-02",
-          "season": "season4",
-          "source": "season4",
-          "order": 447
-        },
-        {
           "area_id": "4061",
           "dungeon_id": "406101",
           "parent_id": "campaign_4061",
@@ -5309,26 +5711,26 @@
           "order": 459
         },
         {
-          "area_id": "949",
-          "dungeon_id": "94901",
-          "parent_id": "campaign_949",
-          "label": "Dark Visions",
-          "filename": "event_dark_visions.png",
-          "release": "2022-01-06",
-          "season": "season4",
-          "source": "season4",
-          "order": 460
+          "area_id": "11969",
+          "dungeon_id": "1196901",
+          "parent_id": "campaign_11969",
+          "label": "Return of the Cruelest Creations",
+          "filename": "global_spd_bn_list_00216.png",
+          "release": "2021-08-26",
+          "season": "season3",
+          "source": "season3",
+          "order": 452
         },
         {
           "area_id": "4071",
           "dungeon_id": "407101",
-          "parent_id": "campaign_4071",
-          "label": "Omega Spawn Rush",
-          "filename": "event_4071.png",
-          "release": "2022-01-06",
+          "parent_id": "campaign_9923",
+          "label": "Fighting Back Memories",
+          "filename": "global_spd_bn_list_00311.png",
+          "release": "2023-02-02",
           "season": "season4",
           "source": "season4",
-          "order": 462
+          "order": 601
         },
         {
           "area_id": "6061",
@@ -5408,17 +5810,6 @@
           "order": 477
         },
         {
-          "area_id": "953",
-          "dungeon_id": "95301",
-          "parent_id": "campaign_953",
-          "label": "Dark Visions",
-          "filename": "event_dark_visions.png",
-          "release": "2022-03-10",
-          "season": "season4",
-          "source": "season4",
-          "order": 479
-        },
-        {
           "area_id": "7180",
           "dungeon_id": "718001",
           "parent_id": "campaign_7180",
@@ -5465,13 +5856,13 @@
         {
           "area_id": "6081",
           "dungeon_id": "608101",
-          "parent_id": "campaign_6081",
-          "label": "The Exostars",
-          "filename": "event_6081.png",
-          "release": "2022-04-14",
+          "parent_id": "campaign_9924",
+          "label": "Fighting Back Memories II",
+          "filename": "global_spd_bn_list_00312.png",
+          "release": "2023-02-16",
           "season": "season4",
           "source": "season4",
-          "order": 488
+          "order": 605
         },
         {
           "area_id": "4101",
@@ -5494,17 +5885,6 @@
           "season": "season4",
           "source": "season4",
           "order": 493
-        },
-        {
-          "area_id": "955",
-          "dungeon_id": "95501",
-          "parent_id": "campaign_955",
-          "label": "Dark Visions",
-          "filename": "event_dark_visions.png",
-          "release": "2022-05-12",
-          "season": "season4",
-          "source": "season4",
-          "order": 495
         },
         {
           "area_id": "4111",
@@ -5650,17 +6030,6 @@
           "order": 521
         },
         {
-          "area_id": "959",
-          "dungeon_id": "95901",
-          "parent_id": "campaign_959",
-          "label": "Dark Visions",
-          "filename": "event_dark_visions.png",
-          "release": "2022-08-04",
-          "season": "season4",
-          "source": "season4",
-          "order": 523
-        },
-        {
           "area_id": "4151",
           "dungeon_id": "415101",
           "parent_id": "campaign_4151",
@@ -5747,6 +6116,16 @@
           "season": "season4",
           "source": "season4",
           "order": 536
+        },
+        {
+          "area_id": "4061",
+          "dungeon_id": "406102",
+          "label": "A Spring of Memories (Update)",
+          "filename": "spd_20220411_bn_list_FF10_Reprint.png",
+          "release": "2022-09-08",
+          "season": "season4",
+          "source": "season4",
+          "order": 537
         },
         {
           "area_id": "4171",
@@ -5857,17 +6236,6 @@
           "season": "season4",
           "source": "collaborations",
           "order": 556
-        },
-        {
-          "area_id": "9918",
-          "dungeon_id": "991801",
-          "parent_id": "campaign_9918",
-          "label": "Dark Visions",
-          "filename": "event_dark_visions.png",
-          "release": "2022-11-10",
-          "season": "season4",
-          "source": "season4",
-          "order": 557
         },
         {
           "area_id": "6171",
@@ -6068,17 +6436,6 @@
           "order": 587
         },
         {
-          "area_id": "9919",
-          "dungeon_id": "991901",
-          "parent_id": "campaign_9919",
-          "label": "Dark Visions",
-          "filename": "event_dark_visions.png",
-          "release": "2023-01-05",
-          "season": "season4",
-          "source": "season4",
-          "order": 588
-        },
-        {
           "area_id": "6181",
           "dungeon_id": "618101",
           "parent_id": "campaign_6181",
@@ -6123,17 +6480,6 @@
           "order": 595
         },
         {
-          "area_id": "9925",
-          "dungeon_id": "992501",
-          "parent_id": "campaign_9925",
-          "label": "Dark Visions",
-          "filename": "event_dark_visions.png",
-          "release": "2023-02-02",
-          "season": "season4",
-          "source": "season4",
-          "order": 599
-        },
-        {
           "area_id": "5133",
           "dungeon_id": "513301",
           "parent_id": "campaign_5133",
@@ -6176,17 +6522,6 @@
           "season": "season4",
           "source": "season4",
           "order": 607
-        },
-        {
-          "area_id": "9926",
-          "dungeon_id": "992601",
-          "parent_id": "campaign_9926",
-          "label": "Dark Visions",
-          "filename": "event_dark_visions.png",
-          "release": "2023-03-02",
-          "season": "season4",
-          "source": "season4",
-          "order": 608
         },
         {
           "area_id": "5134",
@@ -6299,17 +6634,6 @@
           "order": 624
         },
         {
-          "area_id": "9931",
-          "dungeon_id": "993101",
-          "parent_id": "campaign_9931",
-          "label": "Dark Visions",
-          "filename": "event_dark_visions.png",
-          "release": "2023-04-06",
-          "season": "season4",
-          "source": "season4",
-          "order": 625
-        },
-        {
           "area_id": "6203",
           "dungeon_id": "620301",
           "parent_id": "campaign_6203",
@@ -6396,17 +6720,6 @@
           "season": "season4",
           "source": "season4",
           "order": 636
-        },
-        {
-          "area_id": "9934",
-          "dungeon_id": "993401",
-          "parent_id": "campaign_9934",
-          "label": "Dark Visions",
-          "filename": "event_dark_visions.png",
-          "release": "2023-05-04",
-          "season": "season4",
-          "source": "season4",
-          "order": 637
         },
         {
           "area_id": "4281",
@@ -6684,17 +6997,6 @@
           "order": 672
         },
         {
-          "area_id": "9937",
-          "dungeon_id": "993701",
-          "parent_id": "campaign_9937",
-          "label": "Dark Visions",
-          "filename": "event_dark_visions.png",
-          "release": "2023-07-13",
-          "season": "season4",
-          "source": "season4",
-          "order": 673
-        },
-        {
           "area_id": "4331",
           "dungeon_id": "433101",
           "parent_id": "campaign_4331",
@@ -6838,17 +7140,6 @@
           "order": 694
         },
         {
-          "area_id": "9945",
-          "dungeon_id": "994501",
-          "parent_id": "campaign_9945",
-          "label": "Dark Visions",
-          "filename": "event_dark_visions.png",
-          "release": "2023-09-28",
-          "season": "season4",
-          "source": "season4",
-          "order": 696
-        },
-        {
           "area_id": "5162",
           "dungeon_id": "516201",
           "parent_id": "campaign_5162",
@@ -6902,17 +7193,6 @@
           "season": "season4",
           "source": "season4",
           "order": 702
-        },
-        {
-          "area_id": "9949",
-          "dungeon_id": "994901",
-          "parent_id": "campaign_9949",
-          "label": "Dark Visions",
-          "filename": "event_dark_visions.png",
-          "release": "2023-12-07",
-          "season": "season4",
-          "source": "season4",
-          "order": 710
         },
         {
           "area_id": "4381",
@@ -7091,17 +7371,6 @@
           "order": 731
         },
         {
-          "area_id": "9953",
-          "dungeon_id": "995301",
-          "parent_id": "campaign_9953",
-          "label": "Dark Visions",
-          "filename": "event_dark_visions.png",
-          "release": "2024-02-01",
-          "season": "season4",
-          "source": "season4",
-          "order": 733
-        },
-        {
           "area_id": "6311",
           "dungeon_id": "631101",
           "parent_id": "campaign_6311",
@@ -7221,6 +7490,17 @@
           "season": "season4",
           "source": "season4",
           "order": 757
+        },
+        {
+          "area_id": "1091",
+          "parent_id": "family_chronicle_battle",
+          "label": "Chronicle Battle",
+          "filename": "spd_20210630_bn_list_Chronicle_FF10.png",
+          "release": "2021-11-25",
+          "season": "season4",
+          "source": "family",
+          "order": 0,
+          "dungeon_id": "109101"
         }
       ]
     },
@@ -7229,6 +7509,57 @@
       "label": "Explorations",
       "filename": "explorations.png",
       "children": [
+        {
+          "area_id": "764",
+          "dungeon_id": "76401",
+          "label": "Glaive Castle - Exploration",
+          "filename": "event_764.png",
+          "release": "2017-06-08",
+          "season": "season2",
+          "source": "collaborations",
+          "order": 25
+        },
+        {
+          "area_id": "11953",
+          "dungeon_id": "1195301",
+          "label": "Trials of Love",
+          "filename": "global_spd_bn_list_00011.png",
+          "release": "2017-02-10",
+          "season": "season1",
+          "source": "season1",
+          "order": 32
+        },
+        {
+          "area_id": "11958",
+          "dungeon_id": "1195801",
+          "label": "Festival of Love",
+          "filename": "global_spd_bn_list_00029.png",
+          "release": "2018-02-09",
+          "season": "season2",
+          "source": "season2",
+          "order": 73,
+          "parent_id": "campaign_11958"
+        },
+        {
+          "area_id": "11961",
+          "dungeon_id": "1196101",
+          "label": "Sun, Sand, and Sea",
+          "filename": "global_spd_bn_list_00038.png",
+          "release": "2018-09-21",
+          "season": "season2",
+          "source": "season2",
+          "order": 89
+        },
+        {
+          "area_id": "900",
+          "dungeon_id": "90000",
+          "label": "Expedition - Into the Abyss",
+          "filename": "global_spd_bn_list_00003.png",
+          "release": "2016-08-19",
+          "season": "season1",
+          "source": "season1",
+          "order": 19
+        },
         {
           "area_id": "707",
           "dungeon_id": "70701",
@@ -7872,14 +8203,15 @@
           "filename": "event_3055.png"
         },
         {
-          "area_id": "3076",
-          "dungeon_id": "307601",
+          "area_id": "1050",
+          "dungeon_id": "105001",
           "edition_id": "3076",
           "label": "WOTV FFBE Equipment Enhancement Event",
           "season": "season2",
           "source": "collaborations",
           "release": "2019-12-16",
-          "filename": "event_3076.png"
+          "filename": "event_1050.png",
+          "parent_id": "family_wotv_enhancement"
         },
         {
           "area_id": "3094",
@@ -7890,16 +8222,6 @@
           "source": "season2",
           "release": "2020-01-17",
           "filename": "event_3094.png"
-        },
-        {
-          "area_id": "3127",
-          "dungeon_id": "312701",
-          "edition_id": "3127",
-          "label": "WOTV FFBE Equipment Enhancement Event",
-          "season": "season3",
-          "source": "collaborations",
-          "release": "2020-03-16",
-          "filename": "event_3127.png"
         },
         {
           "area_id": "3024",
@@ -7940,16 +8262,6 @@
           "source": "season3",
           "release": "2021-01-07",
           "filename": "event_1043.png"
-        },
-        {
-          "area_id": "1050",
-          "dungeon_id": "105001",
-          "edition_id": "1050",
-          "label": "WOTV FFBE Equipment Enhancement Event",
-          "season": "season3",
-          "source": "collaborations",
-          "release": "2021-03-25",
-          "filename": "event_1050.png"
         },
         {
           "area_id": "1058",
@@ -8092,16 +8404,6 @@
           "filename": "event_9904.png"
         },
         {
-          "area_id": "9903",
-          "dungeon_id": "990301",
-          "edition_id": "9903",
-          "label": "WOTV FFBE Equipment Enhancement Event",
-          "season": "season4",
-          "source": "collaborations",
-          "release": "2022-08-18",
-          "filename": "event_9903.png"
-        },
-        {
           "area_id": "9912",
           "dungeon_id": "991201",
           "edition_id": "9912",
@@ -8186,14 +8488,6 @@
         {
           "area_id": "904",
           "dungeon_id": "90401",
-          "release": "",
-          "season": "permanent",
-          "source": "permanent",
-          "order": 0
-        },
-        {
-          "area_id": "905",
-          "dungeon_id": "90005",
           "release": "",
           "season": "permanent",
           "source": "permanent",
@@ -8346,6 +8640,7 @@
       ],
       "filename": "event_6373.png"
     },
+    "campaign_701": {"area_id":"701","label":"The Spearmaiden","filename":"event_701.png","campaign":true,"children":[{"area_id":"701","dungeon_id":"70101","filename":"event_701.png","release":"2015-12-29","season":"season1","source":"collaborations","order":4}]},
     "campaign_702": {
       "area_id": "702",
       "label": "Seven Heroes Incoming!",
@@ -8378,22 +8673,6 @@
       ],
       "filename": "event_703.png"
     },
-    "campaign_738": {
-      "area_id": "738",
-      "label": "Assault! Nef-Garmat!",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "738",
-          "dungeon_id": "73801",
-          "release": "2016-12-22",
-          "season": "season1",
-          "source": "collaborations",
-          "order": 7
-        }
-      ],
-      "filename": "jp_event_738_en.png"
-    },
     "campaign_906": {
       "area_id": "906",
       "label": "Dread Frost Arrives",
@@ -8425,22 +8704,6 @@
         }
       ],
       "filename": "event_743.png"
-    },
-    "campaign_742": {
-      "area_id": "742",
-      "label": "The Four Sinistrals Attack!",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "742",
-          "dungeon_id": "74201",
-          "release": "2017-01-20",
-          "season": "season1",
-          "source": "collaborations",
-          "order": 10
-        }
-      ],
-      "filename": "jp_event_742_en.png"
     },
     "campaign_907": {
       "area_id": "907",
@@ -8481,22 +8744,6 @@
         }
       ],
       "filename": "event_708.png"
-    },
-    "campaign_722": {
-      "area_id": "722",
-      "label": "March on Ifrit",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "722",
-          "dungeon_id": "72201",
-          "release": "2017-03-17",
-          "season": "season1",
-          "source": "season1",
-          "order": 13
-        }
-      ],
-      "filename": "event_722.png"
     },
     "campaign_712": {
       "area_id": "712",
@@ -8545,22 +8792,6 @@
         }
       ],
       "filename": "event_724.png"
-    },
-    "campaign_222": {
-      "area_id": "222",
-      "label": "Vision of Bahamut",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "222",
-          "dungeon_id": "22201",
-          "release": "2017-05-12",
-          "season": "season1",
-          "source": "season1",
-          "order": 17
-        }
-      ],
-      "filename": "event_222.png"
     },
     "campaign_912": {
       "area_id": "912",
@@ -8625,22 +8856,6 @@
         }
       ],
       "filename": "event_719.png"
-    },
-    "campaign_751": {
-      "area_id": "751",
-      "label": "March on Titan",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "751",
-          "dungeon_id": "75101",
-          "release": "2017-06-02",
-          "season": "season1",
-          "source": "season1",
-          "order": 22
-        }
-      ],
-      "filename": "event_751.png"
     },
     "campaign_752": {
       "area_id": "752",
@@ -8842,22 +9057,6 @@
       ],
       "filename": "event_726.png"
     },
-    "campaign_734": {
-      "area_id": "734",
-      "label": "One Year Anniversary, Kupo!",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "734",
-          "dungeon_id": "73401",
-          "release": "2017-06-29",
-          "season": "season1",
-          "source": "season1",
-          "order": 30
-        }
-      ],
-      "filename": "Banner-One_Year_Celebration_Kupo.png"
-    },
     "campaign_727": {
       "area_id": "727",
       "label": "Henne Mines",
@@ -8977,22 +9176,6 @@
         }
       ],
       "filename": "event_728.png"
-    },
-    "campaign_771": {
-      "area_id": "771",
-      "label": "Luxendarc, Land of Light and Shadow",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "771",
-          "dungeon_id": "77101",
-          "release": "2017-07-21",
-          "season": "season1",
-          "source": "collaborations",
-          "order": 34
-        }
-      ],
-      "filename": "jp_event_771_en.png"
     },
     "campaign_772": {
       "area_id": "772",
@@ -9305,22 +9488,6 @@
         }
       ],
       "filename": "event_736.png"
-    },
-    "campaign_730": {
-      "area_id": "730",
-      "label": "The Shadow Lord Invades",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "730",
-          "dungeon_id": "73001",
-          "release": "2017-09-15",
-          "season": "season1",
-          "source": "season1",
-          "order": 45
-        }
-      ],
-      "filename": "event_730.png"
     },
     "campaign_717": {
       "area_id": "717",
@@ -9650,22 +9817,6 @@
       ],
       "filename": "event_749.png"
     },
-    "campaign_747": {
-      "area_id": "747",
-      "label": "King of Darkness",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "747",
-          "dungeon_id": "74701",
-          "release": "2017-12-08",
-          "season": "season2",
-          "source": "season2",
-          "order": 57
-        }
-      ],
-      "filename": "event_747.png"
-    },
     "campaign_744": {
       "area_id": "744",
       "label": "Destroy the Reactor",
@@ -9906,22 +10057,6 @@
       ],
       "filename": "event_760.png"
     },
-    "campaign_766": {
-      "area_id": "766",
-      "label": "Imperial Infiltration",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "766",
-          "dungeon_id": "76601",
-          "release": "2018-02-23",
-          "season": "season2",
-          "source": "season2",
-          "order": 64
-        }
-      ],
-      "filename": "event_766.png"
-    },
     "campaign_753": {
       "area_id": "753",
       "label": "Alexandria Castle",
@@ -9969,22 +10104,6 @@
         }
       ],
       "filename": "event_754.png"
-    },
-    "campaign_813": {
-      "area_id": "813",
-      "label": "Tomb of the Silversmith",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "813",
-          "dungeon_id": "81301",
-          "release": "2018-03-09",
-          "season": "season2",
-          "source": "collaborations",
-          "order": 68
-        }
-      ],
-      "filename": "event_813.png"
     },
     "campaign_814": {
       "area_id": "814",
@@ -10226,22 +10345,6 @@
       ],
       "filename": "event_759.png"
     },
-    "campaign_761": {
-      "area_id": "761",
-      "label": "March on Garuda",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "761",
-          "dungeon_id": "76101",
-          "release": "2018-04-20",
-          "season": "season2",
-          "source": "season2",
-          "order": 75
-        }
-      ],
-      "filename": "event_761.png"
-    },
     "campaign_714": {
       "area_id": "714",
       "label": "Monster Carnival",
@@ -10409,22 +10512,6 @@
         }
       ],
       "filename": "event_775.png"
-    },
-    "campaign_797": {
-      "area_id": "797",
-      "label": "Dracotaur Lancer",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "797",
-          "dungeon_id": "79701",
-          "release": "2018-05-25",
-          "season": "season2",
-          "source": "season2",
-          "order": 82
-        }
-      ],
-      "filename": "event_797.png"
     },
     "campaign_798": {
       "area_id": "798",
@@ -10794,22 +10881,6 @@
       ],
       "filename": "event_785.png"
     },
-    "campaign_781": {
-      "area_id": "781",
-      "label": "Vanquish Jie Revorse!",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "781",
-          "dungeon_id": "78101",
-          "release": "2018-07-27",
-          "season": "season2",
-          "source": "collaborations",
-          "order": 92
-        }
-      ],
-      "filename": "event_781.png"
-    },
     "campaign_782": {
       "area_id": "782",
       "label": "Defeat Jie Revorse - GOD",
@@ -11058,22 +11129,6 @@
       ],
       "filename": "event_937.png"
     },
-    "campaign_792": {
-      "area_id": "792",
-      "label": "Estark's Challenge",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "792",
-          "dungeon_id": "79201",
-          "release": "2018-09-07",
-          "season": "season2",
-          "source": "collaborations",
-          "order": 100
-        }
-      ],
-      "filename": "event_792.png"
-    },
     "campaign_795": {
       "area_id": "795",
       "label": "Shrine of Ru'Avitau - Exploration",
@@ -11185,22 +11240,6 @@
         }
       ],
       "filename": "event_796.png"
-    },
-    "campaign_940": {
-      "area_id": "940",
-      "label": "Darkness Awakens",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "940",
-          "dungeon_id": "94001",
-          "release": "2018-09-28",
-          "season": "season2",
-          "source": "season2",
-          "order": 104
-        }
-      ],
-      "filename": "event_940.png"
     },
     "campaign_799": {
       "area_id": "799",
@@ -11377,22 +11416,6 @@
         }
       ],
       "filename": "event_801.png"
-    },
-    "campaign_802": {
-      "area_id": "802",
-      "label": "Lost City of Dipan",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "802",
-          "dungeon_id": "80201",
-          "release": "2018-10-26",
-          "season": "season2",
-          "source": "collaborations",
-          "order": 108
-        }
-      ],
-      "filename": "event_802.png"
     },
     "campaign_810": {
       "area_id": "810",
@@ -11616,7 +11639,7 @@
           "order": 113
         }
       ],
-      "filename": "event_947.png"
+      "filename": "global_spd_bn_list_00044.png"
     },
     "campaign_706": {
       "area_id": "706",
@@ -11801,38 +11824,6 @@
         }
       ],
       "filename": "event_812.png"
-    },
-    "campaign_948": {
-      "area_id": "948",
-      "label": "Fan Festa 2018 Raid",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "948",
-          "dungeon_id": "94801",
-          "release": "2018-12-08",
-          "season": "season2",
-          "source": "season2",
-          "order": 117
-        }
-      ],
-      "filename": "event_948.png"
-    },
-    "campaign_862": {
-      "area_id": "862",
-      "label": "Heartless: Guard Armor",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "862",
-          "dungeon_id": "86201",
-          "release": "2018-12-28",
-          "season": "season2",
-          "source": "collaborations",
-          "order": 118
-        }
-      ],
-      "filename": "event_862.png"
     },
     "campaign_952": {
       "area_id": "952",
@@ -12266,22 +12257,6 @@
       ],
       "filename": "event_956.png"
     },
-    "campaign_958": {
-      "area_id": "958",
-      "label": "Darkness Apocalypse",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "958",
-          "dungeon_id": "95801",
-          "release": "2019-02-22",
-          "season": "season2",
-          "source": "season2",
-          "order": 130
-        }
-      ],
-      "filename": "event_958.png"
-    },
     "campaign_815": {
       "area_id": "815",
       "label": "Cave of Shadows",
@@ -12441,22 +12416,6 @@
         }
       ],
       "filename": "event_828.png"
-    },
-    "campaign_819": {
-      "area_id": "819",
-      "label": "Elements' Formation",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "819",
-          "dungeon_id": "81901",
-          "release": "2019-03-29",
-          "season": "season2",
-          "source": "collaborations",
-          "order": 133
-        }
-      ],
-      "filename": "event_819.png"
     },
     "campaign_820": {
       "area_id": "820",
@@ -12690,22 +12649,6 @@
       ],
       "filename": "event_962.png"
     },
-    "campaign_824": {
-      "area_id": "824",
-      "label": "First and Last",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "824",
-          "dungeon_id": "82401",
-          "release": "2019-04-26",
-          "season": "season2",
-          "source": "collaborations",
-          "order": 140
-        }
-      ],
-      "filename": "event_824.png"
-    },
     "campaign_825": {
       "area_id": "825",
       "label": "The Crimson Gear",
@@ -12738,6 +12681,14 @@
         {
           "area_id": "831",
           "dungeon_id": "83101",
+          "release": "2019-05-03",
+          "season": "season2",
+          "source": "season2",
+          "order": 142
+        },
+        {
+          "area_id": "832",
+          "dungeon_id": "83201",
           "release": "2019-05-03",
           "season": "season2",
           "source": "season2",
@@ -12914,22 +12865,6 @@
       ],
       "filename": "event_723.png"
     },
-    "campaign_829": {
-      "area_id": "829",
-      "label": "The Orders and the Magitek Ruins",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "829",
-          "dungeon_id": "82901",
-          "release": "2019-05-17",
-          "season": "season2",
-          "source": "season2",
-          "order": 145
-        }
-      ],
-      "filename": "event_829.png"
-    },
     "campaign_841": {
       "area_id": "841",
       "label": "Figaro Castle",
@@ -12977,6 +12912,150 @@
         }
       ],
       "filename": "event_842.png"
+    },
+    "campaign_893": {
+      "area_id": "893",
+      "label": "The Lost Mirror Image",
+      "filename": "event_893.png",
+      "campaign": true,
+      "children": [
+        {
+          "area_id": "893",
+          "dungeon_id": "89301",
+          "release": "2019-06-07",
+          "season": "season3",
+          "source": "season3",
+          "order": 149
+        },
+        {
+          "area_id": "893",
+          "dungeon_id": "89302",
+          "release": "2019-06-07",
+          "season": "season3",
+          "source": "season3",
+          "order": 149
+        },
+        {
+          "area_id": "893",
+          "dungeon_id": "89303",
+          "release": "2019-06-07",
+          "season": "season3",
+          "source": "season3",
+          "order": 149
+        },
+        {
+          "area_id": "893",
+          "dungeon_id": "89304",
+          "release": "2019-06-07",
+          "season": "season3",
+          "source": "season3",
+          "order": 149
+        },
+        {
+          "area_id": "893",
+          "dungeon_id": "89305",
+          "release": "2019-06-07",
+          "season": "season3",
+          "source": "season3",
+          "order": 149
+        },
+        {
+          "area_id": "893",
+          "dungeon_id": "89306",
+          "release": "2019-06-07",
+          "season": "season3",
+          "source": "season3",
+          "order": 149
+        },
+        {
+          "area_id": "893",
+          "dungeon_id": "89307",
+          "release": "2019-06-07",
+          "season": "season3",
+          "source": "season3",
+          "order": 149
+        },
+        {
+          "area_id": "893",
+          "dungeon_id": "89308",
+          "release": "2019-06-07",
+          "season": "season3",
+          "source": "season3",
+          "order": 149
+        }
+      ]
+    },
+    "campaign_3020": {
+      "area_id": "3020",
+      "label": "A Daydream of the Roaring Sea",
+      "filename": "event_3020.png",
+      "campaign": true,
+      "children": [
+        {
+          "area_id": "3020",
+          "dungeon_id": "302001",
+          "release": "2019-08-08",
+          "season": "season3",
+          "source": "season3",
+          "order": 166
+        },
+        {
+          "area_id": "3020",
+          "dungeon_id": "302002",
+          "release": "2019-08-08",
+          "season": "season3",
+          "source": "season3",
+          "order": 166
+        },
+        {
+          "area_id": "3020",
+          "dungeon_id": "302003",
+          "release": "2019-08-08",
+          "season": "season3",
+          "source": "season3",
+          "order": 166
+        },
+        {
+          "area_id": "3020",
+          "dungeon_id": "302004",
+          "release": "2019-08-08",
+          "season": "season3",
+          "source": "season3",
+          "order": 166
+        },
+        {
+          "area_id": "3020",
+          "dungeon_id": "302005",
+          "release": "2019-08-08",
+          "season": "season3",
+          "source": "season3",
+          "order": 166
+        },
+        {
+          "area_id": "3020",
+          "dungeon_id": "302006",
+          "release": "2019-08-08",
+          "season": "season3",
+          "source": "season3",
+          "order": 166
+        },
+        {
+          "area_id": "3020",
+          "dungeon_id": "302007",
+          "release": "2019-08-08",
+          "season": "season3",
+          "source": "season3",
+          "order": 166
+        },
+        {
+          "area_id": "3020",
+          "dungeon_id": "302008",
+          "release": "2019-08-08",
+          "season": "season3",
+          "source": "season3",
+          "order": 166
+        }
+      ]
     },
     "campaign_845": {
       "area_id": "845",
@@ -13122,6 +13201,22 @@
       ],
       "filename": "event_845.png"
     },
+    "campaign_11949": {
+      "area_id": "11949",
+      "label": "Red Hot Music",
+      "campaign": true,
+      "children": [
+        {
+          "area_id": "11949",
+          "dungeon_id": "1194901",
+          "release": "2018-12-12",
+          "season": "season2",
+          "source": "collaborations",
+          "order": 150
+        }
+      ],
+      "filename": "event_11949.png"
+    },
     "campaign_967": {
       "area_id": "967",
       "label": "Pop Hits",
@@ -13153,22 +13248,6 @@
         }
       ],
       "filename": "event_836.png"
-    },
-    "campaign_807": {
-      "area_id": "807",
-      "label": "The Mana Beast",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "807",
-          "dungeon_id": "80701",
-          "release": "2019-06-21",
-          "season": "season2",
-          "source": "collaborations",
-          "order": 152
-        }
-      ],
-      "filename": "event_807.png"
     },
     "campaign_837": {
       "area_id": "837",
@@ -13217,22 +13296,6 @@
         }
       ],
       "filename": "event_808.png"
-    },
-    "campaign_972": {
-      "area_id": "972",
-      "label": "The Fighting Pits",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "972",
-          "dungeon_id": "97201",
-          "release": "2019-06-29",
-          "season": "season2",
-          "source": "season2",
-          "order": 156
-        }
-      ],
-      "filename": "event_972.png"
     },
     "campaign_849": {
       "area_id": "849",
@@ -13394,22 +13457,6 @@
       ],
       "filename": "event_848.png"
     },
-    "campaign_839": {
-      "area_id": "839",
-      "label": "Da-chao Statue",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "839",
-          "dungeon_id": "83901",
-          "release": "2019-07-12",
-          "season": "season2",
-          "source": "season2",
-          "order": 159
-        }
-      ],
-      "filename": "event_839.png"
-    },
     "campaign_970": {
       "area_id": "970",
       "label": "Fundamental Forces",
@@ -13441,22 +13488,6 @@
         }
       ],
       "filename": "event_840.png"
-    },
-    "campaign_851": {
-      "area_id": "851",
-      "label": "Golden Bomb Rush!",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "851",
-          "dungeon_id": "85101",
-          "release": "2019-07-26",
-          "season": "season2",
-          "source": "season2",
-          "order": 162
-        }
-      ],
-      "filename": "event_851.png"
     },
     "campaign_971": {
       "area_id": "971",
@@ -13561,22 +13592,6 @@
         }
       ],
       "filename": "event_979.png"
-    },
-    "campaign_834": {
-      "area_id": "834",
-      "label": "Brigands' Den",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "834",
-          "dungeon_id": "83401",
-          "release": "2019-08-23",
-          "season": "season2",
-          "source": "collaborations",
-          "order": 169
-        }
-      ],
-      "filename": "event_834.png"
     },
     "campaign_980": {
       "area_id": "980",
@@ -13834,22 +13849,6 @@
       ],
       "filename": "jp_event_3038_en.png"
     },
-    "campaign_3022": {
-      "area_id": "3022",
-      "label": "Heartless: Large Body",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "3022",
-          "dungeon_id": "302201",
-          "release": "2019-09-20",
-          "season": "season2",
-          "source": "collaborations",
-          "order": 178
-        }
-      ],
-      "filename": "event_3022.png"
-    },
     "campaign_3031": {
       "area_id": "3031",
       "label": "DQXI S Character Battle",
@@ -13970,22 +13969,6 @@
       ],
       "filename": "event_3026.png"
     },
-    "campaign_857": {
-      "area_id": "857",
-      "label": "Barrier Tower",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "857",
-          "dungeon_id": "85701",
-          "release": "2019-10-11",
-          "season": "season2",
-          "source": "season2",
-          "order": 186
-        }
-      ],
-      "filename": "event_857.png"
-    },
     "campaign_871": {
       "area_id": "871",
       "label": "Castle Palamecia - Exploration",
@@ -14050,34 +14033,18 @@
       ],
       "filename": "event_983.png"
     },
-    "campaign_868": {
-      "area_id": "868",
-      "label": "Floating Continent: Skies",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "868",
-          "dungeon_id": "86801",
-          "release": "2019-10-31",
-          "season": "season2",
-          "source": "season2",
-          "order": 191
-        }
-      ],
-      "filename": "event_868.png"
-    },
     "campaign_986": {
       "area_id": "986",
-      "label": "Mean Ghouls",
+      "label": "Mean Ghouls (Update)",
       "campaign": true,
       "children": [
         {
           "area_id": "986",
           "dungeon_id": "98601",
-          "release": "2019-10-31",
-          "season": "season2",
-          "source": "season2",
-          "order": 192
+          "release": "2020-10-29",
+          "season": "season3",
+          "source": "season3",
+          "order": 316
         }
       ],
       "filename": "event_986.png"
@@ -14338,22 +14305,6 @@
       ],
       "filename": "event_865.png"
     },
-    "campaign_3045": {
-      "area_id": "3045",
-      "label": "Vs. Mordegon",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "3045",
-          "dungeon_id": "304501",
-          "release": "2019-11-21",
-          "season": "season2",
-          "source": "collaborations",
-          "order": 199
-        }
-      ],
-      "filename": "event_3045.png"
-    },
     "campaign_982": {
       "area_id": "982",
       "label": "The Quest for the Chest",
@@ -14602,9 +14553,9 @@
         {
           "area_id": "993",
           "dungeon_id": "99301",
-          "release": "2019-12-26",
-          "season": "season2",
-          "source": "season2",
+          "release": "2020-12-31",
+          "season": "season3",
+          "source": "season3",
           "order": 207
         }
       ],
@@ -14817,22 +14768,6 @@
         }
       ],
       "filename": "event_877.png"
-    },
-    "campaign_889": {
-      "area_id": "889",
-      "label": "Homecoming",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "889",
-          "dungeon_id": "88901",
-          "release": "2020-01-09",
-          "season": "season2",
-          "source": "season2",
-          "order": 213
-        }
-      ],
-      "filename": "event_889.png"
     },
     "campaign_998": {
       "area_id": "998",
@@ -15074,22 +15009,6 @@
       ],
       "filename": "event_999.png"
     },
-    "campaign_1004": {
-      "area_id": "1004",
-      "label": "No Bed of Roses",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "1004",
-          "dungeon_id": "100401",
-          "release": "2020-02-13",
-          "season": "season3",
-          "source": "season3",
-          "order": 221
-        }
-      ],
-      "filename": "event_1004.png"
-    },
     "campaign_892": {
       "area_id": "892",
       "label": "Tower of Zot - Exploration",
@@ -15298,22 +15217,6 @@
       ],
       "filename": "event_882.png"
     },
-    "campaign_3034": {
-      "area_id": "3034",
-      "label": "Vanquish Lady Lilith",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "3034",
-          "dungeon_id": "303401",
-          "release": "2020-03-05",
-          "season": "season3",
-          "source": "season3",
-          "order": 227
-        }
-      ],
-      "filename": "event_3034.png"
-    },
     "campaign_3035": {
       "area_id": "3035",
       "label": "Distorter of Time Atomos",
@@ -15361,22 +15264,6 @@
         }
       ],
       "filename": "event_3021.png"
-    },
-    "campaign_3067": {
-      "area_id": "3067",
-      "label": "The First Homunculus",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "3067",
-          "dungeon_id": "306701",
-          "release": "2020-03-26",
-          "season": "season3",
-          "source": "collaborations",
-          "order": 231
-        }
-      ],
-      "filename": "event_3067.png"
     },
     "campaign_3068": {
       "area_id": "3068",
@@ -15657,22 +15544,6 @@
         }
       ],
       "filename": "event_3042.png"
-    },
-    "campaign_3014": {
-      "area_id": "3014",
-      "label": "Asgard Hill",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "3014",
-          "dungeon_id": "301401",
-          "release": "2020-04-30",
-          "season": "season3",
-          "source": "collaborations",
-          "order": 241
-        }
-      ],
-      "filename": "event_3014.png"
     },
     "campaign_3015": {
       "area_id": "3015",
@@ -15970,22 +15841,6 @@
       ],
       "filename": "event_dark_visions.png"
     },
-    "campaign_3078": {
-      "area_id": "3078",
-      "label": "Guiding Hands",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "3078",
-          "dungeon_id": "307801",
-          "release": "2020-05-28",
-          "season": "season3",
-          "source": "season3",
-          "order": 254
-        }
-      ],
-      "filename": "event_3078.png"
-    },
     "campaign_3069": {
       "area_id": "3069",
       "label": "Bresha Ruins -005 AF-",
@@ -16046,6 +15901,16 @@
           "season": "season3",
           "source": "season3",
           "order": 259
+        },
+        {
+          "area_id": "3091",
+          "dungeon_id": "309101",
+          "label": "Companion Battle - VS Lone Lion Squall",
+          "filename": "event_3083.png",
+          "release": "2020-06-25",
+          "season": "season3",
+          "source": "season3",
+          "order": 263
         }
       ],
       "filename": "event_3083.png"
@@ -16089,22 +15954,6 @@
         }
       ],
       "filename": "event_dark_visions.png"
-    },
-    "campaign_3095": {
-      "area_id": "3095",
-      "label": "Deling City Gateway",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "3095",
-          "dungeon_id": "309501",
-          "release": "2020-06-25",
-          "season": "season3",
-          "source": "season3",
-          "order": 261
-        }
-      ],
-      "filename": "event_3095.png"
     },
     "campaign_3087": {
       "area_id": "3087",
@@ -16274,22 +16123,6 @@
       ],
       "filename": "event_dark_visions.png"
     },
-    "campaign_3111": {
-      "area_id": "3111",
-      "label": "Battle with the Vision of Dark Bahamut",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "3111",
-          "dungeon_id": "311101",
-          "release": "2020-07-16",
-          "season": "season3",
-          "source": "season3",
-          "order": 270
-        }
-      ],
-      "filename": "event_3111.png"
-    },
     "campaign_3108": {
       "area_id": "3108",
       "label": "PandÃ¦monium - Exploration",
@@ -16417,22 +16250,6 @@
         }
       ],
       "filename": "event_3134.png"
-    },
-    "campaign_3128": {
-      "area_id": "3128",
-      "label": "Sochen Cave Palace",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "3128",
-          "dungeon_id": "312801",
-          "release": "2020-08-13",
-          "season": "season3",
-          "source": "season3",
-          "order": 279
-        }
-      ],
-      "filename": "event_3128.png"
     },
     "campaign_3152": {
       "area_id": "3152",
@@ -16689,22 +16506,6 @@
         }
       ],
       "filename": "event_3173.png"
-    },
-    "campaign_3171": {
-      "area_id": "3171",
-      "label": "High-Speed Aerial Weapon: The Valkyrie",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "3171",
-          "dungeon_id": "317101",
-          "release": "2020-09-03",
-          "season": "season3",
-          "source": "season3",
-          "order": 290
-        }
-      ],
-      "filename": "event_3171.png"
     },
     "campaign_3172": {
       "area_id": "3172",
@@ -17066,22 +16867,6 @@
       ],
       "filename": "event_1019.png"
     },
-    "campaign_3187": {
-      "area_id": "3187",
-      "label": "The Great Crystal",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "3187",
-          "dungeon_id": "318701",
-          "release": "2020-10-01",
-          "season": "season3",
-          "source": "season3",
-          "order": 306
-        }
-      ],
-      "filename": "event_3187.png"
-    },
     "campaign_3191": {
       "area_id": "3191",
       "label": "Leviathan",
@@ -17145,22 +16930,6 @@
         }
       ],
       "filename": "event_3203.png"
-    },
-    "campaign_3202": {
-      "area_id": "3202",
-      "label": "Morze's Soiree and the Fountain of Power",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "3202",
-          "dungeon_id": "320201",
-          "release": "2020-10-15",
-          "season": "season3",
-          "source": "season3",
-          "order": 311
-        }
-      ],
-      "filename": "event_3202.png"
     },
     "campaign_3193": {
       "area_id": "3193",
@@ -17377,22 +17146,6 @@
         }
       ],
       "filename": "event_1042.png"
-    },
-    "campaign_3210": {
-      "area_id": "3210",
-      "label": "Eternal Wind",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "3210",
-          "dungeon_id": "321001",
-          "release": "2020-11-19",
-          "season": "season3",
-          "source": "season3",
-          "order": 320
-        }
-      ],
-      "filename": "event_3210.png"
     },
     "campaign_3211": {
       "area_id": "3211",
@@ -17657,22 +17410,6 @@
         }
       ],
       "filename": "event_3217.png"
-    },
-    "campaign_3222": {
-      "area_id": "3222",
-      "label": "Resurrection of the Eight Legendary Dragons",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "3222",
-          "dungeon_id": "322201",
-          "release": "2020-12-17",
-          "season": "season3",
-          "source": "season3",
-          "order": 332
-        }
-      ],
-      "filename": "event_3222.png"
     },
     "campaign_3223": {
       "area_id": "3223",
@@ -17970,22 +17707,6 @@
       ],
       "filename": "event_dark_visions.png"
     },
-    "campaign_3231": {
-      "area_id": "3231",
-      "label": "Battle with Bahamut & Asura",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "3231",
-          "dungeon_id": "323101",
-          "release": "2021-01-28",
-          "season": "season3",
-          "source": "season3",
-          "order": 345
-        }
-      ],
-      "filename": "event_3231.png"
-    },
     "campaign_3232": {
       "area_id": "3232",
       "label": "Battle with the Visions of Bahamut & Asura",
@@ -18086,6 +17807,16 @@
           "season": "season3",
           "source": "season3",
           "order": 348
+        },
+        {
+          "area_id": "3220",
+          "dungeon_id": "322001",
+          "label": "Craft Material Quest (3220, 2021-02-04)",
+          "filename": "event_3219.png",
+          "release": "2021-02-04",
+          "season": "season3",
+          "source": "season3",
+          "order": 350
         }
       ],
       "filename": "event_3219.png"
@@ -18366,6 +18097,16 @@
           "season": "season3",
           "source": "season3",
           "order": 360
+        },
+        {
+          "area_id": "3234",
+          "dungeon_id": "323401",
+          "label": "Craft Material Quest (3234, 2021-03-04)",
+          "filename": "event_3233.png",
+          "release": "2021-03-04",
+          "season": "season3",
+          "source": "season3",
+          "order": 363
         }
       ],
       "filename": "event_3233.png"
@@ -18433,22 +18174,6 @@
         }
       ],
       "filename": "event_3243.png"
-    },
-    "campaign_3242": {
-      "area_id": "3242",
-      "label": "Grand Chaos",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "3242",
-          "dungeon_id": "324201",
-          "release": "2021-03-11",
-          "season": "season3",
-          "source": "season3",
-          "order": 365
-        }
-      ],
-      "filename": "event_3242.png"
     },
     "campaign_1048": {
       "area_id": "1048",
@@ -18678,6 +18403,16 @@
           "season": "season3",
           "source": "season3",
           "order": 374
+        },
+        {
+          "area_id": "3245",
+          "dungeon_id": "324501",
+          "label": "Craft Material Quest (3245, 2021-04-08)",
+          "filename": "event_3244.png",
+          "release": "2021-04-08",
+          "season": "season3",
+          "source": "season3",
+          "order": 377
         }
       ],
       "filename": "event_3244.png"
@@ -18874,22 +18609,6 @@
       ],
       "filename": "event_6001.png"
     },
-    "campaign_6000": {
-      "area_id": "6000",
-      "label": "Sacrifices",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "6000",
-          "dungeon_id": "600001",
-          "release": "2021-04-29",
-          "season": "season3",
-          "source": "season3",
-          "order": 385
-        }
-      ],
-      "filename": "event_6000.png"
-    },
     "campaign_3250": {
       "area_id": "3250",
       "label": "Emissary of Darkness",
@@ -18905,22 +18624,6 @@
         }
       ],
       "filename": "event_3250.png"
-    },
-    "campaign_3249": {
-      "area_id": "3249",
-      "label": "The Promised Day",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "3249",
-          "dungeon_id": "324901",
-          "release": "2021-05-13",
-          "season": "season3",
-          "source": "collaborations",
-          "order": 388
-        }
-      ],
-      "filename": "event_3249.png"
     },
     "campaign_3253": {
       "area_id": "3253",
@@ -19034,6 +18737,38 @@
       ],
       "filename": "event_1063.png"
     },
+    "campaign_1060": {
+      "area_id": "1060",
+      "label": "Winged Wisdom",
+      "campaign": true,
+      "children": [
+        {
+          "area_id": "1060",
+          "dungeon_id": "106001",
+          "release": "2021-06-17",
+          "season": "season3",
+          "source": "season3",
+          "order": 396
+        }
+      ],
+      "filename": "global_spd_bn_list_00186.png"
+    },
+    "campaign_1061": {
+      "area_id": "1061",
+      "label": "Winged Terror",
+      "campaign": true,
+      "children": [
+        {
+          "area_id": "1061",
+          "dungeon_id": "106101",
+          "release": "2021-06-17",
+          "season": "season3",
+          "source": "season3",
+          "order": 397
+        }
+      ],
+      "filename": "global_spd_bn_list_00187.png"
+    },
     "campaign_1062": {
       "area_id": "1062",
       "label": "Gluttonous Consumer of the Cosmos",
@@ -19118,6 +18853,16 @@
           "season": "season3",
           "source": "season3",
           "order": 396
+        },
+        {
+          "area_id": "5011",
+          "dungeon_id": "501101",
+          "label": "Craft Material Quest (5011, 2021-06-10)",
+          "filename": "event_5010.png",
+          "release": "2021-06-10",
+          "season": "season3",
+          "source": "season3",
+          "order": 397
         }
       ],
       "filename": "event_5010.png"
@@ -19153,22 +18898,6 @@
         }
       ],
       "filename": "event_6011.png"
-    },
-    "campaign_6010": {
-      "area_id": "6010",
-      "label": "Nashmeira's Plea",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "6010",
-          "dungeon_id": "601001",
-          "release": "2021-06-24",
-          "season": "season3",
-          "source": "season3",
-          "order": 399
-        }
-      ],
-      "filename": "event_6010.png"
     },
     "campaign_1067": {
       "area_id": "1067",
@@ -19474,22 +19203,6 @@
       ],
       "filename": "event_1073.png"
     },
-    "campaign_6020": {
-      "area_id": "6020",
-      "label": "Destiny's Crossroads",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "6020",
-          "dungeon_id": "602001",
-          "release": "2021-08-05",
-          "season": "season3",
-          "source": "season3",
-          "order": 413
-        }
-      ],
-      "filename": "event_6020.png"
-    },
     "campaign_6021": {
       "area_id": "6021",
       "label": "The Arbiters of Fate",
@@ -19665,22 +19378,6 @@
         }
       ],
       "filename": "event_6031.png"
-    },
-    "campaign_6030": {
-      "area_id": "6030",
-      "label": "The Kingdom's Final Hours",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "6030",
-          "dungeon_id": "603001",
-          "release": "2021-09-16",
-          "season": "season3",
-          "source": "season3",
-          "order": 424
-        }
-      ],
-      "filename": "event_6030.png"
     },
     "campaign_3162": {
       "area_id": "3162",
@@ -20186,22 +19883,6 @@
       ],
       "filename": "event_4062.png"
     },
-    "campaign_6050": {
-      "area_id": "6050",
-      "label": "Operation Mi'ihen",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "6050",
-          "dungeon_id": "605001",
-          "release": "2021-12-02",
-          "season": "season4",
-          "source": "season4",
-          "order": 450
-        }
-      ],
-      "filename": "event_6050.png"
-    },
     "campaign_6051": {
       "area_id": "6051",
       "label": "The Great Calamity",
@@ -20329,22 +20010,6 @@
         }
       ],
       "filename": "event_6041.png"
-    },
-    "campaign_6040": {
-      "area_id": "6040",
-      "label": "Monster Mash",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "6040",
-          "dungeon_id": "604001",
-          "release": "2021-12-16",
-          "season": "season4",
-          "source": "collaborations",
-          "order": 455
-        }
-      ],
-      "filename": "event_6040.png"
     },
     "campaign_9500": {
       "area_id": "9500",
@@ -20481,22 +20146,6 @@
         }
       ],
       "filename": "event_4071.png"
-    },
-    "campaign_6060": {
-      "area_id": "6060",
-      "label": "Library of the Ancients",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "6060",
-          "dungeon_id": "606001",
-          "release": "2022-01-20",
-          "season": "season4",
-          "source": "season4",
-          "order": 463
-        }
-      ],
-      "filename": "event_6060.png"
     },
     "campaign_6061": {
       "area_id": "6061",
@@ -20802,22 +20451,6 @@
       ],
       "filename": "event_1097.png"
     },
-    "campaign_6070": {
-      "area_id": "6070",
-      "label": "The Rage of Men",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "6070",
-          "dungeon_id": "607001",
-          "release": "2022-03-03",
-          "season": "season4",
-          "source": "season4",
-          "order": 478
-        }
-      ],
-      "filename": "event_6070.png"
-    },
     "campaign_953": {
       "area_id": "953",
       "label": "Dark Visions",
@@ -21026,22 +20659,6 @@
       ],
       "filename": "event_954.png"
     },
-    "campaign_6080": {
-      "area_id": "6080",
-      "label": "Counterattack of the Exostars",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "6080",
-          "dungeon_id": "608001",
-          "release": "2022-04-14",
-          "season": "season4",
-          "source": "season4",
-          "order": 487
-        }
-      ],
-      "filename": "event_6080.png"
-    },
     "campaign_6081": {
       "area_id": "6081",
       "label": "The Exostars",
@@ -21121,22 +20738,6 @@
         }
       ],
       "filename": "event_6091.png"
-    },
-    "campaign_6090": {
-      "area_id": "6090",
-      "label": "The First Shoot",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "6090",
-          "dungeon_id": "609001",
-          "release": "2022-05-05",
-          "season": "season4",
-          "source": "season4",
-          "order": 494
-        }
-      ],
-      "filename": "event_6090.png"
     },
     "campaign_955": {
       "area_id": "955",
@@ -21273,22 +20874,6 @@
         }
       ],
       "filename": "event_clash_of_wills.png"
-    },
-    "campaign_6110": {
-      "area_id": "6110",
-      "label": "Decisive Battle at Sovereign Rock Castle!",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "6110",
-          "dungeon_id": "611001",
-          "release": "2022-06-02",
-          "season": "season4",
-          "source": "collaborations",
-          "order": 502
-        }
-      ],
-      "filename": "event_6110.png"
     },
     "campaign_6111": {
       "area_id": "6111",
@@ -21514,22 +21099,6 @@
       ],
       "filename": "event_4141.png"
     },
-    "campaign_6100": {
-      "area_id": "6100",
-      "label": "A Culling Mission for Yshe's Elites",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "6100",
-          "dungeon_id": "610001",
-          "release": "2022-06-23",
-          "season": "season4",
-          "source": "season4",
-          "order": 511
-        }
-      ],
-      "filename": "event_6100.png"
-    },
     "campaign_6101": {
       "area_id": "6101",
       "label": "The Kingdom's Mightiest Warrior",
@@ -21730,22 +21299,6 @@
       ],
       "filename": "event_6121.png"
     },
-    "campaign_6120": {
-      "area_id": "6120",
-      "label": "Search and Destroy: Flora Omega Spawn",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "6120",
-          "dungeon_id": "612001",
-          "release": "2022-07-28",
-          "season": "season4",
-          "source": "season4",
-          "order": 522
-        }
-      ],
-      "filename": "event_6120.png"
-    },
     "campaign_959": {
       "area_id": "959",
       "label": "Dark Visions",
@@ -21833,22 +21386,6 @@
         }
       ],
       "filename": "event_4151.png"
-    },
-    "campaign_6140": {
-      "area_id": "6140",
-      "label": "In Search of the Sun-Cryst",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "6140",
-          "dungeon_id": "614001",
-          "release": "2022-08-12",
-          "season": "season4",
-          "source": "season4",
-          "order": 526
-        }
-      ],
-      "filename": "event_6140.png"
     },
     "campaign_6141": {
       "area_id": "6141",
@@ -22154,22 +21691,6 @@
       ],
       "filename": "event_6161.png"
     },
-    "campaign_6160": {
-      "area_id": "6160",
-      "label": "The Road to Terra",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "6160",
-          "dungeon_id": "616001",
-          "release": "2022-09-29",
-          "season": "season4",
-          "source": "season4",
-          "order": 542
-        }
-      ],
-      "filename": "event_6160.png"
-    },
     "campaign_9916": {
       "area_id": "9916",
       "label": "Business Unusual on the Luon Highway?",
@@ -22334,6 +21855,16 @@
           "season": "season4",
           "source": "season4",
           "order": 546
+        },
+        {
+          "area_id": "5111",
+          "dungeon_id": "511101",
+          "label": "Craft Material Quest (5111, 2022-10-13)",
+          "filename": "event_5110.png",
+          "release": "2022-10-13",
+          "season": "season4",
+          "source": "season4",
+          "order": 547
         }
       ],
       "filename": "event_5110.png"
@@ -22562,22 +22093,6 @@
       ],
       "filename": "event_dark_visions.png"
     },
-    "campaign_6170": {
-      "area_id": "6170",
-      "label": "Forbidden Land of Slumbering Power",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "6170",
-          "dungeon_id": "617001",
-          "release": "2022-11-11",
-          "season": "season4",
-          "source": "season4",
-          "order": 558
-        }
-      ],
-      "filename": "event_6170.png"
-    },
     "campaign_6171": {
       "area_id": "6171",
       "label": "Keeper of Ancient Arms",
@@ -22674,22 +22189,6 @@
       ],
       "filename": "event_6211.png"
     },
-    "campaign_6210": {
-      "area_id": "6210",
-      "label": "Fierce Battle on the Aliahan Plain!",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "6210",
-          "dungeon_id": "621001",
-          "release": "2022-11-22",
-          "season": "season4",
-          "source": "collaborations",
-          "order": 565
-        }
-      ],
-      "filename": "jp_event_6210_en.png"
-    },
     "campaign_6212": {
       "area_id": "6212",
       "label": "The Last Moments of the Beast King",
@@ -22753,22 +22252,6 @@
         }
       ],
       "filename": "event_clash_of_wills.png"
-    },
-    "campaign_9913": {
-      "area_id": "9913",
-      "label": "Destroy the Machine Lifeform (2022)",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "9913",
-          "dungeon_id": "991301",
-          "release": "2022-11-24",
-          "season": "season4",
-          "source": "collaborations",
-          "order": 570
-        }
-      ],
-      "filename": "event_9913.png"
     },
     "campaign_9914": {
       "area_id": "9914",
@@ -23082,22 +22565,6 @@
       ],
       "filename": "event_clash_of_wills.png"
     },
-    "campaign_9920": {
-      "area_id": "9920",
-      "label": "Get Ready to Crumble!",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "9920",
-          "dungeon_id": "992001",
-          "release": "2022-12-22",
-          "season": "season4",
-          "source": "season4",
-          "order": 583
-        }
-      ],
-      "filename": "event_9920.png"
-    },
     "campaign_9921": {
       "area_id": "9921",
       "label": "Holly Brawl-y Holiday",
@@ -23233,22 +22700,6 @@
         }
       ],
       "filename": "event_6181.png"
-    },
-    "campaign_6180": {
-      "area_id": "6180",
-      "label": "Defender of the Main Pillar",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "6180",
-          "dungeon_id": "618001",
-          "release": "2023-01-12",
-          "season": "season4",
-          "source": "season4",
-          "order": 590
-        }
-      ],
-      "filename": "event_6180.png"
     },
     "campaign_9513": {
       "area_id": "9513",
@@ -23449,22 +22900,6 @@
         }
       ],
       "filename": "event_5133.png"
-    },
-    "campaign_6190": {
-      "area_id": "6190",
-      "label": "Big Bridge Showdown",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "6190",
-          "dungeon_id": "619001",
-          "release": "2023-02-09",
-          "season": "season4",
-          "source": "season4",
-          "order": 601
-        }
-      ],
-      "filename": "event_6190.png"
     },
     "campaign_6191": {
       "area_id": "6191",
@@ -23906,38 +23341,6 @@
       ],
       "filename": "event_6371.png"
     },
-    "campaign_6370": {
-      "area_id": "6370",
-      "label": "The Power of Destruction",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "6370",
-          "dungeon_id": "637001",
-          "release": "2023-03-28",
-          "season": "season4",
-          "source": "season4",
-          "order": 620
-        }
-      ],
-      "filename": "event_6370.png"
-    },
-    "campaign_6200": {
-      "area_id": "6200",
-      "label": "Intercepting the Invincible",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "6200",
-          "dungeon_id": "620001",
-          "release": "2023-03-30",
-          "season": "season4",
-          "source": "season4",
-          "order": 621
-        }
-      ],
-      "filename": "event_6200.png"
-    },
     "campaign_6201": {
       "area_id": "6201",
       "label": "Magitek Test Run",
@@ -24169,22 +23572,6 @@
         }
       ],
       "filename": "event_6224.png"
-    },
-    "campaign_6220": {
-      "area_id": "6220",
-      "label": "The Hunted S Cells",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "6220",
-          "dungeon_id": "622001",
-          "release": "2023-04-27",
-          "season": "season4",
-          "source": "season4",
-          "order": 634
-        }
-      ],
-      "filename": "event_6220.png"
     },
     "campaign_6222": {
       "area_id": "6222",
@@ -24433,22 +23820,6 @@
         }
       ],
       "filename": "event_6233.png"
-    },
-    "campaign_6230": {
-      "area_id": "6230",
-      "label": "The Grudge-Filled Ruins",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "6230",
-          "dungeon_id": "623001",
-          "release": "2023-05-25",
-          "season": "season4",
-          "source": "season4",
-          "order": 648
-        }
-      ],
-      "filename": "event_6230.png"
     },
     "campaign_6234": {
       "area_id": "6234",
@@ -24713,22 +24084,6 @@
         }
       ],
       "filename": "event_4314.png"
-    },
-    "campaign_6240": {
-      "area_id": "6240",
-      "label": "A Fog-Laden Foray",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "6240",
-          "dungeon_id": "624001",
-          "release": "2023-06-22",
-          "season": "season4",
-          "source": "season4",
-          "order": 662
-        }
-      ],
-      "filename": "event_6240.png"
     },
     "campaign_6241": {
       "area_id": "6241",
@@ -25042,22 +24397,6 @@
       ],
       "filename": "event_6261.png"
     },
-    "campaign_6260": {
-      "area_id": "6260",
-      "label": "The Sealed Volcano",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "6260",
-          "dungeon_id": "626001",
-          "release": "2023-07-27",
-          "season": "season4",
-          "source": "season4",
-          "order": 680
-        }
-      ],
-      "filename": "event_6260.png"
-    },
     "campaign_6262": {
       "area_id": "6262",
       "label": "The Weight of Alexandria",
@@ -25289,22 +24628,6 @@
         }
       ],
       "filename": "event_6272.png"
-    },
-    "campaign_6270": {
-      "area_id": "6270",
-      "label": "Escape's End",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "6270",
-          "dungeon_id": "627001",
-          "release": "2023-09-14",
-          "season": "season4",
-          "source": "season4",
-          "order": 692
-        }
-      ],
-      "filename": "event_6270.png"
     },
     "campaign_9521": {
       "area_id": "9521",
@@ -25554,22 +24877,6 @@
       ],
       "filename": "event_6285.png"
     },
-    "campaign_6290": {
-      "area_id": "6290",
-      "label": "Heart of Vearn Palace",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "6290",
-          "dungeon_id": "629001",
-          "release": "2023-11-02",
-          "season": "season4",
-          "source": "collaborations",
-          "order": 706
-        }
-      ],
-      "filename": "event_6290.png"
-    },
     "campaign_4370": {
       "area_id": "4370",
       "label": "Checkmate!",
@@ -25601,22 +24908,6 @@
         }
       ],
       "filename": "event_clash_of_wills.png"
-    },
-    "campaign_6310": {
-      "area_id": "6310",
-      "label": "Glittering Desert Sand's Temptation",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "6310",
-          "dungeon_id": "631001",
-          "release": "2023-11-30",
-          "season": "season4",
-          "source": "season4",
-          "order": 709
-        }
-      ],
-      "filename": "event_6310.png"
     },
     "campaign_9949": {
       "area_id": "9949",
@@ -26001,22 +25292,6 @@
         }
       ],
       "filename": "event_6341.png"
-    },
-    "campaign_6410": {
-      "area_id": "6410",
-      "label": "Half-Human, Half-Mystic Fate",
-      "campaign": true,
-      "children": [
-        {
-          "area_id": "6410",
-          "dungeon_id": "641001",
-          "release": "2024-01-19",
-          "season": "season4",
-          "source": "collaborations",
-          "order": 728
-        }
-      ],
-      "filename": "jp_event_6410_en.png"
     },
     "campaign_6411": {
       "area_id": "6411",
@@ -27033,9 +26308,985 @@
           "campaign_id": "campaign_9529"
         }
       ]
+    },
+    "family_dark_visions": {
+      "area_id": "920",
+      "label": "Dark Visions",
+      "children": [
+        {
+          "area_id": "920",
+          "dungeon_id": "92001",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions_01.png",
+          "release": "2020-04-23",
+          "season": "season3",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "922",
+          "dungeon_id": "92201",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions_02.png",
+          "release": "2020-05-28",
+          "season": "season3",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "924",
+          "dungeon_id": "92401",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions_03.png",
+          "release": "2020-06-25",
+          "season": "season3",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "925",
+          "dungeon_id": "92501",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions_04.png",
+          "release": "2020-07-16",
+          "season": "season3",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "926",
+          "dungeon_id": "92601",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions_05.png",
+          "release": "2020-08-20",
+          "season": "season3",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "927",
+          "dungeon_id": "92701",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions_06.png",
+          "release": "2020-09-24",
+          "season": "season3",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "928",
+          "dungeon_id": "92801",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions_07.png",
+          "release": "2020-10-29",
+          "season": "season3",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "929",
+          "dungeon_id": "92901",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions_08.png",
+          "release": "2020-11-26",
+          "season": "season3",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "934",
+          "dungeon_id": "93401",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions_09.png",
+          "release": "2020-12-24",
+          "season": "season3",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "935",
+          "dungeon_id": "93501",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions_10.png",
+          "release": "2021-01-28",
+          "season": "season3",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "936",
+          "dungeon_id": "93601",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions_11.png",
+          "release": "2021-02-25",
+          "season": "season3",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "938",
+          "dungeon_id": "93801",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions_12.png",
+          "release": "2021-03-25",
+          "season": "season3",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "939",
+          "dungeon_id": "93901",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions_13.png",
+          "release": "2021-04-22",
+          "season": "season3",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "941",
+          "dungeon_id": "94101",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions_14.png",
+          "release": "2021-05-27",
+          "season": "season3",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "942",
+          "dungeon_id": "94201",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions_15.png",
+          "release": "2021-07-22",
+          "season": "season3",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "944",
+          "dungeon_id": "94401",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions_16.png",
+          "release": "2021-08-26",
+          "season": "season3",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "945",
+          "dungeon_id": "94501",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions_17.png",
+          "release": "2021-10-07",
+          "season": "season3",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "946",
+          "dungeon_id": "94601",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions_18.png",
+          "release": "2021-12-02",
+          "season": "season4",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "949",
+          "dungeon_id": "94901",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions_19.png",
+          "release": "2022-01-06",
+          "season": "season4",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "953",
+          "dungeon_id": "95301",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions_20.png",
+          "release": "2022-03-10",
+          "season": "season4",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "955",
+          "dungeon_id": "95501",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions_21.png",
+          "release": "2022-05-12",
+          "season": "season4",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "959",
+          "dungeon_id": "95901",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions_22.png",
+          "release": "2022-08-04",
+          "season": "season4",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "9918",
+          "dungeon_id": "991801",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions_23.png",
+          "release": "2022-11-10",
+          "season": "season4",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "9919",
+          "dungeon_id": "991901",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions_24.png",
+          "release": "2023-01-05",
+          "season": "season4",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "9925",
+          "dungeon_id": "992501",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions_25.png",
+          "release": "2023-02-02",
+          "season": "season4",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "9926",
+          "dungeon_id": "992601",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions_26.png",
+          "release": "2023-03-02",
+          "season": "season4",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "9931",
+          "dungeon_id": "993101",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions_27.png",
+          "release": "2023-04-06",
+          "season": "season4",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "9934",
+          "dungeon_id": "993401",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions_28.png",
+          "release": "2023-05-04",
+          "season": "season4",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "9937",
+          "dungeon_id": "993701",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions_29.png",
+          "release": "2023-07-13",
+          "season": "season4",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "9945",
+          "dungeon_id": "994501",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions_30.png",
+          "release": "2023-09-28",
+          "season": "season4",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "9949",
+          "dungeon_id": "994901",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions_31.png",
+          "release": "2023-12-07",
+          "season": "season4",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "9953",
+          "dungeon_id": "995301",
+          "label": "Dark Visions",
+          "filename": "event_dark_visions_32.png",
+          "release": "2024-02-01",
+          "season": "season4",
+          "source": "family",
+          "order": 0
+        }
+      ],
+      "filename": "event_dark_visions.png"
+    },
+    "series_chronicle_ffx": {
+      "area_id": "1091",
+      "label": "Chronicle Battle | FFX",
+      "children": [
+        {
+          "area_id": "1091",
+          "dungeon_id": "109101",
+          "label": "Behemoth",
+          "filename": "spd_20210630_bn_list_Chronicle_FF10_Behemoth.png",
+          "release": "2021-11-25",
+          "season": "season4",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "1091",
+          "dungeon_id": "109102",
+          "label": "Seymour Flux",
+          "filename": "spd_20210630_bn_list_Chronicle_FF10_Seymour.png",
+          "release": "2021-12-02",
+          "season": "season4",
+          "source": "family",
+          "order": 1
+        },
+        {
+          "area_id": "1091",
+          "dungeon_id": "109103",
+          "label": "Sin",
+          "filename": "spd_20220420_bn_list_Chronicle_FF10_ex.png",
+          "release": "2022-09-01",
+          "season": "season4",
+          "source": "family",
+          "order": 2
+        }
+      ],
+      "filename": "spd_20210630_bn_list_Chronicle_FF10.png"
+    },
+    "family_chronicle_battle": {
+      "area_id": "1091",
+      "label": "Chronicle Battle",
+      "children": [
+        {
+          "area_id": "1091",
+          "dungeon_id": "109101",
+          "parent_id": "series_chronicle_ffx",
+          "label": "FFX",
+          "filename": "spd_20210630_bn_list_Chronicle_FF10.png",
+          "release": "2021-11-25",
+          "season": "season4",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "7002",
+          "dungeon_id": "700201",
+          "label": "Chronicle Battle",
+          "filename": "spd_20210225_bn_list_Chronicle_FFBE2nd_01.png",
+          "release": "2021-07-08",
+          "season": "season3",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "7003",
+          "dungeon_id": "700301",
+          "label": "Chronicle Battle",
+          "filename": "spd_20210510_bn_list_Chronicle_FFBE_TetraSlyphid.png",
+          "release": "2021-09-23",
+          "season": "season3",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "7004",
+          "dungeon_id": "700401",
+          "label": "Chronicle Battle",
+          "filename": "spd_20210531_bn_list_Chronicle_FFBE3rd_01.png",
+          "release": "2021-10-07",
+          "season": "season3",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "7005",
+          "dungeon_id": "700501",
+          "label": "Chronicle Battle",
+          "filename": "spd_20210730_bn_list_Chronicle_FFBE4th_01.png",
+          "release": "2022-01-06",
+          "season": "season4",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "7010",
+          "dungeon_id": "701001",
+          "label": "Chronicle Battle",
+          "filename": "spd_20211130_bn_list_Chronicle_FF1_01.png",
+          "release": "2022-05-19",
+          "season": "season4",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "7020",
+          "dungeon_id": "702001",
+          "label": "Chronicle Battle",
+          "filename": "spd_20220210_bn_list_Chronicle_FF2_01.png",
+          "release": "2022-06-16",
+          "season": "season4",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "7030",
+          "dungeon_id": "703001",
+          "label": "Chronicle Battle",
+          "filename": "spd_20220621_bn_list_Chronicle_FF3.png",
+          "release": "2022-11-10",
+          "season": "season4",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "7040",
+          "dungeon_id": "704001",
+          "label": "Chronicle Battle",
+          "filename": "spd_20210831_bn_list_Chronicle_FF4_02.png",
+          "release": "2022-02-17",
+          "season": "season4",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "7050",
+          "dungeon_id": "705001",
+          "label": "Chronicle Battle",
+          "filename": "spd_20210810_bn_list_Chronicle_FF5_01.png",
+          "release": "2022-01-20",
+          "season": "season4",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "7060",
+          "dungeon_id": "706001",
+          "label": "Chronicle Battle",
+          "filename": "spd_20210430_bn_list_Chronicle_FF6.png",
+          "release": "2021-08-19",
+          "season": "season3",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "7070",
+          "dungeon_id": "707001",
+          "label": "Chronicle Battle",
+          "filename": "spd_20210331_bn_list_Chronicle_FF7.png",
+          "release": "2021-07-22",
+          "season": "season3",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "7080",
+          "dungeon_id": "708001",
+          "label": "Chronicle Battle",
+          "filename": "spd_20211029_bn_list_Chronicle_FF8_01.png",
+          "release": "2022-04-28",
+          "season": "season4",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "7090",
+          "dungeon_id": "709001",
+          "label": "Chronicle Battle",
+          "filename": "spd_20210129_bn_list_Chronicle_FF9_02.png",
+          "release": "2021-05-20",
+          "season": "season3",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "7110",
+          "dungeon_id": "711001",
+          "label": "Chronicle Battle",
+          "filename": "spd_20210319_bn_list_Chronicle_FF11.png",
+          "release": "2021-06-24",
+          "season": "season3",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "7120",
+          "dungeon_id": "712001",
+          "label": "Chronicle Battle",
+          "filename": "spd_20220228_bn_list_Chronicle_FF12_03.png",
+          "release": "2022-08-04",
+          "season": "season4",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "7150",
+          "dungeon_id": "715001",
+          "label": "Chronicle Battle",
+          "filename": "spd_20201231_bn_list_Chronicle_FF15.png",
+          "release": "2021-04-15",
+          "season": "season3",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "7160",
+          "dungeon_id": "716001",
+          "label": "Chronicle Battle",
+          "filename": "spd_20210510_bn_list_Chronicle_FF0.png",
+          "release": "2021-09-16",
+          "season": "season3",
+          "source": "family",
+          "order": 0
+        }
+      ],
+      "filename": "spd_20210630_bn_list_Chronicle_FF10.png"
+    },
+    "family_vault": {
+      "area_id": "301",
+      "label": "Vault of Hidden Treasures",
+      "children": [
+        {
+          "area_id": "301",
+          "dungeon_id": "30101",
+          "label": "Vault of Hidden Treasures",
+          "filename": "event_301.png",
+          "release": "2017-06-29",
+          "season": "season1",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "302",
+          "dungeon_id": "30201",
+          "label": "Vault of Hidden Treasures",
+          "filename": "event_302.png",
+          "release": "2017-06-29",
+          "season": "season1",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "960",
+          "dungeon_id": "96001",
+          "label": "Vault of Hidden Treasures",
+          "filename": "event_960.png",
+          "release": "2017-06-29",
+          "season": "season1",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "964",
+          "dungeon_id": "96401",
+          "label": "Vault of Hidden Treasures",
+          "filename": "event_964.png",
+          "release": "2017-06-29",
+          "season": "season1",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "966",
+          "dungeon_id": "96601",
+          "label": "Vault of Hidden Treasures",
+          "filename": "event_966.png",
+          "release": "2017-06-29",
+          "season": "season1",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "968",
+          "dungeon_id": "96801",
+          "label": "Vault of Hidden Treasures",
+          "filename": "event_968.png",
+          "release": "2017-06-29",
+          "season": "season1",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "984",
+          "dungeon_id": "98401",
+          "label": "Vault of Hidden Treasures",
+          "filename": "event_984.png",
+          "release": "2017-06-29",
+          "season": "season1",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "994",
+          "dungeon_id": "99401",
+          "label": "Vault of Hidden Treasures",
+          "filename": "event_994.png",
+          "release": "2017-06-29",
+          "season": "season1",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "1006",
+          "dungeon_id": "100601",
+          "label": "Vault of Hidden Treasures",
+          "filename": "event_1006.png",
+          "release": "2017-06-29",
+          "season": "season1",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "1009",
+          "dungeon_id": "100901",
+          "label": "Vault of Hidden Treasures",
+          "filename": "event_1009.png",
+          "release": "2017-06-29",
+          "season": "season1",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "1021",
+          "dungeon_id": "102101",
+          "label": "Vault of Hidden Treasures",
+          "filename": "event_1021.png",
+          "release": "2017-06-29",
+          "season": "season1",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "1110",
+          "dungeon_id": "111001",
+          "label": "Vault of Hidden Treasures",
+          "filename": "event_1110.png",
+          "release": "2017-06-29",
+          "season": "season1",
+          "source": "family",
+          "order": 0
+        }
+      ],
+      "filename": "event_301.png"
+    },
+    "family_chamber_challenges": {
+      "area_id": "902",
+      "label": "Chamber of Challenges",
+      "children": [
+        {
+          "area_id": "902",
+          "dungeon_id": "90002",
+          "release": "",
+          "season": "permanent",
+          "source": "permanent",
+          "order": 0
+        },
+        {
+          "area_id": "902",
+          "dungeon_id": "90201",
+          "release": "",
+          "season": "permanent",
+          "source": "permanent",
+          "order": 0,
+          "filename": "event_902.png"
+        },
+        {
+          "area_id": "903",
+          "dungeon_id": "90003",
+          "release": "",
+          "season": "permanent",
+          "source": "permanent",
+          "order": 0
+        },
+        {
+          "area_id": "903",
+          "dungeon_id": "90301",
+          "release": "",
+          "season": "permanent",
+          "source": "permanent",
+          "order": 0,
+          "filename": "event_902.png"
+        },
+        {
+          "area_id": "904",
+          "dungeon_id": "90004",
+          "release": "",
+          "season": "permanent",
+          "source": "permanent",
+          "order": 0
+        },
+        {
+          "area_id": "904",
+          "dungeon_id": "90401",
+          "release": "",
+          "season": "permanent",
+          "source": "permanent",
+          "order": 0,
+          "filename": "event_902.png"
+        },
+        {
+          "area_id": "905",
+          "dungeon_id": "90501",
+          "release": "",
+          "season": "permanent",
+          "source": "permanent",
+          "order": 0,
+          "filename": "event_902.png"
+        },
+        {
+          "area_id": "930",
+          "dungeon_id": "93001",
+          "label": "Chamber of Challenges",
+          "filename": "event_930.png",
+          "release": "",
+          "season": "permanent",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "931",
+          "dungeon_id": "93101",
+          "label": "Chamber of Challenges",
+          "filename": "event_931.png",
+          "release": "",
+          "season": "permanent",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "932",
+          "dungeon_id": "93201",
+          "label": "Chamber of Challenges",
+          "filename": "event_932.png",
+          "release": "",
+          "season": "permanent",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "933",
+          "dungeon_id": "93301",
+          "label": "Chamber of Challenges",
+          "filename": "event_933.png",
+          "release": "",
+          "season": "permanent",
+          "source": "family",
+          "order": 0
+        }
+      ],
+      "filename": "event_902.png"
+    },
+    "family_cave_of_crystals": {
+      "area_id": "1008",
+      "label": "Cave of Crystals",
+      "children": [
+        {
+          "area_id": "1008",
+          "dungeon_id": "100801",
+          "label": "Cave of Crystals",
+          "filename": "event_1008.png",
+          "release": "2020-05-21",
+          "season": "season3",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "3047",
+          "dungeon_id": "304701",
+          "label": "Cave of Crystals",
+          "filename": "event_3047.png",
+          "release": "2020-05-21",
+          "season": "season3",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "3157",
+          "dungeon_id": "315701",
+          "label": "Cave of Crystals",
+          "filename": "event_3157.png",
+          "release": "2020-05-21",
+          "season": "season3",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "3166",
+          "dungeon_id": "316601",
+          "label": "Cave of Crystals",
+          "filename": "event_3166.png",
+          "release": "2020-05-21",
+          "season": "season3",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "3201",
+          "dungeon_id": "320101",
+          "label": "Cave of Crystals",
+          "filename": "event_3201.png",
+          "release": "2020-05-21",
+          "season": "season3",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "3214",
+          "dungeon_id": "321401",
+          "label": "Cave of Crystals",
+          "filename": "event_3214.png",
+          "release": "2020-05-21",
+          "season": "season3",
+          "source": "family",
+          "order": 0
+        }
+      ],
+      "filename": "event_1008.png"
+    },
+    "family_enhancement_material": {
+      "area_id": "1029",
+      "label": "Enhancement Material Collection Quest",
+      "children": [
+        {
+          "area_id": "1029",
+          "dungeon_id": "102901",
+          "label": "Enhancement Material Collection Quest",
+          "filename": "event_1029.png",
+          "release": "",
+          "season": "permanent",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "3158",
+          "dungeon_id": "315801",
+          "label": "Enhancement Material Collection Quest",
+          "filename": "event_3158.png",
+          "release": "",
+          "season": "permanent",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "3167",
+          "dungeon_id": "316701",
+          "label": "Enhancement Material Collection Quest",
+          "filename": "event_3167.png",
+          "release": "",
+          "season": "permanent",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "3200",
+          "dungeon_id": "320001",
+          "label": "Enhancement Material Collection Quest",
+          "filename": "event_3200.png",
+          "release": "",
+          "season": "permanent",
+          "source": "family",
+          "order": 0
+        },
+        {
+          "area_id": "3213",
+          "dungeon_id": "321301",
+          "label": "Enhancement Material Collection Quest",
+          "filename": "event_3213.png",
+          "release": "",
+          "season": "permanent",
+          "source": "family",
+          "order": 0
+        }
+      ],
+      "filename": "event_1029.png"
+    },
+    "family_wotv_enhancement": {
+      "area_id": "1050",
+      "label": "WOTV FFBE Equipment Enhancement Event",
+      "children": [
+        {
+          "area_id": "1050",
+          "dungeon_id": "105001",
+          "label": "WOTV FFBE Equipment Enhancement Event",
+          "filename": "event_1050.png",
+          "release": "2020-04-13",
+          "season": "collaborations",
+          "source": "collaborations",
+          "order": 0
+        },
+        {
+          "area_id": "3076",
+          "dungeon_id": "307601",
+          "label": "WOTV FFBE Equipment Enhancement Event",
+          "filename": "event_3076.png",
+          "release": "2020-04-13",
+          "season": "collaborations",
+          "source": "collaborations",
+          "order": 0
+        },
+        {
+          "area_id": "3127",
+          "dungeon_id": "312701",
+          "label": "WOTV FFBE Equipment Enhancement Event",
+          "filename": "event_3127.png",
+          "release": "2020-04-13",
+          "season": "collaborations",
+          "source": "collaborations",
+          "order": 0
+        },
+        {
+          "area_id": "9903",
+          "dungeon_id": "990301",
+          "label": "WOTV FFBE Equipment Enhancement Event",
+          "filename": "event_9903.png",
+          "release": "2020-04-13",
+          "season": "collaborations",
+          "source": "collaborations",
+          "order": 0
+        }
+      ],
+      "filename": "event_1050.png"
     }
   },
   "event_areas": [
+    "9001",
+    "900",
+    "6150",
+    "11959",
+    "11966",
+    "11964",
+    "11956",
+    "11969",
+    "11954",
+    "11957",
+    "11960",
+    "11962",
+    "11963",
+    "5150",
+    "5151",
+    "11952",
+    "832",
+    "1060",
+    "1061",
     "6211",
     "3124",
     "3142",
@@ -27276,6 +27527,7 @@
     "830",
     "842",
     "845",
+    "11949",
     "967",
     "836",
     "807",
@@ -27750,6 +28002,7 @@
     "4530",
     "9956",
     "4540",
+    "701",
     "702",
     "738",
     "742",
@@ -27844,6 +28097,16 @@
     "4192",
     "3261",
     "3287",
-    "9013"
+    "9013",
+    "9935",
+    "9943",
+    "9947",
+    "9951",
+    "893",
+    "3020",
+    "764",
+    "11953",
+    "11958",
+    "11961"
   ]
 }

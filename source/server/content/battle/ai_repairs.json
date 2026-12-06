@@ -21,6 +21,276 @@
           "VuUTL8v6": "random:0",
           "z5hB3P01": "attack@-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,@-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,",
           "ixDq7yJ8": "100.00"
+        },
+        {
+          "8a6gAwN9": "204471001",
+          "w7VR6ypY": "1",
+          "WhQL5ev9": "Roborg Normal",
+          "B2FW5Qjq": "0:non:non:non@0:non:non:non@0:non:non:non@0:non:non:non@#skill:10@hp_pr_under:50@limited_act:1@flg_off:11@non:0@",
+          "ry3J4UNG": "0",
+          "9Fe2mBtK": "skill",
+          "0wEykBj5": "10",
+          "J38o4DRA": "hp_pr_under",
+          "8vTj4XRb": "50",
+          "piK07TV4": "2",
+          "VuUTL8v6": "random:0",
+          "z5hB3P01": "skill@11,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,@-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,",
+          "ixDq7yJ8": "100.00"
+        },
+        {
+          "8a6gAwN9": "204471001",
+          "w7VR6ypY": "2",
+          "WhQL5ev9": "Roborg Normal",
+          "B2FW5Qjq": "0:non:non:non@0:non:non:non@0:non:non:non@0:non:non:non@#actbetween:2@flg_off:11@skill:1@non:0@non:0@",
+          "ry3J4UNG": "0",
+          "9Fe2mBtK": "actbetween",
+          "0wEykBj5": "2",
+          "J38o4DRA": "flg_off",
+          "8vTj4XRb": "11",
+          "piK07TV4": "-1",
+          "VuUTL8v6": "random:0",
+          "z5hB3P01": "skill@11,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,@-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,",
+          "ixDq7yJ8": "100.00"
+        },
+        {
+          "8a6gAwN9": "204471001",
+          "w7VR6ypY": "3",
+          "WhQL5ev9": "Roborg Normal",
+          "B2FW5Qjq": "0:non:non:non@0:non:non:non@0:non:non:non@0:non:non:non@#flg_off:12@skill:4@non:0@non:0@non:0@",
+          "ry3J4UNG": "0",
+          "9Fe2mBtK": "flg_off",
+          "0wEykBj5": "12",
+          "J38o4DRA": "skill",
+          "8vTj4XRb": "4",
+          "piK07TV4": "2",
+          "VuUTL8v6": "random:0",
+          "z5hB3P01": "skill@12,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,@-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,",
+          "ixDq7yJ8": "65.00"
+        },
+        {
+          "8a6gAwN9": "204471001",
+          "w7VR6ypY": "4",
+          "WhQL5ev9": "Roborg Normal",
+          "B2FW5Qjq": "0:non:non:non@0:non:non:non@0:non:non:non@0:non:non:non@#non:0@non:0@non:0@non:0@non:0@",
+          "ry3J4UNG": "0",
+          "9Fe2mBtK": "non",
+          "0wEykBj5": "0",
+          "J38o4DRA": "non",
+          "8vTj4XRb": "0",
+          "piK07TV4": "2",
+          "VuUTL8v6": "random:0",
+          "z5hB3P01": "attack@-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,@-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,",
+          "ixDq7yJ8": "100.00"
+        },
+        {
+          "8a6gAwN9": "325301000",
+          "w7VR6ypY": "1",
+          "WhQL5ev9": "Marcy Normal",
+          "B2FW5Qjq": "0:non:non:non@0:non:non:non@0:non:non:non@0:non:non:non@#skill:10@hp_pr_under:50@limited_act:1@flg_off:11@non:0@",
+          "ry3J4UNG": "0",
+          "9Fe2mBtK": "skill",
+          "0wEykBj5": "10",
+          "J38o4DRA": "hp_pr_under",
+          "8vTj4XRb": "50",
+          "piK07TV4": "2",
+          "VuUTL8v6": "random:0",
+          "z5hB3P01": "skill@11,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,@-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,",
+          "ixDq7yJ8": "100.00"
+        },
+        {
+          "8a6gAwN9": "325301000",
+          "w7VR6ypY": "2",
+          "WhQL5ev9": "Marcy Normal",
+          "B2FW5Qjq": "0:non:non:non@0:non:non:non@0:non:non:non@0:non:non:non@#actbetween:2@flg_off:11@skill:7@non:0@non:0@",
+          "ry3J4UNG": "0",
+          "9Fe2mBtK": "actbetween",
+          "0wEykBj5": "2",
+          "J38o4DRA": "flg_off",
+          "8vTj4XRb": "11",
+          "piK07TV4": "-1",
+          "VuUTL8v6": "random:0",
+          "z5hB3P01": "skill@11,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,@-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,",
+          "ixDq7yJ8": "100.00"
+        },
+        {
+          "8a6gAwN9": "325301000",
+          "w7VR6ypY": "3",
+          "WhQL5ev9": "Marcy Normal",
+          "B2FW5Qjq": "0:non:non:non@0:non:non:non@0:non:non:non@0:non:non:non@#flg_off:12@skill:4@non:0@non:0@non:0@",
+          "ry3J4UNG": "0",
+          "9Fe2mBtK": "flg_off",
+          "0wEykBj5": "12",
+          "J38o4DRA": "skill",
+          "8vTj4XRb": "4",
+          "piK07TV4": "2",
+          "VuUTL8v6": "random:0",
+          "z5hB3P01": "skill@12,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,@-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,",
+          "ixDq7yJ8": "45.00"
+        },
+        {
+          "8a6gAwN9": "325301000",
+          "w7VR6ypY": "4",
+          "WhQL5ev9": "Marcy Normal",
+          "B2FW5Qjq": "0:non:non:non@0:non:non:non@0:non:non:non@0:non:non:non@#flg_off:12@skill:1@non:0@non:0@non:0@",
+          "ry3J4UNG": "0",
+          "9Fe2mBtK": "flg_off",
+          "0wEykBj5": "12",
+          "J38o4DRA": "skill",
+          "8vTj4XRb": "1",
+          "piK07TV4": "2",
+          "VuUTL8v6": "random:0",
+          "z5hB3P01": "skill@12,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,@-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,",
+          "ixDq7yJ8": "100.00"
+        },
+        {
+          "8a6gAwN9": "325301000",
+          "w7VR6ypY": "5",
+          "WhQL5ev9": "Marcy Normal",
+          "B2FW5Qjq": "0:non:non:non@0:non:non:non@0:non:non:non@0:non:non:non@#non:0@non:0@non:0@non:0@non:0@",
+          "ry3J4UNG": "0",
+          "9Fe2mBtK": "non",
+          "0wEykBj5": "0",
+          "J38o4DRA": "non",
+          "8vTj4XRb": "0",
+          "piK07TV4": "2",
+          "VuUTL8v6": "random:0",
+          "z5hB3P01": "attack@-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,@-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,",
+          "ixDq7yJ8": "100.00"
+        },
+        {
+          "8a6gAwN9": "204471002",
+          "w7VR6ypY": "1",
+          "WhQL5ev9": "Roborg EX",
+          "B2FW5Qjq": "0:non:non:non@0:non:non:non@0:non:non:non@0:non:non:non@#skill:10@hp_pr_under:65@limited_act:1@flg_off:11@non:0@",
+          "ry3J4UNG": "0",
+          "9Fe2mBtK": "skill",
+          "0wEykBj5": "10",
+          "J38o4DRA": "hp_pr_under",
+          "8vTj4XRb": "65",
+          "piK07TV4": "2",
+          "VuUTL8v6": "random:0",
+          "z5hB3P01": "skill@11,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,@-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,",
+          "ixDq7yJ8": "100.00"
+        },
+        {
+          "8a6gAwN9": "204471002",
+          "w7VR6ypY": "2",
+          "WhQL5ev9": "Roborg EX",
+          "B2FW5Qjq": "0:non:non:non@0:non:non:non@0:non:non:non@0:non:non:non@#actbetween:1@flg_off:11@skill:1@non:0@non:0@",
+          "ry3J4UNG": "0",
+          "9Fe2mBtK": "actbetween",
+          "0wEykBj5": "1",
+          "J38o4DRA": "flg_off",
+          "8vTj4XRb": "11",
+          "piK07TV4": "-1",
+          "VuUTL8v6": "random:0",
+          "z5hB3P01": "skill@11,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,@-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,",
+          "ixDq7yJ8": "100.00"
+        },
+        {
+          "8a6gAwN9": "204471002",
+          "w7VR6ypY": "3",
+          "WhQL5ev9": "Roborg EX",
+          "B2FW5Qjq": "0:non:non:non@0:non:non:non@0:non:non:non@0:non:non:non@#flg_off:12@skill:4@non:0@non:0@non:0@",
+          "ry3J4UNG": "0",
+          "9Fe2mBtK": "flg_off",
+          "0wEykBj5": "12",
+          "J38o4DRA": "skill",
+          "8vTj4XRb": "4",
+          "piK07TV4": "2",
+          "VuUTL8v6": "random:0",
+          "z5hB3P01": "skill@12,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,@-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,",
+          "ixDq7yJ8": "75.00"
+        },
+        {
+          "8a6gAwN9": "204471002",
+          "w7VR6ypY": "4",
+          "WhQL5ev9": "Roborg EX",
+          "B2FW5Qjq": "0:non:non:non@0:non:non:non@0:non:non:non@0:non:non:non@#non:0@non:0@non:0@non:0@non:0@",
+          "ry3J4UNG": "0",
+          "9Fe2mBtK": "non",
+          "0wEykBj5": "0",
+          "J38o4DRA": "non",
+          "8vTj4XRb": "0",
+          "piK07TV4": "2",
+          "VuUTL8v6": "random:0",
+          "z5hB3P01": "attack@-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,@-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,",
+          "ixDq7yJ8": "100.00"
+        },
+        {
+          "8a6gAwN9": "325301001",
+          "w7VR6ypY": "1",
+          "WhQL5ev9": "Marcy EX",
+          "B2FW5Qjq": "0:non:non:non@0:non:non:non@0:non:non:non@0:non:non:non@#skill:10@hp_pr_under:50@limited_act:1@flg_off:11@non:0@",
+          "ry3J4UNG": "0",
+          "9Fe2mBtK": "skill",
+          "0wEykBj5": "10",
+          "J38o4DRA": "hp_pr_under",
+          "8vTj4XRb": "50",
+          "piK07TV4": "2",
+          "VuUTL8v6": "random:0",
+          "z5hB3P01": "skill@11,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,@-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,",
+          "ixDq7yJ8": "100.00"
+        },
+        {
+          "8a6gAwN9": "325301001",
+          "w7VR6ypY": "2",
+          "WhQL5ev9": "Marcy EX",
+          "B2FW5Qjq": "0:non:non:non@0:non:non:non@0:non:non:non@0:non:non:non@#actbetween:1@flg_off:11@skill:7@non:0@non:0@",
+          "ry3J4UNG": "0",
+          "9Fe2mBtK": "actbetween",
+          "0wEykBj5": "1",
+          "J38o4DRA": "flg_off",
+          "8vTj4XRb": "11",
+          "piK07TV4": "-1",
+          "VuUTL8v6": "random:0",
+          "z5hB3P01": "skill@11,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,@-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,",
+          "ixDq7yJ8": "100.00"
+        },
+        {
+          "8a6gAwN9": "325301001",
+          "w7VR6ypY": "3",
+          "WhQL5ev9": "Marcy EX",
+          "B2FW5Qjq": "0:non:non:non@0:non:non:non@0:non:non:non@0:non:non:non@#flg_off:12@skill:4@non:0@non:0@non:0@",
+          "ry3J4UNG": "0",
+          "9Fe2mBtK": "flg_off",
+          "0wEykBj5": "12",
+          "J38o4DRA": "skill",
+          "8vTj4XRb": "4",
+          "piK07TV4": "2",
+          "VuUTL8v6": "random:0",
+          "z5hB3P01": "skill@12,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,@-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,",
+          "ixDq7yJ8": "65.00"
+        },
+        {
+          "8a6gAwN9": "325301001",
+          "w7VR6ypY": "4",
+          "WhQL5ev9": "Marcy EX",
+          "B2FW5Qjq": "0:non:non:non@0:non:non:non@0:non:non:non@0:non:non:non@#flg_off:12@skill:1@non:0@non:0@non:0@",
+          "ry3J4UNG": "0",
+          "9Fe2mBtK": "flg_off",
+          "0wEykBj5": "12",
+          "J38o4DRA": "skill",
+          "8vTj4XRb": "1",
+          "piK07TV4": "2",
+          "VuUTL8v6": "random:0",
+          "z5hB3P01": "skill@12,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,@-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,",
+          "ixDq7yJ8": "100.00"
+        },
+        {
+          "8a6gAwN9": "325301001",
+          "w7VR6ypY": "5",
+          "WhQL5ev9": "Marcy EX",
+          "B2FW5Qjq": "0:non:non:non@0:non:non:non@0:non:non:non@0:non:non:non@#non:0@non:0@non:0@non:0@non:0@",
+          "ry3J4UNG": "0",
+          "9Fe2mBtK": "non",
+          "0wEykBj5": "0",
+          "J38o4DRA": "non",
+          "8vTj4XRb": "0",
+          "piK07TV4": "2",
+          "VuUTL8v6": "random:0",
+          "z5hB3P01": "attack@-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,@-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,",
+          "ixDq7yJ8": "100.00"
         }
       ]
     }
@@ -38,28 +308,55 @@
     "observed": "Own-event guide documents up to six physical attacks per turn. Muted2017 own-event footage shows normal physical attacks at175s; the280..292s sequence retains the same enemy near15%HP and returns to command selection without an observed special-skill banner.",
     "reconstructed": "Missing ownAI204171001 is authored as an unconditional normal attack using original native action grammar. Original parts6,6 determine six actions. This is evidence-constrained behavior reconstruction, not recovered retail AI. No other AI ID is substituted.",
     "retained": "Original HP5000000, MP10000, ATK650, DEF100, MAG500, SPR80, resistances, six actions and skillset204171001 with170520/162200/170530/170540 remain unchanged. Original optional side boss stays outside random encounter quotas.",
-    "limits": "The preserved skill definitions include Edge, Death, Poison and Paper Storm, but their original event-specific trigger conditions were not recovered. They remain unchanged in the original skill master and skillset; this reconstruction does not claim exact retail activation rules."
+    "limits": "The preserved skill definitions include Edge, Death, Poison and Paper Storm, but their original event-specific trigger conditions were not recovered. They remain unchanged in the original skill master and skillset; this reconstruction does not claim exact retail activation rules.",
+    "young_acacia_dragoon": {
+      "status": "authored, not original turn conditions",
+      "profiles": [
+        {
+          "enemy": "204471001",
+          "stage": "Normal",
+          "behavior": "High Security once under 50% HP. Raze Down every 3 turns. Kick Away or basic attacks between casts."
+        },
+        {
+          "enemy": "325301000",
+          "stage": "Normal",
+          "behavior": "String Phone once under 50% HP. Ice Blast every 3 turns. Alternates between physical skills and basic attacks."
+        },
+        {
+          "enemy": "204471002",
+          "stage": "EX",
+          "behavior": "High Security once under 65% HP. Raze Down every 2 turns. Kick Away or basic attacks between casts."
+        },
+        {
+          "enemy": "325301001",
+          "stage": "EX",
+          "behavior": "String Phone once under 50% HP. Ice Blast every 2 turns. Alternates between physical skills and basic attacks."
+        }
+      ],
+      "grammar": "Native AI 18 one-time HP threshold, AI 104 periodic fixed skill, AI 12 per-turn skill caps, AI 1 basic attack fallback."
+    }
   },
   "native_overlay": {
     "files": [
       {
         "path": "mst/Ver335_PCm9K3no.dat",
-        "sha256": "eb345edd60cbc56fdbc8ecab87c3a1723232166a5d427a1eeabb82eaf536d310"
+        "sha256": "c3c010cfc41fa7350697c52056e042d431f39b382e18bddb9dba76758479c193"
       },
       {
         "path": "mst/PCm9K3no.i",
-        "sha256": "745ed1c21c77fa3100d3f51503c5db817d26b77fe207d698bd7b543e6f767511"
+        "sha256": "044182ac9901cd5021c6288cf27f4f7de1299f4e55b986715b580965b8fd0453"
       }
     ]
   },
   "validation": {
     "original_ciphertext_lines_unchanged": 49944,
-    "own_ai_rules": 1,
+    "own_ai_rules": 19,
+    "authored_rows_sha256": "de5e11ed450422b3fe984d34663c2cceffd1e4abc71226c8397b7686d4688899",
     "original_index_sha256": "05b54f74f935b5323f93372348783665cc7f46a604c112f181da359afe2dfe6d",
     "pair_key": "8a6gAwN9,w7VR6ypY",
     "group_key": "8a6gAwN9",
     "source_master_sha256": "711919b389a7bec2afdddfbd6955a239731935441f4820f51a8087e133750e66",
     "writer": "apply_jp_unit_tables.patch_native replace_groups with original AI identity",
-    "native_rows": 49945
+    "native_rows": 49963
   }
 }

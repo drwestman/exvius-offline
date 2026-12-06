@@ -69,7 +69,7 @@ LABEL_TABLES = {
     'F_EQUIP_ITEM_MST': ('J1YX9kmM', 'F_TEXT_ITEM_EQUIP_NAME', 'MST_EQUIP_ITEM_NAME_'),
     'F_MATERIA_MST': ('H5jBL0Vf', 'F_TEXT_MATERIA_NAME', 'MST_MATERIA_NAME_'),
     'F_ABILITY_MST': ('Ga5V42LZ', 'F_TEXT_ABILITY_NAME', 'MST_ABILITY_NAME_'),
-    'F_RECIPE_BOOK_MST': ('staFu8U1', 'F_TEXT_RECIPE_BOOK_NAME', 'MST_RECIPE_BOOK_NAME_'),
+    'F_RECIPE_BOOK_MST': ('staFu8U1', 'F_TEXT_RECIPE_BOOK_NAME', 'MST_RECIPEBOOK_NAME_'),
 }
 
 
@@ -487,7 +487,7 @@ def stage_runtime(inputs, source):
     kinds = {10: ('UNITS', 'MST_UNIT_NAME_'), 20: ('ITEM', 'MST_ITEM_NAME_'),
              21: ('ITEM_EQUIP', 'MST_EQUIP_ITEM_NAME_'), 22: ('MATERIA', 'MST_MATERIA_NAME_'),
              23: ('IMPORTANT_ITEM', 'MST_IMPORTANT_ITEM_NAME_'),
-             27: ('VISION_CARD', 'MST_VISION_CARD_NAME_'), 60: ('RECIPE_BOOK', 'MST_RECIPE_BOOK_NAME_')}
+             27: ('VISION_CARD', 'MST_VISION_CARD_NAME_'), 60: ('RECIPE_BOOK', 'MST_RECIPEBOOK_NAME_')}
     texts = {kind: inputs.text('F_TEXT_' + table + '_NAME') for kind, (table, _) in kinds.items()}
     extra, english_names = defaultdict(dict), {}
     for kind, table in KIND_TABLE.items():
@@ -523,7 +523,7 @@ def stage_runtime(inputs, source):
         suffix = re.search(r'\+\d+$', book['G4L0YIB2'])
         if suffix and not name.endswith(suffix[0]): name += suffix[0]
         iid = mappings.get('F_RECIPE_BOOK_MST', {}).get(book['staFu8U1'], book['staFu8U1'])
-        extra['F_TEXT_RECIPE_BOOK_NAME']['MST_RECIPE_BOOK_NAME_' + iid] = name
+        extra['F_TEXT_RECIPE_BOOK_NAME']['MST_RECIPEBOOK_NAME_' + iid] = name
         english_names[60, iid] = name
     biography = 'The characters spend a moment in the Library, a mysterious space where countless stories float. They sometimes fight together to revive their authors, but ultimately they are destined to kill one another.'
     for table, prefix, value in [

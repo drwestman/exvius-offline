@@ -3,6 +3,513 @@
  "source_revision": 403665,
  "source_sha256": "3f27931894dee72d222d6a6232a554e3a9234e48da55c2d792e0038d9ae8b9af",
  "events": [
+  {"area":"701","name":"The Spearmaiden","filename":"event_701.png","group":"collaborations","release":"2015-12-29","kind":"TERRA BATTLE - Challenge","collaboration":"TERRA BATTLE","dungeons":["70101"],"missions":["7010101","7010102","7010103"],"first_dungeon":"70101","first_mission":"7010101","banner_title":"The Spearmaiden","source_page":"https://ffbe.gamerch.com/%E3%80%8ETERRA%20BATTLE%E3%80%8F%E3%82%B3%E3%83%A9%E3%83%9C%E3%83%80%E3%83%B3%E3%82%B8%E3%83%A7%E3%83%B3%E7%99%BB%E5%A0%B4%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B","date_source":"https://ffbe.gamerch.com/%E3%80%8ETERRA%20BATTLE%E3%80%8F%E3%82%B3%E3%83%A9%E3%83%9C%E3%83%80%E3%83%B3%E3%82%B8%E3%83%A7%E3%83%B3%E7%99%BB%E5%A0%B4%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B","provenance":"approved_offline_adaptation 2026-11-27; native area, dungeon and missions from data/mst_decoded. Original localized title from data/text_decoded/F_TEXT_AREA_NAME.ndjson. Original event date and drops from source_page.","vortex_tab":0,"vortex_category":"event"},
+  {
+   "area": "764",
+   "name": "Glaive Castle - Exploration",
+   "group": "collaborations",
+   "release": "2017-06-08",
+   "kind": "Mana series - Exploration Event",
+   "collaboration": "Mana series",
+   "dungeons": [
+    "76401"
+   ],
+   "missions": [
+    "7640102",
+    "7640101"
+   ],
+   "first_dungeon": "76401",
+   "first_mission": "7640102",
+   "banner_title": "Glaive Castle - Exploration",
+   "filename": "event_764.png",
+   "source_page": "https://altema.jp/ffbe/glancecastletansaku-49915",
+   "date_source": "https://exvius.fandom.com/wiki/Update_Schedule",
+   "provenance": "Owned Exvius native area 764 and dungeon 76401. JP EOS Archive F_DUNGEON_MST, F_MISSION_MST and F_RESOURCE_MAP_MST corroborate the original route, map and scripts. JP EOS Archive F_CHALLENGE_MST clear objective 76401010 and https://altema.jp/ffbe/glancecastletansaku-49915 document one 5% Trust Moogle. Its identical active mission fixed tuple was removed so the native result grants the original award once through that objective.",
+   "vortex_tab": 0,
+   "vortex_category": "event"
+  },
+  {
+   "area": "893",
+   "name": "The Lost Mirror Image",
+   "group": "season3",
+   "release": "2019-06-07",
+   "kind": "FFBE - Story Event",
+   "collaboration": null,
+   "dungeons": [
+    "89301",
+    "89302",
+    "89303",
+    "89304",
+    "89305",
+    "89306",
+    "89307",
+    "89308"
+   ],
+   "missions": [
+    "8930100",
+    "8930101",
+    "8930102",
+    "8930103",
+    "8930104",
+    "8930105",
+    "8930106",
+    "8930107",
+    "8930200",
+    "8930201",
+    "8930202",
+    "8930203",
+    "8930204",
+    "8930205",
+    "8930206",
+    "8930207",
+    "8930300",
+    "8930301",
+    "8930302",
+    "8930303",
+    "8930304",
+    "8930305",
+    "8930306",
+    "8930307",
+    "8930400",
+    "8930401",
+    "8930402",
+    "8930403",
+    "8930404",
+    "8930405",
+    "8930406",
+    "8930407",
+    "8930500",
+    "8930501",
+    "8930502",
+    "8930503",
+    "8930504",
+    "8930505",
+    "8930506",
+    "8930507",
+    "8930600",
+    "8930601",
+    "8930602",
+    "8930603",
+    "8930604",
+    "8930605",
+    "8930606",
+    "8930607",
+    "8930700",
+    "8930701",
+    "8930702",
+    "8930703",
+    "8930704",
+    "8930705",
+    "8930706",
+    "8930707",
+    "8930800",
+    "8930801",
+    "8930802",
+    "8930803",
+    "8930804",
+    "8930805",
+    "8930806",
+    "8930807"
+   ],
+   "first_dungeon": "89301",
+   "first_mission": "8930100",
+   "banner_title": "The Lost Mirror Image",
+   "filename": "event_893.png",
+   "source_page": "https://altema.jp/ffbe/ushinawaretakyouzou",
+   "date_source": "https://exvius.fandom.com/wiki/Update_Schedule",
+   "provenance": "Owned Exvius F_AREA_MST, F_DUNGEON_MST, F_MISSION_MST and F_RESOURCE_MAP_MST, with original JP EOS mission phases, maps and event scripts. The original main chapters and their prerequisites match the source guide.",
+   "vortex_tab": 0,
+   "vortex_category": "event"
+  },
+  {
+   "area": "3020",
+   "name": "A Daydream of the Roaring Sea",
+   "group": "season3",
+   "release": "2019-08-08",
+   "kind": "FFBE - Story Event",
+   "collaboration": null,
+   "dungeons": [
+    "302001",
+    "302002",
+    "302003",
+    "302004",
+    "302005",
+    "302006",
+    "302007",
+    "302008"
+   ],
+   "missions": [
+    "30200100",
+    "30200101",
+    "30200102",
+    "30200103",
+    "30200104",
+    "30200105",
+    "30200106",
+    "30200107",
+    "30200200",
+    "30200201",
+    "30200202",
+    "30200203",
+    "30200204",
+    "30200205",
+    "30200206",
+    "30200207",
+    "30200300",
+    "30200301",
+    "30200302",
+    "30200303",
+    "30200304",
+    "30200305",
+    "30200306",
+    "30200307",
+    "30200400",
+    "30200401",
+    "30200402",
+    "30200403",
+    "30200404",
+    "30200405",
+    "30200406",
+    "30200407",
+    "30200500",
+    "30200501",
+    "30200502",
+    "30200503",
+    "30200504",
+    "30200505",
+    "30200506",
+    "30200507",
+    "30200600",
+    "30200601",
+    "30200602",
+    "30200603",
+    "30200604",
+    "30200605",
+    "30200606",
+    "30200607",
+    "30200700",
+    "30200701",
+    "30200702",
+    "30200703",
+    "30200704",
+    "30200705",
+    "30200706",
+    "30200707",
+    "30200800",
+    "30200801",
+    "30200802",
+    "30200803",
+    "30200804",
+    "30200805",
+    "30200806",
+    "30200807"
+   ],
+   "first_dungeon": "302001",
+   "first_mission": "30200100",
+   "banner_title": "A Daydream of the Roaring Sea",
+   "filename": "event_3020.png",
+   "source_page": "https://altema.jp/ffbe/shiosaidaydream",
+   "date_source": "https://exvius.fandom.com/wiki/Update_Schedule",
+   "provenance": "Owned Exvius F_AREA_MST, F_DUNGEON_MST, F_MISSION_MST and F_RESOURCE_MAP_MST, with original JP EOS mission phases, maps and event scripts. The original main chapters and their prerequisites match the source guide.",
+   "vortex_tab": 0,
+   "vortex_category": "event"
+  },
+  {
+   "area": "9001",
+   "name": "Demons Unleashed",
+   "group": "season1",
+   "release": "2016-08-01",
+   "kind": "FFBE - Farming Event",
+   "collaboration": null,
+   "dungeons": [
+    "90001"
+   ],
+   "missions": [
+    "9000101",
+    "9000102",
+    "9000103"
+   ],
+   "first_dungeon": "90001",
+   "first_mission": "9000101",
+   "banner_title": "Demons Unleashed",
+   "filename": "global_spd_bn_list_00002.png",
+   "source_page": "https://exvius.fandom.com/wiki/Demons_Unleashed",
+   "date_source": "https://exvius.fandom.com/wiki/Demons_Unleashed",
+   "vortex_tab": 0,
+   "vortex_category": "event"
+  },
+  {
+   "area": "900",
+   "name": "Expedition - Into the Abyss",
+   "group": "season1",
+   "release": "2016-08-19",
+   "kind": "FFBE - Exploration Event",
+   "collaboration": null,
+   "dungeons": [
+    "90000"
+   ],
+   "missions": [
+    "9000001"
+   ],
+   "first_dungeon": "90000",
+   "first_mission": "9000001",
+   "banner_title": "Into the Abyss",
+   "filename": "global_spd_bn_list_00003.png",
+   "source_page": "https://exvius.fandom.com/wiki/Into_the_Abyss",
+   "date_source": "https://web.archive.org/web/20170309042602/http://exvius.gamepedia.com:80/Into_the_Abyss",
+   "vortex_tab": 0,
+   "vortex_category": "event"
+  },
+  {
+   "area": "6150",
+   "name": "The Unsent Fiend",
+   "group": "season4",
+   "release": "2022-09-08",
+   "kind": "raid",
+   "collaboration": null,
+   "dungeons": [
+    "615001"
+   ],
+   "missions": [
+    "61500101",
+    "61500102",
+    "61500103"
+   ],
+   "first_dungeon": "615001",
+   "first_mission": "61500101",
+   "banner_title": "File:Banner-The Unsent Fiend.png",
+   "filename": "spd_20220411_bn_list_FF10_01.png",
+   "source_page": "https://exvius.fandom.com/wiki/The_Unsent_Fiend",
+   "date_source": "https://exvius.fandom.com/wiki/The_Unsent_Fiend",
+   "vortex_tab": 0,
+   "vortex_category": "event"
+  },
+  {
+   "area": "11959",
+   "name": "Kanshou and Bakuya",
+   "group": "season2",
+   "release": "2018-02-16",
+   "kind": "FFBE - Challenge Event",
+   "collaboration": null,
+   "dungeons": [
+    "90028"
+   ],
+   "missions": [
+    "9002801"
+   ],
+   "first_dungeon": "90028",
+   "first_mission": "9002801",
+   "banner_title": "File:Banner-Kanshou and Bakuya.png",
+   "filename": "global_spd_bn_list_00030.png",
+   "source_page": "https://exvius.fandom.com/wiki/Kanshou_and_Bakuya",
+   "date_source": "https://exvius.fandom.com/wiki/Kanshou_and_Bakuya",
+   "vortex_tab": 0,
+   "vortex_category": "event"
+  },
+  {
+   "area": "11964",
+   "name": "An Eerie Invitation",
+   "group": "season2",
+   "release": "2018-10-19",
+   "kind": "FFBE - Farming Event",
+   "collaboration": null,
+   "dungeons": [
+    "1196401"
+   ],
+   "missions": [
+    "9420106"
+   ],
+   "first_dungeon": "1196401",
+   "first_mission": "9420106",
+   "banner_title": "File:Banner-An Eerie Invitation.png",
+   "filename": "global_spd_bn_list_00041.png",
+   "source_page": "https://exvius.fandom.com/wiki/An_Eerie_Invitation",
+   "date_source": "https://exvius.fandom.com/wiki/An_Eerie_Invitation",
+   "vortex_tab": 0,
+   "vortex_category": "farming"
+  },
+  {
+   "area": "11963",
+   "name": "Hasiko's Revenge",
+   "group": "season2",
+   "release": "2018-10-05",
+   "kind": "FFBE - Challenge Event",
+   "collaboration": null,
+   "dungeons": [
+    "1196301"
+   ],
+   "missions": [
+    "119630101"
+   ],
+   "first_dungeon": "1196301",
+   "first_mission": "119630101",
+   "banner_title": "File:Banner-Hasiko Revenge.png",
+   "filename": "global_spd_bn_list_00040.png",
+   "source_page": "https://exvius.fandom.com/wiki/Hasiko%27s_Revenge",
+   "date_source": "https://web.archive.org/web/20220731115347id_/https://lapis-prod-staticnews-gumi-sg.akamaized.net/prod//en/img/news_banner_HasikosRevenge.jpg",
+   "vortex_tab": 0,
+   "vortex_category": "event"
+  },
+  {
+   "area": "5150",
+   "name": "Dark Lineage: The Awakening of the Darkness",
+   "group": "season4",
+   "release": "2023-05-11",
+   "kind": "FFBE - Story Event",
+   "collaboration": null,
+   "dungeons": [
+    "515001",
+    "515002",
+    "515003",
+    "515004",
+    "515005",
+    "515006",
+    "515007",
+    "515008"
+   ],
+   "missions": [
+    "51500101",
+    "51500102",
+    "51500103",
+    "51500104",
+    "51500105",
+    "51500201",
+    "51500202",
+    "51500203",
+    "51500301",
+    "51500302",
+    "51500303",
+    "51500304",
+    "51500305",
+    "51500401",
+    "51500402",
+    "51500403",
+    "51500404",
+    "51500405",
+    "51500501",
+    "51500502",
+    "51500503",
+    "51500504",
+    "51500505",
+    "51500601",
+    "51500602",
+    "51500603",
+    "51500604",
+    "51500605",
+    "51500701",
+    "51500702",
+    "51500703",
+    "51500801",
+    "51500802",
+    "51500803",
+    "51500804",
+    "51500805"
+   ],
+   "first_dungeon": "515001",
+   "first_mission": "51500101",
+   "banner_title": "File:Banner-Dark Lineage The Awakening of the Darkness.png",
+   "filename": "spd_20230120_bn_list_FFBE_01.png",
+   "source_page": "https://exvius.fandom.com/wiki/Dark_Lineage:_The_Awakening_of_the_Darkness",
+   "date_source": "https://exvius.fandom.com/wiki/Dark_Lineage:_The_Awakening_of_the_Darkness",
+   "vortex_tab": 0,
+   "vortex_category": "event"
+  },
+  {
+   "area": "5151",
+   "name": "Dark Lineage: The Awakening of the Darkness",
+   "group": "season4",
+   "release": "2023-05-11",
+   "kind": "FFBE - Story Event",
+   "collaboration": null,
+   "dungeons": [
+    "515101"
+   ],
+   "missions": [
+    "51510001"
+   ],
+   "first_dungeon": "515101",
+   "first_mission": "51510001",
+   "banner_title": "File:Banner-Dark Lineage The Awakening of the Darkness.png",
+   "filename": "spd_20230120_bn_list_FFBE_01.png",
+   "source_page": "https://exvius.fandom.com/wiki/Dark_Lineage:_The_Awakening_of_the_Darkness",
+   "date_source": "https://exvius.fandom.com/wiki/Dark_Lineage:_The_Awakening_of_the_Darkness",
+   "vortex_tab": 0,
+   "vortex_category": "event"
+  },
+  {
+   "area": "832",
+   "name": "Dwarven Castle",
+   "group": "season2",
+   "release": "2019-05-03",
+   "kind": "FFIV - Challenge Event",
+   "collaboration": null,
+   "dungeons": [
+    "83201"
+   ],
+   "missions": [
+    "8320101"
+   ],
+   "first_dungeon": "83201",
+   "first_mission": "8320101",
+   "banner_title": "Dwarven Castle",
+   "filename": "spd_20180629_bn_list_FF4_02.png",
+   "source_page": "https://exvius.fandom.com/wiki/Tower_of_Zot",
+   "date_source": "https://exvius.fandom.com/wiki/Tower_of_Zot",
+   "vortex_tab": 0,
+   "vortex_category": "event"
+  },
+  {
+   "area": "1060",
+   "name": "Winged Wisdom",
+   "group": "season3",
+   "release": "2021-06-17",
+   "kind": "FFBE - Challenge Event",
+   "collaboration": null,
+   "dungeons": [
+    "106001"
+   ],
+   "missions": [
+    "10600101",
+    "10600102",
+    "10600103",
+    "10600104",
+    "10600105",
+    "10600106",
+    "10600107",
+    "10600108",
+    "10600109"
+   ],
+   "first_dungeon": "106001",
+   "first_mission": "10600101",
+   "banner_title": "Winged Wisdom",
+   "filename": "global_spd_bn_list_00186.png",
+   "source_page": "https://exvius.fandom.com/wiki/Winged_Wisdom",
+   "date_source": "https://exvius.fandom.com/wiki/Winged_Wisdom",
+   "vortex_tab": 0,
+   "vortex_category": "event"
+  },
+  {
+   "area": "1061",
+   "name": "Winged Terror",
+   "group": "season3",
+   "release": "2021-06-17",
+   "kind": "FFBE - Challenge Event",
+   "collaboration": null,
+   "dungeons": [
+    "106101"
+   ],
+   "missions": [
+    "10610101"
+   ],
+   "first_dungeon": "106101",
+   "first_mission": "10610101",
+   "banner_title": "Winged Terror",
+   "filename": "global_spd_bn_list_00187.png",
+   "source_page": "https://exvius.fandom.com/wiki/Winged_Terror",
+   "date_source": "https://exvius.fandom.com/wiki/Winged_Terror",
+   "vortex_tab": 0,
+   "vortex_category": "event"
+  },
   {
    "area": "6211",
    "name": "Vow of the Revived Legend",
@@ -1292,14 +1799,9 @@
    "kind": "Weekly Event",
    "collaboration": null,
    "dungeons": [
-    "90005",
     "90501"
    ],
    "missions": [
-    "9000402",
-    "9000403",
-    "9000404",
-    "9000405",
     "9050101",
     "9050102",
     "9050103",
@@ -1538,12 +2040,37 @@
     "9050381",
     "9050382"
    ],
-   "first_dungeon": "90005",
-   "first_mission": "9000402",
+   "first_dungeon": "90501",
+   "first_mission": "9050101",
    "banner_title": "File:Banner-Chamber of Challenges.png",
    "filename": "event_905.png",
    "source_page": "https://exvius.fandom.com/wiki/Chamber_of_Challenges",
    "date_source": null,
+   "vortex_tab": 0,
+   "vortex_category": "event"
+  },
+  {
+   "area": "11952",
+   "name": "A Frosty Offensive",
+   "group": "season1",
+   "release": "2016-12-23",
+   "kind": "raid",
+   "collaboration": null,
+   "dungeons": [
+    "90005"
+   ],
+   "missions": [
+    "9000402",
+    "9000403",
+    "9000404",
+    "9000405"
+   ],
+   "first_dungeon": "90005",
+   "first_mission": "9000402",
+   "banner_title": "A Frosty Offensive",
+   "filename": "global_spd_bn_list_00007.png",
+   "source_page": "https://exvius.fandom.com/wiki/A_Frosty_Offensive",
+   "date_source": "https://exvius.fandom.com/wiki/A_Frosty_Offensive",
    "vortex_tab": 0,
    "vortex_category": "event"
   },
@@ -10305,7 +10832,7 @@
    "first_dungeon": "94701",
    "first_mission": "9470101",
    "banner_title": "File:Banner-Trial of Vengeance.png",
-   "filename": "event_947.png",
+   "filename": "global_spd_bn_list_00044.png",
    "source_page": "https://exvius.fandom.com/wiki/Trial_of_Vengeance",
    "date_source": "https://exvius.fandom.com/api.php?action=parse&page=Category%3AEvents%2FArchives&prop=wikitext%7Crevid&format=json",
    "vortex_tab": 0,
@@ -12140,6 +12667,32 @@
    "vortex_category": "event"
   },
   {
+   "area": "11949",
+   "name": "Red Hot Music",
+   "group": "collaborations",
+   "release": "2018-12-12",
+   "kind": "Katy Perry - Wave Battle Event",
+   "collaboration": "Katy Perry",
+   "dungeons": [
+    "1194901"
+   ],
+   "missions": [
+    "119490101",
+    "119490102",
+    "119490103",
+    "119490104",
+    "119490105"
+   ],
+   "first_dungeon": "1194901",
+   "first_mission": "119490101",
+   "banner_title": "File:Banner-Red Hot Music.png",
+   "filename": "event_11949.png",
+   "source_page": "https://exvius.fandom.com/wiki/Red_Hot_Music",
+   "date_source": "https://exvius.fandom.com/wiki/Red_Hot_Music",
+   "vortex_tab": 0,
+   "vortex_category": "event"
+  },
+  {
    "area": "967",
    "name": "Pop Hits",
    "group": "collaborations",
@@ -13417,9 +13970,9 @@
   },
   {
    "area": "986",
-   "name": "Mean Ghouls",
-   "group": "season2",
-   "release": "2019-10-31",
+   "name": "Mean Ghouls (Update)",
+   "group": "season3",
+   "release": "2020-10-29",
    "kind": "FFBE - Challenge Event",
    "collaboration": null,
    "dungeons": [
@@ -13432,8 +13985,8 @@
    "first_mission": "9860101",
    "banner_title": "File:Banner-Mean Ghouls.png",
    "filename": "event_986.png",
-   "source_page": "https://exvius.fandom.com/wiki/Mean_Ghouls",
-   "date_source": "https://exvius.fandom.com/api.php?action=parse&page=Category%3AEvents%2FArchives&prop=wikitext%7Crevid&format=json",
+   "source_page": "https://exvius.fandom.com/wiki/Mean_Ghouls_(Update)",
+   "date_source": "https://web.archive.org/web/20220811221410id_/https://lapis-prod-staticnews-gumi-sg.akamaized.net/prod//en/img/20201027MeanGhoulsRerun.jpg",
    "vortex_tab": 0,
    "vortex_category": "event"
   },
@@ -14039,28 +14592,7 @@
    "vortex_tab": 0,
    "vortex_category": "event"
   },
-  {
-   "area": "993",
-   "name": "Sleigh the Grinch",
-   "group": "season2",
-   "release": "2019-12-26",
-   "kind": "FFBE - Challenge Event",
-   "collaboration": null,
-   "dungeons": [
-    "99301"
-   ],
-   "missions": [
-    "9930101"
-   ],
-   "first_dungeon": "99301",
-   "first_mission": "9930101",
-   "banner_title": "File:Banner-Sleigh the Grinch.png",
-   "filename": "event_993.png",
-   "source_page": "https://exvius.fandom.com/wiki/Sleigh_the_Grinch",
-   "date_source": "https://exvius.fandom.com/api.php?action=parse&page=Category%3AEvents%2FArchives&prop=wikitext%7Crevid&format=json",
-   "vortex_tab": 0,
-   "vortex_category": "event"
-  },
+  {"area":"993","name":"Sleigh the Grinch","group":"season3","release":"2020-12-31","kind":"FFBE - Challenge Event","collaboration":null,"dungeons":["99301"],"missions":["9930101"],"first_dungeon":"99301","first_mission":"9930101","banner_title":"File:Banner-Sleigh the Grinch.png","filename":"event_993.png","source_page":"https://exvius.fandom.com/wiki/Sleigh_the_Grinch_(Update)","date_source":"https://exvius.fandom.com/wiki/Sleigh_the_Grinch_(Update)","vortex_tab":0,"vortex_category":"event"},
   {
    "area": "872",
    "name": "White Lily Bouquet",
@@ -19701,7 +20233,8 @@
    "kind": "FFX - Bonus Challenge Event",
    "collaboration": null,
    "dungeons": [
-    "406101"
+    "406101",
+    "406102"
    ],
    "missions": [
     "40610101",
@@ -26456,6 +26989,8 @@
    ],
    "first_dungeon": "454001",
    "first_mission": "45400101",
+   "reward_banner_id": "65093",
+   "reward_banner_source": "data/mst_decoded/F_BANNER_MST.ndjson, banner 65093",
    "banner_title": "File:Banner-Land Swarming with Omega Spawn.png",
    "filename": "event_4540.png",
    "source_page": "https://exvius.fandom.com/wiki/Land_Swarming_with_Omega_Spawn",
@@ -29924,6 +30459,87 @@
    "source": "Original town9013, store901301, map211401; native move destination type1. Season2: Chamber of Challenges original announcement 20190716ChallengeVortex.html and preserved full wiki overview names Theo workshop.",
    "filename": "event_9013.png",
    "banner_title": "Original native English Theo workshop reward-exchange banner"
-  }
- ]
+  },
+  {
+   "area": "816",
+   "name": "Doga's Grotto - Exploration",
+   "group": "season1",
+   "release": "2016-12-30",
+   "kind": "Vortex event",
+   "collaboration": null,
+   "dungeons": [
+    "81601"
+   ],
+   "missions": [
+    "8160101",
+    "8160102"
+   ],
+   "first_dungeon": "81601",
+   "first_mission": "8160101",
+   "banner_title": "",
+   "filename": "event_816.png",
+   "source_page": "",
+   "date_source": "",
+   "vortex_tab": 0,
+   "vortex_category": "farming"
+  },
+  {
+   "area": "61000",
+   "name": "Lands of Plenty",
+   "group": "season1",
+   "release": "2016-12-30",
+   "kind": "Vortex event",
+   "collaboration": null,
+   "dungeons": [
+    "6100000"
+   ],
+   "missions": [
+    "610010100",
+    "610010101",
+    "610010102",
+    "610010103"
+   ],
+   "first_dungeon": "6100000",
+   "first_mission": "610010100",
+   "banner_title": "",
+   "filename": "event_61000.png",
+   "source_page": "",
+   "date_source": "",
+   "vortex_tab": 0,
+   "vortex_category": "farming"
+  },
+  {
+   "area": "856",
+   "name": "35 Million Downloads Raffle",
+   "group": "season2",
+   "release": "2018-11-02",
+   "kind": "Challenge Event",
+   "collaboration": null,
+   "dungeons": [
+    "85601"
+   ],
+   "missions": [
+    "8560101"
+   ],
+   "first_dungeon": "85601",
+   "first_mission": "8560101",
+   "banner_title": "35 Million Downloads Raffle",
+   "filename": "spd_35Mill_Lottery.png",
+   "source_page": "https://exvius.fandom.com/wiki/35_Million_Downloads_Raffle",
+   "date_source": "https://exvius.fandom.com/wiki/35_Million_Downloads_Raffle",
+   "vortex_tab": 0,
+   "vortex_category": "event"
+  },
+  {"area":"9947","name":"Hidden Beneath the Mask","group":"season4","release":"2023-11-23","kind":"FFBE - Story Event","collaboration":null,"dungeons":["994701","994702","994703","994704","994705","994706","994707","994708"],"missions":["99470101","99470102","99470103","99470104","99470105","99470201","99470202","99470203","99470204","99470205","99470301","99470302","99470303","99470304","99470305","99470401","99470402","99470403","99470404","99470405","99470501","99470502","99470503","99470601","99470602","99470603","99470604","99470605","99470701","99470702","99470703","99470704","99470705","99470801","99470802","99470803","99470804"],"first_dungeon":"994701","first_mission":"99470101","banner_title":"File:Banner-Hidden Beneath the Mask.png","filename":"global_spd_bn_list_00331.png","source_page":"https://exvius.fandom.com/wiki/Hidden_Beneath_the_Mask","date_source":"https://exvius.fandom.com/wiki/Hidden_Beneath_the_Mask","vortex_tab":0,"vortex_category":"event"},
+  {"area":"9935","name":"Fundamental Forces: Orphan Arc","group":"season4","release":"2023-06-29","kind":"FFBE - Story Event","collaboration":null,"dungeons":["993501","993502","993503","993504","993505","993506","993507","993508"],"missions":["99350101","99350102","99350103","99350104","99350105","99350201","99350202","99350203","99350204","99350205","99350301","99350302","99350303","99350304","99350305","99350401","99350402","99350403","99350404","99350405","99350501","99350502","99350503","99350504","99350505","99350601","99350602","99350603","99350604","99350605","99350701","99350702","99350703","99350704","99350705","99350801","99350802","99350803","99350804","99350805","99350806"],"first_dungeon":"993501","first_mission":"99350101","banner_title":"File:Banner-Fundamental Forces Orphan Arc.png","filename":"global_spd_bn_list_00324.png","source_page":"https://exvius.fandom.com/wiki/Fundamental_Forces:_Orphan_Arc","date_source":"https://exvius.fandom.com/wiki/Fundamental_Forces:_Orphan_Arc","vortex_tab":0,"vortex_category":"event"},
+  {"area":"9943","name":"Fundamental Forces: Orphan Arc","group":"season4","release":"2023-06-29","kind":"FFBE - Story Event","collaboration":null,"dungeons":["994301"],"missions":["99430101"],"first_dungeon":"994301","first_mission":"99430101","banner_title":"File:Banner-Fundamental Forces Orphan Arc.png","filename":"global_spd_bn_list_00324.png","source_page":"https://exvius.fandom.com/wiki/Fundamental_Forces:_Orphan_Arc","date_source":"https://exvius.fandom.com/wiki/Fundamental_Forces:_Orphan_Arc","vortex_tab":0,"vortex_category":"event"},
+  {"area":"9951","name":"Hidden Beneath the Mask","group":"season4","release":"2023-11-23","kind":"FFBE - Story Event","collaboration":null,"dungeons":["995101"],"missions":["99510101"],"first_dungeon":"995101","first_mission":"99510101","banner_title":"File:Banner-Hidden Beneath the Mask.png","filename":"global_spd_bn_list_00331.png","source_page":"https://exvius.fandom.com/wiki/Hidden_Beneath_the_Mask","date_source":"https://exvius.fandom.com/wiki/Hidden_Beneath_the_Mask","vortex_tab":0,"vortex_category":"event"},
+  {"area":"11956","name":"The Giant Gingerbread Man","group":"season2","release":"2017-12-29","kind":"FFBE - Challenge Event","collaboration":null,"dungeons":["1195601"],"missions":["119560101"],"first_dungeon":"1195601","first_mission":"119560101","banner_title":"File:Banner-The Giant Gingerbread Man.png","filename":"global_spd_bn_list_00028.png","source_page":"https://exvius.fandom.com/wiki/The_Giant_Gingerbread_Man","date_source":"https://exvius.fandom.com/wiki/The_Giant_Gingerbread_Man","vortex_tab":0,"vortex_category":"event"},
+  {"area":"1022","name":"FFBE 4th Anniversary Livestream - Man in Black Attack","group":"season3","release":"2020-08-16","kind":"FFBE - Challenge Event","collaboration":null,"dungeons":["102201"],"missions":["10220101"],"first_dungeon":"102201","first_mission":"10220101","banner_title":"","filename":"global_spd_bn_list_00134.png","source_page":"https://exvius.fandom.com/wiki/FFBE_4th_Anniversary_Livestream","date_source":"https://exvius.fandom.com/wiki/FFBE_4th_Anniversary_Livestream","vortex_tab":0,"vortex_category":"event"},
+  {"area":"1023","name":"FFBE 4th Anniversary Livestream - Rainbow Hood of Doom","group":"season3","release":"2020-08-16","kind":"FFBE - Challenge Event","collaboration":null,"dungeons":["102301"],"missions":["10230101"],"first_dungeon":"102301","first_mission":"10230101","banner_title":"","filename":"global_spd_bn_list_00135.png","source_page":"https://exvius.fandom.com/wiki/FFBE_4th_Anniversary_Livestream","date_source":"https://exvius.fandom.com/wiki/FFBE_4th_Anniversary_Livestream","vortex_tab":0,"vortex_category":"event"},
+  {"area":"1024","name":"FFBE 4th Anniversary Livestream - Double Producer Bruiser","group":"season3","release":"2020-08-16","kind":"FFBE - Challenge Event","collaboration":null,"dungeons":["102401"],"missions":["10240101"],"first_dungeon":"102401","first_mission":"10240101","banner_title":"","filename":"global_spd_bn_list_00136.png","source_page":"https://exvius.fandom.com/wiki/FFBE_4th_Anniversary_Livestream","date_source":"https://exvius.fandom.com/wiki/FFBE_4th_Anniversary_Livestream","vortex_tab":0,"vortex_category":"event"},
+  {"area":"11966","name":"Revelations of Darkness","group":"season2","release":"2018-11-16","kind":"FFBE - Farming Event","collaboration":null,"dungeons":["1196601"],"missions":["119660101","119660102","9460103","9460104","9460105","9460106","9460107","9460108"],"first_dungeon":"1196601","first_mission":"119660101","banner_title":"File:Banner-Revelations of Darkness.png","filename":"global_spd_bn_list_00043.png","source_page":"https://exvius.fandom.com/wiki/Revelations_of_Darkness","date_source":"https://exvius.fandom.com/wiki/Revelations_of_Darkness","vortex_tab":0,"vortex_category":"event"},
+  {"area":"11967","name":"Winter Mayhem","group":"season2","release":"2018-12-21","kind":"FFBE - Farming Event","collaboration":null,"dungeons":["1196701"],"missions":["119670101","119670102","119670103","9510104","9510105","9510106"],"first_dungeon":"1196701","first_mission":"119670101","banner_title":"","filename":"global_spd_bn_list_00047.png","source_page":"https://exvius.fandom.com/wiki/Winter_Mayhem","date_source":"https://exvius.fandom.com/wiki/Winter_Mayhem","vortex_tab":0,"vortex_category":"event"}
+ ,{"area":"11954","name":"Dark Symphony","group":"collaborations","release":"2017-11-17","kind":"raid","collaboration":"Ariana Grande","dungeons":["1195401"],"missions":["119540101","119540102","119540103","119540104"],"first_dungeon":"1195401","first_mission":"119540101","banner_title":"Dark Symphony","filename":"global_spd_bn_list_00024.png","source_page":"https://exvius.fandom.com/wiki/Dark_Symphony","date_source":"https://exvius.fandom.com/wiki/Dark_Symphony","vortex_tab":0,"vortex_category":"event"},{"area":"11957","name":"Conqueror of Izander","group":"collaborations","release":"2018-01-05","kind":"raid","collaboration":"King's Knight","dungeons":["1195701"],"missions":["119570101","119570102","119570103","119570104"],"first_dungeon":"1195701","first_mission":"119570101","banner_title":"Conqueror of Izander","filename":"global_spd_bn_list_00027.png","source_page":"https://exvius.fandom.com/wiki/Conqueror_of_Izander","date_source":"https://exvius.fandom.com/wiki/Conqueror_of_Izander","vortex_tab":0,"vortex_category":"event"},{"area":"11960","name":"The Son of Medici","group":"collaborations","release":"2018-06-22","kind":"raid","collaboration":"Just Cause 3","dungeons":["90033"],"missions":["119600101","119600102","119600103","119600104"],"first_dungeon":"90033","first_mission":"119600101","banner_title":"The Son of Medici","filename":"global_spd_bn_list_00033.png","source_page":"https://exvius.fandom.com/wiki/The_Son_of_Medici","date_source":"https://exvius.fandom.com/wiki/The_Son_of_Medici","vortex_tab":0,"vortex_category":"event"},{"area":"11962","name":"Deus Ex: Mankind Divided","group":"collaborations","release":"2018-08-24","kind":"raid","collaboration":"Deus Ex","dungeons":["1196201"],"missions":["119620101","119620102","119620103","119620104"],"first_dungeon":"1196201","first_mission":"119620101","banner_title":"Deus Ex: Mankind Divided","filename":"global_spd_bn_list_00036.png","source_page":"https://exvius.fandom.com/wiki/Deus_Ex:_Mankind_Divided","date_source":"https://exvius.fandom.com/wiki/Deus_Ex:_Mankind_Divided","vortex_tab":0,"vortex_category":"event"},{"area":"11953","name":"Trials of Love","group":"season1","release":"2017-02-10","kind":"FFBE - Exploration Event","collaboration":null,"dungeons":["1195301"],"missions":["119530101","119530102","119530103","119530104"],"first_dungeon":"1195301","first_mission":"119530101","banner_title":"Trials of Love","filename":"global_spd_bn_list_00011.png","source_page":"https://exvius.fandom.com/wiki/Trials_of_Love","date_source":"https://exvius.fandom.com/wiki/Trials_of_Love","vortex_tab":0,"vortex_category":"event"},{"area":"11958","name":"Festival of Love","group":"season2","release":"2018-02-09","kind":"FFBE - Exploration Event","collaboration":null,"dungeons":["1195801","1195802"],"missions":["119580101","119580102","119580103","119580104","119580105","119580106","119580107","119580108","119580109","119580110","119580111","119580112","119580113","119580114","119580115","119580116","119580117","119580118","119580119","119580120","119580121","119580122","119580123","119580124","119580201","119580202"],"first_dungeon":"1195801","first_mission":"119580101","banner_title":"Festival of Love","filename":"global_spd_bn_list_00029.png","source_page":"https://exvius.fandom.com/wiki/Festival_of_Love","date_source":"https://exvius.fandom.com/wiki/Festival_of_Love","vortex_tab":0,"vortex_category":"event"},{"area":"11961","name":"Sun, Sand, and Sea","group":"season2","release":"2018-09-21","kind":"FFBE - Exploration Event","collaboration":null,"dungeons":["1196101"],"missions":["119610101","119610102","9390103","9390104","9390105","9390106","9390107","9390108","9390109","9390110","9390111","9390112","9390113","9390114","9390115","9390116","9390117","9390118","9390119","9390120","9390121","9390122","9390123","9390124"],"first_dungeon":"1196101","first_mission":"119610101","banner_title":"Sun, Sand, and Sea","filename":"global_spd_bn_list_00038.png","source_page":"https://exvius.fandom.com/wiki/Sun,_Sand,_and_Sea","date_source":"https://exvius.fandom.com/wiki/Sun,_Sand,_and_Sea","vortex_tab":0,"vortex_category":"event"},
+  {"area":"11955","name":"Eternal Winter","group":"season2","release":"2017-12-22","kind":"FFBE - Farming Event","collaboration":null,"dungeons":["90023","1195503"],"missions":["9002301","9002302","9002303","9002304","9002305","9002306","9002307","9002308","119550301","119550302","119550303","119550304","119550305","119550306","119550307"],"first_dungeon":"90023","first_mission":"9002301","banner_title":"","filename":"global_spd_bn_list_00025.png","source_page":"https://exvius.fandom.com/wiki/Eternal_Winter","date_source":"https://exvius.fandom.com/wiki/Eternal_Winter","vortex_tab":0,"vortex_category":"event"}]
 }

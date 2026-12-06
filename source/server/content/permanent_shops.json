@@ -2497,6 +2497,206 @@
           "reward": "22:1500000253:1",
           "price": 1000,
           "limit": 2
+        },
+        {
+          "reward": "60:1000000296:1",
+          "price": 1000,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000297:1",
+          "price": 1000,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000298:1",
+          "price": 1000,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000299:1",
+          "price": 1000,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000300:1",
+          "price": 1000,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000401:1",
+          "price": 1500,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000402:1",
+          "price": 2500,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000403:1",
+          "price": 2000,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000404:1",
+          "price": 2000,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000405:1",
+          "price": 2000,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000313:1",
+          "price": 1250,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000314:1",
+          "price": 1250,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000315:1",
+          "price": 1250,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000316:1",
+          "price": 1250,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000317:1",
+          "price": 1250,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000331:1",
+          "price": 1250,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000332:1",
+          "price": 1250,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000333:1",
+          "price": 1250,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000334:1",
+          "price": 1250,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000335:1",
+          "price": 1250,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000426:1",
+          "price": 2500,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000427:1",
+          "price": 2500,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000428:1",
+          "price": 2000,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000429:1",
+          "price": 2000,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000430:1",
+          "price": 2000,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000436:1",
+          "price": 2000,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000437:1",
+          "price": 2000,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000438:1",
+          "price": 2000,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000439:1",
+          "price": 2000,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000440:1",
+          "price": 2000,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000364:1",
+          "price": 1000,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000365:1",
+          "price": 1000,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000366:1",
+          "price": 1000,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000367:1",
+          "price": 1000,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000368:1",
+          "price": 1000,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000449:1",
+          "price": 2000,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000450:1",
+          "price": 2000,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000451:1",
+          "price": 2000,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000452:1",
+          "price": 2000,
+          "limit": 1
+        },
+        {
+          "reward": "60:1000000453:1",
+          "price": 2000,
+          "limit": 1
         }
       ]
     },
@@ -5838,6 +6038,2121 @@
           }
         ]
       }
+    },
+    {
+      "name": "NV Materials",
+      "category": 106,
+      "reset_months": 0,
+      "currency": [
+        50,
+        "1"
+      ],
+      "products": [
+        {
+          "price": 100,
+          "limit": 2147483647,
+          "reward": "20:360000000:1"
+        },
+        {
+          "price": 100,
+          "limit": 2147483647,
+          "reward": "20:360000300:1"
+        },
+        {
+          "price": 100,
+          "limit": 2147483647,
+          "reward": "20:360000400:1"
+        },
+        {
+          "price": 100,
+          "limit": 2147483647,
+          "reward": "20:360000500:1"
+        },
+        {
+          "price": 100,
+          "limit": 2147483647,
+          "reward": "20:360001000:1"
+        },
+        {
+          "price": 100,
+          "limit": 2147483647,
+          "reward": "20:360001300:1"
+        },
+        {
+          "price": 100,
+          "limit": 2147483647,
+          "reward": "20:360001800:1"
+        },
+        {
+          "price": 100,
+          "limit": 2147483647,
+          "reward": "20:360001900:1"
+        },
+        {
+          "price": 100,
+          "limit": 2147483647,
+          "reward": "20:360002200:1"
+        },
+        {
+          "price": 100,
+          "limit": 2147483647,
+          "reward": "20:360002500:1"
+        },
+        {
+          "price": 100,
+          "limit": 2147483647,
+          "reward": "20:360002800:1"
+        },
+        {
+          "price": 100,
+          "limit": 2147483647,
+          "reward": "20:360003100:1"
+        },
+        {
+          "price": 100,
+          "limit": 2147483647,
+          "reward": "20:360003600:1"
+        },
+        {
+          "price": 100,
+          "limit": 2147483647,
+          "reward": "20:360004300:1"
+        },
+        {
+          "price": 100,
+          "limit": 2147483647,
+          "reward": "20:360004700:1"
+        },
+        {
+          "price": 100,
+          "limit": 2147483647,
+          "reward": "20:360005100:1"
+        },
+        {
+          "price": 2000,
+          "limit": 2147483647,
+          "reward": "20:1209001274:30"
+        },
+        {
+          "price": 1500,
+          "limit": 2147483647,
+          "reward": "20:293000200:1"
+        },
+        {
+          "price": 6500,
+          "limit": 2147483647,
+          "reward": "20:293000100:1"
+        },
+        {
+          "price": 100,
+          "limit": 6,
+          "reward": "20:1209001274:1",
+          "reset_daily": true
+        },
+        {
+          "price": 100,
+          "limit": 2147483647,
+          "reward": "20:882000401:1"
+        },
+        {
+          "price": 100,
+          "limit": 2147483647,
+          "reward": "20:882000407:1"
+        },
+        {
+          "price": 100,
+          "limit": 2147483647,
+          "reward": "20:882000412:1"
+        },
+        {
+          "price": 100,
+          "limit": 2147483647,
+          "reward": "20:882000404:1"
+        },
+        {
+          "price": 100,
+          "limit": 2147483647,
+          "reward": "20:882000398:1"
+        },
+        {
+          "price": 100,
+          "limit": 2147483647,
+          "reward": "20:882000408:1"
+        },
+        {
+          "price": 100,
+          "limit": 2147483647,
+          "reward": "20:360001600:1"
+        }
+      ],
+      "awakening_material_provenance": {
+        "policy": "approved_offline_adaptation (2026-11-28): Original NV+ materials use the existing NV Materials price and availability.",
+        "unit_class_up": "data/mst_decoded/F_UNIT_CLASS_UP_MST.ndjson",
+        "price_reference": "Sapphire of Intrigue in the City of Water in NV Materials"
+      }
+    },
+    {
+      "name": "Tickets",
+      "category": 106,
+      "reset_months": 0,
+      "currency": [
+        50,
+        "1"
+      ],
+      "products": [
+        {
+          "price": 100000,
+          "limit": 2147483647,
+          "reward": "23:110260:10"
+        },
+        {
+          "price": 10000,
+          "limit": 2147483647,
+          "reward": "23:110260:1"
+        },
+        {
+          "price": 18000,
+          "limit": 2147483647,
+          "reward": "23:80:1"
+        },
+        {
+          "price": 2000,
+          "limit": 2147483647,
+          "reward": "23:50:2"
+        },
+        {
+          "price": 14000,
+          "limit": 2147483647,
+          "reward": "23:110180:1"
+        },
+        {
+          "price": 2000,
+          "limit": 2147483647,
+          "reward": "23:110160:3"
+        },
+        {
+          "price": 500,
+          "limit": 5,
+          "reward": "23:110160:1",
+          "reset_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Fragments",
+      "category": 106,
+      "reset_months": 0,
+      "currency": [
+        50,
+        "1"
+      ],
+      "products": [
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000090:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250012600:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000740:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000350:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000360:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250013600:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000150:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250005200:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250001200:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000830:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250019400:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250013100:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000130:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250010700:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250008200:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250002100:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250002600:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000070:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250002500:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000120:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000190:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000320:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250015100:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:310000750:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000180:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000470:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250018700:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250008500:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250013900:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000640:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000800:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250009900:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000660:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000790:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250007800:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000510:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250003700:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000420:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000390:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000550:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000950:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250006800:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000160:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000300:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250001800:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250002200:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000410:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000240:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250010400:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000730:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000330:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250011200:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000780:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000100:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250001900:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000540:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000590:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000030:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250001000:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250005600:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000990:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000290:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250018100:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000610:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250011700:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000960:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250018900:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000930:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250003400:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000210:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000220:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000020:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250010900:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000050:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250011500:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250004400:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000630:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250015500:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250011900:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250000380:10"
+        },
+        {
+          "price": 800,
+          "limit": 2147483647,
+          "reward": "20:250006900:10"
+        }
+      ]
+    },
+    {
+      "name": "Boosts",
+      "category": 106,
+      "reset_months": 0,
+      "currency": [
+        50,
+        "1"
+      ],
+      "products": [
+        {
+          "price": 5000,
+          "limit": 2147483647,
+          "reward": "10:904000105:1:100:1:500:0:0:100000050"
+        },
+        {
+          "price": 100,
+          "limit": 2147483647,
+          "reward": "10:900010401:1"
+        },
+        {
+          "price": 100,
+          "limit": 2147483647,
+          "reward": "10:900020401:1"
+        },
+        {
+          "price": 100,
+          "limit": 10,
+          "reward": "10:904000101:1:100:1:10:0:0:100000001",
+          "reset_daily": true
+        },
+        {
+          "price": 100,
+          "limit": 5,
+          "reward": "10:900010501:1",
+          "reset_daily": true
+        }
+      ]
+    },
+    {
+      "name": "Fullmetal Alchemist Collaboration Special Exchange (2023/9)",
+      "source": "https://altema.jp/ffbe/hagaren4hikubeki",
+      "currency": [
+        20,
+        "106232670"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "evidence": "Verified F_ITEM_MST 106232670 + F_NV_EX_CLASS_UP_MST fragments (250025600, 250025800); standard JP Special Exchange pricing (12 tickets/NV unit, 8 tickets/50x fragments).",
+      "products": [
+        {
+          "reward": "10:338001007:1",
+          "price": 12,
+          "limit": 1,
+          "label": "North Border Visitor Edward"
+        },
+        {
+          "reward": "10:338001207:1",
+          "price": 12,
+          "limit": 1,
+          "label": "Scar"
+        },
+        {
+          "reward": "20:250025600:50",
+          "price": 8,
+          "limit": 1,
+          "label": "Fragment of North Border Visitor Edward x50"
+        },
+        {
+          "reward": "20:250025800:50",
+          "price": 8,
+          "limit": 1,
+          "label": "Scar Fragment x50"
+        },
+        {
+          "reward": "20:235037300:1",
+          "price": 5,
+          "limit": 5,
+          "label": "Mystery Crystal"
+        },
+        {
+          "reward": "20:235037700:1",
+          "price": 5,
+          "limit": 2,
+          "label": "Master's Crown"
+        },
+        {
+          "reward": "20:235037700:1",
+          "price": 10,
+          "limit": 2,
+          "label": "Master's Crown"
+        },
+        {
+          "reward": "20:900000001:1",
+          "price": 2,
+          "limit": 1,
+          "label": "Omniprism"
+        },
+        {
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100",
+          "price": 1,
+          "limit": 2,
+          "label": "Super Trust Moogle (ALL 100%)"
+        },
+        {
+          "reward": "20:106213510:1",
+          "price": 1,
+          "limit": 10,
+          "label": "Fragment Select Exchange Ticket"
+        },
+        {
+          "reward": "23:260:1",
+          "price": 1,
+          "limit": 10,
+          "label": "5-Star Select Summon Ticket"
+        },
+        {
+          "reward": "23:110:10",
+          "price": 1,
+          "limit": 2147483647,
+          "label": "Energy Restore 50 x10"
+        },
+        {
+          "reward": "10:900020401:1:100:60",
+          "price": 1,
+          "limit": 2147483647,
+          "label": "King Metal Minituar (MAX)"
+        },
+        {
+          "reward": "20:400000040:1",
+          "price": 1,
+          "limit": 2147483647,
+          "label": "Gil Snapper Tower"
+        }
+      ]
+    },
+    {
+      "name": "Fullmetal Alchemist Collaboration Special Exchange (2023/9/11)",
+      "source": "https://altema.jp/ffbe/olivierkimbleehikubeki",
+      "currency": [
+        20,
+        "106232720"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "evidence": "Verified F_ITEM_MST 106232720 + F_NV_EX_CLASS_UP_MST fragments (250026800, 250026900); standard JP Special Exchange pricing (12 tickets/NV unit, 8 tickets/50x fragments).",
+      "products": [
+        {
+          "reward": "10:338001107:1",
+          "price": 12,
+          "limit": 1,
+          "label": "General Olivier of the Northern Border"
+        },
+        {
+          "reward": "10:338001307:1",
+          "price": 12,
+          "limit": 1,
+          "label": "Kimblee"
+        },
+        {
+          "reward": "20:250026800:50",
+          "price": 8,
+          "limit": 1,
+          "label": "Fragment of General Olivier of the Northern Border x50"
+        },
+        {
+          "reward": "20:250026900:50",
+          "price": 8,
+          "limit": 1,
+          "label": "Kimblee's Fragment x50"
+        },
+        {
+          "reward": "20:235037300:1",
+          "price": 5,
+          "limit": 5,
+          "label": "Mystery Crystal"
+        },
+        {
+          "reward": "20:235037700:1",
+          "price": 5,
+          "limit": 2,
+          "label": "Master's Crown"
+        },
+        {
+          "reward": "20:235037700:1",
+          "price": 10,
+          "limit": 2,
+          "label": "Master's Crown"
+        },
+        {
+          "reward": "20:900000001:1",
+          "price": 2,
+          "limit": 1,
+          "label": "Omniprism"
+        },
+        {
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100",
+          "price": 1,
+          "limit": 2,
+          "label": "Super Trust Moogle (ALL 100%)"
+        },
+        {
+          "reward": "20:106213510:1",
+          "price": 1,
+          "limit": 10,
+          "label": "Fragment Select Exchange Ticket"
+        },
+        {
+          "reward": "23:260:1",
+          "price": 1,
+          "limit": 10,
+          "label": "5-Star Select Summon Ticket"
+        },
+        {
+          "reward": "23:110:10",
+          "price": 1,
+          "limit": 2147483647,
+          "label": "Energy Restore 50 x10"
+        },
+        {
+          "reward": "10:900020401:1:100:60",
+          "price": 1,
+          "limit": 2147483647,
+          "label": "King Metal Minituar (MAX)"
+        },
+        {
+          "reward": "20:400000040:1",
+          "price": 1,
+          "limit": 2147483647,
+          "label": "Gil Snapper Tower"
+        }
+      ]
+    },
+    {
+      "name": "FF Type-0 Special Exchange (2023/2/10)",
+      "source": "https://altema.jp/ffbe/chara/2484",
+      "currency": [
+        20,
+        "106231300"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "evidence": "Verified F_ITEM_MST 106231300 + F_NV_EX_CLASS_UP_MST fragment 250019200; standard JP Special Exchange pricing (12 tickets/NV unit, 8 tickets/50x fragments).",
+      "products": [
+        {
+          "reward": "10:254002407:1",
+          "price": 12,
+          "limit": 1,
+          "label": "Vermilion Class Zero Cater"
+        },
+        {
+          "reward": "20:250019200:50",
+          "price": 8,
+          "limit": 1,
+          "label": "Cloak of the Crimson 0th Kait Fragment x50"
+        },
+        {
+          "reward": "20:235037300:1",
+          "price": 5,
+          "limit": 5,
+          "label": "Mystery Crystal"
+        },
+        {
+          "reward": "20:235037700:1",
+          "price": 5,
+          "limit": 2,
+          "label": "Master's Crown"
+        },
+        {
+          "reward": "20:235037700:1",
+          "price": 10,
+          "limit": 2,
+          "label": "Master's Crown"
+        },
+        {
+          "reward": "20:900000001:1",
+          "price": 2,
+          "limit": 1,
+          "label": "Omniprism"
+        },
+        {
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100",
+          "price": 1,
+          "limit": 2,
+          "label": "Super Trust Moogle (ALL 100%)"
+        },
+        {
+          "reward": "20:106213510:1",
+          "price": 1,
+          "limit": 10,
+          "label": "Fragment Select Exchange Ticket"
+        },
+        {
+          "reward": "23:260:1",
+          "price": 1,
+          "limit": 10,
+          "label": "5-Star Select Summon Ticket"
+        },
+        {
+          "reward": "23:110:10",
+          "price": 1,
+          "limit": 2147483647,
+          "label": "Energy Restore 50 x10"
+        },
+        {
+          "reward": "10:900020401:1:100:60",
+          "price": 1,
+          "limit": 2147483647,
+          "label": "King Metal Minituar (MAX)"
+        },
+        {
+          "reward": "20:400000040:1",
+          "price": 1,
+          "limit": 2147483647,
+          "label": "Gil Snapper Tower"
+        }
+      ]
+    },
+    {
+      "name": "FFI, FFII & FFIII Special Exchange (2023/5)",
+      "source": "https://altema.jp/ffbe/chara/2522",
+      "currency": [
+        20,
+        "106231920"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "evidence": "Verified F_ITEM_MST 106231920 + F_NV_EX_CLASS_UP_MST fragment 250022600; standard JP Special Exchange pricing (12 tickets/NV unit, 8 tickets/50x fragments).",
+      "products": [
+        {
+          "reward": "10:202002507:1",
+          "price": 12,
+          "limit": 1,
+          "label": "Rebel Archer Maria"
+        },
+        {
+          "reward": "20:250022600:50",
+          "price": 8,
+          "limit": 1,
+          "label": "Fragment of Rebel Archer Maria x50"
+        },
+        {
+          "reward": "20:235037300:1",
+          "price": 5,
+          "limit": 5,
+          "label": "Mystery Crystal"
+        },
+        {
+          "reward": "20:235037700:1",
+          "price": 5,
+          "limit": 2,
+          "label": "Master's Crown"
+        },
+        {
+          "reward": "20:235037700:1",
+          "price": 10,
+          "limit": 2,
+          "label": "Master's Crown"
+        },
+        {
+          "reward": "20:900000001:1",
+          "price": 2,
+          "limit": 1,
+          "label": "Omniprism"
+        },
+        {
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100",
+          "price": 1,
+          "limit": 2,
+          "label": "Super Trust Moogle (ALL 100%)"
+        },
+        {
+          "reward": "20:106213510:1",
+          "price": 1,
+          "limit": 10,
+          "label": "Fragment Select Exchange Ticket"
+        },
+        {
+          "reward": "23:260:1",
+          "price": 1,
+          "limit": 10,
+          "label": "5-Star Select Summon Ticket"
+        },
+        {
+          "reward": "23:110:10",
+          "price": 1,
+          "limit": 2147483647,
+          "label": "Energy Restore 50 x10"
+        },
+        {
+          "reward": "10:900020401:1:100:60",
+          "price": 1,
+          "limit": 2147483647,
+          "label": "King Metal Minituar (MAX)"
+        },
+        {
+          "reward": "20:400000040:1",
+          "price": 1,
+          "limit": 2147483647,
+          "label": "Gil Snapper Tower"
+        }
+      ]
+    },
+    {
+      "name": "FFIV, V, VI Special Exchange (2023/6/20)",
+      "source": "https://altema.jp/ffbe/rydiaceleshikubeki",
+      "currency": [
+        20,
+        "106232190"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "evidence": "Verified F_ITEM_MST 106232190 + F_NV_EX_CLASS_UP_MST fragment 250024400; standard JP Special Exchange pricing (12 tickets/NV unit, 8 tickets/50x fragments).",
+      "products": [
+        {
+          "reward": "10:204003407:1",
+          "price": 12,
+          "limit": 1,
+          "label": "Eidolon Whisperer Rydia"
+        },
+        {
+          "reward": "20:250024400:50",
+          "price": 8,
+          "limit": 1,
+          "label": "Rydia, Girl Who Communes with Espers Fragment x50"
+        },
+        {
+          "reward": "20:235037300:1",
+          "price": 5,
+          "limit": 5,
+          "label": "Mystery Crystal"
+        },
+        {
+          "reward": "20:235037700:1",
+          "price": 5,
+          "limit": 2,
+          "label": "Master's Crown"
+        },
+        {
+          "reward": "20:235037700:1",
+          "price": 10,
+          "limit": 2,
+          "label": "Master's Crown"
+        },
+        {
+          "reward": "20:900000001:1",
+          "price": 2,
+          "limit": 1,
+          "label": "Omniprism"
+        },
+        {
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100",
+          "price": 1,
+          "limit": 2,
+          "label": "Super Trust Moogle (ALL 100%)"
+        },
+        {
+          "reward": "20:106213510:1",
+          "price": 1,
+          "limit": 10,
+          "label": "Fragment Select Exchange Ticket"
+        },
+        {
+          "reward": "23:260:1",
+          "price": 1,
+          "limit": 10,
+          "label": "5-Star Select Summon Ticket"
+        },
+        {
+          "reward": "23:110:10",
+          "price": 1,
+          "limit": 2147483647,
+          "label": "Energy Restore 50 x10"
+        },
+        {
+          "reward": "10:900020401:1:100:60",
+          "price": 1,
+          "limit": 2147483647,
+          "label": "King Metal Minituar (MAX)"
+        },
+        {
+          "reward": "20:400000040:1",
+          "price": 1,
+          "limit": 2147483647,
+          "label": "Gil Snapper Tower"
+        }
+      ]
+    },
+    {
+      "name": "FFBE Special Exchange (2023/11)",
+      "source": "https://altema.jp/ffbe/hametugacha4hikubeki",
+      "currency": [
+        20,
+        "106233120"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "evidence": "Verified F_ITEM_MST 106233120 + F_NV_EX_CLASS_UP_MST fragment 250029700; standard JP Special Exchange pricing (12 tickets/NV unit, 8 tickets/50x fragments).",
+      "products": [
+        {
+          "reward": "10:100043907:1",
+          "price": 12,
+          "limit": 1,
+          "label": "Paladin of Grandshelt"
+        },
+        {
+          "reward": "20:250029700:50",
+          "price": 8,
+          "limit": 1,
+          "label": "Paladin of Grandshelt Fragment x50"
+        },
+        {
+          "reward": "20:235037300:1",
+          "price": 5,
+          "limit": 5,
+          "label": "Mystery Crystal"
+        },
+        {
+          "reward": "20:235037700:1",
+          "price": 5,
+          "limit": 2,
+          "label": "Master's Crown"
+        },
+        {
+          "reward": "20:235037700:1",
+          "price": 10,
+          "limit": 2,
+          "label": "Master's Crown"
+        },
+        {
+          "reward": "20:900000001:1",
+          "price": 2,
+          "limit": 1,
+          "label": "Omniprism"
+        },
+        {
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100",
+          "price": 1,
+          "limit": 2,
+          "label": "Super Trust Moogle (ALL 100%)"
+        },
+        {
+          "reward": "20:106213510:1",
+          "price": 1,
+          "limit": 10,
+          "label": "Fragment Select Exchange Ticket"
+        },
+        {
+          "reward": "23:260:1",
+          "price": 1,
+          "limit": 10,
+          "label": "5-Star Select Summon Ticket"
+        },
+        {
+          "reward": "23:110:10",
+          "price": 1,
+          "limit": 2147483647,
+          "label": "Energy Restore 50 x10"
+        },
+        {
+          "reward": "10:900020401:1:100:60",
+          "price": 1,
+          "limit": 2147483647,
+          "label": "King Metal Minituar (MAX)"
+        },
+        {
+          "reward": "20:400000040:1",
+          "price": 1,
+          "limit": 2147483647,
+          "label": "Gil Snapper Tower"
+        }
+      ]
+    },
+    {
+      "name": "FFBE Special Exchange (2021/12/17)",
+      "source": "https://altema.jp/ffbe/christmasdomino",
+      "currency": [
+        20,
+        "106229310"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "evidence": "Verified F_ITEM_MST 106229310 + F_NV_EX_CLASS_UP_MST fragments (250008400, 250008300) for co-headliners Christmas Domino & Silent Knight Charlotte; standard JP Special Exchange pricing (12 tickets/NV unit, 8 tickets/50x fragments).",
+      "products": [
+        {
+          "reward": "10:100039207:1",
+          "price": 12,
+          "limit": 1,
+          "label": "Christmas Domino"
+        },
+        {
+          "reward": "10:100039107:1",
+          "price": 12,
+          "limit": 1,
+          "label": "Silent Knight Charlotte"
+        },
+        {
+          "reward": "20:250008400:50",
+          "price": 8,
+          "limit": 1,
+          "label": "Christmas Domino Fragment x50"
+        },
+        {
+          "reward": "20:250008300:50",
+          "price": 8,
+          "limit": 1,
+          "label": "Silent Knight Charlotte Fragment x50"
+        },
+        {
+          "reward": "20:235037300:1",
+          "price": 5,
+          "limit": 5,
+          "label": "Mystery Crystal"
+        },
+        {
+          "reward": "20:235037700:1",
+          "price": 5,
+          "limit": 2,
+          "label": "Master's Crown"
+        },
+        {
+          "reward": "20:235037700:1",
+          "price": 10,
+          "limit": 2,
+          "label": "Master's Crown"
+        },
+        {
+          "reward": "20:900000001:1",
+          "price": 2,
+          "limit": 1,
+          "label": "Omniprism"
+        },
+        {
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100",
+          "price": 1,
+          "limit": 2,
+          "label": "Super Trust Moogle (ALL 100%)"
+        },
+        {
+          "reward": "20:106213510:1",
+          "price": 1,
+          "limit": 10,
+          "label": "Fragment Select Exchange Ticket"
+        },
+        {
+          "reward": "23:260:1",
+          "price": 1,
+          "limit": 10,
+          "label": "5-Star Select Summon Ticket"
+        },
+        {
+          "reward": "23:110:10",
+          "price": 1,
+          "limit": 2147483647,
+          "label": "Energy Restore 50 x10"
+        },
+        {
+          "reward": "10:900020401:1:100:60",
+          "price": 1,
+          "limit": 2147483647,
+          "label": "King Metal Minituar (MAX)"
+        },
+        {
+          "reward": "20:400000040:1",
+          "price": 1,
+          "limit": 2147483647,
+          "label": "Gil Snapper Tower"
+        }
+      ]
+    },
+    {
+      "name": "Visions of Mana Special Exchange (11/2024)",
+      "currency": [
+        20,
+        "882000030"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "source": "https://altema.jp/ffbe/seikenhikubekika",
+      "jp_original_scope": "jp-featured-11-exchange",
+      "products": [
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810000707:1",
+          "label": "Val"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810000607:1",
+          "label": "Careena"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000031:1",
+          "label": "Mana's Blessing Guaranteed NV Summon Ticket (11/2024)"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000032:1",
+          "label": "The Guardians Guaranteed NV Summon Ticket (11/2024)"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000297:50",
+          "label": "Chosen King's Guide Lunafreya Fragment x50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250034000:50",
+          "label": "Azure Knight Lasswell Fragment x50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250026000:50",
+          "label": "Little Great Mage Popoi Fragment x50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250017600:50",
+          "label": "Shiloh Fragment x50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250036200:50",
+          "label": "Revenge of the Lost Kingdom Ibara Fragment x50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250033200:50",
+          "label": "Clive Rosfield Fragment x50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250025900:50",
+          "label": "Mana Sword Hero Randi Fragment x50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250026400:50",
+          "label": "Spirited Heart Primm Fragment x50"
+        },
+        {
+          "price": 5,
+          "limit": 5,
+          "reward": "20:235037300:1",
+          "label": "Mystery Crystal"
+        },
+        {
+          "price": 5,
+          "limit": 2,
+          "reward": "20:235037700:1",
+          "label": "Master's Crown"
+        },
+        {
+          "price": 10,
+          "limit": 2,
+          "reward": "20:235037700:1",
+          "label": "Master's Crown"
+        },
+        {
+          "price": 2,
+          "limit": 1,
+          "reward": "20:900000001:1",
+          "label": "Omniprism"
+        },
+        {
+          "price": 1,
+          "limit": 2,
+          "reward": "10:906000105:1",
+          "label": "Super Trust Moogle"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "20:106213510:1",
+          "label": "Fragment Select Exchange Ticket"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "23:260:1",
+          "label": "5★ Select Summon Ticket"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "23:110:10",
+          "label": "NRG Restore 50 x10"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "10:900020401:1",
+          "label": "King Metal Minituar"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "20:400000040:1",
+          "label": "Gil Snapper Tower"
+        }
+      ],
+      "original_currency_id": "106236100",
+      "original_expiry_jst": "2024-12-08 23:59:59"
+    },
+    {
+      "name": "FFVIII Special Exchange (12/2024)",
+      "currency": [
+        20,
+        "882000044"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "source": "https://altema.jp/ffbe/ff8hikubekika2",
+      "jp_original_scope": "jp-featured-11-exchange",
+      "products": [
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810001007:1",
+          "label": "SeeD Elite Squall"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810000907:1",
+          "label": "Natural Charisma Laguna"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000045:1",
+          "label": "The Guardians Guaranteed NV Summon Ticket (12/2024)"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000046:1",
+          "label": "Light Guaranteed NV Summon Ticket (12/2024)"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000304:50",
+          "label": "Ashal Fragment x50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000300:50",
+          "label": "Rain -Revenge of the Lost Nation- Fragment x50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000282:50",
+          "label": "Esper's Hidden Power Terra Fragment x50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000305:50",
+          "label": "Lightning - Defiers of Fate Fragment x50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000302:50",
+          "label": "Fina -Revenge of the Lost Nation- Fragment x50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000283:50",
+          "label": "Nameless Shadow Fragment x50"
+        },
+        {
+          "price": 5,
+          "limit": 5,
+          "reward": "20:235037300:1",
+          "label": "Mystery Crystal"
+        },
+        {
+          "price": 5,
+          "limit": 2,
+          "reward": "20:235037700:1",
+          "label": "Master's Crown"
+        },
+        {
+          "price": 10,
+          "limit": 2,
+          "reward": "20:235037700:1",
+          "label": "Master's Crown"
+        },
+        {
+          "price": 2,
+          "limit": 1,
+          "reward": "20:900000001:1",
+          "label": "Omniprism"
+        },
+        {
+          "price": 1,
+          "limit": 2,
+          "reward": "10:906000105:1",
+          "label": "Super Trust Moogle"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "20:106213510:1",
+          "label": "Fragment Select Exchange Ticket"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "23:260:1",
+          "label": "5★ Select Summon Ticket"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "23:110:10",
+          "label": "NRG Restore 50 x10"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "10:900020401:1",
+          "label": "King Metal Minituar"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "20:400000040:1",
+          "label": "Gil Snapper Tower"
+        }
+      ],
+      "original_currency_id": "106236240",
+      "original_expiry_jst": "2024-12-30 23:59:59"
+    },
+    {
+      "name": "FFVIII Special Exchange (12/9/2024)",
+      "currency": [
+        20,
+        "882000052"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "source": "https://altema.jp/ffbe/ff8hikubekika3",
+      "jp_original_scope": "jp-featured-11-exchange",
+      "products": [
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810001107:1",
+          "label": "Inherited Sorceress Power Rinoa"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000053:1",
+          "label": "The Gathering Guaranteed NV Summon Ticket (12/2024)"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000308:50",
+          "label": "Brave Dragoon Fang Fragment x50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000301:50",
+          "label": "Lasswell -Revenge of the Lost Nation- Fragment x50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000285:50",
+          "label": "Traitor to the Empire Celes Fragment x50"
+        },
+        {
+          "price": 5,
+          "limit": 5,
+          "reward": "20:235037300:1",
+          "label": "Mystery Crystal"
+        },
+        {
+          "price": 5,
+          "limit": 2,
+          "reward": "20:235037700:1",
+          "label": "Master's Crown"
+        },
+        {
+          "price": 10,
+          "limit": 2,
+          "reward": "20:235037700:1",
+          "label": "Master's Crown"
+        },
+        {
+          "price": 2,
+          "limit": 1,
+          "reward": "20:900000001:1",
+          "label": "Omniprism"
+        },
+        {
+          "price": 1,
+          "limit": 2,
+          "reward": "10:906000105:1",
+          "label": "Super Trust Moogle"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "20:106213510:1",
+          "label": "Fragment Select Exchange Ticket"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "23:260:1",
+          "label": "5★ Select Summon Ticket"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "23:110:10",
+          "label": "NRG Restore 50 x10"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "10:900020401:1",
+          "label": "King Metal Minituar"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "20:400000040:1",
+          "label": "Gil Snapper Tower"
+        }
+      ],
+      "original_currency_id": "106236320",
+      "original_expiry_jst": "2024-12-30 23:59:59"
+    },
+    {
+      "name": "Star Ocean The Second Story R Collaboration Special Exchange (2024/6)",
+      "source": "https://altema.jp/ffbe/sogachahikubekika#017",
+      "currency": [
+        20,
+        "882000430"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "products": [
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:891000056:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:891000060:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:891000064:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000431:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000432:1"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250032800:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250030000:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250025000:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250018800:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250032900:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250030100:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250022500:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250020100:50"
+        },
+        {
+          "price": 5,
+          "limit": 5,
+          "reward": "20:235037300:1"
+        },
+        {
+          "price": 5,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 10,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 2,
+          "limit": 1,
+          "reward": "20:900000001:1"
+        },
+        {
+          "price": 1,
+          "limit": 2,
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "20:106213510:1"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "23:260:1"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "23:110:10"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "10:900020401:1:100:60"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "20:400000040:1"
+        }
+      ]
+    },
+    {
+      "name": "FFBE Special Exchange (2024/9)",
+      "source": "https://altema.jp/ffbe/FFBE9hikubekika#017",
+      "currency": [
+        20,
+        "882000433"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "products": [
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:891000000:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:891000002:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000434:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000435:1"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000282:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000280:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250029600:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250018800:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000283:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250034100:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250029700:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250021700:50"
+        },
+        {
+          "price": 5,
+          "limit": 5,
+          "reward": "20:235037300:1"
+        },
+        {
+          "price": 5,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 10,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 2,
+          "limit": 1,
+          "reward": "20:900000001:1"
+        },
+        {
+          "price": 1,
+          "limit": 2,
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "20:106213510:1"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "23:260:1"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "23:110:10"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "10:900020401:1:100:60"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "20:400000040:1"
+        }
+      ]
+    },
+    {
+      "name": "FFBE Special Exchange (2024/9/11)",
+      "source": "https://altema.jp/ffbe/FFBE9hikubekika2#017",
+      "currency": [
+        20,
+        "882000436"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "products": [
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:891000004:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000434:1"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250033900:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250033000:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250030300:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250027500:50"
+        },
+        {
+          "price": 5,
+          "limit": 5,
+          "reward": "20:235037300:1"
+        },
+        {
+          "price": 5,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 10,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 2,
+          "limit": 1,
+          "reward": "20:900000001:1"
+        },
+        {
+          "price": 1,
+          "limit": 2,
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "20:106213510:1"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "23:260:1"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "23:110:10"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "10:900020401:1:100:60"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "20:400000040:1"
+        }
+      ]
+    },
+    {
+      "name": "FFBE Special Exchange (2024/9/20)",
+      "source": "https://altema.jp/ffbe/FFBE9hikubekika3#017",
+      "currency": [
+        20,
+        "882000437"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "products": [
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:891000008:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000438:1"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250034000:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250033200:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250028900:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250025000:50"
+        },
+        {
+          "price": 5,
+          "limit": 5,
+          "reward": "20:235037300:1"
+        },
+        {
+          "price": 5,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 10,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 2,
+          "limit": 1,
+          "reward": "20:900000001:1"
+        },
+        {
+          "price": 1,
+          "limit": 2,
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "20:106213510:1"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "23:260:1"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "23:110:10"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "10:900020401:1:100:60"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "20:400000040:1"
+        }
+      ]
     }
   ]
 }

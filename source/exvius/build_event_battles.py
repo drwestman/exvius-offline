@@ -146,6 +146,15 @@ def main():
                                 'name': english.get(mid, row['G4L0YIB2']),
                                 'page': event['source_page'], 'waves': waves,
                                 'subtype': row.get('gQR24kST'), 'candidates': sorted(candidates)})
+    # Curated bindings (GitHub #253): the issue's point-at targets replace whatever binding the scan reached.
+    curated = {
+        '11010101': {'source': '7860101', 'basis': 'shared_item_world_floor', 'waves': 1},
+        '11020101': {'source': '7860101', 'basis': 'shared_item_world_floor', 'waves': 1},
+        '11030101': {'source': '7860101', 'basis': 'shared_item_world_floor', 'waves': 1},
+    }
+    for mid, binding in curated.items():
+        mapping[mid] = dict(binding)
+        missing[:] = [item for item in missing if item['mission'] != mid]
     # Memorial has a few JP-only variants. Keep Global model/AI counterparts
     # explicit instead of allowing null native master lookups.
     graphic_aliases = {'2120200': '2120210'}
