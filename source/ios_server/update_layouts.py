@@ -78,7 +78,7 @@ def _parse_flat_manifest(manifest_path: Path) -> tuple[dict, tuple[policy.Pack, 
 
 def _flat_destination(name: str, pack_id: str) -> str:
     """Map release pack ZIP paths into the flat browser-data tree."""
-    if name == 'static/client/game-assets.apk' and pack_id == 'client-assets':
+    if name == 'static/client/game-assets.apk':
         return 'client/game-assets.apk'
     mapped = policy.destination(name)
     if mapped == 'registry.json':

@@ -4,6 +4,7 @@ Wire facts follow the pinned revival ios_tables/ios_texts implementations.
 Preserve each source line's padding shape and emit LF between encrypted lines.
 """
 import base64
+import codecs
 import copy
 from dataclasses import dataclass
 import json
@@ -25,12 +26,60 @@ class MasterRowDecoder(Protocol):
         ...
 
 
+def _first_nonempty_bytes(raw):
+    start = 0
+    n = len(raw)
+    while start < n:
+        nl = raw.find(b'\n', start)
+        cr = raw.find(b'\r', start)
+        if nl == -1:
+            end = cr if cr != -1 else n
+        elif cr == -1:
+            end = nl
+        else:
+            end = min(nl, cr)
+        line = bytes(raw[start:end]).strip()
+        if line:
+            return line
+        start = end + 1
+    return b''
+
+
+def _is_plaintext_master(raw):
+    return _first_nonempty_bytes(raw).startswith(b'{')
+
+
+def _encrypt_master_row(row, key, mode, double):
+    plain = json.dumps(row, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+    if mode == 'cbc':
+        return cbc_encrypt(key16(key), plain, double_pad=double)
+    return base64.b64encode(_ecb(key, _pad(plain, 2 if double else 1), True)).decode('ascii')
+
+
+def _iter_plaintext_master_rows(raw, key, mode):
+    found = False
+    for line in _master_lines(raw, encoding='utf-8'):
+        stripped = line.strip()
+        if not stripped:
+            continue
+        row = json.loads(stripped)
+        if not isinstance(row, dict):
+            raise ValueError('Native master row must be a JSON object.')
+        found = True
+        yield _encrypt_master_row(row, key, mode, False), row, False
+    if not found:
+        raise ValueError('Native master table has no rows.')
+
+
 class SerialMasterRowDecoder:
     """Reference per-record master decoder used as the parity oracle."""
 
     def iter_rows(self, raw, key, *, mode='cbc'):
         if mode not in ('cbc', 'ecb'):
             raise ValueError('Unsupported native master cipher.')
+        if _is_plaintext_master(raw):
+            yield from _iter_plaintext_master_rows(raw, key, mode)
+            return
         k16 = key16(key)
         found = False
         for line in _master_lines(raw):
@@ -71,6 +120,9 @@ class BatchedMasterRowDecoder:
     def iter_rows(self, raw, key, *, mode='cbc'):
         if mode not in ('cbc', 'ecb'):
             raise ValueError('Unsupported native master cipher.')
+        if _is_plaintext_master(raw):
+            yield from _iter_plaintext_master_rows(raw, key, mode)
+            return
         k16 = key16(key)
         found = False
         spans = []
@@ -143,13 +195,15 @@ def master_rows(raw, key, *, mode='cbc', row_decoder=None):
     return list(_master_rows(raw, key, mode=mode, row_decoder=row_decoder))
 
 
-def _master_lines(raw):
+def _master_lines(raw, *, encoding='ascii'):
     """Decode bounded chunks, retaining only fragments of an unfinished record."""
+    decoder = codecs.getincrementaldecoder(encoding)('strict')
     fragments = []
     for offset in range(0, len(raw), 64 * 1024):
-        # Keep str.splitlines' ASCII separators, including CR-only sources. A
+        chunk = decoder.decode(raw[offset:offset + 64 * 1024], final=offset + 64 * 1024 >= len(raw))
+        # Keep str.splitlines' line separators, including CR-only sources. A
         # CR/LF split across chunks adds a blank line, ignored by the reader.
-        for line in raw[offset:offset + 64 * 1024].decode('ascii').splitlines(keepends=True):
+        for line in chunk.splitlines(keepends=True):
             if not line.endswith(('\n', '\r', '\v', '\f', '\x1c', '\x1d', '\x1e')):
                 fragments.append(line)
                 continue
@@ -182,9 +236,7 @@ def patch_master(raw, key, transform, *, mode='cbc', row_decoder=None):
             changed += 1
             if result is None:
                 continue
-            plain = json.dumps(result, ensure_ascii=False, separators=(',', ':')).encode()
-            line = (cbc_encrypt(key16(key), plain, double_pad=double) if mode == 'cbc' else
-                    base64.b64encode(_ecb(key, _pad(plain, 2 if double else 1), True)).decode())
+            line = _encrypt_master_row(result, key, mode, double)
         out.append(line)
     return ('\n'.join(out) + '\n').encode('ascii'), changed
 
@@ -200,9 +252,7 @@ def append_master(raw, key, additions, *, mode='cbc', row_decoder=None):
     lines = [line for line, _, _ in rows]
     double = rows[0][2]
     for row in additions:
-        plain = json.dumps(row, ensure_ascii=False, separators=(',', ':')).encode()
-        lines.append(cbc_encrypt(key16(key), plain, double_pad=double) if mode == 'cbc' else
-                     base64.b64encode(_ecb(key, _pad(plain, 2 if double else 1), True)).decode())
+        lines.append(_encrypt_master_row(row, key, mode, double))
     return ('\n'.join(lines) + '\n').encode('ascii')
 
 
@@ -224,6 +274,16 @@ def _pad(data, layers):
 
 
 def text_lines(raw, key):
+    first = _first_nonempty_bytes(raw)
+    if not first:
+        raise ValueError('Native text table has no records.')
+    if b'^' in first:
+        records = [line for line in raw.decode('utf-8').splitlines() if line.strip()]
+        if not records or any(len(record.split('^')) < 2 or not record.split('^')[0] for record in records):
+            raise ValueError('Invalid native text record.')
+        layers = 2
+        encrypted = base64.b64encode(_ecb(key, _pad(('\n'.join(records) + '\n').encode('utf-8'), layers), True)).decode('ascii')
+        return [(encrypted, records, layers)]
     rows = []
     for line in raw.decode('ascii').splitlines():
         if not line.strip():
