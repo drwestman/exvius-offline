@@ -416,5 +416,35 @@ with patch('ios_server.network.discover', return_value=network), patch.object(Li
         self.assertEqual(self.http('/__exvius/hello')[0], 200)
 
 
+class ServerErrorLoggingTests(unittest.TestCase):
+    def _invoke_handle_error(self, exc):
+        from ios_server.http import Server
+        messages = []
+        dummy = type('DummyServer', (), {'log': staticmethod(messages.append)})()
+        try:
+            raise exc
+        except BaseException:
+            Server.handle_error(dummy, None, ('127.0.0.1', 12345))
+        self.assertEqual(len(messages), 1)
+        return messages[0]
+
+    def test_tls_and_socket_errors_keep_transport_message(self):
+        for exc in (ssl.SSLError('handshake failed'), ConnectionResetError('reset')):
+            message = self._invoke_handle_error(exc)
+            self.assertEqual(
+                message,
+                'HTTP/TLS client connection failed; check certificate trust and the requested hostname.',
+            )
+
+    def test_application_exception_logs_type_message_and_frame_without_tls_blame(self):
+        message = self._invoke_handle_error(KeyError('kind'))
+        self.assertIn('Request handler failed (KeyError:', message)
+        self.assertIn('kind', message)
+        self.assertIn('test_ios_connectivity.py:', message)
+        self.assertIn('in _invoke_handle_error', message)
+        self.assertNotIn('certificate trust', message)
+        self.assertNotIn('hostname', message)
+
+
 if __name__ == '__main__':
     unittest.main()

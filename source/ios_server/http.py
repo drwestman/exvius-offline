@@ -1,6 +1,10 @@
 """Public hello/profile routes only. This transport has no game-engine or file-serving adapter."""
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import os
+import ssl
+import sys
+import traceback
 from urllib.parse import urlsplit
 
 from ios_server.certificates import ROOT_NAME
@@ -70,7 +74,16 @@ class Server(ThreadingHTTPServer):
         return self.network.allows(address[0])
 
     def handle_error(self, request, client_address):
-        self.log('HTTP/TLS client connection failed; check certificate trust and the requested hostname.')
+        _, exc, tb = sys.exc_info()
+        if exc is None or isinstance(exc, (ssl.SSLError, OSError)):
+            self.log('HTTP/TLS client connection failed; check certificate trust and the requested hostname.')
+            return
+        frames = traceback.extract_tb(tb) if tb is not None else []
+        where = (f' at {os.path.basename(frames[-1].filename)}:{frames[-1].lineno} in {frames[-1].name}'
+                 if frames else '')
+        detail = ' '.join(str(exc).splitlines())[:200]
+        summary = f'{type(exc).__name__}: {detail}' if detail else type(exc).__name__
+        self.log(f'Request handler failed ({summary}{where}).')
 
 
 class PublicHandler(BaseHTTPRequestHandler):

@@ -1118,6 +1118,16 @@ def _serve_mail(spec, reply_id, plaintext):
         out.update(State.player.currency_groups())
         return out
     return spec
+def _campaign_reward_items(row: dict) -> list[dict]:
+    """Normalize single-item or multi-item campaign reward entries to reward dicts."""
+    raw_items = row.get('items')
+    if raw_items is None:
+        return [{k: row[k] for k in ('kind', 'id', 'count')}]
+    if not isinstance(raw_items, list) or not raw_items:
+        raise ValueError('JP login reward items must be a non-empty list')
+    return [{k: item[k] for k in ('kind', 'id', 'count')} for item in raw_items]
+
+
 def deliver_jp_campaign_login_mail(player):
     """Issue recovered day-one campaign rewards through the existing inbox."""
     if player.mode == 'frozen':
@@ -1126,10 +1136,13 @@ def deliver_jp_campaign_login_mail(player):
     config = json.loads(Path(__file__).with_name('raid_archive.json').read_text(encoding='utf8'))
     for key, row in config.get('jp_login_campaign_rewards', {}).items():
         issued = player.data.get('exvius_jp_login_campaigns', {})
-        if issued.get(key): continue
-        reward = {k: row[k] for k in ('kind', 'id', 'count')}
-        if not player._can_credit(reward): raise ValueError('JP login reward has no native unit master')
-        if player.deliver_mail(row['title'], [(reward['kind'], reward['id'], reward['count'])],
+        if issued.get(key):
+            continue
+        rewards = _campaign_reward_items(row)
+        if any(not player._can_credit(reward) for reward in rewards):
+            raise ValueError('JP login reward has no native unit master')
+        attachments = [(reward['kind'], reward['id'], reward['count']) for reward in rewards]
+        if player.deliver_mail(row['title'], attachments,
                                mail_id=row['mail_id'], message=row['message']):
             player.data.setdefault('exvius_jp_login_campaigns', {})[key] = True
             player.dirty = True
