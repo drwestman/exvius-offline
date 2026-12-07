@@ -140,7 +140,7 @@ class ExplorationLootIntegration(unittest.TestCase):
     def write_masters(self, masters):
         harness.ReplaySummonIntegration.write_masters(self, masters)
         (masters/'F_MISSION_MST.ndjson').write_text('\n'.join(json.dumps({'qo3PECw6':mid,
-            '8xi6Xvyk':'1','Y4VoF8yu':'1','gQR24kST':'0'}) for mid in ('2111201','9690101','1110101')))
+            '8xi6Xvyk':'1','Y4VoF8yu':'2' if mid=='1110104' else '1','gQR24kST':'0'}) for mid in ('2111201','9690101','1110101','1110104')))
 
     def test_given_normal_waves_and_field_rows_when_rolled_then_offer_writ_without_granting_it(self):
         self.run_engine(SETUP + '''
@@ -309,6 +309,112 @@ player.save(str(config.state_file))
 saved=config.state_file.read_bytes()
 assert 'fixed loot' in doctor(config)['error']
 assert config.state_file.read_bytes()==saved
+''')
+
+    def test_given_keyed_raw_parts_when_projecting_encounter_rows_then_preserve_drops_empty_and_multipart_parity(self):
+        import battle_content as battle
+
+        indexed = battle.IndexSource()
+
+        class SerialOracleSource(battle.Source):
+            def __init__(self, base):
+                self.base = base
+
+            def load(self, table):
+                return self.base.load(table)
+
+        oracle = SerialOracleSource(indexed)
+        for mid, expect_drops in (('1110104', True), ('7110101', False)):
+            with self.subTest(mid=mid):
+                groups = {
+                    str(r['2fY1IomW']) for r in indexed.load('F_BATTLE_GROUP_MST')
+                    if str(r['2fY1IomW']).startswith(mid) and len(str(r['2fY1IomW'])) == len(mid) + 2
+                }
+                got = field.field_bundle({}, {'qo3PECw6': mid}, indexed, groups, enabled=True)
+                expected = field.field_bundle({}, {'qo3PECw6': mid}, oracle, groups, enabled=True)
+                self.assertEqual(got, expected)
+                self.assertFalse(any('9BetM2Ds' in r for r in got.get('bV34YIJQ', [])))
+                has_drops = any(bool(r.get('9BetM2Ds')) for r in got.get('6v0LPiRe', []))
+                self.assertEqual(has_drops, expect_drops)
+
+        # Multi-part monster case: both IndexedRows and scan fallback aggregate all parts' 9BetM2Ds.
+        bundle = {'Bi6hVv34': [{'2fY1IomW': 'g1', 'xqartN26': 'm_multi', 'Z0EN6jSh': '1'}]}
+        part_rows = [
+            {'xqartN26': 'm_multi', '6Yc4RkdM': '1', '9BetM2Ds': '20:100:1:50,20:101:1:10'},
+            {'xqartN26': 'm_multi', '6Yc4RkdM': '2', '9BetM2Ds': '20:101:1:10,20:102:1:25'},
+            {'xqartN26': 'unused', '6Yc4RkdM': '1', '9BetM2Ds': '20:999:1:100'},
+        ]
+
+        class ScanPartsSource(battle.Source):
+            def load(self, table):
+                return list(part_rows)
+
+        class IndexedPartsSource(ScanPartsSource):
+            def rows_for_keys(self, table, key, keys):
+                assert table == 'F_MONSTER_PARTS_MST' and key == 'xqartN26'
+                wanted = set(keys)
+                assert 'unused' not in wanted
+                return [r for r in part_rows if r['xqartN26'] in wanted]
+
+        scan_rows = field.encounter_rows('7110101', ['g1'], bundle, ScanPartsSource())
+        indexed_rows = field.encounter_rows('7110101', ['g1'], bundle, IndexedPartsSource())
+        self.assertEqual(indexed_rows, scan_rows)
+        self.assertTrue(all(r['9BetM2Ds'] == '20:100:1:50,20:101:1:10,20:102:1:25' for r in indexed_rows))
+
+    def test_given_native_mission_load_when_projected_then_match_serial_reply_save_order_and_no_disk_or_network(self):
+        self.run_engine(SETUP + '''
+import battle_content as battle
+import random, sys
+configured(chance=0)
+player.data['rank']['nrg'] = 100
+player.save(str(config.state_file))
+snap_data = copy.deepcopy(player.data)
+snap_save = config.state_file.read_bytes()
+
+class SerialOnlySource(battle.Source):
+    def __init__(self, base):
+        self.base = base
+    def load(self, table):
+        return self.base.load(table)
+
+def run_mission_load(use_index):
+    battle._INDEX_SOURCE = battle.IndexSource() if use_index else SerialOnlySource(battle.IndexSource())
+    events = []
+    real_apply = player.apply_to_reply
+    real_save = type(player).save
+    def tracked_apply(spec, reply_id=None):
+        events.append('apply_to_reply')
+        return real_apply(spec, reply_id=reply_id)
+    def tracked_save(self_obj, path, force=False):
+        events.append('save')
+        return real_save(self_obj, path, force=force)
+    audit_events = []
+    def audit(event, args):
+        if event == 'open' and len(args) > 1 and isinstance(args[1], str) and any(f in args[1] for f in 'wax+'):
+            audit_events.append((event, str(args[0])))
+        elif event in ('socket.connect', 'socket.bind'):
+            audit_events.append((event, args))
+    sys.addaudithook(audit)
+    random.seed(12345)
+    with patch.object(player, 'apply_to_reply', side_effect=tracked_apply), \
+         patch.object(type(player), 'save', tracked_save), \
+         patch('time.time', return_value=1800000000.0):
+        start_reply = request('MissionStartRequest', {'jQsE54Iz': [{'qo3PECw6': '1110104'}]})
+        load_reply = request('DungeonResourceLoadMstListRequest', {'jQsE54Iz': [{'qo3PECw6': '1110104'}]})
+    return (start_reply, load_reply), events, audit_events, copy.deepcopy(player.data), config.state_file.read_bytes()
+
+oracle_reply, oracle_events, _, oracle_data, oracle_save = run_mission_load(False)
+player.data = copy.deepcopy(snap_data)
+config.state_file.write_bytes(snap_save)
+indexed_reply, indexed_events, audit_events, indexed_data, indexed_save = run_mission_load(True)
+
+assert indexed_reply == oracle_reply, 'reply mismatch'
+assert indexed_events == oracle_events, f'events mismatch: {indexed_events} != {oracle_events}'
+assert indexed_data == oracle_data, 'player data mismatch'
+assert indexed_save == oracle_save, 'save bytes mismatch'
+assert any(r.get('9BetM2Ds') for r in indexed_reply[1].get('6v0LPiRe', [])), 'missing drops'
+assert not any(ev in ('socket.connect', 'socket.bind') for ev, _ in audit_events), audit_events
+assert all(Path(p).resolve().is_relative_to(config.root.resolve()) for ev, p in audit_events if ev == 'open'), audit_events
 ''')
 
 

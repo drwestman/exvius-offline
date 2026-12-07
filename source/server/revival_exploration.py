@@ -79,14 +79,22 @@ def _bindings():
 
 
 def encounter_rows(mid, battles, bundle, source, *, zones=None):
+    import battle_content as battle
     slots = {}
     for row in bundle.get('Bi6hVv34', []):
         slots.setdefault(row['2fY1IomW'], []).append(row)
+    zone_battles = zones if zones is not None else [(0, battles)]
+    selected_part_ids = list(dict.fromkeys(
+        row['xqartN26']
+        for _, group_list in zone_battles
+        for gid in group_list
+        for row in slots.get(gid, ())
+    ))
     parts = {}
-    for row in source.load('F_MONSTER_PARTS_MST'):
+    for row in battle.rows_for_keys(source, 'F_MONSTER_PARTS_MST', 'xqartN26', selected_part_ids):
         parts.setdefault(row['xqartN26'], []).append(row)
     rows = []
-    for zone, battles in zones if zones is not None else [(0,battles)]:
+    for zone, battles in zone_battles:
         for gid, count in Counter(battles).items():
             members = sorted(slots[gid], key=lambda r: int(r['Z0EN6jSh']))
             drops = list(dict.fromkeys(item for member in members for part in parts.get(member['xqartN26'], [])
@@ -100,6 +108,36 @@ def encounter_rows(mid, battles, bundle, source, *, zones=None):
                         '9BetM2Ds': ','.join(drops), 'MZn8LC6H': '', 'g4voc2Aw': '', 'Vf5DGw07': '',
                         '4K8t5dVh': '0', 'V2mCH5UR': '', '14FMQseU': '0'})
     return rows
+
+
+def with_groups(source, extra):
+    """Wrap a Source with authored extra F_BATTLE_GROUP_MST rows, forwarding keyed lookups."""
+    import battle_content as battle
+
+    class WithGroups(battle.Source):
+        def load(self, table):
+            rows = source.load(table)
+            return rows + extra if table == 'F_BATTLE_GROUP_MST' else rows
+
+        def rows_for_keys(self, table, key, keys):
+            wanted = list(dict.fromkeys(str(k) for k in keys))
+            if not wanted:
+                return []
+            base_rows = battle.rows_for_keys(source, table, key, wanted)
+            if table != 'F_BATTLE_GROUP_MST' or not extra:
+                return base_rows
+            wanted_set = set(wanted)
+            extra_rows = [row for row in extra if key in row and str(row[key]) in wanted_set]
+            if len(wanted) <= 1:
+                return base_rows + extra_rows
+            by_key = {k: [] for k in wanted}
+            for row in base_rows:
+                by_key[str(row[key])].append(row)
+            for row in extra_rows:
+                by_key[str(row[key])].append(row)
+            return [row for k in wanted for row in by_key[k]]
+
+    return WithGroups()
 
 
 def field_bundle(carrier, mission, source, groups, *, enabled=True):
@@ -118,13 +156,7 @@ def field_bundle(carrier, mission, source, groups, *, enabled=True):
     own = {g for g in groups if g.startswith(mid) and len(g) == len(mid) + 2}
     retained = groups - (own - scripted - set(_bindings()['missions'].get(mid, [])))
     extra = [row for gid in sorted(wanted) for row in packet['groups'].get(gid, [])]
-
-    class WithGroups(battle.Source):
-        def load(self, table):
-            rows = source.load(table)
-            return rows + extra if table == 'F_BATTLE_GROUP_MST' else rows
-
-    adapted = WithGroups()
+    adapted = with_groups(source, extra)
     bundle = battle.derive_mission(int(mid), adapted, field_groups=retained | wanted)
     rows = encounter_rows(mid, battles, bundle, adapted, zones=zones)
     bundle.pop('an6TB4WS', None)

@@ -283,6 +283,112 @@ assert roll_drops(spec, '7110101')['6v0LPiRe'] == spec['6v0LPiRe']
 ''', env={'FFBE_DATA': str(static)})
         self.assertEqual(result.returncode, 0, result.stdout[-1000:] + result.stderr)
 
+    def test_given_with_groups_adapter_when_querying_indexed_and_fallback_sources_then_preserve_load_sequence(self):
+        import battle_content as battle
+        import revival_exploration as field
+
+        base_groups = [
+            {'2fY1IomW': 'g1', 'xqartN26': 'p1', 'Z0EN6jSh': '1'},
+            {'2fY1IomW': 'g2', 'xqartN26': 'p2', 'Z0EN6jSh': '1'},
+        ]
+        base_parts = [
+            {'xqartN26': 'p1', '6Yc4RkdM': '1', '9BetM2Ds': '20:1:1:50'},
+            {'xqartN26': 'p2', '6Yc4RkdM': '1', '9BetM2Ds': ''},
+        ]
+        extra = [
+            {'2fY1IomW': 'g1', 'xqartN26': 'p1_extra', 'Z0EN6jSh': '2'},
+            {'2fY1IomW': 'g3', 'xqartN26': 'p3', 'Z0EN6jSh': '1'},
+        ]
+
+        class PlainSource(battle.Source):
+            def load(self, table):
+                return list(base_groups if table == 'F_BATTLE_GROUP_MST' else base_parts)
+
+        class IndexedSyntheticSource(PlainSource):
+            def rows_for_keys(self, table, key, keys):
+                rows = self.load(table)
+                out = []
+                for k in dict.fromkeys(str(x) for x in keys):
+                    out.extend(r for r in rows if str(r.get(key)) == k)
+                return out
+
+        plain_adapted = field.with_groups(PlainSource(), extra)
+        indexed_adapted = field.with_groups(IndexedSyntheticSource(), extra)
+        self.assertIsInstance(plain_adapted, battle.IndexedRows)
+        self.assertIsInstance(indexed_adapted, battle.IndexedRows)
+
+        for gid in ('g1', 'g2', 'g3'):
+            expected = [r for r in plain_adapted.load('F_BATTLE_GROUP_MST') if r['2fY1IomW'] == gid]
+            self.assertEqual(plain_adapted.rows_for_keys('F_BATTLE_GROUP_MST', '2fY1IomW', [gid]), expected)
+            self.assertEqual(indexed_adapted.rows_for_keys('F_BATTLE_GROUP_MST', '2fY1IomW', [gid]), expected)
+
+        multi = indexed_adapted.rows_for_keys('F_BATTLE_GROUP_MST', '2fY1IomW', ['g1', 'g3', 'g1'])
+        self.assertEqual([r['xqartN26'] for r in multi], ['p1', 'p1_extra', 'p3'])
+        self.assertEqual(
+            indexed_adapted.rows_for_keys('F_MONSTER_PARTS_MST', 'xqartN26', ['p1']),
+            plain_adapted.rows_for_keys('F_MONSTER_PARTS_MST', 'xqartN26', ['p1']),
+        )
+
+    def test_given_field_groups_when_derived_then_match_serial_scan_oracle_and_skip_phase_scan(self):
+        import battle_content as battle
+        import revival_exploration as field
+
+        indexed = battle.IndexSource()
+
+        class SerialOracleSource(battle.Source):
+            def __init__(self, base):
+                self.base = base
+
+            def load(self, table):
+                return self.base.load(table)
+
+        oracle = SerialOracleSource(indexed)
+        packet = field.plans()
+        bindings = field._bindings()['missions']
+        for mid in ('7110101', '11210105', '1110104'):
+            plan = packet['missions'][mid]
+            battles = [g for z in plan['zones'] for g in z['battles']]
+            extra = [row for gid in sorted(set(battles)) for row in packet['groups'].get(gid, [])]
+            requested = set(battles) | set(bindings.get(mid, []))
+            with self.subTest(mid=mid):
+                indexed_bundle = battle.derive_mission(int(mid), field.with_groups(indexed, extra), field_groups=requested)
+                oracle_bundle = battle.derive_mission(int(mid), field.with_groups(oracle, extra), field_groups=requested)
+                self.assertEqual(indexed_bundle, oracle_bundle)
+                # Returned rows are private copies: mutating them does not mutate cached IndexSource rows.
+                before_part = dict(indexed.load('F_MONSTER_PARTS_MST')[0])
+                for tag in ('Bi6hVv34', 'wbet57nF', 'bV34YIJQ', 'Wp39QX52'):
+                    for row in indexed_bundle.get(tag, []):
+                        row['__mutated__'] = '1'
+                self.assertEqual(dict(indexed.load('F_MONSTER_PARTS_MST')[0]), before_part)
+
+        # Confirm F_MISSION_PHASE_MST and F_BATTLE_LOTTERY_MST are not loaded when field_groups is supplied.
+        cold_indexed = battle.IndexSource()
+        with patch.object(cold_indexed, 'load', wraps=cold_indexed.load) as load_spy:
+            battle.derive_mission(7110101, cold_indexed, field_groups={'711010101'})
+        loaded_tables = [call.args[0] for call in load_spy.call_args_list]
+        self.assertNotIn('F_MISSION_PHASE_MST', loaded_tables)
+        self.assertNotIn('F_BATTLE_LOTTERY_MST', loaded_tables)
+
+    def test_given_index_build_failure_or_fresh_source_when_deriving_then_retry_and_isolate_bundle_rows(self):
+        import battle_content as battle
+        import revival_exploration as field
+
+        src1 = battle.IndexSource()
+        with patch.object(src1, 'load', side_effect=OSError('transient read error')):
+            with self.assertRaises(OSError):
+                field.field_bundle({}, {'qo3PECw6': '7110101'}, src1, {'711010101', '711010102', '711010103'}, enabled=True)
+        self.assertEqual(src1._indexes, {})
+
+        bundle1 = field.field_bundle({}, {'qo3PECw6': '7110101'}, src1, {'711010101', '711010102', '711010103'}, enabled=True)
+        expected = copy.deepcopy(bundle1)
+        for tag in ('6v0LPiRe', 'Bi6hVv34', 'wbet57nF', 'bV34YIJQ', 'Wp39QX52'):
+            for row in bundle1.get(tag, []):
+                row['__mutated__'] = '1'
+
+        src2 = battle.IndexSource()
+        bundle2 = field.field_bundle({}, {'qo3PECw6': '7110101'}, src2, {'711010101', '711010102', '711010103'}, enabled=True)
+        self.assertEqual(bundle2, expected)
+
 
 if __name__ == '__main__':
     unittest.main()

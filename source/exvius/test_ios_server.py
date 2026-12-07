@@ -867,6 +867,146 @@ finally:
 ''', str(self.config.root), str(self.config.data))
         self.assertEqual(result.returncode, 0, result.stdout[-3000:] + result.stderr)
 
+    def test_given_index_source_when_querying_keyed_rows_then_preserve_order_isolation_concurrency_and_retry(self):
+        import dataclasses
+        import threading
+        import battle_content as battle
+
+        def write_tsv(root, table, fields, rows):
+            root.mkdir(parents=True, exist_ok=True)
+            header = json.dumps({'table': table, 'fields': fields, 'rows': len(rows)})
+            lines = [f'# {header}']
+            for row in rows:
+                lines.append('\t'.join(battle.escape_cell(str(row[f])) for f in fields))
+            (root / f'{table}.tsv').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+
+        root_a = self.root / 'index_a'
+        root_b = self.root / 'index_b'
+        group_fields = list(battle.GROUP_TOKENS)
+        group_rows_a = [
+            {'2fY1IomW': 'g1', 'xqartN26': 'p2', 'MxLFKZ13': '1', 'Z0EN6jSh': '2', '3t7pZM5V': '0', 'WJdBp9f0': '0', 'm9BvFk2X': '0'},
+            {'2fY1IomW': 'g1', 'xqartN26': 'p1', 'MxLFKZ13': '1', 'Z0EN6jSh': '1', '3t7pZM5V': '0', 'WJdBp9f0': '0', 'm9BvFk2X': '0'},
+            {'2fY1IomW': 'g2', 'xqartN26': 'p3', 'MxLFKZ13': '1', 'Z0EN6jSh': '1', '3t7pZM5V': '0', 'WJdBp9f0': '0', 'm9BvFk2X': '0'},
+        ]
+        group_rows_b = [
+            {'2fY1IomW': 'g1', 'xqartN26': 'p9', 'MxLFKZ13': '1', 'Z0EN6jSh': '1', '3t7pZM5V': '0', 'WJdBp9f0': '0', 'm9BvFk2X': '0'},
+        ]
+        mon_fields = ['xqartN26', 'G4L0YIB2', 'V9j8wJcC']
+        mon_rows_a = [{'xqartN26': 'p1', 'G4L0YIB2': 'Slime', 'V9j8wJcC': '1'}]
+        write_tsv(root_a, 'F_BATTLE_GROUP_MST', group_fields, group_rows_a)
+        write_tsv(root_a, 'F_MONSTER_MST', mon_fields, mon_rows_a)
+        write_tsv(root_b, 'F_BATTLE_GROUP_MST', group_fields, group_rows_b)
+
+        src_a = battle.IndexSource(str(root_a))
+        src_b = battle.IndexSource(str(root_b))
+        self.assertIsInstance(src_a, battle.IndexedRows)
+        self.assertTrue(dataclasses.is_dataclass(battle.RowIndex))
+
+        # Preserves original row order and deduplicates repeated keys.
+        got_a = battle.rows_for_keys(src_a, 'F_BATTLE_GROUP_MST', '2fY1IomW', ['g1', 'g1'])
+        self.assertEqual([r['xqartN26'] for r in got_a], ['p2', 'p1'])
+        self.assertIs(got_a[0], src_a.load('F_BATTLE_GROUP_MST')[0])
+
+        # Source-root isolation: src_b has its own root and index.
+        got_b = battle.rows_for_keys(src_b, 'F_BATTLE_GROUP_MST', '2fY1IomW', ['g1'])
+        self.assertEqual([r['xqartN26'] for r in got_b], ['p9'])
+
+        # Bounded indexes: unindexed table/key falls back to scan without retaining an entry.
+        mon_got = battle.rows_for_keys(src_a, 'F_MONSTER_MST', 'xqartN26', ['p1'])
+        self.assertEqual(mon_got, mon_rows_a)
+        self.assertEqual(list(src_a._indexes.keys()), [('F_BATTLE_GROUP_MST', '2fY1IomW')])
+
+        # Generic Source scan fallback.
+        class GenericSource(battle.Source):
+            def load(self, table):
+                return group_rows_a
+        generic = GenericSource()
+        self.assertNotIsInstance(generic, battle.IndexedRows)
+        self.assertEqual(
+            [r['xqartN26'] for r in battle.rows_for_keys(generic, 'F_BATTLE_GROUP_MST', '2fY1IomW', ['g1', 'g1'])],
+            ['p2', 'p1'],
+        )
+
+        # Concurrent first access builds once and publishes immutable RowIndex.
+        concurrent_src = battle.IndexSource(str(root_a))
+        load_calls = 0
+        orig_load = concurrent_src.load
+        barrier = threading.Barrier(4)
+        def counted_load(table):
+            nonlocal load_calls
+            load_calls += 1
+            return orig_load(table)
+        results = []
+        with patch.object(concurrent_src, 'load', side_effect=counted_load):
+            def worker():
+                barrier.wait(timeout=5)
+                results.append(concurrent_src.rows_for_keys('F_BATTLE_GROUP_MST', '2fY1IomW', ['g1']))
+            threads = [threading.Thread(target=worker) for _ in range(4)]
+            for t in threads:
+                t.start()
+            for t in threads:
+                t.join(timeout=5)
+        self.assertEqual(load_calls, 1)
+        self.assertEqual(len(results), 4)
+        for res in results:
+            self.assertEqual([r['xqartN26'] for r in res], ['p2', 'p1'])
+        with self.assertRaises(TypeError):
+            concurrent_src._indexes[('F_BATTLE_GROUP_MST', '2fY1IomW')].rows_by_key['g1'] = ()
+
+        # Failed-build retry leaves no partial index and succeeds on retry.
+        retry_src = battle.IndexSource(str(root_a))
+        with patch.object(retry_src, 'load', side_effect=RuntimeError('boom')):
+            with self.assertRaises(RuntimeError):
+                retry_src.rows_for_keys('F_BATTLE_GROUP_MST', '2fY1IomW', ['g1'])
+        self.assertEqual(retry_src._indexes, {})
+        self.assertEqual(
+            [r['xqartN26'] for r in retry_src.rows_for_keys('F_BATTLE_GROUP_MST', '2fY1IomW', ['g1'])],
+            ['p2', 'p1'],
+        )
+
+    def test_given_legacy_profile_when_assembling_mission_then_derive_and_cache_byte_equivalently(self):
+        script = '''
+import json, sys
+from pathlib import Path
+sys.path[:0] = sys.argv[1:3]
+import battle_content as battle
+import data_paths
+
+assert data_paths.PROFILE.name == 'legacy'
+mid = '1110101'
+indexed = battle.IndexSource()
+
+class SerialOnlySource(battle.Source):
+    def __init__(self, base):
+        self.base = base
+    def load(self, table):
+        return self.base.load(table)
+
+oracle = SerialOnlySource(indexed)
+cache_indexed = Path(sys.argv[3]) / 'cache_indexed'
+cache_oracle = Path(sys.argv[3]) / 'cache_oracle'
+
+origin_idx = {}
+bundle_idx = battle.assemble(mid, authored={}, source=indexed, cache_root=str(cache_indexed),
+                             origin=origin_idx, log=lambda msg: None)
+origin_ora = {}
+bundle_ora = battle.assemble(mid, authored={}, source=oracle, cache_root=str(cache_oracle),
+                             origin=origin_ora, log=lambda msg: None)
+assert bundle_idx is not None and bundle_ora is not None
+assert origin_idx['where'] == 'index' and origin_ora['where'] == 'index'
+assert json.dumps(bundle_idx, sort_keys=True) == json.dumps(bundle_ora, sort_keys=True)
+assert Path(origin_idx['path']).read_bytes() == Path(origin_ora['path']).read_bytes()
+
+origin_hit = {}
+bundle_hit = battle.assemble(mid, authored={}, source=indexed, cache_root=str(cache_indexed),
+                             origin=origin_hit, log=lambda msg: None)
+assert origin_hit['where'] == 'cache'
+assert json.dumps(bundle_hit, sort_keys=True) == json.dumps(bundle_idx, sort_keys=True)
+'''
+        root = self.root / 'legacy_assemble'
+        result = self.child(script, str(root), env={'EXVIUS_ENGINE_PROFILE': 'legacy'})
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
 
 if __name__ == '__main__':
     unittest.main()

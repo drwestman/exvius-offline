@@ -49,3 +49,7 @@
 ## 2026-12-04 - Arena ranking repeats one standings pass
 **Learning:** A disposable 200-peer native ranking workload measured a 14.30 ms warm median. One request built two separate `Ladder` objects and evaluated 200 peer scores twice; a throwaway request-local shared-ladder probe measured 9.69 ms while preserving the full decrypted reply, player state, save bytes, dirty flag, and global RNG.
 **Action:** Reuse standings only within the current ranking request, keyed by the user's score, and create a fresh `Ladder` per request so saved state, profile, root, and replay time cannot cross the cache boundary.
+
+## 2026-12-06 - Cached battle rows still rebuild lookup maps
+**Learning:** `IndexSource` retains parsed battle tables, but each native exploration projection still rescans group rows per requested group and rebuilds two parts-by-monster maps. A seven-worker read-only baseline measured 19 ms warm; a separate profile attributed about 236,000 dictionary lookups to group scans and 34,362 insertions to the repeated parts maps.
+**Action:** Distinguish cached table rows from cached keyed indexes. Keep any bounded secondary index under the owning `IndexSource` lifetime, and do not cache campaign-dependent mission bundles.
