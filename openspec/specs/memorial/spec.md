@@ -12,7 +12,7 @@ trigger limit burst assets or dialogs.
 > `source/memorial/frida_script.js`
 
 
-## Sub-components
+**Sub-components**
 
 > `Memorial Runtime Instrumentation` is an orchestrator. Each sub-component below implements one logical block.
 

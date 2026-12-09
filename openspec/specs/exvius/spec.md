@@ -24,24 +24,24 @@ initializing a campaign. CLI commands SHALL emit one JSON result document.
 
 #### Scenario: Prepare sound from the base interpreter
 
-- Given the dedicated iOS runtime and a separate invoking Python interpreter
-- When macos_ios_server.py receives prepare-sounds or verify-sounds
-- Then it runs the selected command through the dedicated runtime
-- And preserves the supplied private root and shared data paths.
+- **GIVEN** the dedicated iOS runtime and a separate invoking Python interpreter
+- **WHEN** macos_ios_server.py receives prepare-sounds or verify-sounds
+- **THEN** it runs the selected command through the dedicated runtime
+- **AND** preserves the supplied private root and shared data paths.
 
 #### Scenario: Install packs from the base interpreter
 
-- Given the dedicated runtime and a local manifest with cached ZIPs
-- When the base interpreter invokes plan-data, fetch-data or verify-packs
-- Then the dedicated runtime handles the command and emits one JSON result
-- And supplied manifest, archive, data and private runtime paths are preserved.
+- **GIVEN** the dedicated runtime and a local manifest with cached ZIPs
+- **WHEN** the base interpreter invokes plan-data, fetch-data or verify-packs
+- **THEN** the dedicated runtime handles the command and emits one JSON result
+- **AND** supplied manifest, archive, data and private runtime paths are preserved.
 
 #### Scenario: Start gameplay from system Python
 
-- Given the dedicated iOS environment and a different system Python
-- When the native entrypoint receives start with invalid listener ports
-- Then the dedicated runtime emits the CLI port-validation error as one JSON document
-- And it neither initializes a campaign nor starts listeners.
+- **GIVEN** the dedicated iOS environment and a different system Python
+- **WHEN** the native entrypoint receives start with invalid listener ports
+- **THEN** the dedicated runtime emits the CLI port-validation error as one JSON document
+- **AND** it neither initializes a campaign nor starts listeners.
 
 > `source/exvius/android_build.py`
 
@@ -68,7 +68,7 @@ The system SHALL the build process shall prepare offline code and assets, assemb
 - **THEN** The failure is reported and the build does not report success
 
 
-## Sub-components
+**Sub-components**
 
 > `AndroidBuild` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -1339,7 +1339,7 @@ The system SHALL the display module shall install runtime hooks that apply adapt
 - **THEN** The error is caught and the module can report it through the provided reporting callback
 
 
-## Sub-components
+**Sub-components**
 
 > `AdaptiveDisplay` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -2766,7 +2766,7 @@ The system SHALL the module shall prepare the android client source tree for off
 - **THEN** The preparation fails with a ValueError
 
 
-## Sub-components
+**Sub-components**
 
 > `OfflineCodePreparation` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -3353,7 +3353,7 @@ The system SHALL the service shall inspect the supplied path and report detected
 - **THEN** Detected problems are reported
 
 
-## Sub-components
+**Sub-components**
 
 > `SourceBundleAudit` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -3652,7 +3652,7 @@ The system SHALL the service shall resolve battle data references and produce na
 - **THEN** The build exits with an error
 
 
-## Sub-components
+**Sub-components**
 
 > `BattleNamesBuilder` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -4182,7 +4182,7 @@ The system SHALL the service shall construct a type-based offer from a banner, s
 - **THEN** It returns offer entries associated with the requested roles
 
 
-## Sub-components
+**Sub-components**
 
 > `BannerCatalogueBuilder` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -5458,7 +5458,7 @@ The system SHALL the service shall load and interpret source data, derive clash 
 - **THEN** it reports a validation error instead of producing invalid reward output
 
 
-## Sub-components
+**Sub-components**
 
 > `ClashRewardsBuilder` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -5802,7 +5802,7 @@ The system SHALL the service shall assemble colosseum mission data, validate ref
 - **THEN** The build reports the validation failure and does not produce a valid completed output
 
 
-## Sub-components
+**Sub-components**
 
 > `Colosseum Build Pipeline` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -6328,7 +6328,7 @@ The system SHALL the service shall load source event data, assemble and sort eve
 - **THEN** Event records are assembled, sorted, and written to the output file
 
 
-## Sub-components
+**Sub-components**
 
 > `EventArchiveBuilder` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -6867,7 +6867,7 @@ and hashes
 - **THEN** The unresolved assets are included in the build report
 
 
-## Sub-components
+**Sub-components**
 
 > `Event Art Builder` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -7422,7 +7422,7 @@ The system SHALL the service shall assemble named banner definitions, apply reco
 - **THEN** Reconciled named banner records are written to the configured output file
 
 
-## Sub-components
+**Sub-components**
 
 > `Named Gacha Banner Builder` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -8568,7 +8568,7 @@ The system SHALL the service shall combine decoded card data, names, and global 
 - **THEN** The service checks available aliases and title information before recording unresolved cards
 
 
-## Sub-components
+**Sub-components**
 
 > `NV Vision Card Builder` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -9065,7 +9065,7 @@ The system SHALL the builder shall derive a normalized key for matching an item 
 - **THEN** A normalized key suitable for lookup is returned
 
 
-## Sub-components
+**Sub-components**
 
 > `RaidArchiveBuilder` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -9899,7 +9899,7 @@ The system SHALL the builder shall collect names from a reward table into a name
 - **THEN** The result includes the names extracted from those entries
 
 
-## Sub-components
+**Sub-components**
 
 > `RaidRewardsBuilder` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -10253,7 +10253,7 @@ The system SHALL the service shall calculate the sha-256 digest of a file for re
 - **THEN** The file's SHA-256 digest is returned
 
 
-## Sub-components
+**Sub-components**
 
 > `ReleaseDataBuilder` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -11008,7 +11008,7 @@ The system SHALL the service shall update king mog reward data.
 - **THEN** King Mog reward data is updated
 
 
-## Sub-components
+**Sub-components**
 
 > `Reward Summon Builder` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -11321,7 +11321,7 @@ The system SHALL the service shall assemble reconstructed enemy records and prov
 - **THEN** The service raises a ValueError
 
 
-## Sub-components
+**Sub-components**
 
 > `ColosseumReconstructor` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -11892,7 +11892,7 @@ The system SHALL the service shall identify literal-returning native getters and
 - **THEN** The service reports an error for the invalid address
 
 
-## Sub-components
+**Sub-components**
 
 > `ClientManifestService` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -12669,7 +12669,7 @@ The system SHALL the service shall preserve complete original town atlases for c
 - **THEN** the existing override is not overwritten
 
 
-## Sub-components
+**Sub-components**
 
 > `Memorial Content Staging Service` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -14799,7 +14799,7 @@ The system SHALL the service shall install the home carousel integration into th
 - **THEN** The error is reported through the supplied note function
 
 
-## Sub-components
+**Sub-components**
 
 > `Home Carousel Integration` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -17037,7 +17037,7 @@ The system SHALL the service shall extract art assets from client data into the 
 - **THEN** The operation reports that the required input is unavailable
 
 
-## Sub-components
+**Sub-components**
 
 > `ClientCacheImporter` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -17551,7 +17551,7 @@ The system SHALL the module shall adapt presentation for recognized raid picture
 - **THEN** Its scale and position are adjusted and tracking is cleared
 
 
-## Sub-components
+**Sub-components**
 
 > `MenuAssets` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -19049,7 +19049,7 @@ The system SHALL the bridge shall expose a callable interface for invoking metho
 - **THEN** The string is converted to a JavaScript string and JNI resources are released
 
 
-## Sub-components
+**Sub-components**
 
 > `NativeBridge` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -19494,7 +19494,7 @@ The system SHALL the block must return the utf-8 string stored at the current po
 
 > `source/exvius/preflight.py`
 
-### Requirement: Audit
+### Requirement: AuditPreflight
 
 The system SHALL the preflight module shall inspect the selected bundle, data root, and profile and return audit findings, including relevant event facts and dependency results.
 
@@ -19552,7 +19552,7 @@ The system SHALL a bundle shall release its resources when closed.
 - **THEN** The bundle's resources are released
 
 
-## Sub-components
+**Sub-components**
 
 > `Preflight` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -20082,7 +20082,7 @@ The system SHALL the service shall validate and read an endpoint bundle, using i
 - **THEN** A ValueError is raised
 
 
-## Sub-components
+**Sub-components**
 
 > `EndpointPreparationService` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -20599,7 +20599,7 @@ The system SHALL the service shall coordinate cache restoration and preparation 
 - **THEN** Configured cache data is processed and the resulting offline data is written
 
 
-## Sub-components
+**Sub-components**
 
 > `Offline Cache Preparation` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -21766,7 +21766,7 @@ The system SHALL the publisher shall publish the prepared distribution for a ver
 - **THEN** The publisher prepares and publishes the version, applying public-release safeguards
 
 
-## Sub-components
+**Sub-components**
 
 > `Distribution Publisher` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -22206,7 +22206,7 @@ The system SHALL the service shall collect eligible project, recovered, overlay,
 - **THEN** The operation reports an error instead of proceeding with an invalid transfer
 
 
-## Sub-components
+**Sub-components**
 
 > `PushClientCache` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -23014,7 +23014,7 @@ The system SHALL the service shall inspect the player party and battle state to 
 - **THEN** The service handles the missing data without reading unit entries
 
 
-## Sub-components
+**Sub-components**
 
 > `RaidMenu` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -23423,7 +23423,7 @@ The system SHALL the block must make the collected raid menu information availab
 
 > `source/exvius/raid/audit_source.py`
 
-### Requirement: Audit
+### Requirement: AuditRaidSource
 
 The system SHALL the service shall inspect a raid archive against the supplied mission and report whether the source data meets its audit expectations.
 
@@ -23439,7 +23439,7 @@ The system SHALL the service shall inspect a raid archive against the supplied m
 - **THEN** The service reports the failure with a validation error
 
 
-## Sub-components
+**Sub-components**
 
 > `RaidSourceAudit` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -23986,7 +23986,7 @@ The system SHALL reconstruct king mog's counterattack using original global boss
 - **THEN** The counterattack uses the original boss stats and retains its model, AI, and skills
 
 
-## Sub-components
+**Sub-components**
 
 > `EventBattleReconstructionService` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -25921,7 +25921,7 @@ are written
 - **THEN** Those entries are excluded from successful imports and handled in the recovery results
 
 
-## Sub-components
+**Sub-components**
 
 > `JP Archive Catalogue Recovery` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -26596,7 +26596,7 @@ records
 - **THEN** The service raises a ValueError and does not report a successful restoration
 
 
-## Sub-components
+**Sub-components**
 
 > `ClashBattleRestoreService` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -27010,7 +27010,7 @@ provenance
 - **THEN** The unresolved reference is recorded for review
 
 
-## Sub-components
+**Sub-components**
 
 > `Exbonus Restoration` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -27764,7 +27764,7 @@ The system SHALL the service shall derive the event mission and battle data from
 catalogue records are updated
 
 
-## Sub-components
+**Sub-components**
 
 > `Event Data Restoration Service` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -28789,7 +28789,7 @@ The system SHALL the service shall serialize rows as newline-delimited json for 
 - **THEN** Each row is serialized as a JSON record on its own line
 
 
-## Sub-components
+**Sub-components**
 
 > `Event Artifact Build Service` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -29807,7 +29807,7 @@ The system SHALL the utility shall load source and reference data, identify reco
 - **THEN** It writes the resulting empty or unchanged restoration output
 
 
-## Sub-components
+**Sub-components**
 
 > `Vision Battle Restoration Utility` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -30383,7 +30383,7 @@ The system SHALL the service shall install summon artwork hooks for the supplied
 - **THEN** Summon artwork hooks are installed and can communicate through the supplied collaborators
 
 
-## Sub-components
+**Sub-components**
 
 > `SummonArtService` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -30955,7 +30955,7 @@ The system SHALL the service shall inspect content packages and report detected 
 - **THEN** The issues are included in the report and summarized in the totals
 
 
-## Sub-components
+**Sub-components**
 
 > `ContentVerificationService` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -31659,17 +31659,7 @@ The system SHALL the block shall expose all values in the totals mapping.
 - **WHEN** Its values are requested
 - **THEN** The mapping's values are returned.
 
-## Technical Notes
-
-- **Dependencies**: Offline code preparation, Android build tools, Native runtime module, Interceptor, Memory, Display layout and map resources, Native bridge, Logger, Python pathlib, Python shutil, Python re, IndexSource, Summon reference pages, Server catalogue data, Unit master data, Game asset archives, Item and unit master data, Reconstructor, EncounterSource, Mission data sources, Encounter group data, Break status data, Skill data, Colosseum reference data, Android Gradle build, APKTool, Frida compiler, Display checks, Home carousel checks, Summon art checks, Release data checks, Android client integration, Distribution finalization, Path, json, re, unicodedata, datetime, Filesystem, JSON, Archive extraction, Image processing, Project data row loader, Reconstruction, resolve_pool, recover_skills, read_index_table, Shipped unit master data, Community banner data, Curated banner data, Wiki campaign definitions, Banner artwork assets, Gacha item and banner definitions, Fandom MediaWiki API, Raid wiki archive data, JSON and ZIP archive readers, names, ZIP archive library, XML parser, JSON serializer, Hashing library, Reward name lookup, Banner data, ffbe_gacha.all_banners, ffbe_gacha.banner_art_index, PIL.Image, Colosseum source data, Wiki reference data, exvius_events.save_policy, Memorial content index, Global resource tables, CRI archive reader, dialogue_en.json, staging manifest, ZIP archive handling, JSON manifest handling, SHA-256 hashing, Native Friends screen module, Native SpriteButton APIs, Native GameUtils friend-ID API, Frida Interceptor and NativeFunction APIs, Game module exports, Home Carousel State, Home Carousel Layout, Archive utilities, CriCodecs, SQLite database, Source asset archives and resource metadata, Override file, Frida Interceptor, MapManager, MapEventData, cocos2d Touch, FieldTreasureMstResponse, Native game module exports, Asset bridge, Texture cache, Director and scene graph helpers, Bundle, Endpoint contract parser, Client manifest, Cryptographic encoding and decoding utilities, Filesystem paths and JSON data, exvius_offline.profile_environment, Git, GitHub, Distribution staging directory, Android Debug Bridge (ADB), XML resource registry, Project resource files, Repair manifest, Game module, Player party and battle state, Bridge, Note/logger mechanism, battle_content.Source, battle_content.IndexSource, battle_content.derive_mission, battle_content.wire_bundle, CPK archive loader, BattleBundle, Mission, MissionPhase, Recovered data tables, Original data tables, Datamine archive, Mission and phase source data, Monster and monster part source data, Skill source data, Encounter and event catalogue files, Client asset manifest, Localized text data, Event challenge data, Ability and limit burst descriptions, Original banner artwork, JSON data, ZIP archive data, note, retained, bridge, module, Home carousel, NativeFunction, module export lookup, CPK archive reader, Content package files, Localized content data
-
-## Dependencies
-
-### Calls into
-- `content` → `exbonusText`
-- `server` → `eventArt`, `raidArchive`, `colosseumNames`
-
-## Mac Emulator Browser Integration
+**Mac Emulator Browser Integration**
 
 ### Requirement: SupportPersistentHeadlessBoot
 
@@ -31696,6 +31686,16 @@ Browser capture and authentication behavior are specified in browser-streaming.
 - **GIVEN** the browser bridge and named emulator are running
 - **WHEN** the existing stop command is invoked
 - **THEN** bridge shutdown precedes the emulator shutdown command.
+
+## Technical Notes
+
+- **Dependencies**: Offline code preparation, Android build tools, Native runtime module, Interceptor, Memory, Display layout and map resources, Native bridge, Logger, Python pathlib, Python shutil, Python re, IndexSource, Summon reference pages, Server catalogue data, Unit master data, Game asset archives, Item and unit master data, Reconstructor, EncounterSource, Mission data sources, Encounter group data, Break status data, Skill data, Colosseum reference data, Android Gradle build, APKTool, Frida compiler, Display checks, Home carousel checks, Summon art checks, Release data checks, Android client integration, Distribution finalization, Path, json, re, unicodedata, datetime, Filesystem, JSON, Archive extraction, Image processing, Project data row loader, Reconstruction, resolve_pool, recover_skills, read_index_table, Shipped unit master data, Community banner data, Curated banner data, Wiki campaign definitions, Banner artwork assets, Gacha item and banner definitions, Fandom MediaWiki API, Raid wiki archive data, JSON and ZIP archive readers, names, ZIP archive library, XML parser, JSON serializer, Hashing library, Reward name lookup, Banner data, ffbe_gacha.all_banners, ffbe_gacha.banner_art_index, PIL.Image, Colosseum source data, Wiki reference data, exvius_events.save_policy, Memorial content index, Global resource tables, CRI archive reader, dialogue_en.json, staging manifest, ZIP archive handling, JSON manifest handling, SHA-256 hashing, Native Friends screen module, Native SpriteButton APIs, Native GameUtils friend-ID API, Frida Interceptor and NativeFunction APIs, Game module exports, Home Carousel State, Home Carousel Layout, Archive utilities, CriCodecs, SQLite database, Source asset archives and resource metadata, Override file, Frida Interceptor, MapManager, MapEventData, cocos2d Touch, FieldTreasureMstResponse, Native game module exports, Asset bridge, Texture cache, Director and scene graph helpers, Bundle, Endpoint contract parser, Client manifest, Cryptographic encoding and decoding utilities, Filesystem paths and JSON data, exvius_offline.profile_environment, Git, GitHub, Distribution staging directory, Android Debug Bridge (ADB), XML resource registry, Project resource files, Repair manifest, Game module, Player party and battle state, Bridge, Note/logger mechanism, battle_content.Source, battle_content.IndexSource, battle_content.derive_mission, battle_content.wire_bundle, CPK archive loader, BattleBundle, Mission, MissionPhase, Recovered data tables, Original data tables, Datamine archive, Mission and phase source data, Monster and monster part source data, Skill source data, Encounter and event catalogue files, Client asset manifest, Localized text data, Event challenge data, Ability and limit burst descriptions, Original banner artwork, JSON data, ZIP archive data, note, retained, bridge, module, Home carousel, NativeFunction, module export lookup, CPK archive reader, Content package files, Localized content data
+
+## Dependencies
+
+### Calls into
+- `content` → `exbonusText`
+- `server` → `eventArt`, `raidArchive`, `colosseumNames`
 
 ## Decisions
 

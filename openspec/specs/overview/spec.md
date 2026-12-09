@@ -37,13 +37,12 @@ This system is organized into the following domains:
 ### Requirement: SystemCapabilities
 
 The system SHALL provide the following capabilities:
-- Operate as an offline emulation environment with a synthetic game server and adapted Android client.
-- Reconstruct and validate game content from multiple sources, then package it into data and asset files consumed by the runtime.
-- Use a reply pipeline to order transformations and pass updated reply state between steps.
-- Keep canonical player state in a dedicated state service that applies mutations, derives response projections, and manages persistence.
-- Support configurable data roots, season data, and event or campaign selection.
-- Provide local protocol encryption and certificate tooling, with AES backend selection between a cryptography library and OpenSSL.
-- Static analysis reports significant structural complexity, including many high fan-out functions and dependency cycles; this qualifies the declared layered organization.
+- Offline emulation via synthetic game server and adapted Android client.
+- Content reconstruction, validation, and packaging into runtime files.
+- Reply pipeline for ordered transformations and reply state updates.
+- Dedicated player state service for mutations, projections, and persistence.
+- Configurable data roots, season data, and event/campaign selection.
+- Local protocol encryption and certificate tooling with selectable AES backends.
 
 #### Scenario: CapabilitiesProvided
 - **GIVEN** the system is operational

@@ -66,7 +66,7 @@ The system SHALL the application shall parse headless command-line arguments and
 - **THEN** A parse error is returned.
 
 
-## Sub-components
+**Sub-components**
 
 > `Application Bootstrap and Configuration` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -2125,7 +2125,7 @@ The system SHALL the application shall start the configured engine server when a
 - **THEN** Failure details and available log output are returned.
 
 
-## Sub-components
+**Sub-components**
 
 > `Headless Server Lifecycle` is an orchestrator. Each sub-component below implements one logical block.
 

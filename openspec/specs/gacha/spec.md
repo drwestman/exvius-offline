@@ -83,9 +83,9 @@ summon receipts, counters, roster ownership, and retry rules SHALL be retained.
 
 #### Scenario: Repeat a refused limited pull
 
-- Given a completed purchase has exhausted the offer's limit
-- When the same offer is requested again
-- Then neither its currency nor current daily summon progress changes.
+- **GIVEN** a completed purchase has exhausted the offer's limit
+- **WHEN** the same offer is requested again
+- **THEN** neither its currency nor current daily summon progress changes.
 
 ### Requirement: GachaBannerValidation
 

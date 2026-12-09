@@ -22,7 +22,7 @@ The system SHALL the harness shall parse endpoint rows, group them by url, colle
 - **THEN** Rows are grouped by URL and the resulting artifact is written to the output path
 
 
-## Sub-components
+**Sub-components**
 
 > `EndpointBuildHarness` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -257,7 +257,7 @@ The system SHALL the harness shall generate lab certificates and report any fail
 - **THEN** It removes the temporary output directory
 
 
-## Sub-components
+**Sub-components**
 
 > `CertificateCheckHarness` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -587,7 +587,7 @@ The system SHALL the extractor shall identify setter methods associated with sym
 - **THEN** Matching setter methods and their associated symbols are returned
 
 
-## Sub-components
+**Sub-components**
 
 > `Android Request Field Extractor` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -1315,7 +1315,7 @@ The system SHALL the command-line entry point shall parse invocation settings an
 - **THEN** It invokes the probe with those settings and returns its exit status
 
 
-## Sub-components
+**Sub-components**
 
 > `WireProbe` is an orchestrator. Each sub-component below implements one logical block.
 

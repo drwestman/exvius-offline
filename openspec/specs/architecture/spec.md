@@ -18,12 +18,12 @@ dependency cycles suggest that boundaries are not consistently enforced.
 ### Requirement: LayeredArchitecture
 
 The system SHALL maintain separation between:
-- Content reconstruction and preparation (Decode, import, restore, validate, and package game data and assets for offline use.)
-- Android client adaptation and distribution (Prepare the Android client for local play, adapt its UI and networking, and assemble offline distributions.)
-- Server entry and protocol (Start the synthetic game server, receive client HTTP requests, and construct protocol-compatible replies.)
-- Game domain services (Implement gameplay operations across battles, missions, gacha, events, shops, friends, arena, raids, and related modes.)
-- Player state and data access (Own canonical player data, apply mutations, derive reply projections, and persist active state.)
-- Configuration and runtime support (Resolve data paths and season configuration, diagnose prerequisites, and prepare headless server execution.)
+- Content reconstruction and preparation (decode, validate, package data)
+- Android client adaptation and distribution (adapt UI/network, build APKs)
+- Server entry and protocol (HTTP requests, protocol replies)
+- Game domain services (battles, missions, gacha, events, shops, friends, arena)
+- Player state and data access (canonical state, mutations, persistence)
+- Configuration and runtime support (paths, diagnostics, headless startup)
 
 #### Scenario: LayerSeparation
 - **GIVEN** a request from the presentation layer

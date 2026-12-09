@@ -256,10 +256,10 @@ Prepared host and flat managed layouts SHALL retain their existing path behavior
 
 #### Scenario: Activate a new managed generation
 
-- Given a configuration bound to one generation with separate private state
-- When an installation activates another generation
-- Then the existing configuration keeps its original engine paths
-- And a fresh configuration uses the new generation without importing shared saves.
+- **GIVEN** a configuration bound to one generation with separate private state
+- **WHEN** an installation activates another generation
+- **THEN** the existing configuration keeps its original engine paths
+- **AND** a fresh configuration uses the new generation without importing shared saves.
 
 ### Requirement: ServeExactPreparedIosTables
 
@@ -567,10 +567,10 @@ from gameplay commands. An unbound legacy handler SHALL retain existing behavior
 
 #### Scenario: Handle an encrypted native log upload
 
-- Given a bound native diagnostic adapter and an initialized campaign
-- When a report upload is decrypted
-- Then it is acknowledged through the diagnostic adapter without gameplay writes
-- And its body is excluded from canonical request records and printed plaintext.
+- **GIVEN** a bound native diagnostic adapter and an initialized campaign
+- **WHEN** a report upload is decrypted
+- **THEN** it is acknowledged through the diagnostic adapter without gameplay writes
+- **AND** its body is excluded from canonical request records and printed plaintext.
 
 ### Requirement: DailyOutgoingGiftResetAndPruning
 The server SHALL serve only current-day outgoing friend-gift records and unreceived incoming friend-gift records in the `h5XGny0N` gift list, and SHALL prune prior-day outgoing records and already-received incoming records so friends become eligible to receive gifts again on the next day.
@@ -683,7 +683,7 @@ The server SHALL deliver both single-item (`kind`, `id`, `count`) and multi-item
 - **WHEN** the server processes `LoginBonusRequest` (`vw9RP3i4`)
 - **THEN** the server raises a validation error before delivering partial mail or marking the campaign key as issued.
 
-## Sub-components
+**Sub-components**
 
 > `BattleContentService` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -1866,7 +1866,7 @@ The system SHALL the server shall identify a data-root value supplied as either 
 - **THEN** Null is returned
 
 
-## Sub-components
+**Sub-components**
 
 > `CaptureServer` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -2595,7 +2595,7 @@ The system SHALL the service shall select a preserved season and prepare its ori
 - **THEN** The player's applicable party configuration is included in the mode setup
 
 
-## Sub-components
+**Sub-components**
 
 > `EventArchive` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -3419,7 +3419,7 @@ The system SHALL the service shall restart a survival run when the request is va
 - **THEN** The service returns the restarted run state.
 
 
-## Sub-components
+**Sub-components**
 
 > `Authored Running Modes Service` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -4547,7 +4547,7 @@ The system SHALL the service shall validate a medal exchange, collect its costs,
 - **THEN** The request is refused without granting rewards
 
 
-## Sub-components
+**Sub-components**
 
 > `Shop and Item Service` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -6811,7 +6811,7 @@ The system SHALL the service shall dispatch an action request to its registered 
 - **THEN** The matching handler processes the request and the reply is returned
 
 
-## Sub-components
+**Sub-components**
 
 > `ExviusActions` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -7865,7 +7865,7 @@ The system SHALL the service shall match a player with an eligible arena opponen
 - **WHEN** matching is called
 - **THEN** The service returns a match response with a selected rival
 
-### Requirement: StartArenaBattle
+### Requirement: StartArenaBattleService
 
 The system SHALL the service shall start an arena battle using the player's party and selected arena node.
 
@@ -7893,7 +7893,7 @@ The system SHALL the service shall parse supported item triples and level-1 unit
 - **WHEN** reward_entries is called
 - **THEN** The service rejects the invalid descriptor
 
-### Requirement: EndArenaBattle
+### Requirement: EndArenaBattleService
 
 The system SHALL the service shall resolve an arena battle, calculate its result and rewards, and settle any eligible weekly reward.
 
@@ -7935,7 +7935,7 @@ The system SHALL the service shall settle one played week's arena reward at the 
 - **THEN** No reward is settled
 
 
-## Sub-components
+**Sub-components**
 
 > `Arena State Service` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -8741,11 +8741,9 @@ The system SHALL the service shall resolve event facts by following the upstream
 
 ### Requirement: ApplyAvailability
 
-The service SHALL remove dated gates outside their annual America/New_York month/day
-windows. Selected and resolved dated gates SHALL carry their actual annual bounds,
-including pre-existing rows, irrespective of legacy date-override flags. Undated
-gates SHALL retain existing extension policy. Pending attempts SHALL remain
-resumable after closure; new entries SHALL be refused before mutation.
+The service SHALL prune dated gates outside annual America/New_York windows,
+apply actual annual bounds regardless of legacy override flags, preserve undated
+extensions, allow pending attempts, and refuse new closed-gate entries.
 
 - **Implementation**: `apply_availability::source/server/exvius_events.py`
 - **Implementation**: `select::source/server/event_calendar.py`, `occurrences::source/server/event_calendar.py`, `can_enter::source/server/exvius_events.py`
@@ -8777,7 +8775,7 @@ The system SHALL the service shall render captured gate instants in the date-tex
 - **THEN** The dates are spelled for GL9's reader without changing the represented instants
 
 
-## Sub-components
+**Sub-components**
 
 > `EventPolicyService` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -9254,7 +9252,7 @@ The system SHALL the service shall return a player's reward page, optionally inc
 - **THEN** Reward information includes available ranking details
 
 
-## Sub-components
+**Sub-components**
 
 > `FortunaService` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -10545,35 +10543,29 @@ The system SHALL the service shall use a durable completion receipt at most once
 <!-- manual -->
 ### Requirement: PersistMapQuestDefeats
 
-All editions SHALL advance accepted counted-monster map quests (F_QUEST_SUB_MST
-task type 2, amount type 2) on a successful mission's existing quest-progress
-receipt. Battle monster IDs SHALL resolve through the loaded attempt's recorded
-dictionary-family metadata. Progress SHALL use the native ordered ID:count list,
-retain original target order, cap each target, and remain available after reload.
-Unknown monsters and malformed count reports SHALL grant no defeat progress.
-Older attempts without recorded mappings SHALL not guess a family from an ID.
-Quest projections SHALL remain read-only; reaching a target SHALL leave the quest
-active for its normal NPC hand-in and one-time reward.
+All editions SHALL advance counted-monster map quests on completion via recorded
+family metadata, persisting capped `ID:count` progress without guessing unmapped
+IDs and leaving NPC reward pending.
 
 - **Implementation**: `monster_map::source/server/exvius_map_quests.py`, `plan_progress::source/server/exvius_map_quests.py`, `score_defeats::source/server/exvius_map_quests.py`, `observe_load::source/server/exvius_repeat.py`, `score_completed_quest_mission::source/server/ffbe_player.py`
 
 #### Scenario: Return from Dalnakya Cavern with four wolf defeats
 
-- Given the accepted Bleeder of the Pack quest targets family 1010250, count 10
-- And the loaded attempt maps monster 101025000 to family 1010250
-- When a successful mission reports four defeats of monster 101025000
-- Then subquest 100100401 persists progress 1010250:4
-- And a retry after reload grants no further progress
-- And exploration and ordinary battles use the same rule.
+- **GIVEN** the accepted Bleeder of the Pack quest targets family 1010250, count 10
+- **AND** the loaded attempt maps monster 101025000 to family 1010250
+- **WHEN** a successful mission reports four defeats of monster 101025000
+- **THEN** subquest 100100401 persists progress 1010250:4
+- **AND** a retry after reload grants no further progress
+- **AND** exploration and ordinary battles use the same rule.
 
 #### Scenario: Restore missed progress without repeating settlement
 
-- Given verified historical defeats and an active counted-monster quest
-- When an explicit maintenance operation restores a historical total
-- Then progress increases only to the larger of its current and verified totals, capped at the target
-- And repeating recovery adds nothing and leaves NPC reward collection pending.
+- **GIVEN** verified historical defeats and an active counted-monster quest
+- **WHEN** an explicit maintenance operation restores a historical total
+- **THEN** progress increases only to the larger of its current and verified totals, capped at the target
+- **AND** repeating recovery adds nothing and leaves NPC reward collection pending.
 
-### Known Invariants
+**Known Invariants**
 
 - `score_defeats`: resolve result monster IDs through the attempt's served family
   mapping and apply capped map-quest counters only behind its once-only successful
@@ -10624,7 +10616,7 @@ The system SHALL the service shall parse a raw reward descriptor into structured
 - **THEN** The service raises ValueError
 
 
-## Sub-components
+**Sub-components**
 
 > `ExviusRewards` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -10896,7 +10888,7 @@ The system SHALL the service shall validate a purchase request, enforce applicab
 - **THEN** the service rejects the request without granting the purchase rewards
 
 
-## Sub-components
+**Sub-components**
 
 > `ShopCatalogueService` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -11385,7 +11377,7 @@ The system SHALL the service shall populate the marquee group in eligible replie
 - **THEN** No marquee group is added
 
 
-## Sub-components
+**Sub-components**
 
 > `HomeMarqueeService` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -11530,7 +11522,7 @@ The system SHALL the service shall put the current battle’s rolled drops into 
 - **THEN** The result item channels contain that battle’s drops
 
 
-## Sub-components
+**Sub-components**
 
 > `Battle Drop Processing` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -12712,7 +12704,7 @@ The system SHALL the service shall extract the mission identifier named by a req
 - **THEN** That identifier is returned for battle bundle selection
 
 
-## Sub-components
+**Sub-components**
 
 > `Battle Response Configuration` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -13931,7 +13923,7 @@ The system SHALL the service shall credit the original normal drops once per loa
 - **THEN** The saved player state is restored
 
 
-## Sub-components
+**Sub-components**
 
 > `Mission Result Processing` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -15135,7 +15127,7 @@ The system SHALL the service shall attach every mission’s cleared challenge se
 - **THEN** The response carries cleared challenge sets for every mission
 
 
-## Sub-components
+**Sub-components**
 
 > `Mission Challenge Rewards` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -16318,7 +16310,7 @@ The system SHALL the service shall process command-line arguments and return an 
 - **THEN** The command processes the arguments and returns an integer exit status
 
 
-## Sub-components
+**Sub-components**
 
 > `CertificateGenerator` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -16839,7 +16831,7 @@ The system SHALL the service shall handle supported read-only friend-page action
 - **THEN** Matching local profiles are returned without changing player state
 
 
-## Sub-components
+**Sub-components**
 
 > `FriendRosterService` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -17126,7 +17118,7 @@ The system SHALL the service shall attach the authored banner layer to the reply
 - **THEN** The authored banner layer is attached to the reply
 
 
-## Sub-components
+**Sub-components**
 
 > `GachaService` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -18430,7 +18422,7 @@ The system SHALL the server must persist the active player state when it has cha
 - **THEN** The state is saved through PlayerState persistence
 
 
-## Sub-components
+**Sub-components**
 
 > `ServerState` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -18965,7 +18957,7 @@ The system SHALL the archive shall produce the browsing menu for a player, optio
 - **THEN** It returns the menu for the applicable group
 
 
-## Sub-components
+**Sub-components**
 
 > `GachaArchive` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -19285,7 +19277,7 @@ The system SHALL the service shall process a box-advance request for the selecte
 - **THEN** The applicable box state and resulting draw information are returned
 
 
-## Sub-components
+**Sub-components**
 
 > `Gacha Box Service` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -19836,13 +19828,10 @@ The system SHALL the server shall assign each served banner a tab classification
 
 ### Requirement: BuildBannerRatesPage
 
-The system SHALL the service shall assemble a rates page for the requested banner, including its available offers, costs, guarantees, and reward rate tables.
-
-The iOS profile SHALL also expose the published native WebView URL as a bounded,
-read-only form/query adapter. A missing banner ID SHALL render links to the
-current replay catalogue. The adapter SHALL reuse this renderer under the
-canonical state lock without game-command dispatch or persistence. Legacy
-banner-specific HTML routes SHALL retain their existing behavior.
+The service SHALL assemble a banner rates page (offers, costs, guarantees, rate tables).
+The iOS profile SHALL expose the native WebView URL as a read-only form/query adapter
+under the state lock, rendering catalogue links when banner ID is missing and preserving
+legacy HTML routes.
 
 - **Implementation**: `page::source/server/gacha_rates.py`
 - **Implementation**: `index_page::source/server/gacha_rates.py`
@@ -19903,7 +19892,7 @@ The system SHALL the service shall provide item naming data used to display rewa
 - **THEN** The service returns the item name mapping
 
 
-## Sub-components
+**Sub-components**
 
 > `GachaRates` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -20269,7 +20258,7 @@ The system SHALL the service shall handle a local http-style request and return 
 - **THEN** The service reports the error as a ValueError
 
 
-## Sub-components
+**Sub-components**
 
 > `LocalGame` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -20486,7 +20475,7 @@ The system SHALL the service shall preserve the current save for recovery and in
 - **THEN** The service reports the filesystem failure without silently replacing the existing save
 
 
-## Sub-components
+**Sub-components**
 
 > `OfflineMenuService` is an orchestrator. Each sub-component below implements one logical block.
 
@@ -20909,7 +20898,7 @@ The system SHALL the service shall resolve and load the active season, preferrin
 - **THEN** The off configuration is used
 
 
-## Sub-components
+**Sub-components**
 
 > `Season` is an orchestrator. Each sub-component below implements one logical block.
 

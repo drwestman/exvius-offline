@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Defines core data models: MapEventData, Event.
+Defines core data models (`MapEventData`, `Event`) for exploration map interaction hit-testing and event restoration.
 
 ## Entities
 
