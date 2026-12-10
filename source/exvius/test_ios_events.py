@@ -355,6 +355,121 @@ class ReplayExchangeBehavior(unittest.TestCase):
         self.assertIn('940000001', later[2])
         self.assertEqual(raw, before)
 
+    def test_given_duplicate_inventory_rows_when_aggregating_balances_then_sum_without_cross_request_cache(self):
+        data = campaign()
+        data['inventory'] = {'items': [
+            {'item_type': 20, 'item_id': 123, 'count': 4},
+            {'item_type': '20', 'item_id': '123', 'count': 6},
+            {'item_type': 30, 'item_id': 123, 'count': 99},
+        ]}
+        balances = exchanges.InventoryBalances.from_player_data(data)
+        self.assertEqual(balances.held(20, '123'), 10)
+        self.assertEqual(balances.held('20', 123), 10)
+        self.assertEqual(balances.held(30, '123'), 99)
+        self.assertEqual(balances.held(20, '999'), 0)
+
+        mp = exchanges.merchant_policy(data, NOW)
+        self.assertEqual(mp.held(20, '123'), 10)
+        data['inventory']['items'].append({'item_type': 20, 'item_id': 123, 'count': 5})
+        self.assertEqual(mp.held(20, '123'), 10)
+        self.assertEqual(exchanges.merchant_policy(data, NOW).held(20, '123'), 15)
+
+    def test_given_merchant_and_exchange_policies_when_compared_then_visibility_and_rewards_match(self):
+        for anchored in (False, True):
+            data = campaign() if anchored else {}
+            data['inventory'] = {'items': [{'item_type': 20, 'item_id': '555', 'count': 3}]}
+            mp = exchanges.merchant_policy(data, NOW)
+            ep = exchanges.policy(data, NOW)
+            self.assertEqual(mp.anchored, ep.anchored)
+            self.assertEqual(mp.held(20, '555'), ep.held(20, '555'))
+            self.assertEqual(mp.held(20, '999'), ep.held(20, '999'))
+            for rewards in (
+                [{'kind': 10, 'id': '100000102'}],
+                [{'kind': 10, 'id': '100000315'}],
+                [{'kind': 20, 'id': '106200000'}],
+                [],
+            ):
+                self.assertEqual(mp.rewards_allowed(rewards), ep.rewards_allowed(rewards))
+            for banners, currencies in (
+                ((), ()),
+                (('999999',), ()),
+                (('999999',), ('555',)),
+                (tuple(mp.summons.ids[:1]), ()),
+            ):
+                self.assertEqual(mp.merchant_open(banners, currencies), ep.merchant_open(banners, currencies))
+
+    def test_given_catalogue_projections_when_compared_with_serial_oracle_then_parity_and_isolation_hold(self):
+        data = campaign()
+        data['inventory'] = {'items': [{'item_type': 20, 'item_id': '106213050', 'count': 2}]}
+        selected = ReplayEventBehavior().select([event(100, '2016-10-26')], NOW, data=data)
+        raw = shop_fixture()
+        # Add nested mutable metadata to exercise the deepcopy fallback path.
+        raw[0][0]['nested'] = {'tags': ['a']}
+        raw[1][0]['nested'] = ['x']
+        raw[2]['940000000']['extra'] = {'flags': [1]}
+        raw[2]['940000000']['rewards'][0]['meta'] = {'k': 'v'}
+        before = copy.deepcopy(raw)
+
+        pol = exchanges.policy(data, events=selected)
+        oracle = pol.filter_catalogue(raw)
+        projected_copy = pol.project_catalogue(raw, copy_offers=True)
+        projected_nocopy = pol.project_catalogue(raw, copy_offers=False)
+
+        self.assertEqual(projected_copy, oracle)
+        self.assertEqual(projected_nocopy[0], oracle[0])
+        self.assertEqual(projected_nocopy[1], oracle[1])
+        self.assertEqual(projected_nocopy[2], oracle[2])
+        self.assertIs(projected_nocopy[2]['940000000'], raw[2]['940000000'])
+        self.assertIsNot(projected_copy[2]['940000000'], raw[2]['940000000'])
+
+        # Mutate returned copies and verify raw inputs remain untouched.
+        projected_copy[0][0]['nested']['tags'].append('mutated')
+        projected_copy[1][0]['nested'].append('mutated')
+        projected_copy[2]['940000000']['extra']['flags'].append(2)
+        projected_copy[2]['940000000']['rewards'][0]['meta']['k'] = 'mutated'
+        self.assertEqual(raw, before)
+
+        self.assertEqual(pol.eligible_offer_ids(raw[2]), frozenset(oracle[2].keys()))
+
+    def test_given_event_windows_and_leftover_currency_when_checking_offer_allowed_then_match_expected(self):
+        data = campaign()
+        active = ReplayEventBehavior().select([event(100, '2016-10-26')], NOW, data=data)
+        closed = ReplayEventBehavior().select([event(100, '2016-10-26')], NOW + timedelta(weeks=1), data=data)
+        raw = shop_fixture()
+        event_offer = raw[2]['950000000']
+        unreleased_offer = raw[2]['940000001']
+
+        self.assertTrue(exchanges.policy(data, events=active).offer_allowed(event_offer))
+        self.assertFalse(exchanges.policy(data, events=closed).offer_allowed(event_offer))
+        self.assertFalse(exchanges.policy(data, events=active).offer_allowed(unreleased_offer))
+
+        data['inventory'] = {'items': [{'item_type': 20, 'item_id': '106213050', 'count': 1}]}
+        self.assertTrue(exchanges.policy(data, events=closed).offer_allowed(event_offer))
+
+    def test_given_concurrent_exchange_reads_when_running_in_parallel_then_each_matches_oracle(self):
+        data_active = campaign()
+        data_leftover = campaign()
+        data_leftover['inventory'] = {'items': [{'item_type': 20, 'item_id': '106213050', 'count': 3}]}
+        raw = shop_fixture()
+        ev_active = ReplayEventBehavior().select([event(100, '2016-10-26')], NOW, data=data_active)
+        ev_closed = ReplayEventBehavior().select([event(100, '2016-10-26')], NOW + timedelta(weeks=1), data=data_leftover)
+
+        def check(idx):
+            d, ev = (data_active, ev_active) if idx % 2 == 0 else (data_leftover, ev_closed)
+            pol = exchanges.policy(d, events=ev)
+            mp = exchanges.merchant_policy(d, NOW)
+            return (
+                pol.project_catalogue(raw, copy_offers=False),
+                pol.eligible_offer_ids(raw[2]),
+                mp.held(20, '106213050'),
+            )
+
+        expected = [check(0), check(1)]
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            results = list(pool.map(check, range(24)))
+        for idx, res in enumerate(results):
+            self.assertEqual(res, expected[idx % 2])
+
 
 def shop_fixture():
     details = [{'3X1gLufw': did} for did in ('850001000', '850002000')]
@@ -580,6 +695,178 @@ with patch.object(events, 'catalogue', return_value=(event(100, '2016-10-26'),))
     assert player.data == before and player.dirty == dirty
     medal_exchange({}, {'2d6RAkvh': [{'Z20mNDvL': '980001', 'L2gHC5ta': '90001:1'}]})
     assert player.item_count(20, 106213050) == 2
+''')
+
+    def test_given_indexed_merchant_stores_when_querying_or_purchasing_then_skip_event_plan_and_enforce_rules(self):
+        self.run_engine('''
+from types import MappingProxyType
+import revival_events as events
+import revival_exchanges as exchanges
+import exvius_actions_shops as action_shops
+
+with patch.object(summons, 'clock', return_value=NOW), \\
+     patch.object(events, 'plan', side_effect=AssertionError('unexpected revival_events.plan call')):
+    schedules = action_shops.archived_store_schedules()
+    assert isinstance(schedules, list)
+    vcheck = action_shops.variable_store_check({}, {})
+    assert '3VS1Bhmf' in vcheck
+    listed = action_shops.shop_exchange_list({}, {})
+    assert 'E4r63ukD' in listed
+
+    # Empty store always evaluates closed even with unrestricted merchant_open.
+    empty_store = action_shops.IndexedMerchantStore(
+        banners=frozenset(), currencies=frozenset(),
+        has_non_unit_product=False, unit_reward_sets=(), product_rewards=(),
+    )
+    unit_only_closed = action_shops.IndexedMerchantStore(
+        banners=frozenset(), currencies=frozenset(),
+        has_non_unit_product=False,
+        unit_reward_sets=(('100000315',),),
+        product_rewards=((MappingProxyType({'kind': '10', 'id': '100000315'}),),),
+    )
+    unit_only_open = action_shops.IndexedMerchantStore(
+        banners=frozenset(), currencies=frozenset(),
+        has_non_unit_product=False,
+        unit_reward_sets=(('100000102',),),
+        product_rewards=((MappingProxyType({'kind': '10', 'id': '100000102'}),),),
+    )
+    non_unit_store = action_shops.IndexedMerchantStore(
+        banners=frozenset({'999999'}), currencies=frozenset({'777777'}),
+        has_non_unit_product=True, unit_reward_sets=(), product_rewards=(),
+    )
+    fake_stores = {
+        'empty': empty_store,
+        'u_closed': unit_only_closed,
+        'u_open': unit_only_open,
+        'non_unit': non_unit_store,
+    }
+    policy = exchanges.merchant_policy(player.data, NOW)
+    with patch.object(action_shops, '_replay_stores', return_value=fake_stores):
+        assert action_shops._replay_merchant_open(policy, 'empty') is False, 'empty'
+        assert action_shops._replay_merchant_open(policy, 'u_closed') is False, 'u_closed'
+        assert action_shops._replay_merchant_open(policy, 'u_open') is True, 'u_open'
+        assert action_shops._replay_merchant_open(policy, 'non_unit') is False, 'non_unit'
+        player.grant_item(20, '777777', 1)
+        policy_with_currency = exchanges.merchant_policy(player.data, NOW)
+        assert action_shops._replay_merchant_open(policy_with_currency, 'non_unit') is True, 'non_unit_currency'
+
+        # Custom MerchantEligibilityPolicy fake without unit_ids_allowed falls back to rewards_allowed.
+        class CustomPolicy:
+            anchored = True
+            def held(self, kind, currency):
+                return 0
+            def merchant_open(self, banners, currencies):
+                return True
+            def rewards_allowed(self, rewards):
+                return all(r['id'] == '100000102' for r in rewards)
+
+        custom = CustomPolicy()
+        assert action_shops._replay_merchant_open(custom, 'empty') is False
+        assert action_shops._replay_merchant_open(custom, 'u_closed') is False
+        assert action_shops._replay_merchant_open(custom, 'u_open') is True
+        assert action_shops._replay_merchant_open(custom, 'non_unit') is True
+
+    # Atomic refusal on Trust Coin purchase preserves campaign state and save bytes.
+    player.save(str(config.state_file))
+    before, saved = copy.deepcopy(player.data), config.state_file.read_bytes()
+    trust_rows = action_shops._service_master('trust_exchange')
+    first_iid = next(iter(trust_rows))
+    action_shops.shop_exchange_item({}, {'R0bWsV9y': [{'d9gKeu0T': first_iid, 'Qy5EvcK1': '1'}]})
+    assert player.data == before and config.state_file.read_bytes() == saved
+''')
+
+    def test_given_shop_catalogue_projections_when_compared_with_oracle_then_parity_immutability_and_legacy_hold(self):
+        self.run_engine('''
+import json
+import engine_profile
+import revival_events as events
+import revival_exchanges as exchanges
+import exvius_shop_catalogue as shops
+from test_ios_events import event, shop_fixture
+
+raw = shop_fixture()
+# Add an NV select ticket offer requiring currency.
+raw[2]['960000000'] = {
+    'detail': '850001000',
+    'rewards': [{'kind': 30, 'id': 0, 'count': 50}],
+    'cost': (20, '106213050'),
+    'price': 1,
+    'limit': 2,
+    'monthly': False,
+    'requires_currency': True,
+}
+raw[1].append({'jPV7Xc4N': '960000000', '3X1gLufw': '850001000'})
+raw_before = copy.deepcopy(raw)
+fake_labels = {pid: {'name': pid, 'description': pid} for pid in raw[2]}
+
+with patch.object(shops, '_catalogue', return_value=raw), \\
+     patch.object(shops, '_labels', return_value=fake_labels), \\
+     patch.object(summons, 'clock', return_value=NOW):
+    # (a) Active event, closed event, leftover currency, NV select ticket, unreleased unit parity.
+    for ev_rows, has_event_cur, has_ticket in [
+        ([event(100, '2016-10-26')], False, False),
+        ([], False, False),
+        ([], True, True),
+    ]:
+        player.data.setdefault('inventory', {})['items'] = []
+        if has_event_cur:
+            player.grant_item(20, 106213050, 2)
+        if has_ticket:
+            player.grant_item(20, 106213050, 2)
+        with patch.object(events, 'catalogue', return_value=tuple(ev_rows)):
+            oracle_cat = shops.catalogue()
+            oracle_entry = {
+                'F2rNo6qf': [dict(r) for r in oracle_cat[0]],
+                'TPrh6Ay3': [dict(r) for r in oracle_cat[1]],
+                'qS62ewjH': [{'jPV7Xc4N': pid, '3X1gLufw': o['detail'], 'Q8GLK1pz': '0'}
+                             for pid, o in oracle_cat[2].items()],
+            }
+            actual_entry = {k: shops.entry({}, {})[k] for k in ('F2rNo6qf', 'TPrh6Ay3', 'qS62ewjH')}
+            assert json.dumps(actual_entry, sort_keys=True) == json.dumps(oracle_entry, sort_keys=True), (
+                actual_entry, oracle_entry)
+            oracle_labels = {pid: row for pid, row in fake_labels.items() if pid in oracle_cat[2]}
+            assert shops.labels() == oracle_labels
+
+    # (b) Repeated entry/labels/purchase calls leave _catalogue() untouched.
+    with patch.object(events, 'catalogue', return_value=(event(100, '2016-10-26'),)):
+        for _ in range(3):
+            shops.entry({}, {})
+            shops.labels()
+            shops.purchase({}, {'4mrD6JuA': [{'jPV7Xc4N': '940000000', 'Qy5EvcK1': '1'}]})
+    assert raw == raw_before
+
+    # (c) Unknown and non-event purchase() do not call revival_events.plan() or filter_catalogue().
+    player.save(str(config.state_file))
+    before, saved = copy.deepcopy(player.data), config.state_file.read_bytes()
+    with patch.object(events, 'plan', side_effect=AssertionError('unexpected revival_events.plan')), \\
+         patch.object(exchanges.ExchangePolicy, 'filter_catalogue',
+                      side_effect=AssertionError('unexpected filter_catalogue')):
+        unknown = shops.purchase({}, {'4mrD6JuA': [{'jPV7Xc4N': '999999999', 'Qy5EvcK1': '1'}]})
+        assert '4owH1uT2' not in unknown
+        # Non-event purchase (requires_currency=True with 2 held tickets) succeeds without events.plan.
+        bought = shops.purchase({}, {'4mrD6JuA': [{'jPV7Xc4N': '960000000', 'Qy5EvcK1': '1'}]})
+        assert '4owH1uT2' in bought and bought['4owH1uT2'][0]['jPV7Xc4N'] == '960000000'
+
+    # (d) Refused purchase preserves balances, stock counts, and save bytes.
+    player.save(str(config.state_file))
+    before, saved = copy.deepcopy(player.data), config.state_file.read_bytes()
+    with patch.object(events, 'catalogue', return_value=()):
+        player.data['inventory']['items'] = []  # No event currency, closed event -> refused.
+        player.save(str(config.state_file))
+        before, saved = copy.deepcopy(player.data), config.state_file.read_bytes()
+        refused = shops.purchase({}, {'4mrD6JuA': [{'jPV7Xc4N': '950000000', 'Qy5EvcK1': '1'}]})
+        assert '4owH1uT2' not in refused
+        assert player.data == before and config.state_file.read_bytes() == saved
+
+    # (e) Legacy profile catalogue/entry/labels/purchase remain unchanged.
+    with patch.object(shops, 'current_profile', return_value=engine_profile.LEGACY):
+        assert shops.catalogue() is raw
+        assert shops.labels() is fake_labels
+        leg_entry = shops.entry({}, {})
+        assert len(leg_entry['qS62ewjH']) == len(raw[2])
+        player.grant_item(20, 106213050, 1)
+        leg_buy = shops.purchase({}, {'4mrD6JuA': [{'jPV7Xc4N': '960000000', 'Qy5EvcK1': '1'}]})
+        assert '4owH1uT2' in leg_buy
 ''')
 
     def test_given_older_anchor_without_vortex_flag_when_initializing_then_upgrade_atomically_without_reset(self):

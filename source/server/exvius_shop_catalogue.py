@@ -57,7 +57,8 @@ def receipt_key(pid, offer):
 def labels():
     rows = _labels()
     if current_profile().name == 'ios-revival':
-        offered = catalogue()[2]
+        from revival_exchanges import policy
+        offered = policy(State.player.data if State.player else {}).eligible_offer_ids(_catalogue()[2])
         return {pid: row for pid, row in rows.items() if pid in offered}
     return rows
 
@@ -88,14 +89,35 @@ def _labels():
 
 
 def entry(spec, req):
-    details, products, offers = catalogue()
+    ios_revival = current_profile().name == 'ios-revival'
+    if ios_revival:
+        from revival_exchanges import policy
+        details, products, offers = policy(State.player.data if State.player else {}).project_catalogue(
+            _catalogue(), copy_offers=False)
+    else:
+        details, products, offers = catalogue()
+        details = [dict(row) for row in details]
+        products = [dict(row) for row in products]
     out = _reply(spec)
-    out['F2rNo6qf'] = [dict(row) for row in details]
-    out['TPrh6Ay3'] = [dict(row) for row in products]
+    out['F2rNo6qf'] = details
+    out['TPrh6Ay3'] = products
     counts = _feature('shop_catalogue').get('counts', {})
-    out['qS62ewjH'] = [{'jPV7Xc4N': pid, '3X1gLufw': offer['detail'],
-                        'Q8GLK1pz': str(counts.get(receipt_key(pid, offer), 0))}
-                       for pid, offer in offers.items()]
+    if ios_revival:
+        from replay_calendar import read_anchor
+        from engine_profile import IOS_REVIVAL
+        from revival_summons import clock
+        from zoneinfo import ZoneInfo
+        saved = read_anchor(State.player.data) if State.player else None
+        now = clock().astimezone(ZoneInfo((saved[1] if saved else IOS_REVIVAL.replay).timezone))
+        ym = now.year * 12 + now.month - 1
+        out['qS62ewjH'] = [{'jPV7Xc4N': pid, '3X1gLufw': offer['detail'],
+                            'Q8GLK1pz': str(counts.get(
+                                pid + '/' + str(ym // int(offer['monthly'])) if offer['monthly'] else pid, 0))}
+                           for pid, offer in offers.items()]
+    else:
+        out['qS62ewjH'] = [{'jPV7Xc4N': pid, '3X1gLufw': offer['detail'],
+                            'Q8GLK1pz': str(counts.get(receipt_key(pid, offer), 0))}
+                           for pid, offer in offers.items()]
     return out
 
 
@@ -108,13 +130,27 @@ def purchase(spec, req):
 
 @_action
 def _purchase(spec, req):
-    if current_profile().name == 'ios-revival':
+    ios_revival = current_profile().name == 'ios-revival'
+    if ios_revival:
         from replay_calendar import read_anchor
         _require(read_anchor(State.player.data) is not None, 'iOS campaign is not initialized')
     node = _node(req, '4mrD6JuA') or {}
     pid = str(node.get('jPV7Xc4N', ''))
-    offer = catalogue()[2].get(pid)
-    _require(offer is not None, 'unknown exchange product')
+    if ios_revival:
+        offer = _catalogue()[2].get(pid)
+        _require(offer is not None, 'unknown exchange product')
+        if offer.get('event_areas') is None:
+            from revival_exchanges import merchant_policy
+            mp = merchant_policy(State.player.data)
+            allowed = ((not offer.get('requires_currency') or bool(mp.held(*offer['cost'])))
+                       and mp.rewards_allowed(offer['rewards']))
+            _require(allowed, 'unknown exchange product')
+        else:
+            from revival_exchanges import policy
+            _require(policy(State.player.data).offer_allowed(offer), 'unknown exchange product')
+    else:
+        offer = catalogue()[2].get(pid)
+        _require(offer is not None, 'unknown exchange product')
     quantity = _int(node.get('Qy5EvcK1'), 1)
     counts = dict(_feature('shop_catalogue').get('counts', {}))
     key = receipt_key(pid, offer)

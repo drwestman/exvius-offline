@@ -7,10 +7,12 @@ Feature state is persisted in exvius_<feature> dictionaries; inventory/profile,
 mailbox and switches retain their established PlayerState locations.
 """
 from copy import deepcopy
+from dataclasses import dataclass
 from functools import wraps
 from functools import lru_cache
 from collections import Counter
 from pathlib import Path
+from types import MappingProxyType
 import json
 import math
 import random
@@ -107,8 +109,8 @@ def _feature(name):
 def _replay_policy():
     from engine_profile import current_profile
     if current_profile().name == 'ios-revival':
-        from revival_exchanges import policy
-        return policy(State.player.data)
+        from revival_exchanges import merchant_policy
+        return merchant_policy(State.player.data)
     return None
 
 
@@ -566,28 +568,73 @@ def archived_store_schedules():
     return [dict(row) for row in rows if _replay_merchant_open(replay, row['Z20mNDvL'])]
 
 
+@dataclass(frozen=True)
+class IndexedMerchantStore:
+    banners: frozenset
+    currencies: frozenset
+    has_non_unit_product: bool
+    unit_reward_sets: tuple
+    product_rewards: tuple
+
+
 @lru_cache(maxsize=1)
 def _replay_stores():
-    stores = {}
+    raw_stores = {}
     for row in _rows('F_GACHA_STORE_MST'):
-        stores.setdefault(str(row['Z20mNDvL']), {'banners': set(), 'products': []})['banners'].add(str(row['X1IuZnj2']))
+        raw_stores.setdefault(str(row['Z20mNDvL']), {'banners': set(), 'products': []})['banners'].add(str(row['X1IuZnj2']))
     medals = _table('F_MEDAL_EXCHANGE_MST', 'S21FT3L8')
     for row in _rows('F_STORE_ITEM_MST'):
-        store = stores.get(str(row['Z20mNDvL']))
+        store = raw_stores.get(str(row['Z20mNDvL']))
         product = medals.get(str(row.get('6uIYE15X')))
         if store is not None and row.get('YWF08vZS') == '50' and product:
             store['products'].append(product)
-    return stores
+    indexed = {}
+    for sid, stock in raw_stores.items():
+        banners = frozenset(stock['banners'])
+        products = stock['products']
+        currencies = frozenset(str(row['ak2dhKm3']) for row in products)
+        has_non_unit_product = False
+        unit_sets = []
+        product_rewards = []
+        for row in products:
+            rewards = []
+            unit_ids = []
+            for entry in row['7iJpH5zZ'].split(','):
+                if not entry:
+                    continue
+                parts = entry.split(':')
+                kind, item_id = parts[0], parts[1]
+                rewards.append(MappingProxyType({'kind': kind, 'id': item_id}))
+                if kind == '10':
+                    unit_ids.append(item_id)
+            product_rewards.append(tuple(rewards))
+            if not unit_ids:
+                has_non_unit_product = True
+            else:
+                unit_sets.append(tuple(dict.fromkeys(unit_ids)))
+        indexed[sid] = IndexedMerchantStore(
+            banners=banners,
+            currencies=currencies,
+            has_non_unit_product=has_non_unit_product,
+            unit_reward_sets=tuple(dict.fromkeys(unit_sets)),
+            product_rewards=tuple(product_rewards),
+        )
+    return indexed
 
 
 def _replay_merchant_open(replay, store):
     stock = _replay_stores().get(str(store))
     if stock is None:
         return True
-    currencies = {str(row['ak2dhKm3']) for row in stock['products']}
-    rewards = [[{'kind': entry.split(':')[0], 'id': entry.split(':')[1]}
-                for entry in row['7iJpH5zZ'].split(',') if entry] for row in stock['products']]
-    return replay.merchant_open(stock['banners'], currencies) and any(replay.rewards_allowed(row) for row in rewards)
+    if not replay.merchant_open(stock.banners, stock.currencies):
+        return False
+    if stock.has_non_unit_product:
+        return True
+    if not stock.unit_reward_sets:
+        return False
+    if hasattr(replay, 'unit_ids_allowed'):
+        return any(replay.unit_ids_allowed(uids) for uids in stock.unit_reward_sets)
+    return any(replay.rewards_allowed(row) for row in stock.product_rewards)
 
 
 @lru_cache(maxsize=1)
