@@ -17,6 +17,7 @@ import tempfile
 from engine_profile import REVIVAL_COMMIT
 from ios_server import cpk_foreground_policy, native_tables as rules, upfront_store, version_policy
 from ios_server.runtime import InstanceLock, private_path
+import reply_projection
 
 SCOPE = 'native-tables'
 POINTER = 'assets/tables/current.json'
@@ -83,11 +84,11 @@ class PreparedTables:
         """Only exact published version paths resolve; no path rewriting or writes."""
         return self.files.get(relative)
 
-    def project_versions(self, spec):
+    def project_versions(self, spec, *, cloner: reply_projection.GroupCloner | None = None):
         """Overlay verified versions after the canonical response projection."""
         if not isinstance(spec, dict) or not isinstance(spec.get('c1qYg84Q'), list):
             return spec
-        out = copy.deepcopy(spec)
+        out = reply_projection.clone_spec(spec, 'c1qYg84Q', cloner=cloner)
         versions = {name: str(row['version']) for name, row in self.manifest['tables'].items()}
         seen = set()
         for row in out['c1qYg84Q']:

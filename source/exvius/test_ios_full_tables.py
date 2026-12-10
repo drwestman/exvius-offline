@@ -692,5 +692,34 @@ assert server.State.native_tables is None
 ''',str(self.config.root),str(self.config.data),str(self.docs))
         self.assertEqual(done.returncode,0,done.stdout[-5000:]+done.stderr)
 
+    def test_project_versions_full_364_tables_parity_and_immutability(self):
+        import copy
+        from ios_server import native_tables, preparation
+        import reply_projection as rp
+
+        manifest = {
+            'version': 6,
+            'generation': 1,
+            'tables': {t.name: {'version': 210001 + i} for i, t in enumerate(native_tables.TABLES)},
+        }
+        tables = preparation.PreparedTables(self.config.root, manifest, {})
+        spec = {
+            'c1qYg84Q': [
+                {'a4hXTIm0': 'F_MST_VERSION', 'wM9AfX6I': '100'},
+                {'a4hXTIm0': 'F_RSC_VERSION', 'wM9AfX6I': '200'},
+                {'a4hXTIm0': 'F_APP_VERSION_IOS', 'wM9AfX6I': '300'},
+                {'a4hXTIm0': 'F_APP_VERSION_AND', 'wM9AfX6I': '400'},
+                {'a4hXTIm0': native_tables.TABLES[0].name, 'wM9AfX6I': '1'},
+            ],
+            'unrelated_1000': [{'idx': str(i)} for i in range(1000)],
+        }
+        snap = copy.deepcopy(spec)
+        out_t = tables.project_versions(spec)
+        out_o = tables.project_versions(spec, cloner=rp.DeepCopyGroupCloner())
+        self.assertEqual(spec, snap)
+        self.assertEqual(json.dumps(out_t, sort_keys=True), json.dumps(out_o, sort_keys=True))
+        self.assertIs(out_t['unrelated_1000'], spec['unrelated_1000'])
+        self.assertEqual(len(out_t['c1qYg84Q']), len(native_tables.TABLES) + 4)
+
 
 if __name__=='__main__':unittest.main()

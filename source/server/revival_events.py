@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 import random
 
+import reply_projection
 import revival_summons
 
 HERE = Path(__file__).resolve().parent
@@ -137,14 +138,14 @@ class EventPlan:
                 return True
         return any(mid in row['missions'] for row in self.events)
 
-    def gate_windows(self, spec):
+    def gate_windows(self, spec, *, cloner: reply_projection.GroupCloner | None = None):
         from exvius_events import DATE_START, DATE_END
         from event_calendar import window
         week = self.context['week']
         from event_calendar import EventWindow
         fallback = EventWindow(week.starts, week.ends).wire()
         bounds = {str(row['area']): window(row) for row in self.events}
-        out = copy.deepcopy(spec)
+        out = reply_projection.clone_spec(spec, '0xkoNP8U', cloner=cloner)
         for row in out.get('0xkoNP8U', []):
             area = str(row.get('uv60hgDW'))
             if area in bounds:

@@ -1008,5 +1008,90 @@ assert json.dumps(bundle_hit, sort_keys=True) == json.dumps(bundle_idx, sort_key
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 
+class ReplyProjectionBehavior(unittest.TestCase):
+    def test_targeted_cloner_isolates_flat_rows_and_falls_back_on_nested_and_subclasses(self):
+        import reply_projection as rp
+
+        class CustomRow(dict):
+            pass
+
+        spec = {
+            'target': [
+                {'id': '1', 'flag': True, 'count': 2},
+                {'id': '2', 'nested': [1, {'k': 'v'}]},
+                CustomRow({'id': '3', 'tag': 'sub'}),
+                'non-dict-row',
+            ],
+            'untouched': [{'id': '9', 'label': 'keep'}],
+            'non_list': {'nested_map': [10, 20]},
+        }
+        targeted = rp.TargetedGroupCloner()
+        oracle = rp.DeepCopyGroupCloner()
+
+        out_t = targeted.clone_spec(spec, 'target', 'non_list', 'missing_group')
+        out_o = oracle.clone_spec(spec, 'target', 'non_list', 'missing_group')
+
+        self.assertEqual(out_t, out_o)
+        self.assertNotIn('missing_group', out_t)
+        self.assertNotIn('missing_group', out_o)
+        self.assertIsNot(out_t, spec)
+        self.assertIs(out_t['untouched'], spec['untouched'])
+        self.assertIsInstance(out_t['target'][2], CustomRow)
+
+        out_t['target'][0]['id'] = 'changed'
+        out_t['target'][1]['nested'][1]['k'] = 'changed'
+        out_t['target'][2]['tag'] = 'changed'
+        out_t['non_list']['nested_map'].append(30)
+
+        self.assertEqual(spec['target'][0]['id'], '1')
+        self.assertEqual(spec['target'][1]['nested'][1]['k'], 'v')
+        self.assertEqual(spec['target'][2]['tag'], 'sub')
+        self.assertEqual(spec['non_list']['nested_map'], [10, 20])
+
+    def test_replace_group_owns_cloned_rows_under_both_cloners(self):
+        import reply_projection as rp
+
+        base = {'other': [{'a': '1'}]}
+        for cloner in (rp.TargetedGroupCloner(), rp.DeepCopyGroupCloner()):
+            caller_rows = [{'k': 'v', 'nested': [1]}]
+            out = rp.replace_group(base, 'replaced', caller_rows, cloner=cloner)
+            caller_rows.append({'k': 'extra'})
+            caller_rows[0]['k'] = 'mutated'
+            caller_rows[0]['nested'].append(2)
+            self.assertEqual(out['replaced'], [{'k': 'v', 'nested': [1]}])
+            self.assertNotIn('replaced', base)
+
+    def test_using_cloner_restores_previous_cloner_on_exit_and_exception(self):
+        import reply_projection as rp
+
+        oracle = rp.DeepCopyGroupCloner()
+        self.assertIs(rp.active_cloner(), rp.TARGETED_CLONER)
+        with rp.using_cloner(oracle) as active:
+            self.assertIs(active, oracle)
+            self.assertIs(rp.active_cloner(), oracle)
+        self.assertIs(rp.active_cloner(), rp.TARGETED_CLONER)
+
+        with self.assertRaises(RuntimeError):
+            with rp.using_cloner(oracle):
+                self.assertIs(rp.active_cloner(), oracle)
+                raise RuntimeError('boom')
+        self.assertIs(rp.active_cloner(), rp.TARGETED_CLONER)
+
+    def test_importing_reply_projection_pulls_zero_engine_modules(self):
+        script = '''
+import sys
+sys.path[:0] = sys.argv[1:2]
+import reply_projection
+forbidden = {'data_paths', 'capture_server', 'ffbe_state', 'player_state'}
+leaked = sorted(forbidden & set(sys.modules))
+assert not leaked, f'leaked engine modules: {leaked}'
+'''
+        completed = subprocess.run(
+            [sys.executable, '-B', '-c', script, str(SOURCE / 'server')],
+            text=True, capture_output=True, check=False,
+        )
+        self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
+
+
 if __name__ == '__main__':
     unittest.main()

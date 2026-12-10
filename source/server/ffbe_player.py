@@ -16,6 +16,7 @@ from data_paths import DATA_ROOT
 import copy, hashlib, json, os, time
 from datetime import date, timedelta
 from functools import lru_cache
+import reply_projection
 
 from ffbe_config import *          # noqa: F401,F403 -- constants; the table has no behaviour
 import ffbe_state as st           # the REBOUND runtime state; see ffbe_state's docstring
@@ -285,7 +286,7 @@ __all__ = [
 ]
 
 _FAV_INFO_LOGGED: set = set()
-def serve_diamonds(spec):
+def serve_diamonds(spec, *, cloner: reply_projection.GroupCloner | None = None):
     """Attach the top-bar lapis balance wherever the reply refreshes user state.
 
     The client re-logins after a battle (post `MissionEndRequest` it sends GameSetting ->
@@ -296,10 +297,13 @@ def serve_diamonds(spec):
         return spec
     if not any(g in spec for g in USER_STATE_GROUPS):
         return spec
-    out = copy.deepcopy(spec)
-    out[DIAMOND_TAG] = [{DIAMOND_FREE: str(State.player.currencies["lapis_free"]),
-                         DIAMOND_PAID: str(State.player.currencies["lapis_paid"])}]
-    return out
+    return reply_projection.replace_group(
+        spec,
+        DIAMOND_TAG,
+        [{DIAMOND_FREE: str(State.player.currencies["lapis_free"]),
+          DIAMOND_PAID: str(State.player.currencies["lapis_paid"])}],
+        cloner=cloner,
+    )
 def apply_party_edit(plaintext: str | None) -> None:
     """Record the client's deck edit (`PartyDeckEditRequest` -> `5Eb0Rig6`) in the ONE player state.
 
@@ -816,7 +820,7 @@ def serve_unit_mix(spec, plaintext: str | None):
         player.data, player.dirty = checkpoint, dirty
         raise
     return out
-def serve_favourite_info(spec, reply_id: str | None = None):
+def serve_favourite_info(spec, reply_id: str | None = None, *, cloner: reply_projection.GroupCloner | None = None):
     """Attach the cumulative favourite list (`UserUnitFavoriteResponse`, tag `F2pYJGt5`) to user-state replies.
 
     Same mechanism as serve_challenge_clear_all, same allow-list: UserFavoriteInfoList::shared() is
@@ -831,8 +835,7 @@ def serve_favourite_info(spec, reply_id: str | None = None):
     ids = State.player.favourite_ids()
     if not ids:
         return spec
-    out = copy.deepcopy(spec)
-    out[FAV_INFO_TAG] = [{"og2GHy49": ",".join(ids)}]
+    out = reply_projection.replace_group(spec, FAV_INFO_TAG, [{"og2GHy49": ",".join(ids)}], cloner=cloner)
     if reply_id and reply_id not in _FAV_INFO_LOGGED:
         _FAV_INFO_LOGGED.add(reply_id)
         print(f"favourite-info: attached F2pYJGt5 ({len(ids)} id(s)) to {reply_id}", flush=True)
@@ -859,7 +862,7 @@ def echo_client_group(spec, plaintext, group: str):
     out = dict(spec)
     out[group] = rows
     return out
-def serve_switches(spec, reply_id=None):
+def serve_switches(spec, reply_id=None, *, cloner: reply_projection.GroupCloner | None = None):
     """Rewrite every TRACKED switch type's container in this reply from the one tracked state.
 
     Two things this fixes at once. (a) The container replaces the whole type, so two replies carrying
@@ -905,19 +908,21 @@ def serve_switches(spec, reply_id=None):
                      if isinstance(rows, list)
                      and any(isinstance(r, dict) and SWITCH_TYPE_FIELD in r for r in rows)]
     if not switch_groups and wanted and reply_id in ('75fYdNxq', 'X07iYtp5'):
-        out = dict(spec)
-        out['8J1R5PXG'] = [{SWITCH_TYPE_FIELD: stype, SWITCH_BITS_FIELD: bits}
-                            for stype, bits in sorted(wanted.items())]
-        return out
+        return reply_projection.replace_group(
+            spec, '8J1R5PXG',
+            [{SWITCH_TYPE_FIELD: stype, SWITCH_BITS_FIELD: bits} for stype, bits in sorted(wanted.items())],
+            cloner=cloner,
+        )
     if not switch_groups and wanted and RESULT_TAG in spec:
         attempt = State.player.data.get('exvius_repeat', {}).get('attempt', {})
         if attempt.get('status') == 'completed':
             # MissionEnd must publish the newly earned switches immediately.
             # Otherwise the next difficulty stays locked until a login refresh.
-            out = dict(spec)
-            out['8J1R5PXG'] = [{SWITCH_TYPE_FIELD: stype, SWITCH_BITS_FIELD: bits}
-                                for stype, bits in sorted(wanted.items())]
-            return out
+            return reply_projection.replace_group(
+                spec, '8J1R5PXG',
+                [{SWITCH_TYPE_FIELD: stype, SWITCH_BITS_FIELD: bits} for stype, bits in sorted(wanted.items())],
+                cloner=cloner,
+            )
     if not switch_groups or not wanted:
         return spec
     present = {str(r.get(SWITCH_TYPE_FIELD)) for key in switch_groups for r in spec[key]
@@ -928,7 +933,7 @@ def serve_switches(spec, reply_id=None):
                         if isinstance(row, dict) and str(row.get(SWITCH_TYPE_FIELD)) in wanted)
     if not missing and not needs_rewrite:
         return spec
-    out = copy.deepcopy(spec)
+    out = reply_projection.clone_spec(spec, *switch_groups, cloner=cloner)
     for key in switch_groups:
         for row in out.get(key, []):
             if isinstance(row, dict) and str(row.get(SWITCH_TYPE_FIELD)) in wanted:
@@ -3143,9 +3148,11 @@ def _append_mission_rows(rows, facts, selected, archive_events):
     return added
 
 
-def _publish_reward_schedules(spec, raids):
+def _publish_reward_schedules(spec, raids, *, cloner: reply_projection.GroupCloner | None = None):
     # GateMissionScene keeps the Rewards link only when its BannerMst has an
     # active BannerScheduleMst row. The master table itself contains no dates.
+    if not isinstance(spec, dict):
+        return spec
     reward_ids = {raid['reward_banner_id'] for raid in raids.values() if raid}
     if reward_ids:
         schedules = [dict(row) for row in spec.get('jBL5XNf6', [])
@@ -3154,11 +3161,13 @@ def _publish_reward_schedules(spec, raids):
                    if row.get('fSxqkF10') in reward_ids}
         schedules.extend({'fSxqkF10': bid, 'VjJQ51uG': windows[bid]['VjJQ51uG'],
                           'm8ivD4NX': windows[bid]['m8ivD4NX']} for bid in sorted(windows))
-        spec['jBL5XNf6'] = schedules
+    else:
+        schedules = [dict(row) if isinstance(row, dict) else copy.deepcopy(row)
+                     for row in (spec.get('jBL5XNf6') or [])]
     from raid_summon import schedule_rows
-    schedules = spec.setdefault('jBL5XNf6', [])
     have = {r['fSxqkF10'] for r in schedules}
     schedules.extend(r for r in schedule_rows() if r['fSxqkF10'] not in have)
+    return reply_projection.replace_group(spec, 'jBL5XNf6', schedules, cloner=cloner)
 
 
 def serve_event_gate(spec, reply_id):
@@ -3199,7 +3208,7 @@ def serve_event_gate(spec, reply_id):
     if added or gate_changed:
         spec[EVENT_GATE_TAG] = rows
     spec = serve_switches(source.window(spec, facts))
-    _publish_reward_schedules(spec, raids)
+    spec = _publish_reward_schedules(spec, raids)
     return spec
 
 

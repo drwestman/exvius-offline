@@ -748,5 +748,230 @@ assert run.returncode == 0, run.stdout[-2000:] + run.stderr
 ''')
 
 
+class TargetedReplyProjectionEventTests(unittest.TestCase):
+    def _multi_group_spec(self, *, digit_dates: bool):
+        date_start = '1700000000' if digit_dates else '2023-11-14 22:13:20'
+        date_end = '1700086400' if digit_dates else '2023-11-15 22:13:20'
+        return {
+            '0xkoNP8U': [
+                {
+                    'uv60hgDW': '100',
+                    'VjJQ51uG': date_start,
+                    'NTXoA6e2': date_start,
+                    'm8ivD4NX': date_end,
+                    'V48um7Jw': date_end,
+                    '7Gvw6J82': date_end,
+                    'meta': {'tags': ['a', 'b']},
+                },
+                {
+                    'uv60hgDW': '999',
+                    'VjJQ51uG': '2023-01-01 00:00:00',
+                    'NTXoA6e2': '2023-01-01 00:00:00',
+                    'm8ivD4NX': '2023-01-02 00:00:00',
+                    'V48um7Jw': '2023-01-02 00:00:00',
+                    '7Gvw6J82': '2023-01-02 00:00:00',
+                },
+            ],
+            'unrelated_1000': [{'idx': str(i), 'nested': [i]} for i in range(1000)],
+        }
+
+    def test_native_gate_dates_fast_path_and_oracle_parity(self):
+        import exvius_events
+        import reply_projection as rp
+
+        iso_spec = self._multi_group_spec(digit_dates=False)
+        self.assertIs(exvius_events.native_gate_dates(iso_spec), iso_spec)
+
+        digit_spec = self._multi_group_spec(digit_dates=True)
+        snap = copy.deepcopy(digit_spec)
+        out_t = exvius_events.native_gate_dates(digit_spec)
+        out_o = exvius_events.native_gate_dates(digit_spec, cloner=rp.DeepCopyGroupCloner())
+
+        self.assertEqual(digit_spec, snap)
+        self.assertEqual(json.dumps(out_t, sort_keys=True), json.dumps(out_o, sort_keys=True))
+        self.assertIs(out_t['unrelated_1000'], digit_spec['unrelated_1000'])
+        out_t['0xkoNP8U'][0]['meta']['tags'].append('c')
+        self.assertEqual(digit_spec['0xkoNP8U'][0]['meta']['tags'], ['a', 'b'])
+
+    def test_apply_availability_and_gate_windows_oracle_parity_and_immutability(self):
+        import exvius_events
+        import reply_projection as rp
+
+        spec = self._multi_group_spec(digit_dates=False)
+        snap = copy.deepcopy(spec)
+        policy = {'version': 1, 'areas': ['100'], 'permanent': True}
+
+        avail_t = exvius_events.apply_availability(spec, policy, now=1700000000)
+        avail_o = exvius_events.apply_availability(spec, policy, now=1700000000, cloner=rp.DeepCopyGroupCloner())
+        self.assertEqual(spec, snap)
+        self.assertEqual(json.dumps(avail_t, sort_keys=True), json.dumps(avail_o, sort_keys=True))
+        self.assertIs(avail_t['unrelated_1000'], spec['unrelated_1000'])
+
+        rows = [event(100, '2016-10-26')]
+        data = campaign()
+        selected = summons.plan(data, NOW, banners=(), families=set())
+        plan = events.plan(data, NOW, rows=rows, summons=selected, art={})
+
+        win_t = plan.gate_windows(spec)
+        win_o = plan.gate_windows(spec, cloner=rp.DeepCopyGroupCloner())
+        self.assertEqual(spec, snap)
+        self.assertEqual(json.dumps(win_t, sort_keys=True), json.dumps(win_o, sort_keys=True))
+        self.assertIs(win_t['unrelated_1000'], spec['unrelated_1000'])
+
+    def test_player_projections_and_publish_reward_schedules_isolation_and_concurrency(self):
+        import tempfile
+        from ios_server.config import Configuration
+        from ios_server.engine import Engine
+        import reply_projection as rp
+
+        with tempfile.TemporaryDirectory(prefix='test-player-proj-') as tmp:
+            root = Path(tmp) / 'rt'
+            cfg = Configuration(root=root, data=SOURCE / 'out/browser-data', slot='proj')
+            eng = Engine(cfg, prepared=False)
+            try:
+                eng.initialize_campaign()
+                server = eng.server
+                import ffbe_player
+
+                # 1. _publish_reward_schedules under both empty and non-empty reward_ids
+                base_sched = {
+                    '0xkoNP8U': [{'uv60hgDW': '100', 'fSxqkF10': '9001', 'VjJQ51uG': '2024-01-01 00:00:00',
+                                  'm8ivD4NX': '2024-01-08 00:00:00'}],
+                    'jBL5XNf6': [{'fSxqkF10': '9001', 'VjJQ51uG': 'old', 'm8ivD4NX': 'old'},
+                                 {'fSxqkF10': '8888', 'VjJQ51uG': 'keep', 'm8ivD4NX': 'keep'}],
+                    'unrelated_1000': [{'idx': str(i)} for i in range(1000)],
+                }
+                snap_sched = copy.deepcopy(base_sched)
+                for raids in ({}, {'100': {'reward_banner_id': '9001'}}):
+                    out_t = ffbe_player._publish_reward_schedules(base_sched, raids)
+                    out_o = ffbe_player._publish_reward_schedules(base_sched, raids, cloner=rp.DeepCopyGroupCloner())
+                    self.assertEqual(base_sched, snap_sched)
+                    self.assertIsNot(out_t['jBL5XNf6'], base_sched['jBL5XNf6'])
+                    self.assertIs(out_t['unrelated_1000'], base_sched['unrelated_1000'])
+                    self.assertEqual(json.dumps(out_t, sort_keys=True), json.dumps(out_o, sort_keys=True))
+
+                # 2. serve_diamonds, serve_favourite_info, serve_switches parity & concurrent immutability
+                if not server.State.player.favourite_ids():
+                    server.State.player.data['roster'][0]['favourite'] = True
+
+                replies_snap = copy.deepcopy(server.State.replies)
+                for key in ('lEHBdOEf', '75fYdNxq', 'X07iYtp5', '6H1R9WID'):
+                    tmpl = server.State.replies[key]
+                    for fn in (
+                        lambda s, c=None: ffbe_player.serve_diamonds(s, cloner=c),
+                        lambda s, c=None, k=key: ffbe_player.serve_favourite_info(s, k, cloner=c),
+                        lambda s, c=None, k=key: ffbe_player.serve_switches(s, k, cloner=c),
+                    ):
+                        t_out = fn(tmpl, None)
+                        o_out = fn(tmpl, rp.DeepCopyGroupCloner())
+                        self.assertEqual(json.dumps(t_out, sort_keys=True), json.dumps(o_out, sort_keys=True))
+
+                def run_concurrent(_idx):
+                    for key in ('lEHBdOEf', '75fYdNxq', 'X07iYtp5', '6H1R9WID'):
+                        s = server.State.replies[key]
+                        s = ffbe_player.serve_diamonds(s)
+                        s = ffbe_player.serve_favourite_info(s, key)
+                        s = ffbe_player.serve_switches(s, key)
+                        s = ffbe_player._publish_reward_schedules(s, {})
+                    return True
+
+                with ThreadPoolExecutor(max_workers=4) as pool:
+                    self.assertTrue(all(pool.map(run_concurrent, range(16))))
+
+                self.assertEqual(server.State.replies, replies_snap)
+            finally:
+                eng.close()
+
+    def test_end_to_end_pipeline_oracle_parity_and_read_only_warm_audit(self):
+        import subprocess
+        import tempfile
+        import textwrap
+
+        script = textwrap.dedent('''
+import copy, hashlib, json, sys, tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+from unittest.mock import patch
+
+source = Path(sys.argv[1])
+sys.path[:0] = [str(source), str(source / 'server')]
+
+from ios_server.config import Configuration
+from ios_server.engine import Engine
+from ios_server import native_tables, preparation
+import reply_projection as rp
+
+fixed_now = datetime(2026, 11, 9, 3, 0, tzinfo=timezone.utc)
+with tempfile.TemporaryDirectory(prefix='e2e-parity-') as tmp:
+    runtime = Path(tmp) / 'rt'
+    cfg = Configuration(root=runtime, data=source / 'out/browser-data', slot='parity')
+    eng = Engine(cfg, prepared=False)
+    try:
+        eng.initialize_campaign()
+        server = eng.server
+        import ffbe_pipeline, ffbe_friends
+
+        manifest = {
+            'version': 6,
+            'generation': 1,
+            'tables': {t.name: {'version': 210001 + i} for i, t in enumerate(native_tables.TABLES)},
+        }
+        server.State.native_tables = preparation.PreparedTables(runtime, manifest, {})
+        replies = server.State.replies
+        targets = ('lEHBdOEf', '75fYdNxq', 'X07iYtp5', '6H1R9WID')
+
+        with patch('revival_summons.clock', return_value=fixed_now), \
+             patch('revival_daily.clock', return_value=fixed_now), \
+             patch.object(ffbe_friends.time, 'strftime', return_value='2026-11-09 03:00:00'):
+            for key in targets:
+                ffbe_pipeline.reply_pipeline(replies[key], key, '{}', None, key)
+
+            replies_before = copy.deepcopy(replies)
+            save_before = hashlib.sha256(cfg.state_file.read_bytes()).hexdigest()
+
+            audit_active = False
+
+            def audit(event, args):
+                if not audit_active:
+                    return
+                if event == 'open' and len(args) > 1:
+                    mode = args[1]
+                    if isinstance(mode, str) and any(flag in mode for flag in 'wax+'):
+                        raise AssertionError(f'warm projection opened file for writing: {args}')
+                if event in ('os.mkdir', 'os.rename', 'os.remove', 'os.unlink', 'os.rmdir',
+                             'socket.connect', 'socket.bind'):
+                    raise AssertionError(f'warm projection attempted forbidden side effect: {event}')
+
+            sys.addaudithook(audit)
+
+            targeted_outputs = {}
+            oracle_outputs = {}
+            audit_active = True
+            try:
+                for _ in range(3):
+                    for key in targets:
+                        out_t = ffbe_pipeline.reply_pipeline(replies[key], key, '{}', None, key)
+                        targeted_outputs[key] = json.dumps(out_t, sort_keys=True, separators=(',', ':'))
+                    with rp.using_cloner(rp.DeepCopyGroupCloner()):
+                        for key in targets:
+                            out_o = ffbe_pipeline.reply_pipeline(replies[key], key, '{}', None, key)
+                            oracle_outputs[key] = json.dumps(out_o, sort_keys=True, separators=(',', ':'))
+                    for key in targets:
+                        assert targeted_outputs[key] == oracle_outputs[key], f'Parity mismatch on {key}'
+            finally:
+                audit_active = False
+
+            assert replies == replies_before
+            assert hashlib.sha256(cfg.state_file.read_bytes()).hexdigest() == save_before
+    finally:
+        eng.close()
+''')
+        completed = subprocess.run(
+            [sys.executable, '-B', '-c', script, str(SOURCE)],
+            capture_output=True, text=True, timeout=60,
+        )
+        self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
+
+
 if __name__ == '__main__':
     unittest.main()

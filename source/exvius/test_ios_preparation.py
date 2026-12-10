@@ -400,5 +400,54 @@ class NativePreparation(unittest.TestCase):
         self.assertFalse({'capture_server', 'ffbe_state', 'player_state', 'data_paths'} & (set(sys.modules) - before_modules))
         self.assert_shared()
 
+    def test_project_versions_targeted_cloning_parity_and_diagnostic_import_isolation(self):
+        import copy
+        import reply_projection as rp
+
+        for schema_version in (1, 6):
+            tables = prep.PreparedTables(
+                self.config.root,
+                {'version': schema_version, 'tables': {'F_DEFINE_MST': {'version': 227001}, 'F_UNIT_MST': {'version': 227002}}},
+                {},
+            )
+            spec = {
+                'c1qYg84Q': [
+                    {'a4hXTIm0': 'F_DEFINE_MST', 'wM9AfX6I': '1', 'nested': [1, 2]},
+                    {'a4hXTIm0': 'F_MST_VERSION', 'wM9AfX6I': '999'},
+                    {'a4hXTIm0': 'F_RSC_VERSION', 'wM9AfX6I': '888'},
+                    {'a4hXTIm0': 'F_APP_VERSION_IOS', 'wM9AfX6I': '777'},
+                    {'a4hXTIm0': 'F_APP_VERSION_AND', 'wM9AfX6I': '666'},
+                    {'a4hXTIm0': 'UNRELATED_UNKNOWN', 'wM9AfX6I': '123'},
+                ],
+                'unrelated_1000': [{'idx': str(i), 'nested': [i]} for i in range(1000)],
+            }
+            snap = copy.deepcopy(spec)
+            out_t = tables.project_versions(spec)
+            out_o = tables.project_versions(spec, cloner=rp.DeepCopyGroupCloner())
+            self.assertEqual(spec, snap)
+            self.assertEqual(json.dumps(out_t, sort_keys=True), json.dumps(out_o, sort_keys=True))
+            self.assertIs(out_t['unrelated_1000'], spec['unrelated_1000'])
+
+        script = '''
+import sys
+sys.path[:0] = sys.argv[1:3]
+from pathlib import Path
+from ios_server.config import Configuration
+from ios_server import preparation, queries
+cfg = Configuration(Path(sys.argv[3]), Path(sys.argv[4]))
+preparation.verify_data(cfg)
+queries.doctor(cfg)
+queries.status(cfg)
+forbidden = {'data_paths', 'capture_server', 'ffbe_state', 'player_state'}
+leaked = sorted(forbidden & set(sys.modules))
+assert not leaked, f'leaked engine modules: {leaked}'
+'''
+        done = subprocess.run(
+            [sys.executable, '-B', '-c', script, str(SOURCE), str(SOURCE / 'server'),
+             str(self.config.root), str(self.config.data)],
+            capture_output=True, text=True, timeout=20,
+        )
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+
 
 if __name__=='__main__': unittest.main()

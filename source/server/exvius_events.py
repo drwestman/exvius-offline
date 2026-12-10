@@ -1,11 +1,12 @@
 """Persistent event selection, using existing area/dungeon/mission interfaces.
 No runtime imports. No content, combat, reward, or unlock data is invented.
 """
-import copy
 import json
 import os
 import time
 from pathlib import Path
+
+import reply_projection
 
 DATE_START = ('VjJQ51uG', 'NTXoA6e2')
 DATE_END = ('m8ivD4NX', 'V48um7Jw', '7Gvw6J82')
@@ -68,7 +69,8 @@ def event_facts(areas, dungeons, missions):
     return facts, missing
 
 
-def apply_availability(spec, policy, now=None, resolved_areas=None, *, availability=None):
+def apply_availability(spec, policy, now=None, resolved_areas=None, *,
+                       availability=None, cloner: reply_projection.GroupCloner | None = None):
     """Pure projection: apply annual bounds to dated gates; legacy overrides to undated gates.
 
     The caller supplies the event_calendar.Availability snapshot; without one no
@@ -85,7 +87,7 @@ def apply_availability(spec, policy, now=None, resolved_areas=None, *, availabil
     allowed = set(clean['areas'])
     if resolved_areas is not None:
         allowed &= set(map(str, resolved_areas))
-    out = copy.deepcopy(spec)
+    out = reply_projection.clone_spec(spec, '0xkoNP8U', cloner=cloner)
     out['0xkoNP8U'] = [row for row in out['0xkoNP8U'] if
                        not isinstance(row, dict) or availability.is_open(row.get('uv60hgDW'))]
     for row in out['0xkoNP8U']:
@@ -121,11 +123,14 @@ def can_enter(data, mission, *, now, resume=False):
     return current().can_enter(data, mission, now=now, resume=resume)
 
 
-def native_gate_dates(spec):
+def native_gate_dates(spec, *, cloner: reply_projection.GroupCloner | None = None):
     """Preserve captured instants while spelling them for GL9's date-text reader."""
     if not isinstance(spec, dict) or not isinstance(spec.get('0xkoNP8U'), list):
         return spec
-    out = copy.deepcopy(spec)
+    if not any(isinstance(row, dict) and any(str(row.get(key, '')).isdigit() for key in DATE_START + DATE_END)
+               for row in spec['0xkoNP8U']):
+        return spec
+    out = reply_projection.clone_spec(spec, '0xkoNP8U', cloner=cloner)
     for row in out['0xkoNP8U']:
         if not isinstance(row, dict):
             continue
