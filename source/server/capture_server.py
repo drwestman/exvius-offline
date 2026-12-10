@@ -571,16 +571,21 @@ class Handler(BaseHTTPRequestHandler):
             page = os.path.join(HERE, "webcontent", "userpolicy.html")
             if os.path.isfile(page):
                 filename, how = page, "authored html stand-in"
+        candidates = (rel, rel[7:]) if rel.startswith("banner/") else (rel,)
         overlay = State.cdn_overlay
         if filename is None and overlay and rel:
-            exact = safe_join(overlay, rel)
-            if exact and os.path.isfile(exact):
-                filename, how = exact, "overlay"
+            for candidate in candidates:
+                exact = safe_join(overlay, candidate)
+                if exact and os.path.isfile(exact):
+                    filename, how = exact, "overlay"
+                    break
         root = State.cdn_root
         if filename is None and root and rel:
-            exact = safe_join(root, rel)
-            if exact and os.path.isfile(exact):
-                filename, how = exact, "exact"
+            for candidate in candidates:
+                exact = safe_join(root, candidate)
+                if exact and os.path.isfile(exact):
+                    filename, how = exact, "exact"
+                    break
             else:
                 # Same token, any Ver<N>_ prefix, looked up in the SAME directory as the request
                 # (see the docstring: the advertised version and the shipped one can disagree).

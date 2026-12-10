@@ -484,6 +484,87 @@ finally:
 ''', str(self.config.root), str(self.config.data))
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_given_bundle_banner_and_tile_when_fetched_then_serve_exact_locale_without_basename_shadowing(self):
+        static, native = self.prepared_data()
+        self.write_masters(static / 'mst_decoded')
+        (native / 'common_lang/sd/static_banner/bundle').mkdir(parents=True)
+        (native / 'en/sd/static_banner/bundle').mkdir(parents=True)
+        (native / 'common_lang/sd/static_banner/bundle/shared.png').write_bytes(b'tile-200x200')
+        (native / 'en/sd/static_banner/bundle/shared.png').write_bytes(b'banner-600x120')
+        result = self.child('''
+import sys
+from pathlib import Path
+sys.path[:0] = sys.argv[1:3]
+from ios_server.config import Configuration
+from ios_server.engine import Engine
+from local_game import LocalGame
+config = Configuration(Path(sys.argv[3]), Path(sys.argv[4]))
+engine = Engine(config)
+try:
+    engine.initialize()
+    tile = LocalGame.request(engine, 'GET', '/banner/common_lang/sd/static_banner/bundle/shared.png')
+    banner = LocalGame.request(engine, 'GET', '/banner/en/sd/static_banner/bundle/shared.png')
+    assert (tile.status, tile.body) == (200, b'tile-200x200'), (tile.status, tile.body)
+    assert (banner.status, banner.body) == (200, b'banner-600x120'), (banner.status, banner.body)
+finally:
+    engine.close()
+''', str(self.config.root), str(self.config.data))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_given_literal_and_stripped_banner_paths_when_fetched_then_prefer_literal_banner_path(self):
+        static, native = self.prepared_data()
+        self.write_masters(static / 'mst_decoded')
+        (native / 'banner/en/sd/static_banner/bundle').mkdir(parents=True)
+        (native / 'en/sd/static_banner/bundle').mkdir(parents=True)
+        (native / 'banner/en/sd/static_banner/bundle/shared.png').write_bytes(b'literal-banner')
+        (native / 'en/sd/static_banner/bundle/shared.png').write_bytes(b'stripped-banner')
+        result = self.child('''
+import sys
+from pathlib import Path
+sys.path[:0] = sys.argv[1:3]
+from ios_server.config import Configuration
+from ios_server.engine import Engine
+from local_game import LocalGame
+config = Configuration(Path(sys.argv[3]), Path(sys.argv[4]))
+engine = Engine(config)
+try:
+    engine.initialize()
+    banner = LocalGame.request(engine, 'GET', '/banner/en/sd/static_banner/bundle/shared.png')
+    assert (banner.status, banner.body) == (200, b'literal-banner'), (banner.status, banner.body)
+finally:
+    engine.close()
+''', str(self.config.root), str(self.config.data))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_given_symlinked_stripped_banner_path_outside_root_when_fetched_then_rejected(self):
+        static, native = self.prepared_data()
+        self.write_masters(static / 'mst_decoded')
+        self.config.root.mkdir()
+        secret = self.config.root / 'private-banner.png'
+        secret.write_bytes(b'private banner must never reach a phone')
+        (native / 'en/sd/static_banner/bundle').mkdir(parents=True)
+        (native / 'en/sd/static_banner/bundle/escape.png').symlink_to(secret)
+        result = self.child('''
+import sys
+from pathlib import Path
+sys.path[:0] = sys.argv[1:3]
+from ios_server.config import Configuration
+from ios_server.engine import Engine
+from local_game import LocalGame
+config = Configuration(Path(sys.argv[3]), Path(sys.argv[4]))
+engine = Engine(config)
+try:
+    engine.initialize()
+    secret = config.root / 'private-banner.png'
+    for method in ('GET', 'HEAD'):
+        response = LocalGame.request(engine, method, '/banner/en/sd/static_banner/bundle/escape.png')
+        assert response.status == 404, (method, response.status, response.body)
+        assert secret.read_bytes() not in response.body
+finally:
+    engine.close()
+''', str(self.config.root), str(self.config.data))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_given_managed_data_when_initializing_campaign_then_use_native_assets_and_private_save(self):
         static, native = self.prepared_data(managed=True)
         self.write_masters(static / 'mst_decoded')
