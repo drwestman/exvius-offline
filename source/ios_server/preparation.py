@@ -39,7 +39,7 @@ def _inputs(config):
         raise ValueError(f'Invalid native preparation metadata: {exc}') from exc
 
 
-def _complete_inputs(config, vortex_art=False, sounds=False, *, cpk_policy=cpk_foreground_policy.ALL_CPKS):
+def _complete_inputs(config, vortex_art=False, sounds=False, *, cpk_policy=cpk_foreground_policy.DEFAULT_POLICY):
     sources, records, fingerprint, context, labels = _inputs(config)
     art = None
     if vortex_art:
@@ -392,7 +392,7 @@ def _compute_generation(current, sources, floors, records, art, sound, priors):
     return generation
 
 
-def prepare_data(config, *, vortex_art=False, sounds=False, cpk_policy=cpk_foreground_policy.ALL_CPKS):
+def prepare_data(config, *, vortex_art=False, sounds=False, cpk_policy=cpk_foreground_policy.DEFAULT_POLICY):
     """Build and validate first, then publish under the exclusive private-runtime lock."""
     if type(vortex_art) is not bool:
         raise ValueError('Vortex preparation must be explicitly enabled or disabled.')

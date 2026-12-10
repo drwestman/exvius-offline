@@ -10,7 +10,7 @@ from revival_daily import text_rows
 from ios_server.native_text import TEXT_SPECS
 import revival_economy
 
-PIPELINE_VERSION = 9
+PIPELINE_VERSION = 10
 VERSION_OFFSET = version_policy.VERSION_OFFSET
 VERSION_STEP = version_policy.VERSION_STEP
 RATE_URL = 'https://v910-lapis.gumi.sg/lapisProd/app/php/web/statics/probability/sg_summons_list.php'
@@ -108,7 +108,7 @@ def build_localized(sources, generation, *, labels=None, tables=TABLES, floors=N
 
 def build_masters(
     sources, outputs, changes, localized_versions,
-    *, economy=None, tables=TABLES, update=None, cpk_policy=cpk_foreground_policy.ALL_CPKS,
+    *, economy=None, tables=TABLES, update=None, cpk_policy=cpk_foreground_policy.DEFAULT_POLICY,
     row_decoder=None,
 ):
     """Build non-localized master tables using resolved localized versions in F_LOCALIZED_TEXT_MST."""
@@ -196,7 +196,7 @@ def resolve_masters(outputs, sources, generation, localized_resolved, *, tables=
 
 def build(
     sources, generation, *, labels=None, economy=None, tables=TABLES, floors=None, update=None, prior=None,
-    cpk_policy=cpk_foreground_policy.ALL_CPKS, row_decoder=None,
+    cpk_policy=cpk_foreground_policy.DEFAULT_POLICY, row_decoder=None,
 ):
     """Sources are {table name: (native source version, raw bytes)}."""
     outputs, changes, localized_resolved = build_localized(

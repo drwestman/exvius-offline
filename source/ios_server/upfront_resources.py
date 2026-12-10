@@ -220,7 +220,7 @@ def collect(
     sources,
     *,
     exclude_resources=(),
-    cpk_policy=cpk_foreground_policy.ALL_CPKS,
+    cpk_policy=cpk_foreground_policy.DEFAULT_POLICY,
     hasher: CpkFileHasher | None = None,
 ):
     active_hasher = StreamingCpkFileHasher() if hasher is None else hasher

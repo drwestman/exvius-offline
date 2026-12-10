@@ -428,10 +428,11 @@ class CompleteTablePreparation(unittest.TestCase):
                     master_rows(pack.lookup(pack.manifest['tables'][table.name]['path']), table.key)
                     if '9ZCEWn0z' in row}
         resources, sizes, ver_rows = published(resource), published(checksums), published(versions)
-        # All '' and DEFINE CPK rows (including movies and banner packs) are promoted to TUTO and audited.
+        # Unit art and DEFINE banner packs are promoted to TUTO; movies stay empty-phase, and all 6 CPKs are audited.
+        promoted_ids = {'9400506', '101004', '1101022', '116002'}
         for identity, _dir, _name, _loc, vfield, sfield, version, payload, advertised, _phase in cases[:6]:
             key = identity + ':' + sfield
-            self.assertEqual(resources[identity]['81fTkEDP'], 'TUTO')
+            self.assertEqual(resources[identity]['81fTkEDP'], 'TUTO' if identity in promoted_ids else '')
             self.assertEqual(sizes[identity][sfield], str(len(payload)))
             self.assertEqual(sizes[identity]['mYtcPkQQ'], 'android')
             self.assertIn(key, pack.manifest['sources']['upfront']['files'])

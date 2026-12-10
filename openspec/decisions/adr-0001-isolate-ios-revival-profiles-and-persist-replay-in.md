@@ -2,7 +2,7 @@
 
 ## Status
 
-accepted (auto-accepted, unreviewed)
+accepted
 
 **Domains**: server
 

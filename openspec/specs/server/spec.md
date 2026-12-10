@@ -21052,7 +21052,7 @@ The system SHALL the operation shall return the value associated with the reques
 
 ### Isolate iOS revival profiles and persist replay initialization with the campaign
 
-**Status:** Auto-accepted (unreviewed)
+**Status:** Approved
 **Date:** 2026-11-09
 **ID:** 381df222
 
@@ -21064,7 +21064,7 @@ Keep the current canonical engine and legacy defaults; select an immutable profi
 
 ### Extract existing summon group projections before native fitted artwork
 
-**Status:** Auto-accepted (unreviewed)
+**Status:** Rejected (auto-acceptance reverted 2026-12-10)
 **Date:** 2026-11-10
 **ID:** 1d81c246
 
@@ -21076,7 +21076,7 @@ The current gacha_groups risk is 81. Move cohesive master-row and offer-detail p
 
 ### Separate owned-family companions from Arena unit selection
 
-**Status:** Auto-accepted (unreviewed)
+**Status:** Approved
 **Date:** 2026-11-14
 **ID:** d86cabfa
 
@@ -21088,7 +21088,7 @@ The approved iPhone-only change restricts companions to current roster upgrade f
 
 ### Route single-banner rates queries through RatesBannerLookup and SummonPlan.configure_readonly
 
-**Status:** Auto-accepted (unreviewed)
+**Status:** Approved
 **Date:** 2026-12-02
 **ID:** f2f06c14
 
@@ -21100,7 +21100,7 @@ Avoids configuring all 22 replay banners and deep-copying read-only pool tables 
 
 ### Ignore omitted or invalid Utx8P1Qo in UpdateUserInfoRequest while enforcing valid gift IDs in GiftUpdateRequest
 
-**Status:** Auto-accepted (unreviewed)
+**Status:** Approved
 **Date:** 2026-12-04
 **ID:** 205aa4e0
 

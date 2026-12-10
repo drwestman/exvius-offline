@@ -5,12 +5,12 @@ No filesystem, network, or engine-state imports.
 from dataclasses import dataclass
 import re
 
-POLICY_VERSION = 2
+POLICY_VERSION = 3
 
 EARLY_PACKS = frozenset(('resources_common.cpk', 'resources.cpk'))
-# Gacha detail opens synchronously: its UI and default Ochu preview cannot wait
-# behind the background queue (confirmed by native reports on 2026-11-11).
-MENU_PACKS = frozenset(('gacha1_common.cpk', 'gacha1.cpk', 'monster3_common.cpk'))
+# Synchronous menu/Vortex dependencies cannot wait behind background queues
+# (confirmed by native reports on 2026-11-11 and 2026-12-09).
+MENU_PACKS = frozenset(('gacha1_common.cpk', 'gacha1.cpk', 'monster3_common.cpk', 'spdungeon1_common.cpk'))
 UPFRONT_PACKS = EARLY_PACKS | MENU_PACKS
 # Unit list, party, equip, and unit detail scenes load unit icons/illustrations
 # synchronously from the `unit` CPK group without triggering on-demand downloads.
@@ -27,6 +27,13 @@ class ForegroundCpkPolicy:
     audit_all_cpks: bool = False
 
 
+BOUNDED_FOREGROUND_CPKS = ForegroundCpkPolicy(
+    name='bounded-foreground-cpks',
+    promote_empty_phase=False,
+    promote_define_phase=True,
+    audit_all_cpks=True,
+)
+DEFAULT_POLICY = BOUNDED_FOREGROUND_CPKS
 ALL_CPKS = ForegroundCpkPolicy(
     name='all-cpks',
     promote_empty_phase=True,
@@ -71,7 +78,7 @@ def is_upfront_pack(row) -> bool:
 
 def target_phase(row, policy: ForegroundCpkPolicy | None = None) -> str:
     """Compute the F_RESOURCE_MST download phase (81fTkEDP) for a resource row."""
-    active = ALL_CPKS if policy is None else policy
+    active = DEFAULT_POLICY if policy is None else policy
     phase = row.get('81fTkEDP', '')
     if not is_cpk_row(row):
         return phase
@@ -96,7 +103,7 @@ def should_audit_upfront(
     exclude_resources=(),
 ) -> bool:
     """Return True when upfront_resources.collect should audit size and drift for row."""
-    active = ALL_CPKS if policy is None else policy
+    active = DEFAULT_POLICY if policy is None else policy
     if not is_cpk_row(row):
         return False
     if row.get('9ZCEWn0z', '') in exclude_resources:

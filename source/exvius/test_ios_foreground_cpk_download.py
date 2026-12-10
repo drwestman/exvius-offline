@@ -46,6 +46,7 @@ class ForegroundCpkClassification(unittest.TestCase):
             {'9ZCEWn0z': '116501', '3LHdc6Qa': 'banner', 'pJ56sAEo': 'banner_home1.cpk', '81fTkEDP': 'DEFINE'},
             {'9ZCEWn0z': '9400512', '3LHdc6Qa': 'banner', 'pJ56sAEo': 'banner2.cpk', '81fTkEDP': 'DEFINE'},
             {'9ZCEWn0z': '101', '3LHdc6Qa': 'unit', 'pJ56sAEo': 'unit1_sg_common.cpk', '81fTkEDP': ''},
+            {'9ZCEWn0z': '108101', '3LHdc6Qa': 'area', 'pJ56sAEo': 'spdungeon1_common.cpk', '81fTkEDP': ''},
             {'9ZCEWn0z': '102', '3LHdc6Qa': 'monster', 'pJ56sAEo': 'monster1_common.cpk', '81fTkEDP': ''},
             {'9ZCEWn0z': '103', '3LHdc6Qa': 'battleBg', 'pJ56sAEo': 'battlebg1.cpk', '81fTkEDP': ''},
             {'9ZCEWn0z': '104', '3LHdc6Qa': 'area', 'pJ56sAEo': 'area1.cpk', '81fTkEDP': ''},
@@ -55,14 +56,23 @@ class ForegroundCpkClassification(unittest.TestCase):
             {'9ZCEWn0z': '201', '3LHdc6Qa': 'sound/bgm', 'pJ56sAEo': 'Bgm001.acb', '81fTkEDP': 'GAME'},
         ]
 
-        self.assertEqual(policy.POLICY_VERSION, 2)
+        self.assertEqual(policy.POLICY_VERSION, 3)
+        self.assertEqual(policy.DEFAULT_POLICY, policy.BOUNDED_FOREGROUND_CPKS)
         phases = {row['9ZCEWn0z']: policy.target_phase(row) for row in rows}
         self.assertEqual(phases['1'], 'PRE_TUTO')
         self.assertEqual(phases['2'], 'TUTO')
         self.assertEqual(phases['3'], 'tuto')
-        for promoted_id in ('116002', '116501', '9400512', '101', '102', '103', '104', '105', '106', '107'):
+        for promoted_id in ('116002', '116501', '9400512', '101', '108101'):
             self.assertEqual(phases[promoted_id], 'TUTO')
+        for background_id in ('102', '103', '104', '105', '106', '107'):
+            self.assertEqual(phases[background_id], '')
         self.assertEqual(phases['201'], 'GAME')
+
+        # Explicit ALL_CPKS still promotes every empty-phase and DEFINE CPK while preserving .acb.
+        all_phases = {row['9ZCEWn0z']: policy.target_phase(row, policy=policy.ALL_CPKS) for row in rows}
+        for promoted_id in ('116002', '116501', '9400512', '101', '108101', '102', '103', '104', '105', '106', '107'):
+            self.assertEqual(all_phases[promoted_id], 'TUTO')
+        self.assertEqual(all_phases['201'], 'GAME')
 
         # ALL_EMPTY_CPKS preserves DEFINE banner CPKs while still promoting empty CPKs and leaving .acb untouched.
         empty_only_phases = {row['9ZCEWn0z']: policy.target_phase(row, policy=policy.ALL_EMPTY_CPKS) for row in rows}
@@ -71,19 +81,20 @@ class ForegroundCpkClassification(unittest.TestCase):
         self.assertEqual(empty_only_phases['102'], 'TUTO')
         self.assertEqual(empty_only_phases['201'], 'GAME')
 
-        # Legacy policy leaves DEFINE, movies, monsters, and areas untouched while promoting unit art.
+        # Legacy policy leaves DEFINE, movies, monsters, and areas untouched while promoting unit art and menu packs.
         self.assertEqual(policy.target_phase(rows[3], policy=policy.LEGACY_MENU_AND_UNITS), 'DEFINE')
         self.assertEqual(policy.target_phase(rows[6], policy=policy.LEGACY_MENU_AND_UNITS), 'TUTO')
-        self.assertEqual(policy.target_phase(rows[7], policy=policy.LEGACY_MENU_AND_UNITS), '')
-        self.assertEqual(policy.target_phase(rows[10], policy=policy.LEGACY_MENU_AND_UNITS), '')
+        self.assertEqual(policy.target_phase(rows[7], policy=policy.LEGACY_MENU_AND_UNITS), 'TUTO')
+        self.assertEqual(policy.target_phase(rows[8], policy=policy.LEGACY_MENU_AND_UNITS), '')
+        self.assertEqual(policy.target_phase(rows[11], policy=policy.LEGACY_MENU_AND_UNITS), '')
 
-        # Upfront audit covers every non-Vortex CPK (including DEFINE and movies), never .acb.
+        # Upfront audit still covers every non-Vortex CPK (including DEFINE, monsters, and movies), never .acb.
         audited = {
             row['9ZCEWn0z']: policy.should_audit_upfront(row, exclude_resources=('6108101',))
             for row in rows
         }
         self.assertTrue(
-            all(audited[rid] for rid in ('1', '2', '3', '116002', '116501', '9400512', '101', '102', '103', '104', '105', '106', '107'))
+            all(audited[rid] for rid in ('1', '2', '3', '116002', '116501', '9400512', '101', '108101', '102', '103', '104', '105', '106', '107'))
         )
         self.assertFalse(audited['201'])
         self.assertFalse(policy.should_audit_upfront(
@@ -189,8 +200,8 @@ class ForegroundCpkPreparation(unittest.TestCase):
                 snap.lookup(snap.manifest['tables']['F_RESOURCE_MST']['path']), rules.RESOURCE.key
             )
         }
-        self.assertEqual(res_rows['900']['81fTkEDP'], 'TUTO')
-        self.assertEqual(res_rows['901']['81fTkEDP'], 'TUTO')
+        self.assertEqual(res_rows['900']['81fTkEDP'], '')
+        self.assertEqual(res_rows['901']['81fTkEDP'], '')
         self.assertEqual(res_rows['902']['81fTkEDP'], 'TUTO')
         self.assertEqual(res_rows[art.RESOURCE_ID]['81fTkEDP'], 'TUTO')
 
@@ -217,13 +228,13 @@ class ForegroundCpkPreparation(unittest.TestCase):
         self.assertEqual(g1.manifest['pipeline_version'], 6)
         self.assertEqual(set(g1.manifest['upfront_packs']), {'900:JwbkKrjA'})
 
-        # Upgrade to PIPELINE_VERSION = 8 (ALL_CPKS)
+        # Upgrade to PIPELINE_VERSION = 10 (BOUNDED_FOREGROUND_CPKS): audits & bumps drifted monster without promoting bulk CPKs to TUTO
         r2 = prep.prepare_data(self.config)
         self.assertEqual(r2['generation'], 2)
         self.assertEqual(r2['version_reuse']['packs'], {'reused': 1, 'bumped': 0})
         self.assertEqual(r2['version_reuse']['sounds'], {'reused': 2, 'bumped': 0})
         self.assertEqual(r2['version_reuse']['upfront_packs'], {'reused': 1, 'bumped': 1})
-        self.assertEqual(r2['version_reuse']['tables'], {'reused': 361, 'bumped': 3})
+        self.assertEqual(r2['version_reuse']['tables'], {'reused': 362, 'bumped': 2})
 
         g2 = prep.load_prepared(self.config)
         self.assertEqual(g2.manifest['pipeline_version'], rules.PIPELINE_VERSION)
@@ -236,8 +247,45 @@ class ForegroundCpkPreparation(unittest.TestCase):
         }
         self.assertEqual(
             bumped_tables,
-            {'F_RESOURCE_MST', 'F_RESOURCE_VERSION_MST_LOCALIZE', 'F_RESOURCE_CHECKSUM_MST'},
+            {'F_RESOURCE_VERSION_MST_LOCALIZE', 'F_RESOURCE_CHECKSUM_MST'},
         )
+        self.assertTrue(prep.verify_data(self.config)['ok'])
+
+    def test_given_prior_pipeline8_all_cpks_generation_when_upgraded_to_bounded_then_bump_only_resource_mst(self):
+        self.artwork()
+        self.install_two_sounds(v1=2, v2=3)
+        self._install_early_packs()
+        self.add_resource('900', 'unit', 'unit4_common.cpk', 'common_lang', 15, b'UNIT-DRIFT', 1, phase='TUTO')
+        self.add_resource('901', 'monster', 'monster5_common.cpk', 'common_lang', 12, b'MONSTER-DRIFT', 1, phase='')
+        self.add_resource('902', 'unit', 'LBMovie1_common.cpk', 'common_lang', 4, b'MOVIE-STOCK', 11, phase='')
+        self.add_resource('116002', 'banner', 'banner2_common.cpk', 'common_lang', 1, b'BANNER2-COMMON', 14, phase='DEFINE')
+        sound_snapshots.prepare(self.config)
+
+        with patch.object(rules, 'PIPELINE_VERSION', 8):
+            r1 = prep.prepare_data(
+                self.config,
+                vortex_art=True,
+                sounds=True,
+                cpk_policy=policy.ALL_CPKS,
+            )
+        self.assertEqual(r1['generation'], 1)
+        r2 = prep.prepare_data(self.config)
+        self.assertEqual(r2['generation'], 2)
+        self.assertEqual(r2['version_reuse']['packs'], {'reused': 1, 'bumped': 0})
+        self.assertEqual(r2['version_reuse']['sounds'], {'reused': 2, 'bumped': 0})
+        self.assertEqual(r2['version_reuse']['upfront_packs'], {'reused': 2, 'bumped': 0})
+        self.assertEqual(r2['version_reuse']['tables'], {'reused': 363, 'bumped': 1})
+        g2 = prep.load_prepared(self.config)
+        res2 = {
+            r['9ZCEWn0z']: r for _, r, _ in master_rows(
+                g2.lookup(g2.manifest['tables']['F_RESOURCE_MST']['path']), rules.RESOURCE.key
+            )
+        }
+        self.assertEqual(res2['900']['81fTkEDP'], 'TUTO')
+        self.assertEqual(res2['901']['81fTkEDP'], '')
+        self.assertEqual(res2['902']['81fTkEDP'], '')
+        self.assertEqual(res2['116002']['81fTkEDP'], 'TUTO')
+        self.assertEqual(res2[art.RESOURCE_ID]['81fTkEDP'], 'TUTO')
         self.assertTrue(prep.verify_data(self.config)['ok'])
 
     def test_given_prior_pipeline7_all_empty_generation_when_upgraded_to_pipeline8_then_bump_only_resource_mst(self):
