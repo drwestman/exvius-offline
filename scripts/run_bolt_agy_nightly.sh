@@ -1,0 +1,145 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+AGY_BIN="${AGY_BIN:-/Users/david/.local/bin/agy}"
+AGY_MODEL="${AGY_MODEL:-claude-sonnet-5-5-high}"
+AGY_PRINT_TIMEOUT="${AGY_PRINT_TIMEOUT:-45m}"
+HARD_TIMEOUT_SECONDS="${HARD_TIMEOUT_SECONDS:-3000}"
+GRACE_SECONDS="${GRACE_SECONDS:-30}"
+TMPDIR_BASE="${TMPDIR_BASE:-/tmp}"
+
+PROMPT="$(cat)"
+
+RUN_TMPDIR="$(mktemp -d "${TMPDIR_BASE%/}/bolt-agy-XXXXXX")"
+chmod 700 "${RUN_TMPDIR}"
+export TMPDIR="${RUN_TMPDIR}"
+
+WATCHDOG_FIRED_FILE="${RUN_TMPDIR}/.watchdog_fired"
+WATCHDOG_PID=""
+GRACE_PID=""
+AGY_PID=""
+SIGNAL_CAUGHT=""
+
+terminate_tree() {
+    local sig="$1"
+    local pid="$2"
+    kill "-${sig}" -- "-${pid}" 2>/dev/null || kill "-${sig}" "${pid}" 2>/dev/null || true
+}
+
+stop_helper_group() {
+    local pid="$1"
+    if [[ -n "${pid}" ]]; then
+        terminate_tree TERM "${pid}"
+        terminate_tree KILL "${pid}"
+        wait "${pid}" 2>/dev/null || true
+    fi
+}
+
+cleanup() {
+    stop_helper_group "${WATCHDOG_PID}"
+    WATCHDOG_PID=""
+    stop_helper_group "${GRACE_PID}"
+    GRACE_PID=""
+    if [[ -n "${RUN_TMPDIR}" && -d "${RUN_TMPDIR}" ]]; then
+        rm -rf "${RUN_TMPDIR}"
+    fi
+}
+
+on_signal() {
+    local sig="$1"
+    SIGNAL_CAUGHT="${sig}"
+    if [[ -n "${AGY_PID}" ]] && kill -0 "${AGY_PID}" 2>/dev/null; then
+        printf '[bolt-agy-nightly] %s received %s; forwarding to agy (pid %s)\n' \
+            "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" "${sig}" "${AGY_PID}" >&2
+        terminate_tree "${sig}" "${AGY_PID}"
+        if [[ "${GRACE_SECONDS}" != "0" && -z "${GRACE_PID}" ]]; then
+            set -m
+            (
+                sleep "${GRACE_SECONDS}" >/dev/null 2>&1 || exit 0
+                if kill -0 "${AGY_PID}" 2>/dev/null; then
+                    printf '[bolt-agy-nightly] %s agy (pid %s) still alive after %ss grace; sending SIGKILL\n' \
+                        "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" "${AGY_PID}" "${GRACE_SECONDS}" >&2
+                    terminate_tree KILL "${AGY_PID}"
+                fi
+            ) >/dev/null &
+            GRACE_PID=$!
+            set +m
+        elif [[ "${GRACE_SECONDS}" == "0" ]]; then
+            terminate_tree KILL "${AGY_PID}"
+        fi
+    fi
+}
+
+trap cleanup EXIT
+trap 'on_signal TERM' TERM
+trap 'on_signal INT' INT
+
+start_watchdog() {
+    set -m
+    (
+        sleep "${HARD_TIMEOUT_SECONDS}" >/dev/null 2>&1 || exit 0
+        if ! kill -0 "${AGY_PID}" 2>/dev/null; then
+            exit 0
+        fi
+        printf '[bolt-agy-nightly] %s hard timeout after %ss; terminating agy (pid %s)\n' \
+            "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" "${HARD_TIMEOUT_SECONDS}" "${AGY_PID}" >&2
+        : > "${WATCHDOG_FIRED_FILE}"
+        terminate_tree TERM "${AGY_PID}"
+        if [[ "${GRACE_SECONDS}" != "0" ]]; then
+            sleep "${GRACE_SECONDS}" >/dev/null 2>&1 || exit 0
+        fi
+        if kill -0 "${AGY_PID}" 2>/dev/null; then
+            printf '[bolt-agy-nightly] %s agy (pid %s) still alive after %ss grace; sending SIGKILL\n' \
+                "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" "${AGY_PID}" "${GRACE_SECONDS}" >&2
+            terminate_tree KILL "${AGY_PID}"
+        fi
+    ) >/dev/null &
+    WATCHDOG_PID=$!
+    set +m
+}
+
+START_EPOCH="$(date +%s)"
+printf '=== [bolt-agy-nightly] start=%s model=%s print_timeout=%s hard_timeout=%ss ===\n' \
+    "$(date '+%Y-%m-%dT%H:%M:%S%z')" "${AGY_MODEL}" "${AGY_PRINT_TIMEOUT}" "${HARD_TIMEOUT_SECONDS}"
+
+set -m
+"${AGY_BIN}" \
+    --model "${AGY_MODEL}" \
+    --sandbox \
+    --dangerously-skip-permissions \
+    --output-format text \
+    --print-timeout "${AGY_PRINT_TIMEOUT}" \
+    --print "${PROMPT}" &
+AGY_PID=$!
+set +m
+
+start_watchdog
+
+EXIT_CODE=0
+if wait "${AGY_PID}"; then
+    EXIT_CODE=0
+else
+    EXIT_CODE=$?
+fi
+
+if [[ -n "${SIGNAL_CAUGHT}" ]]; then
+    while ! wait "${AGY_PID}" 2>/dev/null; do
+        if ! kill -0 "${AGY_PID}" 2>/dev/null; then
+            break
+        fi
+    done
+    if [[ "${SIGNAL_CAUGHT}" == "TERM" ]]; then
+        EXIT_CODE=143
+    elif [[ "${SIGNAL_CAUGHT}" == "INT" ]]; then
+        EXIT_CODE=130
+    fi
+elif [[ -f "${WATCHDOG_FIRED_FILE}" && "${EXIT_CODE}" -eq 0 ]]; then
+    EXIT_CODE=124
+fi
+
+END_EPOCH="$(date +%s)"
+ELAPSED=$((END_EPOCH - START_EPOCH))
+printf '=== [bolt-agy-nightly] end=%s model=%s exit=%s elapsed=%ss ===\n' \
+    "$(date '+%Y-%m-%dT%H:%M:%S%z')" "${AGY_MODEL}" "${EXIT_CODE}" "${ELAPSED}"
+
+exit "${EXIT_CODE}"
