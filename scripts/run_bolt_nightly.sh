@@ -1,0 +1,158 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export PATH="${PATH:-/opt/homebrew/bin:/Users/david/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin}"
+case ":${PATH}:" in
+    *":/opt/homebrew/bin:"*) ;;
+    *) export PATH="${PATH}:/opt/homebrew/bin:/Users/david/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin" ;;
+esac
+
+CODEX_BIN="${CODEX_BIN:-/opt/homebrew/bin/codex}"
+CODEX_MODEL="${CODEX_MODEL:-gpt-6-luna}"
+CODEX_REASONING_EFFORT="${CODEX_REASONING_EFFORT:-max}"
+CODEX_CD="${CODEX_CD:-/Users/david/Projects/exvius-offline}"
+CODEX_OUTPUT_LAST_MESSAGE="${CODEX_OUTPUT_LAST_MESSAGE:-/Users/david/Library/Logs/Exvius Offline/Bolt/latest-summary.md}"
+HARD_TIMEOUT_SECONDS="${HARD_TIMEOUT_SECONDS:-3000}"
+GRACE_SECONDS="${GRACE_SECONDS:-30}"
+TMPDIR_BASE="${TMPDIR_BASE:-/tmp}"
+
+RUN_TMPDIR="$(mktemp -d "${TMPDIR_BASE%/}/bolt-codex-XXXXXX")"
+chmod 700 "${RUN_TMPDIR}"
+export TMPDIR="${RUN_TMPDIR}"
+
+PROMPT_FILE="${RUN_TMPDIR}/prompt.md"
+WATCHDOG_FIRED_FILE="${RUN_TMPDIR}/.watchdog_fired"
+WATCHDOG_PID=""
+GRACE_PID=""
+CODEX_PID=""
+SIGNAL_CAUGHT=""
+
+terminate_tree() {
+    local sig="$1"
+    local pid="$2"
+    kill "-${sig}" -- "-${pid}" 2>/dev/null || kill "-${sig}" "${pid}" 2>/dev/null || true
+}
+
+stop_helper_group() {
+    local pid="$1"
+    if [[ -n "${pid}" ]]; then
+        terminate_tree TERM "${pid}"
+        terminate_tree KILL "${pid}"
+        wait "${pid}" 2>/dev/null || true
+    fi
+}
+
+cleanup() {
+    stop_helper_group "${WATCHDOG_PID}"
+    WATCHDOG_PID=""
+    stop_helper_group "${GRACE_PID}"
+    GRACE_PID=""
+    if [[ -n "${RUN_TMPDIR}" && -d "${RUN_TMPDIR}" ]]; then
+        rm -rf "${RUN_TMPDIR}"
+    fi
+}
+
+on_signal() {
+    local sig="$1"
+    SIGNAL_CAUGHT="${sig}"
+    if [[ -n "${CODEX_PID}" ]] && kill -0 "${CODEX_PID}" 2>/dev/null; then
+        printf '[bolt-nightly] %s received %s; forwarding to codex (pid %s)\n' \
+            "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" "${sig}" "${CODEX_PID}" >&2
+        terminate_tree "${sig}" "${CODEX_PID}"
+        if [[ "${GRACE_SECONDS}" != "0" && -z "${GRACE_PID}" ]]; then
+            set -m
+            (
+                sleep "${GRACE_SECONDS}" >/dev/null 2>&1 || exit 0
+                if kill -0 "${CODEX_PID}" 2>/dev/null; then
+                    printf '[bolt-nightly] %s codex (pid %s) still alive after %ss grace; sending SIGKILL\n' \
+                        "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" "${CODEX_PID}" "${GRACE_SECONDS}" >&2
+                    terminate_tree KILL "${CODEX_PID}"
+                fi
+            ) >/dev/null &
+            GRACE_PID=$!
+            set +m
+        elif [[ "${GRACE_SECONDS}" == "0" ]]; then
+            terminate_tree KILL "${CODEX_PID}"
+        fi
+    fi
+}
+
+trap cleanup EXIT
+trap 'on_signal TERM' TERM
+trap 'on_signal INT' INT
+
+start_watchdog() {
+    set -m
+    (
+        sleep "${HARD_TIMEOUT_SECONDS}" >/dev/null 2>&1 || exit 0
+        if ! kill -0 "${CODEX_PID}" 2>/dev/null; then
+            exit 0
+        fi
+        printf '[bolt-nightly] %s hard timeout after %ss; terminating codex (pid %s)\n' \
+            "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" "${HARD_TIMEOUT_SECONDS}" "${CODEX_PID}" >&2
+        : > "${WATCHDOG_FIRED_FILE}"
+        terminate_tree TERM "${CODEX_PID}"
+        if [[ "${GRACE_SECONDS}" != "0" ]]; then
+            sleep "${GRACE_SECONDS}" >/dev/null 2>&1 || exit 0
+        fi
+        if kill -0 "${CODEX_PID}" 2>/dev/null; then
+            printf '[bolt-nightly] %s codex (pid %s) still alive after %ss grace; sending SIGKILL\n' \
+                "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" "${CODEX_PID}" "${GRACE_SECONDS}" >&2
+            terminate_tree KILL "${CODEX_PID}"
+        fi
+    ) >/dev/null &
+    WATCHDOG_PID=$!
+    set +m
+}
+
+cat > "${PROMPT_FILE}"
+mkdir -p "$(dirname "${CODEX_OUTPUT_LAST_MESSAGE}")"
+
+START_EPOCH="$(date +%s)"
+printf '=== [bolt-nightly] start=%s model=%s reasoning_effort=%s hard_timeout=%ss ===\n' \
+    "$(date '+%Y-%m-%dT%H:%M:%S%z')" "${CODEX_MODEL}" "${CODEX_REASONING_EFFORT}" "${HARD_TIMEOUT_SECONDS}"
+
+set -m
+"${CODEX_BIN}" \
+    -m "${CODEX_MODEL}" \
+    -c "model_reasoning_effort=\"${CODEX_REASONING_EFFORT}\"" \
+    --ask-for-approval never \
+    --sandbox workspace-write \
+    exec \
+    --cd "${CODEX_CD}" \
+    --color never \
+    --output-last-message "${CODEX_OUTPUT_LAST_MESSAGE}" \
+    - < "${PROMPT_FILE}" &
+CODEX_PID=$!
+set +m
+
+start_watchdog
+
+EXIT_CODE=0
+if wait "${CODEX_PID}"; then
+    EXIT_CODE=0
+else
+    EXIT_CODE=$?
+fi
+
+if [[ -n "${SIGNAL_CAUGHT}" ]]; then
+    while ! wait "${CODEX_PID}" 2>/dev/null; do
+        if ! kill -0 "${CODEX_PID}" 2>/dev/null; then
+            break
+        fi
+    done
+    if [[ "${SIGNAL_CAUGHT}" == "TERM" ]]; then
+        EXIT_CODE=143
+    elif [[ "${SIGNAL_CAUGHT}" == "INT" ]]; then
+        EXIT_CODE=130
+    fi
+elif [[ -f "${WATCHDOG_FIRED_FILE}" && "${EXIT_CODE}" -eq 0 ]]; then
+    EXIT_CODE=124
+fi
+
+END_EPOCH="$(date +%s)"
+ELAPSED=$((END_EPOCH - START_EPOCH))
+printf '=== [bolt-nightly] end=%s model=%s reasoning_effort=%s exit=%s elapsed=%ss ===\n' \
+    "$(date '+%Y-%m-%dT%H:%M:%S%z')" "${CODEX_MODEL}" "${CODEX_REASONING_EFFORT}" "${EXIT_CODE}" "${ELAPSED}"
+
+exit "${EXIT_CODE}"
