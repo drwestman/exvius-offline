@@ -26,6 +26,16 @@ class MasterRowDecoder(Protocol):
         ...
 
 
+class MasterPayloadReader(Protocol):
+    """Read-only native table payload contract without ciphertext synthesis."""
+
+    def iter_master_payloads(self, raw, key, *, mode='cbc', row_decoder=None):
+        ...
+
+    def read_text_records(self, raw, key):
+        ...
+
+
 def _first_nonempty_bytes(raw):
     start = 0
     n = len(raw)
@@ -56,10 +66,10 @@ def _encrypt_master_row(row, key, mode, double):
     return base64.b64encode(_ecb(key, _pad(plain, 2 if double else 1), True)).decode('ascii')
 
 
-def _iter_plaintext_master_rows(raw, key, mode):
-    double = mode == 'cbc'
+def _iter_plaintext_master_dicts(raw):
     found = False
-    for line in _master_lines(raw, encoding='utf-8'):
+    text = raw.decode('utf-8') if isinstance(raw, bytes) else bytes(raw).decode('utf-8')
+    for line in text.splitlines():
         stripped = line.strip()
         if not stripped:
             continue
@@ -67,9 +77,15 @@ def _iter_plaintext_master_rows(raw, key, mode):
         if not isinstance(row, dict):
             raise ValueError('Native master row must be a JSON object.')
         found = True
-        yield _encrypt_master_row(row, key, mode, double), row, double
+        yield row
     if not found:
         raise ValueError('Native master table has no rows.')
+
+
+def _iter_plaintext_master_rows(raw, key, mode):
+    double = mode == 'cbc'
+    for row in _iter_plaintext_master_dicts(raw):
+        yield _encrypt_master_row(row, key, mode, double), row, double
 
 
 class SerialMasterRowDecoder:
@@ -196,6 +212,17 @@ def master_rows(raw, key, *, mode='cbc', row_decoder=None):
     return list(_master_rows(raw, key, mode=mode, row_decoder=row_decoder))
 
 
+def iter_master_payloads(raw, key, *, mode='cbc', row_decoder=None):
+    """Yield decoded master row dicts without re-encrypting plaintext inputs."""
+    if mode not in ('cbc', 'ecb'):
+        raise ValueError('Unsupported native master cipher.')
+    if _is_plaintext_master(raw):
+        yield from _iter_plaintext_master_dicts(raw)
+        return
+    for _, row, _ in _master_rows(raw, key, mode=mode, row_decoder=row_decoder):
+        yield row
+
+
 def _master_lines(raw, *, encoding='ascii'):
     """Decode bounded chunks, retaining only fragments of an unfinished record."""
     decoder = codecs.getincrementaldecoder(encoding)('strict')
@@ -274,35 +301,61 @@ def _pad(data, layers):
     return data
 
 
-def text_lines(raw, key):
-    first = _first_nonempty_bytes(raw)
-    if not first:
-        raise ValueError('Native text table has no records.')
-    if b'^' in first:
-        records = [line for line in raw.decode('utf-8').splitlines() if line.strip()]
-        if not records or any(len(record.split('^')) < 2 or not record.split('^')[0] for record in records):
+def _validate_text_records(records):
+    if not records:
+        raise ValueError('Invalid native text record.')
+    for record in records:
+        if record.find('^') <= 0:
             raise ValueError('Invalid native text record.')
-        layers = 1
-        encrypted = base64.b64encode(_ecb(key, _pad(('\n'.join(records) + '\n').encode('utf-8'), layers), True)).decode('ascii')
-        return [(encrypted, records, layers)]
-    rows = []
+    return records
+
+
+def _iter_encrypted_text_lines(raw, key):
+    found = False
     for line in raw.decode('ascii').splitlines():
-        if not line.strip():
+        stripped = line.strip()
+        if not stripped:
             continue
-        plain = _ecb(key, base64.b64decode(line.strip(), validate=True))
+        plain = _ecb(key, base64.b64decode(stripped, validate=True))
         layers = 0
         while plain and 1 <= plain[-1] <= 16 and plain[-plain[-1]:] == bytes([plain[-1]]) * plain[-1]:
             plain = plain[:-plain[-1]]
             layers += 1
         if layers not in (1, 2):
             raise ValueError('Unsupported native text padding.')
-        records = plain.decode('utf-8').splitlines()
-        if not records or any(len(record.split('^')) < 2 or not record.split('^')[0] for record in records):
-            raise ValueError('Invalid native text record.')
-        rows.append((line.strip(), records, layers))
-    if not rows:
+        records = _validate_text_records(plain.decode('utf-8').splitlines())
+        found = True
+        yield stripped, records, layers
+    if not found:
         raise ValueError('Native text table has no records.')
-    return rows
+
+
+def _iter_encrypted_text_records(raw, key):
+    for _, records, _ in _iter_encrypted_text_lines(raw, key):
+        yield from records
+
+
+def read_text_records(raw, key):
+    """Yield decoded caret-delimited text records without re-encrypting plaintext inputs."""
+    first = _first_nonempty_bytes(raw)
+    if not first:
+        raise ValueError('Native text table has no records.')
+    if b'^' in first:
+        records = _validate_text_records([line for line in raw.decode('utf-8').splitlines() if line.strip()])
+        return iter(records)
+    return _iter_encrypted_text_records(raw, key)
+
+
+def text_lines(raw, key):
+    first = _first_nonempty_bytes(raw)
+    if not first:
+        raise ValueError('Native text table has no records.')
+    if b'^' in first:
+        records = _validate_text_records([line for line in raw.decode('utf-8').splitlines() if line.strip()])
+        layers = 1
+        encrypted = base64.b64encode(_ecb(key, _pad(('\n'.join(records) + '\n').encode('utf-8'), layers), True)).decode('ascii')
+        return [(encrypted, records, layers)]
+    return list(_iter_encrypted_text_lines(raw, key))
 
 
 def patch_text(raw, key, entries):

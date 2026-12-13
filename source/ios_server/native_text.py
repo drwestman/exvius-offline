@@ -181,3 +181,14 @@ REWARD_NAMES = {
 }
 
 CURRENCY_NAMES = {"30": "Gil", "31": "Friend Points", "50": "Lapis"}
+
+SHIPPED_TEXT_TABLES: frozenset[str] = frozenset({
+    *(table for entries in ITEM_TEXT.values() for table, _ in entries),
+    *(table for table, _ in REWARD_NAMES.values()),
+    "F_TEXT_GACHA",
+    "F_TEXT_ABILITY_NAME",
+    "F_TEXT_ABILITY_EXPLAIN_SHORT",
+    "F_TEXT_MONSTER_NAME",
+    "F_TEXT_MONSTER_SKILL_NAME",
+    "F_TEXT_DUNGEON_NAME",
+})

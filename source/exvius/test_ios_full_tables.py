@@ -282,6 +282,69 @@ class CompleteTablePreparation(unittest.TestCase):
             with self.subTest(decoder=type(decoder).__name__), self.assertRaises(ValueError):
                 build(corrupt, 1, **kwargs, row_decoder=decoder)
 
+    def test_given_full_364_table_corpus_when_inspected_then_match_serial_oracle_and_detect_non_label_tampering(self):
+        import revival_summons
+        from ios_server import native_inputs, native_text
+
+        self.fixture()
+        revival_summons.catalogue.cache_clear()
+        self.addCleanup(revival_summons.catalogue.cache_clear)
+
+        retain = ('F_RESOURCE_MST', 'F_RESOURCE_VERSION_MST_LOCALIZE', 'F_RESOURCE_CHECKSUM_MST')
+        inspected = native_inputs.inspect(self.config, retain_tables=retain)
+        self.assertEqual(revival_summons.catalogue.cache_info().currsize, 0)
+        self.assertEqual(set(inspected.retained_sources), set(retain))
+        self.assertEqual(len(inspected.provenance['tables']), 364)
+
+        collected = native_inputs.collect(self.config)
+        self.assertEqual(revival_summons.catalogue.cache_info().currsize, 0)
+        self.assertEqual(len(collected[0]), 364)
+        self.assertEqual(
+            (inspected.provenance, inspected.fingerprint, inspected.context, inspected.labels),
+            (collected[1], collected[2], collected[3], collected[4]),
+        )
+
+        # Non-label localized table edit with identical size and mtime fails MD5 or changes fingerprint.
+        non_label = next(t for t in rules.TABLES if t.localized and t.name not in native_text.SHIPPED_TEXT_TABLES)
+        non_label_path = self.source(non_label)
+        st = non_label_path.stat()
+        orig_raw = non_label_path.read_bytes()
+        edited_raw = harness.text(non_label.key, ['original^K33p^K33p'])
+        self.assertEqual(len(edited_raw), len(orig_raw))
+        non_label_path.write_bytes(edited_raw)
+        os.utime(non_label_path, ns=(st.st_atime_ns, st.st_mtime_ns))
+        with self.assertRaisesRegex(ValueError, 'checksum disagrees'):
+            native_inputs.inspect(self.config)
+
+        # Even if F_LOCALIZED_TEXT_MST is updated to match, inspect() detects the SHA-256 / fingerprint change.
+        idx_path = self.source(rules.INDEX)
+        idx_rows = [row for _, row, _ in master_rows(idx_path.read_bytes(), rules.INDEX.key)]
+        for row in idx_rows:
+            if row.get('a4hXTIm0') == non_label.name:
+                row['zptmZGqa'] = hashlib.md5(edited_raw).hexdigest()
+                row['MLOSu5E0'] = str(len(edited_raw))
+        idx_path.write_bytes(harness.master(rules.INDEX.key, idx_rows))
+        reindexed = native_inputs.inspect(self.config, retain_tables=retain)
+        self.assertNotEqual(reindexed.fingerprint, inspected.fingerprint)
+        self.assertNotEqual(
+            reindexed.provenance['tables'][non_label.name]['sha256'],
+            inspected.provenance['tables'][non_label.name]['sha256'],
+        )
+
+        # Symlink escaping shared data on a non-retained ECB master table is rejected.
+        ecb_master = next(
+            t for t in rules.TABLES
+            if not t.localized and t.cipher == 'ecb'
+            and t.name not in {r.name for r in (*rules.CORE_TABLES, *rules.ECONOMY_TABLES)}
+        )
+        ecb_path = self.source(ecb_master)
+        outside = self.root / 'outside_ecb.dat'
+        outside.write_bytes(ecb_path.read_bytes())
+        ecb_path.unlink()
+        ecb_path.symlink_to(outside)
+        with self.assertRaisesRegex(ValueError, 'escapes shared data'):
+            native_inputs.inspect(self.config, retain_tables=retain)
+
     def test_given_complete_snapshot_when_projected_then_advertise_only_unique_published_versions(self):
         self.fixture();prep.prepare_data(self.config);pack=prep.load_prepared(self.config)
         spec={'c1qYg84Q':[{'a4hXTIm0':rules.INDEX.name,'wM9AfX6I':'999'},
@@ -561,6 +624,42 @@ class CompleteTablePreparation(unittest.TestCase):
         self.saved(5);prep.prepare_data(self.config);self.assertEqual(len(prep.open_prepared(self.config).files),364)
         self.saved(2)
         with self.assertRaisesRegex(ValueError,'stale'):prep.open_prepared(self.config)
+
+    def test_given_active_snapshot_and_corrupt_non_label_table_when_prepared_then_reject_and_keep_prior_snapshot(self):
+        import revival_summons
+        from ios_server import native_inputs, native_text
+
+        self.fixture()
+        self.saved(5)
+        prep.prepare_data(self.config)
+        before_pointer = self.pointer().read_bytes()
+        before_pack = prep.load_prepared(self.config)
+        revival_summons.catalogue.cache_clear()
+        self.addCleanup(revival_summons.catalogue.cache_clear)
+
+        with patch.object(native_inputs, 'collect', side_effect=AssertionError('verify/open used collect')):
+            self.assertTrue(prep.verify_data(self.config)['ok'])
+            self.assertEqual(len(prep.open_prepared(self.config).files), 364)
+        self.assertEqual(revival_summons.catalogue.cache_info().currsize, 0)
+
+        non_label = next(t for t in rules.TABLES if t.localized and t.name not in native_text.SHIPPED_TEXT_TABLES)
+        corrupt_raw = b'valid^row\ncorrupt_missing_caret\n'
+        self.source(non_label).write_bytes(corrupt_raw)
+        idx_path = self.source(rules.INDEX)
+        idx_rows = [row for _, row, _ in master_rows(idx_path.read_bytes(), rules.INDEX.key)]
+        for row in idx_rows:
+            if row.get('a4hXTIm0') == non_label.name:
+                row['zptmZGqa'] = hashlib.md5(corrupt_raw).hexdigest()
+                row['MLOSu5E0'] = str(len(corrupt_raw))
+        idx_path.write_bytes(harness.master(rules.INDEX.key, idx_rows))
+
+        self.assertFalse(prep.verify_data(self.config)['ok'])
+        with self.assertRaisesRegex(ValueError, 'Invalid native text record'):
+            prep.prepare_data(self.config)
+        self.assertEqual(self.pointer().read_bytes(), before_pointer)
+        after_pack = prep.load_prepared(self.config)
+        self.assertEqual(after_pack.manifest, before_pack.manifest)
+        self.assertEqual(after_pack.files, before_pack.files)
 
     def test_given_exact_table_get_and_head_when_served_then_preserve_headers_and_never_fallback(self):
         self.fixture();prep.prepare_data(self.config);pack=prep.load_prepared(self.config)

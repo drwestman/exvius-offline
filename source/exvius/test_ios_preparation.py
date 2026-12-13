@@ -111,6 +111,83 @@ class NativeTableCodec(unittest.TestCase):
         self.assertEqual(decoded_text[1][1], ['MST_KEY_3^Tres^Tres'])
         self.assertEqual([row[2] for row in decoded_text], [1, 1])
 
+    def test_given_readonly_payload_readers_when_decoding_plaintext_and_encrypted_then_match_write_codecs_without_reencrypting(self):
+        from ios_server import table_codec
+        from ios_server.table_codec import MasterPayloadReader, SerialMasterRowDecoder, iter_master_payloads, read_text_records
+
+        self.assertTrue(hasattr(MasterPayloadReader, 'iter_master_payloads'))
+        self.assertTrue(hasattr(MasterPayloadReader, 'read_text_records'))
+
+        sample_rows = [{'id': '1', 'name': 'Riko'}, {'id': '2', 'name': 'Marquis de Léon'}]
+        plain_master = '\n'.join(json.dumps(row, ensure_ascii=False) for row in sample_rows).encode('utf-8') + b'\n'
+        for mode in ('cbc', 'ecb'):
+            enc_master = master('abcdefgh', sample_rows, mode=mode)
+            expected = [row for _, row, _ in master_rows(enc_master, 'abcdefgh', mode=mode)]
+            self.assertEqual(list(iter_master_payloads(enc_master, 'abcdefgh', mode=mode)), expected)
+            self.assertEqual(
+                list(iter_master_payloads(enc_master, 'abcdefgh', mode=mode, row_decoder=SerialMasterRowDecoder())),
+                expected,
+            )
+            self.assertEqual(list(iter_master_payloads(plain_master, 'abcdefgh', mode=mode)), sample_rows)
+
+        sample_records = ['MST_KEY_1^One^One', 'MST_KEY_2^Two^Dos']
+        plain_text = ('\n'.join(sample_records) + '\n').encode('utf-8')
+        for layers in (1, 2):
+            enc_text = text('abcdefgh', sample_records, layers=layers) + text('abcdefgh', ['MST_KEY_3^Three^Tres'], layers=layers)
+            expected_records = [rec for _, lines, _ in text_lines(enc_text, 'abcdefgh') for rec in lines]
+            self.assertEqual(list(read_text_records(enc_text, 'abcdefgh')), expected_records)
+        self.assertEqual(list(read_text_records(plain_text, 'abcdefgh')), sample_records)
+
+        with patch.object(table_codec, '_encrypt_master_row', side_effect=AssertionError('re-encrypted master')) as enc_spy, \
+                patch.object(table_codec, '_ecb', side_effect=AssertionError('encrypted text')) as ecb_spy:
+            self.assertEqual(list(iter_master_payloads(plain_master, 'abcdefgh', mode='cbc')), sample_rows)
+            self.assertEqual(list(iter_master_payloads(plain_master, 'abcdefgh', mode='ecb')), sample_rows)
+            self.assertEqual(list(read_text_records(plain_text, 'abcdefgh')), sample_records)
+        enc_spy.assert_not_called()
+        ecb_spy.assert_not_called()
+
+        bad_masters = (
+            b'',
+            b' \t\r\n',
+            b'{"id":\n',
+            b'{"id":"1"}\n[1, 2]\n',
+            b'[1, 2]\n',
+            b'not-base64\n',
+            b'AAAA\n',
+            b'\xff\n',
+            master('abcdefgh', [['not-an-object']], mode='cbc'),
+            master('abcdefgh', [['not-an-object']], mode='ecb'),
+            master('abcdefgh', [{'id': '1'}], mode='cbc') + b'AAAA\n',
+        )
+        for bad in bad_masters:
+            for mode in ('cbc', 'ecb'):
+                with self.subTest(kind='master', mode=mode, bad=bad):
+                    with self.assertRaises(ValueError):
+                        master_rows(bad, 'abcdefgh', mode=mode)
+                    with self.assertRaises(ValueError):
+                        list(iter_master_payloads(bad, 'abcdefgh', mode=mode))
+        with self.assertRaisesRegex(ValueError, 'Unsupported native master cipher'):
+            list(iter_master_payloads(plain_master, 'abcdefgh', mode='unknown'))
+
+        bad_texts = (
+            b'',
+            b' \t\r\n',
+            b'not-base64\n',
+            b'AAAA\n',
+            b'\xff\n',
+            b'MST_KEY_1^One\nno_caret_here\n',
+            b'^missing_key\n',
+            text('abcdefgh', sample_records, layers=3),
+            text('abcdefgh', ['no_caret_here'], layers=1),
+            text('abcdefgh', ['^missing_key'], layers=2),
+        )
+        for bad in bad_texts:
+            with self.subTest(kind='text', bad=bad):
+                with self.assertRaises(ValueError):
+                    text_lines(bad, 'abcdefgh')
+                with self.assertRaises(ValueError):
+                    list(read_text_records(bad, 'abcdefgh'))
+
 
 class NativePreparation(unittest.TestCase):
     def setUp(self):
@@ -254,6 +331,128 @@ class NativePreparation(unittest.TestCase):
             self.assertEqual(list(pool.map(collect, configs)), expected)
         self.assertNotEqual(expected[0][2], expected[1][2])
         self.assertTrue(all(not config.root.exists() for config in configs))
+
+    def test_given_encrypted_and_plaintext_fixtures_when_inspected_then_match_serial_oracle_and_bound_retained_sources(self):
+        import revival_summons
+        from ios_server import native_inputs, native_text
+        from ios_server.table_codec import SerialMasterRowDecoder
+
+        class SerialOraclePayloadReader:
+            def iter_master_payloads(self, raw, key, *, mode='cbc', row_decoder=None):
+                for _, row, _ in master_rows(raw, key, mode=mode, row_decoder=SerialMasterRowDecoder()):
+                    yield row
+
+            def read_text_records(self, raw, key):
+                for _, lines, _ in text_lines(raw, key):
+                    yield from lines
+
+        class CatalogueBannerLoader:
+            def load(self):
+                return revival_summons.catalogue()
+
+        self.fixture()
+        for layout in ('encrypted', 'plaintext'):
+            with self.subTest(layout=layout):
+                if layout == 'plaintext':
+                    index_rows = [row for _, row, _ in master_rows(self.source(rules.INDEX).read_bytes(), rules.INDEX.key)]
+                    by_name = {row.get('a4hXTIm0'): row for row in index_rows}
+                    for table in rules.INPUT_TABLES:
+                        if table.name == rules.INDEX.name:
+                            continue
+                        path = self.source(table)
+                        if table.localized:
+                            lines = [rec for _, recs, _ in text_lines(path.read_bytes(), table.key) for rec in recs]
+                            raw = ('\n'.join(lines) + '\n').encode('utf-8')
+                            path.write_bytes(raw)
+                            by_name[table.name]['MLOSu5E0'] = str(len(raw))
+                            by_name[table.name]['zptmZGqa'] = hashlib.md5(raw).hexdigest()
+                        else:
+                            rows = [row for _, row, _ in master_rows(path.read_bytes(), table.key, mode=table.cipher)]
+                            raw = ('\n'.join(json.dumps(r, ensure_ascii=False) for r in rows) + '\n').encode('utf-8')
+                            path.write_bytes(raw)
+                    self.source(rules.INDEX).write_bytes(
+                        ('\n'.join(json.dumps(r, ensure_ascii=False) for r in index_rows) + '\n').encode('utf-8')
+                    )
+
+                revival_summons.catalogue.cache_clear()
+                self.addCleanup(revival_summons.catalogue.cache_clear)
+
+                retain = ('F_RESOURCE_MST', 'F_RESOURCE_VERSION_MST_LOCALIZE', 'F_RESOURCE_CHECKSUM_MST')
+                inspected = native_inputs.inspect(self.config, retain_tables=retain)
+                self.assertEqual(revival_summons.catalogue.cache_info().currsize, 0)
+                self.assertEqual(set(inspected.retained_sources), set(retain))
+                for name in retain:
+                    self.assertEqual(inspected.retained_sources[name][1], self.source(rules.BY_NAME[name]).read_bytes())
+
+                empty_retain = native_inputs.inspect(self.config)
+                self.assertEqual(empty_retain.retained_sources, {})
+                self.assertEqual(revival_summons.catalogue.cache_info().currsize, 0)
+
+                collected = collect(self.config)
+                self.assertEqual(revival_summons.catalogue.cache_info().currsize, 0)
+                self.assertEqual(set(collected[0]), {table.name for table in rules.INPUT_TABLES})
+
+                oracle = native_inputs.inspect(
+                    self.config,
+                    retain_tables=retain,
+                    banner_loader=CatalogueBannerLoader(),
+                    payload_reader=SerialOraclePayloadReader(),
+                )
+                for result in (inspected, empty_retain, oracle):
+                    self.assertEqual(
+                        (result.provenance, result.fingerprint, result.context, result.labels),
+                        (collected[1], collected[2], collected[3], collected[4]),
+                    )
+
+        metadata = self.root / 'metadata'
+        for name in native_inputs.DOCUMENTS:
+            target = metadata / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((native_inputs.HERE / name).read_bytes())
+        with patch.object(native_inputs, 'HERE', metadata):
+            patched_inspected = native_inputs.inspect(self.config)
+            patched_collected = collect(self.config)
+        self.assertEqual(patched_inspected.fingerprint, patched_collected[2])
+        self.assertEqual(patched_inspected.labels, patched_collected[4])
+
+        non_label = next(t for t in rules.INPUT_TABLES if t.localized and t.name not in native_text.SHIPPED_TEXT_TABLES)
+        non_label_path = self.source(non_label)
+        st = non_label_path.stat()
+        orig_non_label = non_label_path.read_text(encoding='utf-8')
+        edited_non_label = orig_non_label.replace('Keep', 'K33p', 1)
+        self.assertEqual(len(edited_non_label.encode('utf-8')), st.st_size)
+        non_label_path.write_text(edited_non_label, encoding='utf-8')
+        os.utime(non_label_path, ns=(st.st_atime_ns, st.st_mtime_ns))
+        with self.assertRaisesRegex(ValueError, 'checksum disagrees'):
+            native_inputs.inspect(self.config)
+        non_label_path.write_text(orig_non_label, encoding='utf-8')
+        os.utime(non_label_path, ns=(st.st_atime_ns, st.st_mtime_ns))
+
+        other_master = next(
+            t for t in rules.INPUT_TABLES
+            if not t.localized and t.name not in {r.name for r in (*rules.CORE_TABLES, *rules.ECONOMY_TABLES)}
+        )
+        master_path = self.source(other_master)
+        mst_stat = master_path.stat()
+        orig_master = master_path.read_text(encoding='utf-8')
+        edited_master = orig_master.replace('"1"', '"2"', 1)
+        self.assertEqual(len(edited_master.encode('utf-8')), mst_stat.st_size)
+        master_path.write_text(edited_master, encoding='utf-8')
+        os.utime(master_path, ns=(mst_stat.st_atime_ns, mst_stat.st_mtime_ns))
+        edited_inspected = native_inputs.inspect(self.config)
+        self.assertNotEqual(edited_inspected.fingerprint, inspected.fingerprint)
+        self.assertNotEqual(
+            edited_inspected.provenance['tables'][other_master.name]['sha256'],
+            inspected.provenance['tables'][other_master.name]['sha256'],
+        )
+        master_path.write_text(orig_master, encoding='utf-8')
+
+        outside = self.root / 'outside_table.dat'
+        outside.write_bytes(non_label_path.read_bytes())
+        non_label_path.unlink()
+        non_label_path.symlink_to(outside)
+        with self.assertRaisesRegex(ValueError, 'escapes shared data'):
+            native_inputs.inspect(self.config)
 
     def test_given_changed_inputs_when_prepared_then_increase_versions_and_keep_old_generation(self):
         self.fixture(); prep.prepare_data(self.config)
@@ -399,6 +598,57 @@ class NativePreparation(unittest.TestCase):
         self.assertEqual({str(p): p.read_bytes() for p in self.config.root.rglob('*') if p.is_file()}, listing)
         self.assertFalse({'capture_server', 'ffbe_state', 'player_state', 'data_paths'} & (set(sys.modules) - before_modules))
         self.assert_shared()
+
+    def test_given_prepared_snapshot_when_verified_or_opened_then_use_lean_inspection_and_detect_tampering(self):
+        import revival_economy
+        import revival_summons
+        from ios_server import native_inputs, native_text, sound_inputs
+
+        self.fixture()
+        data = {}
+        revival_economy.initialize(data)
+        self.config.state_file.parent.mkdir(parents=True, exist_ok=True)
+        self.config.state_file.write_text(json.dumps(data), encoding='utf-8')
+        prep.prepare_data(self.config)
+        before_modules = set(sys.modules)
+        listing = {str(p): p.read_bytes() for p in self.config.root.rglob('*') if p.is_file()}
+        revival_summons.catalogue.cache_clear()
+        self.addCleanup(revival_summons.catalogue.cache_clear)
+
+        with InstanceLock(self.config.root), \
+                patch('pathlib.Path.mkdir', side_effect=AssertionError('query created directory')), \
+                patch('socket.socket', side_effect=AssertionError('query opened socket')), \
+                patch.object(native_inputs, 'collect', side_effect=AssertionError('read-only query used collect')), \
+                patch.object(native_inputs, 'inspect', wraps=native_inputs.inspect) as inspect_spy:
+            report = prep.verify_data(self.config)
+            opened = prep.open_prepared(self.config)
+
+        self.assertTrue(report['ok'])
+        self.assertEqual(len(opened.files), 364)
+        self.assertEqual(revival_summons.catalogue.cache_info().currsize, 0)
+        self.assertEqual(inspect_spy.call_count, 2)
+        expected_no_sounds = {rules.RESOURCE.name, 'F_RESOURCE_VERSION_MST_LOCALIZE', 'F_RESOURCE_CHECKSUM_MST'}
+        for call in inspect_spy.call_args_list:
+            self.assertEqual(set(call.kwargs['retain_tables']), expected_no_sounds)
+        self.assertEqual(
+            set(prep._resource_tables(vortex_art=True, sounds=True)),
+            {t.name for t in sound_inputs.TABLES},
+        )
+        self.assertEqual(len(prep._resource_tables(vortex_art=True, sounds=True)), 6)
+        self.assertEqual({str(p): p.read_bytes() for p in self.config.root.rglob('*') if p.is_file()}, listing)
+        self.assertFalse({'capture_server', 'ffbe_state', 'player_state', 'data_paths'} & (set(sys.modules) - before_modules))
+
+        non_label = next(t for t in rules.INPUT_TABLES if t.localized and t.name not in native_text.SHIPPED_TEXT_TABLES)
+        non_label_path = self.source(non_label)
+        st = non_label_path.stat()
+        orig = non_label_path.read_bytes()
+        edited = text(non_label.key, ['original^Tamp^Tamp'])
+        self.assertEqual(len(edited), len(orig))
+        non_label_path.write_bytes(edited)
+        os.utime(non_label_path, ns=(st.st_atime_ns, st.st_mtime_ns))
+        self.assertFalse(prep.verify_data(self.config)['ok'])
+        with self.assertRaises(ValueError):
+            prep.open_prepared(self.config)
 
     def test_project_versions_targeted_cloning_parity_and_diagnostic_import_isolation(self):
         import copy

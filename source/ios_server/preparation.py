@@ -31,16 +31,48 @@ def _sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def _inputs(config):
-    from ios_server.native_inputs import collect
+def _resource_tables(*, vortex_art=False, sounds=False) -> frozenset[str]:
+    from ios_server import upfront_resources
+    needed = {rules.RESOURCE.name, upfront_resources.VERSIONS, upfront_resources.CHECKSUM}
+    if vortex_art:
+        from ios_server import vortex_art as art_rules
+        needed.update(table.name for table in art_rules.TABLES)
+        needed.update(('F_RESOURCE_MAP_MST', 'F_RESOURCE_MAP_VERSION_MST_LOCALIZE'))
+        if art_rules.INNER_ICONS_ENABLED:
+            needed.update(('F_ICON_MST', 'F_DUNGEON_MST'))
+    if sounds:
+        from ios_server import sound_inputs
+        needed.update(table.name for table in sound_inputs.TABLES)
+    return frozenset(needed)
+
+
+def _inputs(config, *, retain_tables=None):
+    from ios_server.native_inputs import collect, inspect
     try:
-        return collect(config)
+        if retain_tables is None:
+            return collect(config)
+        inspected = inspect(config, retain_tables=retain_tables)
+        return (
+            inspected.retained_sources,
+            inspected.provenance,
+            inspected.fingerprint,
+            inspected.context,
+            inspected.labels,
+        )
     except (KeyError, TypeError, AttributeError) as exc:
         raise ValueError(f'Invalid native preparation metadata: {exc}') from exc
 
 
-def _complete_inputs(config, vortex_art=False, sounds=False, *, cpk_policy=cpk_foreground_policy.DEFAULT_POLICY):
-    sources, records, fingerprint, context, labels = _inputs(config)
+def _complete_inputs(
+    config,
+    vortex_art=False,
+    sounds=False,
+    *,
+    cpk_policy=cpk_foreground_policy.DEFAULT_POLICY,
+    retain_all_tables=True,
+):
+    retain_tables = None if retain_all_tables else _resource_tables(vortex_art=vortex_art, sounds=sounds)
+    sources, records, fingerprint, context, labels = _inputs(config, retain_tables=retain_tables)
     art = None
     if vortex_art:
         from ios_server.vortex_art import collect
@@ -280,8 +312,9 @@ def verify_data(config):
         if snapshot is None:
             return {'ok': False, 'scope': SCOPE, 'prepared': False, 'gameplay_ready': False,
                     'error': 'No native table snapshot. Run prepare-data with the selected --data root.'}
-        _, records, fingerprint, context, _, _, _ = _complete_inputs(config, 'packs' in snapshot.manifest,
-                                                                   'sounds' in snapshot.manifest)
+        _, records, fingerprint, context, _, _, _ = _complete_inputs(
+            config, 'packs' in snapshot.manifest, 'sounds' in snapshot.manifest, retain_all_tables=False
+        )
         if (snapshot.manifest['fingerprint'] != fingerprint or snapshot.manifest['sources'] != records
                 or snapshot.manifest['source_root'] != str(config.data)
                 or snapshot.manifest['pipeline_version'] != rules.PIPELINE_VERSION
@@ -297,8 +330,9 @@ def open_prepared(config):
     snapshot = load_prepared(config)
     if snapshot is None or snapshot.manifest['version'] not in (3, 4, 5, 6):
         raise ValueError('Complete native tables are missing. Run prepare-data.')
-    _, records, fingerprint, context, _, _, _ = _complete_inputs(config, 'packs' in snapshot.manifest,
-                                                               'sounds' in snapshot.manifest)
+    _, records, fingerprint, context, _, _, _ = _complete_inputs(
+        config, 'packs' in snapshot.manifest, 'sounds' in snapshot.manifest, retain_all_tables=False
+    )
     if (snapshot.manifest['fingerprint'] != fingerprint or snapshot.manifest['sources'] != records
             or snapshot.manifest['preparation'] != context or snapshot.manifest['source_root'] != str(config.data)
             or snapshot.manifest['pipeline_version'] != rules.PIPELINE_VERSION):

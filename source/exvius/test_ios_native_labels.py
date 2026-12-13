@@ -112,6 +112,151 @@ class NativeLabelPolicy(unittest.TestCase):
         self.assertEqual((by['950000000']['e4mG8jTc'],by['950000000']['uYcL8IQ1']),('4','5'))
         self.assertEqual(rows,before)
 
+    def test_given_guarded_shipped_mapping_when_planning_labels_then_read_only_shipped_text_tables(self):
+        from collections.abc import Mapping
+
+        self.assertIsInstance(labels.SHIPPED_TEXT_TABLES, frozenset)
+        self.assertEqual(len(labels.SHIPPED_TEXT_TABLES), 21)
+        for name in labels.SHIPPED_TEXT_TABLES:
+            self.assertTrue(rules.BY_NAME[name].localized, name)
+
+        doc = documents()
+        doc['content/ios_text_items.json']['items'] = {kind + ':1': 'Item ' + kind for kind in labels.ITEM_TEXT}
+        base_shipped = {
+            table.name: {'MST_GACHA_NAME_1': 'Retail'} if table.name == 'F_TEXT_GACHA' else {}
+            for table in rules.TABLES if table.localized
+        }
+        accessed = set()
+
+        class GuardedShipped(Mapping):
+            def __getitem__(self, key):
+                if key not in labels.SHIPPED_TEXT_TABLES:
+                    raise AssertionError(f'plan() read unshipped localized table: {key}')
+                accessed.add(key)
+                return base_shipped[key]
+
+            def get(self, key, default=None):
+                if key not in labels.SHIPPED_TEXT_TABLES:
+                    raise AssertionError(f'plan() read unshipped localized table via get(): {key}')
+                accessed.add(key)
+                return base_shipped.get(key, default)
+
+            def __iter__(self):
+                return iter(base_shipped)
+
+            def __len__(self):
+                return len(base_shipped)
+
+        banners = [
+            {'id': '1', 'name': 'Keep', 'draws': 1},
+            {'id': '2', 'name': 'Override', 'name_override': True, 'steps': [{}]},
+            {'id': '3', 'name': 'Select', 'selection': True},
+        ]
+        products = [
+            {'jPV7Xc4N': str(idx), 'P4puB2ch': f'{kind}:99:2'}
+            for idx, kind in enumerate(sorted(labels.REWARD_NAMES), start=1)
+        ]
+        out_guarded, report_guarded = labels.plan(GuardedShipped(), doc, banners, products, {})
+        out_full, report_full = labels.plan(base_shipped, doc, banners, products, {})
+        self.assertEqual(out_guarded, out_full)
+        self.assertEqual(report_guarded, report_full)
+        self.assertTrue(accessed <= labels.SHIPPED_TEXT_TABLES)
+        self.assertEqual(accessed, labels.SHIPPED_TEXT_TABLES)
+
+    def test_given_real_gacha_corpus_when_slim_banner_loader_runs_then_match_catalogue_without_populating_cache(self):
+        import dataclasses
+        import tempfile
+        import revival_deals
+        import revival_summons
+        from ios_server import native_inputs
+
+        self.assertTrue(dataclasses.is_dataclass(native_inputs.InspectedInputs))
+        inspected = native_inputs.InspectedInputs({}, {}, '0' * 64, {}, {})
+        with self.assertRaises(dataclasses.FrozenInstanceError):
+            inspected.fingerprint = '1' * 64
+
+        revival_summons.catalogue.cache_clear()
+        revival_deals.banners.cache_clear()
+        revival_deals.printed.cache_clear()
+        self.addCleanup(revival_summons.catalogue.cache_clear)
+        self.addCleanup(revival_summons._standard.cache_clear)
+        self.addCleanup(revival_deals.banners.cache_clear)
+        self.addCleanup(revival_deals.printed.cache_clear)
+
+        loader: native_inputs.BannerLabelLoader = native_inputs.SlimBannerLabelLoader()
+        with patch.object(revival_summons, 'catalogue', side_effect=AssertionError('catalogue called')), \
+                patch.object(revival_deals, 'apply_printed', side_effect=AssertionError('apply_printed called')):
+            slim_banners = loader.load()
+
+        self.assertEqual(revival_summons.catalogue.cache_info().currsize, 0)
+        self.assertEqual(revival_deals.banners.cache_info().currsize, 0)
+        self.assertEqual(revival_deals.printed.cache_info().currsize, 0)
+
+        full_banners = revival_summons.catalogue()
+        shipped = {name: {} for name in labels.TEXT_SPECS}
+        shipped['F_TEXT_GACHA'] = {'MST_GACHA_NAME_150': 'Existing Standard'}
+        doc = {name: json.loads((native_inputs.HERE / name).read_bytes()) for name in native_inputs.DOCUMENTS}
+        slim_out, slim_cov = labels.plan(shipped, doc, slim_banners, [], {})
+        full_out, full_cov = labels.plan(shipped, doc, full_banners, [], {})
+        self.assertEqual(slim_out, full_out)
+        self.assertEqual(slim_cov, full_cov)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            adversarial = {
+                'gacha_catalogue.json': {'banners': [
+                    {
+                        'id': '101',
+                        'name': 'Nested Selection',
+                        'selection': {'id': 'inner-sel', 'steps': [1, 2, 3], 'pool': {'tiers': [{'id': 't1'}]}},
+                        'draws': 3,
+                    },
+                    {
+                        'id': '102',
+                        'name': 'Empty Selection Dict',
+                        'selection': {},
+                        'steps': [{'id': 'step1', 'banners': [1], 'deep': {'a': 1}}, {'other': 2}],
+                    },
+                ]},
+                'gacha_community.json': {'banners': [
+                    {'id': '103', 'name': 'Empty Steps', 'steps': [], 'draws': 5},
+                ]},
+                'gacha_named.json': {'banners': [
+                    {'id': '104', 'name': 'Name Override Dict', 'name_override': {'id': 'nested'}, 'steps': [{}]},
+                ]},
+                'gacha_authored.json': {'banners': [
+                    {'id': '105', 'name': 'Default Draws'},
+                ]},
+                'gacha_deals.json': {'banners': [
+                    {'id': '101', 'name': 'Deal Override', 'selection': {'x': 1}, 'draws': 11},
+                ]},
+                'gacha_standard.json': {'banners': [
+                    {'id': '101', 'name': 'Standard Should Not Override'},
+                    {'id': '106', 'name': 'Served Standard', 'draws': 10},
+                    {'id': '107', 'name': 'Unserved Standard', 'serve': False},
+                ]},
+            }
+            for filename, payload in adversarial.items():
+                (root / filename).write_text(json.dumps(payload), encoding='utf-8')
+            revival_summons.catalogue.cache_clear()
+            revival_summons._standard.cache_clear()
+            revival_deals.banners.cache_clear()
+            with patch.object(revival_summons, 'HERE', root), patch.object(revival_deals, 'HERE', root):
+                slim_syn = native_inputs.SlimBannerLabelLoader().load()
+                self.assertEqual(revival_summons.catalogue.cache_info().currsize, 0)
+                full_syn = revival_summons.catalogue()
+            self.assertEqual(
+                labels.plan(shipped, documents(), slim_syn, [], {}),
+                labels.plan(shipped, documents(), full_syn, [], {}),
+            )
+
+            outside = root.parent / 'outside_gacha.json'
+            outside.write_text('{"banners":[]}', encoding='utf-8')
+            (root / 'gacha_standard.json').unlink()
+            (root / 'gacha_standard.json').symlink_to(outside)
+            with self.assertRaisesRegex(ValueError, 'escapes'):
+                native_inputs.SlimBannerLabelLoader(root=root).load()
+
 
 class NativeLabelPreparation(unittest.TestCase):
     setUp=harness.NativePreparation.setUp
