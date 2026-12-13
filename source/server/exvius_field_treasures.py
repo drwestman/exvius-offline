@@ -1,8 +1,10 @@
 """Native chest master rows and durable settlement of reported treasure IDs."""
-from functools import lru_cache
 from copy import deepcopy
+from dataclasses import dataclass
+from functools import lru_cache
 import json
 from pathlib import Path
+from typing import Callable
 
 from ffbe_state import State, _note
 from player_state import switch_position
@@ -17,6 +19,28 @@ CHEST_CHANNELS = {20: 'Z7G0yxXe', 21: 'Mh1BA4uv', 22: '30u6XYiB', 23: '95JxZzuG'
 def _rows(request, group):
     rows = request.get(group)
     return [row for row in rows if isinstance(row, dict)] if isinstance(rows, list) else []
+
+
+@dataclass(frozen=True)
+class TreasureIntent:
+    """Decoded treasure-settlement rows extracted from one request body."""
+
+    towns: tuple[dict, ...]
+    nodes: tuple[dict, ...]
+    results: tuple[dict, ...]
+
+    def pending(self, out: dict) -> bool:
+        """Return whether ``out`` and this request carry stageable treasure input."""
+        return bool(self.towns) or bool(self.nodes and self.results and RESULT in out)
+
+
+def read_intent(request: dict) -> TreasureIntent:
+    """Extract stageable town and mission treasure rows from a decoded request."""
+    return TreasureIntent(
+        towns=tuple(_rows(request, 'JcxS6A8N')),
+        nodes=tuple(_rows(request, 'jQsE54Iz')),
+        results=tuple(_rows(request, RESULT)),
+    )
 
 
 def _credit(iid, row):
@@ -47,9 +71,9 @@ def _credit(iid, row):
     return True
 
 
-def _mission_treasures(out, request):
-    nodes = _rows(request, 'jQsE54Iz')
-    results = _rows(request, RESULT)
+def _mission_treasures(out, intent):
+    nodes = intent.nodes
+    results = intent.results
     if not nodes or not results or RESULT not in out:
         return out
     attempt = State.player.data.get('exvius_repeat', {}).get('attempt', {})
@@ -145,7 +169,13 @@ def catalogue():
     return _projectable_catalogue() if State.player is not None else _raw_catalogue()
 
 
-def serve(spec, plaintext, reply_id=None):
+def serve(
+    spec,
+    plaintext,
+    reply_id=None,
+    *,
+    snapshot: Callable[[dict], dict] = deepcopy,
+):
     """The GL9 script otherwise skips rewards when FieldTreasureMst is absent."""
     if not isinstance(spec, dict) or State.player is None:
         return spec
@@ -160,17 +190,20 @@ def serve(spec, plaintext, reply_id=None):
         return out
     if not isinstance(req, dict) or State.player.mode == 'frozen':
         return out
+    intent = read_intent(req)
+    if not intent.pending(out):
+        return out
     # GL9 TownUpdateRequest::createBody: NiG2wL3A is TreasureGetInfoList::toCsv.
-    before, dirty_before = deepcopy(State.player.data), State.player.dirty
+    before, dirty_before = snapshot(State.player.data), State.player.dirty
     try:
-        return _settle(out, req)
+        return _settle(out, intent)
     except Exception:
         State.player.data, State.player.dirty = before, dirty_before
         raise
 
 
-def _settle(out, req):
-    for node in _rows(req, 'JcxS6A8N'):
+def _settle(out, intent):
+    for node in intent.towns:
         from exvius_actions import _mst
         town = str(node.get('Gh92V3Tx') or '')
         if town in _mst('F_TOWN_MST.ndjson', 'Gh92V3Tx'):
@@ -197,4 +230,4 @@ def _settle(out, req):
                 if str(node.get('Gh92V3Tx')) not in _mst('F_TOWN_MST.ndjson', 'Gh92V3Tx'):
                     continue
             _credit(iid, row)
-    return _mission_treasures(out, req)
+    return _mission_treasures(out, intent)

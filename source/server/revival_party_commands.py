@@ -888,6 +888,32 @@ def _apply_beast_rows(
     return beast_changed
 
 
+def _decode_json_body(plaintext: str) -> tuple[object | None, bool]:
+    """Decode one JSON request body, returning ``(value, ok)`` without raising."""
+    try:
+        return json.JSONDecoder().raw_decode(plaintext)[0], True
+    except Exception:  # noqa: BLE001 - malformed request body must never break the reply
+        return None, False
+
+
+def deck_edit_rows(req: object) -> list | None:
+    """Extract ``5Eb0Rig6`` deck-edit rows when ``req`` is a JSON object with a list group."""
+    rows = req.get(PARTY_DECK_GROUP) if isinstance(req, dict) else None
+    return rows if isinstance(rows, list) else None
+
+
+def needs_deck_edit_stage(plaintext: str | None, mode: str | None) -> bool:
+    """Return whether ``handle_party_deck_edit`` must enter staged execution."""
+    if not plaintext:
+        return False
+    if mode == 'frozen':
+        return True
+    decoded, ok = _decode_json_body(plaintext)
+    if not ok:
+        return True
+    return deck_edit_rows(decoded) is not None
+
+
 def apply_party_deck_edit(
     player,
     plaintext: str | None,
@@ -903,13 +929,12 @@ def apply_party_deck_edit(
     if player.mode == 'frozen':
         note_fn('apply_party_edit: frozen state policy -- deck edit not applied')
         return False
-    try:
-        req = json.JSONDecoder().raw_decode(plaintext)[0]
-    except Exception:  # noqa: BLE001 - malformed request body must never break the reply
+    req, ok = _decode_json_body(plaintext)
+    if not ok:
         note_fn('apply_party_edit: request body did not parse as JSON; deck edit dropped')
         return False
-    rows = req.get(PARTY_DECK_GROUP) if isinstance(req, dict) else None
-    if not isinstance(rows, list):
+    rows = deck_edit_rows(req)
+    if rows is None:
         return False
 
     candidate = copy.deepcopy(player) if atomic else player
@@ -1006,17 +1031,45 @@ def handle_unit_equip(spec, req) -> dict:
     return _refresh(spec)
 
 
-def handle_party_deck_edit(plaintext: str | None) -> None:
-    """Pipeline adapter for ``PartyDeckEditRequest`` (``TS5Dx9aZ``) on ``ios-revival``."""
-    from ffbe_player import score_quest_action
+def _default_player_mode() -> str | None:
+    from ffbe_state import State
+
+    player = State.player
+    return None if player is None else player.mode
+
+
+def _default_note(msg: str) -> None:
     from ffbe_state import _note
 
-    _run_staged_command(
+    _note(msg)
+
+
+def _default_beast_linked() -> None:
+    from ffbe_player import score_quest_action
+
+    score_quest_action('49')
+
+
+def handle_party_deck_edit(
+    plaintext: str | None,
+    *,
+    stage: Callable[[Callable[[object], bool]], None] = _run_staged_command,
+    player_mode: Callable[[], str | None] | None = None,
+    note_fn: Callable[[str], None] | None = None,
+    on_beast_linked: Callable[[], None] | None = None,
+) -> None:
+    """Pipeline adapter for ``PartyDeckEditRequest`` (``TS5Dx9aZ``) on ``ios-revival``."""
+    mode = player_mode() if player_mode is not None else _default_player_mode()
+    if mode is None or not needs_deck_edit_stage(plaintext, mode):
+        return
+    resolved_note = _default_note if note_fn is None else note_fn
+    resolved_beast = _default_beast_linked if on_beast_linked is None else on_beast_linked
+    stage(
         lambda target: apply_party_deck_edit(
             target,
             plaintext,
-            on_beast_linked=lambda: score_quest_action('49'),
-            note_fn=_note,
+            on_beast_linked=resolved_beast,
+            note_fn=resolved_note,
             atomic=False,
         )
     )
