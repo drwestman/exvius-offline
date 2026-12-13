@@ -2,15 +2,20 @@
 set -euo pipefail
 
 LABEL="com.exvius-offline.bolt-agy-nightly"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SOURCE_PLIST="${SCRIPT_DIR}/launchd/${LABEL}.plist"
 PLIST_PATH="${HOME}/Library/LaunchAgents/${LABEL}.plist"
 DOMAIN="gui/$(id -u)"
 
-if [[ ! -f "${PLIST_PATH}" ]]; then
-    echo "Error: plist not found at ${PLIST_PATH}" >&2
+if [[ ! -f "${SOURCE_PLIST}" ]]; then
+    echo "Error: tracked plist not found at ${SOURCE_PLIST}" >&2
     exit 1
 fi
 
-plutil -lint "${PLIST_PATH}" >/dev/null
+plutil -lint "${SOURCE_PLIST}" >/dev/null
+
+mkdir -p "${HOME}/Library/LaunchAgents"
+install -m 600 "${SOURCE_PLIST}" "${PLIST_PATH}"
 
 if launchctl list "${LABEL}" >/dev/null 2>&1; then
     echo "Unloading ${LABEL} from ${DOMAIN}..."

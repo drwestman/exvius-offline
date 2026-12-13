@@ -108,6 +108,31 @@ start_watchdog() {
 cat > "${PROMPT_FILE}"
 mkdir -p "$(dirname "${CODEX_OUTPUT_LAST_MESSAGE}")"
 
+if [[ -n "${BOLT_LOG_DIR:-}" ]]; then
+    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+    REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+    LOG_ROTATOR_PYTHON="${BOLT_LOG_ROTATOR_PYTHON:-${REPO_ROOT}/.venv-ios/bin/python}"
+    if [[ ! -x "${LOG_ROTATOR_PYTHON}" ]]; then
+        LOG_ROTATOR_PYTHON="python3"
+    fi
+    mkdir -p "${BOLT_LOG_DIR}"
+    chmod 700 "${BOLT_LOG_DIR}"
+    PYTHONPATH="${REPO_ROOT}/source${PYTHONPATH:+:${PYTHONPATH}}" \
+        "${LOG_ROTATOR_PYTHON}" -B -m exvius.nightly_log_rotation apply \
+        --log-dir "${BOLT_LOG_DIR}" \
+        --retention-days "${BOLT_LOG_RETENTION_DAYS:-14}" \
+        --tz "${TZ:-America/New_York}" >/dev/null
+    if [[ ! -e "${BOLT_LOG_DIR}/run.log" ]]; then
+        : > "${BOLT_LOG_DIR}/run.log"
+        chmod 600 "${BOLT_LOG_DIR}/run.log"
+    fi
+    if [[ ! -e "${BOLT_LOG_DIR}/error.log" ]]; then
+        : > "${BOLT_LOG_DIR}/error.log"
+        chmod 600 "${BOLT_LOG_DIR}/error.log"
+    fi
+    exec >> "${BOLT_LOG_DIR}/run.log" 2>> "${BOLT_LOG_DIR}/error.log"
+fi
+
 START_EPOCH="$(date +%s)"
 printf '=== [bolt-nightly] start=%s model=%s reasoning_effort=%s hard_timeout=%ss ===\n' \
     "$(date '+%Y-%m-%dT%H:%M:%S%z')" "${CODEX_MODEL}" "${CODEX_REASONING_EFFORT}" "${HARD_TIMEOUT_SECONDS}"

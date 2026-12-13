@@ -5,10 +5,13 @@ import os
 from pathlib import Path
 import select
 import signal
+import stat
 import subprocess
 import tempfile
 import time
 import unittest
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 RUNNER = REPO_ROOT / "scripts" / "run_bolt_nightly.sh"
@@ -388,6 +391,100 @@ while true; do sleep 0.05; done
                     )
             finally:
                 os.close(r_fd)
+
+    def test_bolt_log_dir_unset_preserves_stdout_and_stderr(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            tmp_base = root / "tmp_base"
+            tmp_base.mkdir()
+            output_last = root / "logs" / "latest-summary.md"
+            stub = self._write_stub(
+                root,
+                'echo "codex-stdout"\necho "codex-stderr" >&2\n',
+            )
+            env = self._base_env(stub, tmp_base, output_last)
+            env.pop("BOLT_LOG_DIR", None)
+            res = subprocess.run(
+                [str(RUNNER)],
+                input="prompt",
+                text=True,
+                capture_output=True,
+                env=env,
+                check=False,
+            )
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertIn("start=", res.stdout)
+            self.assertIn("codex-stdout", res.stdout)
+            self.assertIn("end=", res.stdout)
+            self.assertIn("codex-stderr", res.stderr)
+
+    def test_bolt_log_dir_set_rotates_prior_logs_and_preserves_summary(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            tmp_base = root / "tmp_base"
+            tmp_base.mkdir()
+            log_dir = root / "Bolt"
+            log_dir.mkdir(mode=0o700)
+            output_last = log_dir / "latest-summary.md"
+            output_last.write_text("# previous summary\n", encoding="utf-8")
+
+            ny_tz = ZoneInfo("America/New_York")
+            yesterday = (datetime.now(tz=ny_tz) - timedelta(days=1)).replace(
+                hour=2, minute=0, second=0, microsecond=0
+            )
+            expired_day = (datetime.now(tz=ny_tz) - timedelta(days=20)).date()
+
+            old_run = log_dir / "run.log"
+            old_err = log_dir / "error.log"
+            expired_archive = log_dir / f"error.{expired_day.isoformat()}.log"
+            old_run.write_text("prior codex run\n", encoding="utf-8")
+            old_err.write_text("prior codex err\n", encoding="utf-8")
+            expired_archive.write_text("expired\n", encoding="utf-8")
+            os.utime(old_run, (yesterday.timestamp(), yesterday.timestamp()))
+            os.utime(old_err, (yesterday.timestamp(), yesterday.timestamp()))
+
+            stub = self._write_stub(
+                root,
+                'echo "fresh-codex-stdout"\necho "fresh-codex-stderr" >&2\n',
+            )
+            res = subprocess.run(
+                [str(RUNNER)],
+                input="prompt",
+                text=True,
+                capture_output=True,
+                env=self._base_env(
+                    stub,
+                    tmp_base,
+                    output_last,
+                    BOLT_LOG_DIR=str(log_dir),
+                    BOLT_LOG_RETENTION_DAYS="14",
+                    TZ="America/New_York",
+                ),
+                check=False,
+            )
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertEqual(res.stdout, "")
+            self.assertEqual(res.stderr, "")
+
+            archived_run = log_dir / f"run.{yesterday.date().isoformat()}.log"
+            archived_err = log_dir / f"error.{yesterday.date().isoformat()}.log"
+            self.assertTrue(archived_run.exists())
+            self.assertTrue(archived_err.exists())
+            self.assertEqual(archived_run.read_text(encoding="utf-8"), "prior codex run\n")
+            self.assertEqual(archived_err.read_text(encoding="utf-8"), "prior codex err\n")
+            self.assertFalse(expired_archive.exists())
+            self.assertTrue(output_last.exists())
+            self.assertEqual(output_last.read_text(encoding="utf-8"), "# previous summary\n")
+
+            new_run_text = (log_dir / "run.log").read_text(encoding="utf-8")
+            new_err_text = (log_dir / "error.log").read_text(encoding="utf-8")
+            self.assertIn("start=", new_run_text)
+            self.assertIn("fresh-codex-stdout", new_run_text)
+            self.assertIn("end=", new_run_text)
+            self.assertIn("fresh-codex-stderr", new_err_text)
+            self.assertEqual(stat.S_IMODE(log_dir.stat().st_mode), 0o700)
+            self.assertEqual(stat.S_IMODE((log_dir / "run.log").stat().st_mode), 0o600)
+            self.assertEqual(stat.S_IMODE((log_dir / "error.log").stat().st_mode), 0o600)
 
 
 if __name__ == "__main__":

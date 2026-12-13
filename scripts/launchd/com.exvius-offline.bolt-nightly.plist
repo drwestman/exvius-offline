@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.exvius-offline.bolt-nightly</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/david/Projects/exvius-offline/scripts/run_bolt_nightly.sh</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>/Users/david/Projects/exvius-offline</string>
+    <key>StandardInPath</key>
+    <string>/Users/david/Projects/exvius-offline/docs/bolt-prompt.md</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/david/Library/Logs/Exvius Offline/Bolt/launchd-bootstrap-error.log</string>
+    <key>RunAtLoad</key>
+    <false/>
+    <key>Umask</key>
+    <integer>63</integer>
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>2</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>BOLT_LOG_DIR</key>
+        <string>/Users/david/Library/Logs/Exvius Offline/Bolt</string>
+        <key>BOLT_LOG_RETENTION_DAYS</key>
+        <string>14</string>
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:/Users/david/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+        <key>TZ</key>
+        <string>America/New_York</string>
+    </dict>
+</dict>
+</plist>
