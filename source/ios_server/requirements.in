@@ -1,5 +1,5 @@
 # Dedicated macOS Python 3.12 runtime; also supports the existing engine commands.
-cryptography==50.0.2
+cryptography==51.0.1
 dnslib==0.9.26
 PyYAML==6.0.4
 Pillow==13.0.0
