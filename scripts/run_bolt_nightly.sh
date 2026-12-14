@@ -108,13 +108,61 @@ start_watchdog() {
 cat > "${PROMPT_FILE}"
 mkdir -p "$(dirname "${CODEX_OUTPUT_LAST_MESSAGE}")"
 
-if [[ -n "${BOLT_LOG_DIR:-}" ]]; then
-    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-    REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
-    LOG_ROTATOR_PYTHON="${BOLT_LOG_ROTATOR_PYTHON:-${REPO_ROOT}/.venv-ios/bin/python}"
-    if [[ ! -x "${LOG_ROTATOR_PYTHON}" ]]; then
-        LOG_ROTATOR_PYTHON="python3"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+HELPER_PYTHON="${BOLT_LOG_ROTATOR_PYTHON:-${REPO_ROOT}/.venv-ios/bin/python}"
+if [[ ! -x "${HELPER_PYTHON}" ]]; then
+    HELPER_PYTHON="python3"
+fi
+
+RESOLVED_PERSONA="custom"
+PROMPT_PATH=""
+if [[ -n "${NIGHTLY_PROMPT_FILE:-}" ]]; then
+    PROMPT_PATH="${NIGHTLY_PROMPT_FILE}"
+    if [[ -n "${NIGHTLY_PERSONA:-}" ]]; then
+        RESOLVED_PERSONA="${NIGHTLY_PERSONA}"
+    else
+        case "$(basename "${PROMPT_PATH}")" in
+            *scout*) RESOLVED_PERSONA="scout" ;;
+            *bolt*) RESOLVED_PERSONA="bolt" ;;
+            *) RESOLVED_PERSONA="custom" ;;
+        esac
     fi
+elif [[ -n "${NIGHTLY_PERSONA:-}" ]]; then
+    case "${NIGHTLY_PERSONA}" in
+        bolt|scout)
+            RESOLVED_PERSONA="${NIGHTLY_PERSONA}"
+            PROMPT_PATH="${REPO_ROOT}/docs/${RESOLVED_PERSONA}-prompt.md"
+            ;;
+        *)
+            printf '[bolt-nightly] error: invalid NIGHTLY_PERSONA: %s\n' "${NIGHTLY_PERSONA}" >&2
+            exit 1
+            ;;
+    esac
+elif [[ "${NIGHTLY_PROMPT_MODE:-}" == "alternate" ]]; then
+    RESOLVED_PERSONA="$(
+        TZ="${TZ:-America/New_York}" "${HELPER_PYTHON}" -B -c '
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
+import os
+d_str = os.environ.get("NIGHTLY_DATE", "").strip()
+d = date.fromisoformat(d_str) if d_str else datetime.now(ZoneInfo(os.environ.get("TZ") or "America/New_York")).date()
+print("bolt" if d.toordinal() % 2 == 0 else "scout")
+'
+    )"
+    PROMPT_PATH="${REPO_ROOT}/docs/${RESOLVED_PERSONA}-prompt.md"
+fi
+
+if [[ -n "${PROMPT_PATH}" ]]; then
+    if [[ ! -f "${PROMPT_PATH}" || ! -s "${PROMPT_PATH}" ]]; then
+        printf '[bolt-nightly] error: prompt file missing or empty: %s\n' "${PROMPT_PATH}" >&2
+        exit 1
+    fi
+    cat "${PROMPT_PATH}" > "${PROMPT_FILE}"
+fi
+
+if [[ -n "${BOLT_LOG_DIR:-}" ]]; then
+    LOG_ROTATOR_PYTHON="${HELPER_PYTHON}"
     mkdir -p "${BOLT_LOG_DIR}"
     chmod 700 "${BOLT_LOG_DIR}"
     PYTHONPATH="${REPO_ROOT}/source${PYTHONPATH:+:${PYTHONPATH}}" \
@@ -134,8 +182,8 @@ if [[ -n "${BOLT_LOG_DIR:-}" ]]; then
 fi
 
 START_EPOCH="$(date +%s)"
-printf '=== [bolt-nightly] start=%s model=%s reasoning_effort=%s hard_timeout=%ss ===\n' \
-    "$(date '+%Y-%m-%dT%H:%M:%S%z')" "${CODEX_MODEL}" "${CODEX_REASONING_EFFORT}" "${HARD_TIMEOUT_SECONDS}"
+printf '=== [bolt-nightly] start=%s persona=%s model=%s reasoning_effort=%s hard_timeout=%ss ===\n' \
+    "$(date '+%Y-%m-%dT%H:%M:%S%z')" "${RESOLVED_PERSONA}" "${CODEX_MODEL}" "${CODEX_REASONING_EFFORT}" "${HARD_TIMEOUT_SECONDS}"
 
 set -m
 "${CODEX_BIN}" \
@@ -177,7 +225,7 @@ fi
 
 END_EPOCH="$(date +%s)"
 ELAPSED=$((END_EPOCH - START_EPOCH))
-printf '=== [bolt-nightly] end=%s model=%s reasoning_effort=%s exit=%s elapsed=%ss ===\n' \
-    "$(date '+%Y-%m-%dT%H:%M:%S%z')" "${CODEX_MODEL}" "${CODEX_REASONING_EFFORT}" "${EXIT_CODE}" "${ELAPSED}"
+printf '=== [bolt-nightly] end=%s persona=%s model=%s reasoning_effort=%s exit=%s elapsed=%ss ===\n' \
+    "$(date '+%Y-%m-%dT%H:%M:%S%z')" "${RESOLVED_PERSONA}" "${CODEX_MODEL}" "${CODEX_REASONING_EFFORT}" "${EXIT_CODE}" "${ELAPSED}"
 
 exit "${EXIT_CODE}"

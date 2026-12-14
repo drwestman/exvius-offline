@@ -10,8 +10,6 @@
     </array>
     <key>WorkingDirectory</key>
     <string>/Users/david/Projects/exvius-offline</string>
-    <key>StandardInPath</key>
-    <string>/Users/david/Projects/exvius-offline/docs/bolt-prompt.md</string>
     <key>StandardErrorPath</key>
     <string>/Users/david/Library/Logs/Exvius Offline/Bolt-Agy/launchd-bootstrap-error.log</string>
     <key>RunAtLoad</key>
@@ -33,6 +31,8 @@
         <string>/Users/david/Library/Logs/Exvius Offline/Bolt-Agy</string>
         <key>BOLT_LOG_RETENTION_DAYS</key>
         <string>14</string>
+        <key>NIGHTLY_PROMPT_MODE</key>
+        <string>alternate</string>
         <key>PATH</key>
         <string>/opt/homebrew/bin:/Users/david/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
         <key>TZ</key>

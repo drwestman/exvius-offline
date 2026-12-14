@@ -486,6 +486,117 @@ while true; do sleep 0.05; done
             self.assertEqual(stat.S_IMODE((log_dir / "run.log").stat().st_mode), 0o600)
             self.assertEqual(stat.S_IMODE((log_dir / "error.log").stat().st_mode), 0o600)
 
+    def test_alternating_mode_selects_bolt_and_scout_by_date_ordinal(self) -> None:
+        bolt_text = (REPO_ROOT / "docs" / "bolt-prompt.md").read_text(encoding="utf-8")
+        scout_text = (REPO_ROOT / "docs" / "scout-prompt.md").read_text(encoding="utf-8")
+        cases = [
+            ("2026-12-14", "bolt", bolt_text),
+            ("2026-12-15", "scout", scout_text),
+            ("2026-12-31", "scout", scout_text),
+            ("2027-01-01", "bolt", bolt_text),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            tmp_base = root / "tmp_base"
+            tmp_base.mkdir()
+            output_last = root / "logs" / "latest-summary.md"
+            prompt_capture = root / "captured_prompt.txt"
+            stub = self._write_stub(
+                root,
+                f'cat > "{prompt_capture}"\n',
+            )
+            for day_str, expected_persona, expected_text in cases:
+                with self.subTest(day=day_str, persona=expected_persona):
+                    res = subprocess.run(
+                        [str(RUNNER)],
+                        input="",
+                        text=True,
+                        capture_output=True,
+                        env=self._base_env(
+                            stub,
+                            tmp_base,
+                            output_last,
+                            NIGHTLY_PROMPT_MODE="alternate",
+                            NIGHTLY_DATE=day_str,
+                            TZ="America/New_York",
+                        ),
+                        check=False,
+                    )
+                    self.assertEqual(res.returncode, 0, res.stderr)
+                    self.assertIn(f"persona={expected_persona}", res.stdout)
+                    self.assertEqual(prompt_capture.read_text(encoding="utf-8"), expected_text)
+
+    def test_prompt_override_precedence_and_missing_file_failure(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            tmp_base = root / "tmp_base"
+            tmp_base.mkdir()
+            output_last = root / "logs" / "latest-summary.md"
+            prompt_capture = root / "captured_prompt.txt"
+            custom_prompt = root / "custom-scout.md"
+            custom_prompt.write_text("custom scout override\n", encoding="utf-8")
+            stub = self._write_stub(
+                root,
+                f'cat > "{prompt_capture}"\n',
+            )
+            # NIGHTLY_PROMPT_FILE wins over NIGHTLY_PERSONA and NIGHTLY_PROMPT_MODE
+            res = subprocess.run(
+                [str(RUNNER)],
+                input="ignored stdin",
+                text=True,
+                capture_output=True,
+                env=self._base_env(
+                    stub,
+                    tmp_base,
+                    output_last,
+                    NIGHTLY_PROMPT_FILE=str(custom_prompt),
+                    NIGHTLY_PERSONA="bolt",
+                    NIGHTLY_PROMPT_MODE="alternate",
+                    NIGHTLY_DATE="2026-12-14",
+                ),
+                check=False,
+            )
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertIn("persona=bolt", res.stdout)
+            self.assertEqual(prompt_capture.read_text(encoding="utf-8"), "custom scout override\n")
+
+            # NIGHTLY_PERSONA wins over NIGHTLY_PROMPT_MODE
+            res_persona = subprocess.run(
+                [str(RUNNER)],
+                input="ignored stdin",
+                text=True,
+                capture_output=True,
+                env=self._base_env(
+                    stub,
+                    tmp_base,
+                    output_last,
+                    NIGHTLY_PERSONA="scout",
+                    NIGHTLY_PROMPT_MODE="alternate",
+                    NIGHTLY_DATE="2026-12-14",
+                ),
+                check=False,
+            )
+            self.assertEqual(res_persona.returncode, 0, res_persona.stderr)
+            self.assertIn("persona=scout", res_persona.stdout)
+            self.assertIn('You are "Scout"', prompt_capture.read_text(encoding="utf-8"))
+
+            # Missing NIGHTLY_PROMPT_FILE fails fast
+            res_missing = subprocess.run(
+                [str(RUNNER)],
+                input="",
+                text=True,
+                capture_output=True,
+                env=self._base_env(
+                    stub,
+                    tmp_base,
+                    output_last,
+                    NIGHTLY_PROMPT_FILE=str(root / "does-not-exist.md"),
+                ),
+                check=False,
+            )
+            self.assertNotEqual(res_missing.returncode, 0)
+            self.assertIn("prompt file missing or empty", res_missing.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()
