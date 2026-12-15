@@ -27,6 +27,7 @@ from ios_server import (
     pack_install,
     pack_layers,
     pack_manifest as policy,
+    preparation,
 )
 from ios_server.config import Configuration
 from ios_server.update_commands import DefaultSnapshotPreparer, UpdateCommandHandler
@@ -379,6 +380,167 @@ class ManagedUpdaterTests(unittest.TestCase):
         pack = policy.read(self.manifest).packs[0]
         layer_dir, _, _ = pack_layers.load(self.config.data, pack, verify=True)
         self.assertTrue((layer_dir / 'native/mst/Ver1_UNREG999.dat').is_file())
+
+    def _write_pack_manifest(self, manifest_path: Path, revision: int, version: str, files: dict[str, bytes]) -> None:
+        raw = zip_bytes(files)
+        archive_name = f'base-r{revision}.zip'
+        (self.archives / archive_name).write_bytes(raw)
+        manifest_path.write_bytes(policy.encoded({
+            'schema': 1,
+            'revision': revision,
+            'version': version,
+            'packs': [{
+                'id': 'base',
+                'url': f'https://example.test/{archive_name}',
+                'size': len(raw),
+                'unpackedSize': sum(len(v) for v in files.values()),
+                'sha256': policy.digest(raw),
+            }],
+        }))
+
+    @staticmethod
+    def _make_data_only_handler(seen_roots: list[tuple[Path, bool]], *, layout_writer=None) -> UpdateCommandHandler:
+        class RealDataOnlyVerifier:
+            def verify_all(self, cfg):
+                res = preparation.verify_data(cfg)
+                return {
+                    'sounds': SnapshotCheck('sounds', True, None),
+                    'banners': SnapshotCheck('banners', True, None),
+                    'home_banners': SnapshotCheck('home_banners', True, None),
+                    'data': SnapshotCheck('data', bool(res.get('ok')), res.get('error')),
+                }
+
+        class RealDataOnlyPreparer:
+            def prepare_stale(self, cfg, checks, *, force_data=False, emit=lambda _m: None):
+                seen_roots.append((cfg.content_root, cfg.managed))
+                return {
+                    'prepared': {'data': preparation.prepare_data(cfg)},
+                    'skipped': ['sounds', 'banners', 'home_banners'],
+                }
+
+        return UpdateCommandHandler(
+            query_handler=UpdateQueryHandler(snapshot_verifier=RealDataOnlyVerifier()),
+            service_stopper=lambda _cfg: {'stopping': False},
+            layout_writer=layout_writer,
+            snapshot_preparer=RealDataOnlyPreparer(),
+        )
+
+    def test_given_uninstalled_dir_when_updated_then_rebinds_to_first_managed_generation(self):
+        files_v1 = _build_native_files(managed=True)
+        self._write_pack_manifest(self.manifest, 1, '2026.12.15.1', files_v1)
+        seen_roots = []
+        handler = self._make_data_only_handler(seen_roots)
+
+        result = handler.execute(self.config, self.manifest, archive_dir=self.archives, emit=lambda _m: None)
+        self.assertTrue(result['ok'])
+        self.assertTrue(result['updated_now'])
+        self.assertFalse(result['update_needed'])
+
+        active = content.load(self.config.data)
+        self.assertIsNotNone(active)
+        expected_root = self.config.data / active.directory
+        self.assertEqual(seen_roots, [(expected_root, True)])
+        self.assertEqual(self.config.content_root, self.config.data)
+        self.assertFalse(self.config.managed)
+
+        fresh = UpdateQueryHandler(
+            snapshot_verifier=handler._query_handler._snapshot_verifier,
+        ).check(Configuration(self.config.root, self.config.data), self.manifest)
+        self.assertTrue(fresh['ok'])
+        self.assertFalse(fresh['update_needed'])
+
+    def test_given_managed_g1_when_upgraded_to_g2_then_rebinds_and_rebuilds_against_g2(self):
+        files_v1 = _build_native_files(managed=True)
+        self._write_pack_manifest(self.manifest, 1, '2026.12.15.1', files_v1)
+        seen_roots = []
+        handler = self._make_data_only_handler(seen_roots)
+
+        res1 = handler.execute(self.config, self.manifest, archive_dir=self.archives, emit=lambda _m: None)
+        self.assertTrue(res1['ok'])
+        g1_config = Configuration(self.config.root, self.config.data)
+        g1_root = g1_config.content_root
+        self.assertTrue(g1_config.managed)
+        self.assertTrue(preparation.verify_data(g1_config)['ok'])
+
+        m2 = self.root / 'latest-v2.json'
+        files_v2 = dict(files_v1, **{'native/common_lang/fixture.dat': b'fixture-v2'})
+        self._write_pack_manifest(m2, 2, '2026.12.15.2', files_v2)
+        seen_roots.clear()
+
+        res2 = handler.execute(g1_config, m2, archive_dir=self.archives, emit=lambda _m: None)
+        self.assertTrue(res2['ok'])
+        self.assertTrue(res2['updated_now'])
+        self.assertFalse(res2['update_needed'])
+
+        g2_config = Configuration(self.config.root, self.config.data)
+        self.assertNotEqual(g2_config.content_root, g1_root)
+        self.assertEqual(g1_config.content_root, g1_root)
+        self.assertEqual(seen_roots, [(g2_config.content_root, True)])
+        self.assertTrue(preparation.verify_data(g2_config)['ok'])
+
+        fresh = UpdateQueryHandler(
+            snapshot_verifier=handler._query_handler._snapshot_verifier,
+        ).check(g2_config, m2)
+        self.assertTrue(fresh['ok'])
+        self.assertFalse(fresh['update_needed'])
+
+    def test_given_external_pointer_advance_before_apply_when_updated_then_rebinds_to_g2(self):
+        files_v1 = _build_native_files(managed=True)
+        self._write_pack_manifest(self.manifest, 1, '2026.12.15.1', files_v1)
+        seen_roots = []
+        handler = self._make_data_only_handler(seen_roots)
+        self.assertTrue(handler.execute(self.config, self.manifest, archive_dir=self.archives, emit=lambda _m: None)['ok'])
+        g1_config = Configuration(self.config.root, self.config.data)
+
+        m2 = self.root / 'latest-v2.json'
+        files_v2 = dict(files_v1, **{'native/common_lang/fixture.dat': b'fixture-v2'})
+        self._write_pack_manifest(m2, 2, '2026.12.15.2', files_v2)
+        seen_roots.clear()
+
+        class ConcurrentAdvanceWriter:
+            def apply(self, cfg, manifest_path, *, archive_dir=None, opener=None, emit=lambda _m: None):
+                # Simulate another completed installation advancing ios-current.json to G2 before apply() acquires locks.
+                ManagedPackStrategy().apply(
+                    Configuration(cfg.root, cfg.data),
+                    manifest_path,
+                    archive_dir=archive_dir,
+                    emit=emit,
+                )
+                return ManagedPackStrategy().apply(cfg, manifest_path, archive_dir=archive_dir, emit=emit)
+
+        race_handler = self._make_data_only_handler(seen_roots, layout_writer=ConcurrentAdvanceWriter())
+        res = race_handler.execute(g1_config, m2, archive_dir=self.archives, emit=lambda _m: None)
+        g2_config = Configuration(self.config.root, self.config.data)
+        self.assertTrue(res['ok'])
+        self.assertFalse(res['update_needed'])
+        self.assertFalse(res['packs_result']['installed_now'])
+        self.assertEqual(seen_roots, [(g2_config.content_root, True)])
+        self.assertNotEqual(g1_config.content_root, g2_config.content_root)
+        self.assertTrue(preparation.verify_data(g2_config)['ok'])
+
+    def test_given_corrupt_pointer_after_apply_when_updated_then_raises_value_error_visibly(self):
+        files_v1 = _build_native_files(managed=True)
+        self._write_pack_manifest(self.manifest, 1, '2026.12.15.1', files_v1)
+        seen_roots = []
+        base_handler = self._make_data_only_handler(seen_roots)
+        self.assertTrue(base_handler.execute(self.config, self.manifest, archive_dir=self.archives, emit=lambda _m: None)['ok'])
+        g1_config = Configuration(self.config.root, self.config.data)
+
+        m2 = self.root / 'latest-v2.json'
+        files_v2 = dict(files_v1, **{'native/common_lang/fixture.dat': b'fixture-v2'})
+        self._write_pack_manifest(m2, 2, '2026.12.15.2', files_v2)
+
+        class CorruptingWriter:
+            def apply(self, cfg, manifest_path, *, archive_dir=None, opener=None, emit=lambda _m: None):
+                res = ManagedPackStrategy().apply(cfg, manifest_path, archive_dir=archive_dir, emit=emit)
+                (cfg.data / content.POINTER).write_text('{corrupt-json', encoding='utf-8')
+                return res
+
+        corrupt_handler = self._make_data_only_handler(seen_roots, layout_writer=CorruptingWriter())
+        with self.assertRaises(ValueError):
+            corrupt_handler.execute(g1_config, m2, archive_dir=self.archives, emit=lambda _m: None)
+        # Previously valid G1 snapshots remain intact.
+        self.assertTrue(preparation.verify_data(g1_config)['ok'])
 
 
 class SnapshotOrchestrationTests(unittest.TestCase):

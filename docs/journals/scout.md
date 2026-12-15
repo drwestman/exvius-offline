@@ -1,0 +1,5 @@
+# Scout Journal
+
+## 2026-12-15 - Managed Configuration pinning across updater mutations
+**Learning:** `ios_server.config.Configuration` intentionally resolves `ios-current.json` once in `__post_init__` (`PinManagedContentGeneration`) and freezes `content_root` and `managed`. Any multi-step command that activates or replaces a managed generation (such as `UpdateCommandHandler.execute()` calling `ManagedPackStrategy.apply()`) silently inspects, prepares, and verifies subsequent stages against the stale pre-update generation—even returning `ok: true, update_needed: false` on a generation upgrade while leaving all snapshots pinned to the old generation. Unit tests that invoke `ManagedPackStrategy().apply()` directly and then manually instantiate a fresh `Configuration` hide this bug.
+**Action:** Never mutate `Configuration` or make `content_root` dynamic (which breaks query/engine pinning); instead, audit multi-step commands that update `ios-current.json` to ensure they explicitly rebind a fresh immutable `Configuration` after mutation and test end-to-end orchestration through the real command handler.

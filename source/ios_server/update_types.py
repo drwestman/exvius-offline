@@ -1,8 +1,11 @@
 """Contracts, DTOs, and segregated read/write protocols for the iOS data updater."""
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Callable, Protocol
+from typing import TYPE_CHECKING, Callable, Protocol
 import urllib.request
+
+if TYPE_CHECKING:
+    from ios_server.config import Configuration
 
 
 @dataclass(frozen=True)
@@ -160,3 +163,8 @@ class SnapshotPreparer(Protocol):
         *,
         emit: Callable[[str], None] = ...,
     ) -> dict: ...
+
+
+class ConfigurationResolver(Protocol):
+    """Read-only configuration rebinding contract after managed pointer changes."""
+    def refresh(self, config: 'Configuration') -> 'Configuration': ...
