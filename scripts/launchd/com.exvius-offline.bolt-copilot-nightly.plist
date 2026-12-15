@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.exvius-offline.bolt-copilot-nightly</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/david/Projects/exvius-offline/scripts/run_bolt_copilot_nightly.sh</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>/Users/david/Projects/exvius-offline</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/david/Library/Logs/Exvius Offline/Bolt-Copilot/launchd-bootstrap-error.log</string>
+    <key>RunAtLoad</key>
+    <false/>
+    <key>Umask</key>
+    <integer>63</integer>
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>3</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>COPILOT_MODEL</key>
+        <string>fusion</string>
+        <key>BOLT_LOG_DIR</key>
+        <string>/Users/david/Library/Logs/Exvius Offline/Bolt-Copilot</string>
+        <key>BOLT_LOG_RETENTION_DAYS</key>
+        <string>14</string>
+        <key>NIGHTLY_PROMPT_MODE</key>
+        <string>alternate</string>
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:/Users/david/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+        <key>TZ</key>
+        <string>America/New_York</string>
+    </dict>
+</dict>
+</plist>
