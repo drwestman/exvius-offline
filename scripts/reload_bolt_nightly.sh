@@ -23,7 +23,7 @@ if launchctl list "${LABEL}" >/dev/null 2>&1; then
 fi
 
 if launchctl print-disabled "${DOMAIN}" 2>/dev/null | grep -q "\"${LABEL}\" => disabled"; then
-    echo "Installed plist to ${PLIST_PATH}; ${LABEL} is currently disabled — run ./scripts/enable_bolt_nightly.sh to enable."
+    echo "Installed plist to ${PLIST_PATH}; ${LABEL} is currently disabled — run ./scripts/manage_nightly_jobs.sh to enable."
     exit 0
 fi
 
