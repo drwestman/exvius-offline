@@ -18,6 +18,8 @@ def serve(handler, snapshot, relative):
         from ios_server.vortex_art import owns
         if 'packs' not in snapshot.manifest or not owns(relative):
             return False
+        if getattr(snapshot, 'packs', None) is not None:
+            return _serve_verified(handler, snapshot.packs, relative)
     raw = snapshot.lookup(relative)
     return _reply(handler, raw)
 

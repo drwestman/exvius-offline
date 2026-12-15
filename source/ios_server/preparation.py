@@ -75,9 +75,9 @@ def _complete_inputs(
     sources, records, fingerprint, context, labels = _inputs(config, retain_tables=retain_tables)
     art = None
     if vortex_art:
-        from ios_server.vortex_art import collect
+        from ios_server.vortex_art import collect, inspect
         try:
-            art = collect(config, sources)
+            art = collect(config, sources) if retain_all_tables else inspect(config, sources)
         except (KeyError, TypeError, AttributeError) as exc:
             raise ValueError(f'Invalid Vortex preparation metadata: {exc}') from exc
         records = {**records, 'art': art.provenance}
@@ -111,10 +111,14 @@ class PreparedTables:
     files: dict
     sounds: object = None
     upfront: object = None
+    packs: object = None
 
     def lookup(self, relative):
         """Only exact published version paths resolve; no path rewriting or writes."""
-        return self.files.get(relative)
+        raw = self.files.get(relative)
+        if raw is None and self.packs is not None:
+            return self.packs.lookup(relative)
+        return raw
 
     def project_versions(self, spec, *, cloner: reply_projection.GroupCloner | None = None):
         """Overlay verified versions after the canonical response projection."""
@@ -293,14 +297,15 @@ def load_prepared(config):
             verify_manifest(manifest, outputs)
             if 'upfront_packs' in manifest:
                 upfront_delivery = upfront_store.UpfrontDelivery.verify_all(config, manifest['upfront_packs'])
+        packs = None
         if 'packs' in manifest:
             from ios_server import vortex_art
-            files.update(vortex_art.load(config, directory, manifest, outputs))
+            packs = vortex_art.load(config, directory, manifest, outputs)
         sound = None
         if 'sounds' in manifest:
             from ios_server import native_sounds
             sound = native_sounds.load(config, manifest, outputs)
-        return PreparedTables(directory, manifest, files, sound, upfront_delivery)
+        return PreparedTables(directory, manifest, files, sound, upfront_delivery, packs)
     except (OSError, KeyError, TypeError, AttributeError, ValueError) as exc:
         raise ValueError(f'Invalid native table snapshot: {exc}') from exc
 
@@ -533,9 +538,13 @@ def prepare_data(config, *, vortex_art=False, sounds=False, cpk_policy=cpk_foreg
                     raise ValueError('Upfront CPK blob path mismatch: ' + key)
             upfront_delivery = upfront_store.UpfrontDelivery.from_manifest(config.root, upfront_packs)
         destination = _publish(config, manifest, outputs)
+        pack_delivery = None
+        if packs:
+            from ios_server import vortex_art as art_rules
+            pack_delivery = art_rules.Delivery.from_manifest(config.root, destination, packs)
         snapshot = PreparedTables(
             destination, manifest,
-            {_entries(manifest)[name]['path']: raw for name, raw in outputs.items()},
-            sound_delivery, upfront_delivery,
+            {manifest['tables'][table.name]['path']: outputs[table.name] for table in rules.TABLES},
+            sound_delivery, upfront_delivery, pack_delivery,
         )
         return {**snapshot.describe(), 'prepared': True, 'prepared_now': True}

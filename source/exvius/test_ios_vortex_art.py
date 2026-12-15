@@ -150,6 +150,56 @@ class BannerCpk(unittest.TestCase):
         with self.assertRaises(ValueError): cpk.rebuild(raw, {'bad/name.png': png()})
         with self.assertRaises(ValueError): cpk.rebuild(raw, {'same.png': png(), 'SAME.PNG': png()})
 
+    def test_given_valid_or_malformed_stream_when_inspect_stream_called_then_match_inspect_without_reading_payloads(self):
+        class TrackingStream:
+            def __init__(self, data, max_read=None):
+                self._buf = io.BytesIO(data)
+                self._max_read = max_read
+                self.reads = []
+
+            def seek(self, offset, whence=0):
+                return self._buf.seek(offset, whence)
+
+            def read(self, n=-1):
+                pos = self._buf.tell()
+                want = n if self._max_read is None or n < 0 else min(n, self._max_read)
+                chunk = self._buf.read(want)
+                if chunk:
+                    self.reads.append((pos, pos + len(chunk)))
+                return chunk
+
+        rebuilt, _ = cpk.rebuild(fixture_pack(), {'new.png': png(2)})
+        for label, raw in (('fixture', fixture_pack()), ('rebuilt', rebuilt)):
+            expected = cpk.inspect(raw)
+            header = expected[0]
+            header_end = 16 + struct.unpack_from('<Q', raw, 8)[0]
+            toc_start = header['TocOffset']
+            toc_end = toc_start + header['TocSize']
+            for max_read in (None, 7):
+                with self.subTest(label=label, max_read=max_read):
+                    stream = TrackingStream(raw, max_read=max_read)
+                    self.assertEqual(cpk.inspect_stream(stream, len(raw)), expected)
+                    self.assertTrue(stream.reads)
+                    for start, end in stream.reads:
+                        self.assertTrue((0 <= start and end <= header_end) or (toc_start <= start and end <= toc_end),
+                                        f'Unexpected read span {(start, end)} beyond CPK/TOC chunks')
+                        self.assertLessEqual(end, header['ContentOffset'])
+
+        raw = fixture_pack()
+        invalid_cases = [
+            ('empty', b'', 0), ('short-header', raw[:15], 15), ('truncated-payload-size', raw[:-1], len(raw) - 1),
+            ('short-read-toc', raw[:2048 + 20], len(raw)), ('bad-toc-tag', raw.replace(b'TOC ', b'BAD ', 1), len(raw)),
+            ('bad-align', fixture_pack(alignment=16), len(fixture_pack(alignment=16))),
+            ('nested-dir', fixture_pack(directory='nested'), len(fixture_pack(directory='nested'))),
+            ('crc-enabled', fixture_pack(crc=1), len(fixture_pack(crc=1))),
+            ('indexed', fixture_pack(indexed=64), len(fixture_pack(indexed=64))),
+            ('fixed-sizes', fixture_pack(fixed_sizes=True), len(fixture_pack(fixed_sizes=True))),
+            ('negative-size', raw, -1), ('bool-size', raw, True), ('none-size', raw, None),
+        ]
+        for label, data, size in invalid_cases:
+            with self.subTest(case=label), self.assertRaisesRegex(ValueError, 'Invalid banner CPK'):
+                cpk.inspect_stream(io.BytesIO(data), size)
+
 
 class VortexPreparation(unittest.TestCase):
     setUp = harness.NativePreparation.setUp
@@ -392,7 +442,11 @@ class VortexPreparation(unittest.TestCase):
     def test_given_schema_three_when_upgraded_and_refreshed_then_retain_old_bytes_and_keep_art_enabled(self):
         self.artwork(); prep.prepare_data(self.config); old = prep.load_prepared(self.config)
         prep.prepare_data(self.config, vortex_art=True); pack = prep.load_prepared(self.config)
-        self.assertEqual((pack.manifest['generation'], len(pack.files)), (2, 365))
+        entry = pack.manifest['packs'][art.PACK]
+        self.assertEqual((pack.manifest['generation'], len(pack.files)), (2, 364))
+        self.assertIsNotNone(pack.packs)
+        self.assertNotIn(entry['path'], pack.files)
+        self.assertEqual(pack.lookup(entry['path']), (pack.directory / entry['path']).read_bytes())
         for relative, raw in old.files.items(): self.assertEqual((old.directory/relative).read_bytes(), raw)
         before = self.pointer().read_bytes()
         self.assertFalse(prep.prepare_data(self.config)['prepared_now'])
@@ -631,6 +685,256 @@ try:
 finally:engine.close()
 ''', str(self.config.root), str(self.config.data), str(self.docs))
         self.assertEqual(done.returncode, 0, done.stdout[-4000:]+done.stderr)
+
+    def _setup_raid_and_candidates(self):
+        raid_bg = 'liveraid2019.png'
+        self.artwork()
+        (self.docs / 'raid_archive.json').write_text(json.dumps({'events': [{'menu_background': raid_bg}]}))
+        common_area = self.native / 'common_lang/sd/area'
+        common_area.mkdir(parents=True, exist_ok=True)
+        raid_cpk = common_area / 'Ver49_raid1_common.cpk'
+        raid_bytes = cpk.rebuild(fixture_pack(), {raid_bg: png(42), 'unrelated_raid.png': png(9)})[0]
+        raid_cpk.write_bytes(raid_bytes)
+        alpha_cpk = common_area / 'Ver1_alpha.cpk'
+        alpha_cpk.write_bytes(cpk.rebuild(fixture_pack(), {'other_alpha.png': png(11)})[0])
+        res = rules.BY_NAME['F_RESOURCE_MST']
+        ver = rules.BY_NAME['F_RESOURCE_VERSION_MST_LOCALIZE']
+        chk = art.CHECKSUM
+        res_rows = [r for _, r, _ in master_rows(self.source(res).read_bytes(), res.key, mode=res.cipher)]
+        ver_rows = [r for _, r, _ in master_rows(self.source(ver).read_bytes(), ver.key, mode=ver.cipher)]
+        chk_rows = [r for _, r, _ in master_rows(self.source(chk).read_bytes(), chk.key, mode=chk.cipher)]
+        res_rows += [
+            {'9ZCEWn0z': '99001', '3LHdc6Qa': 'area', 'pJ56sAEo': 'alpha.cpk'},
+            {'9ZCEWn0z': '99002', '3LHdc6Qa': 'area', 'pJ56sAEo': 'raid1_common.cpk'},
+        ]
+        ver_rows += [
+            {'9ZCEWn0z': '99001', 'OzT5lSz3': '1', '86SWOBTb': '0'},
+            {'9ZCEWn0z': '99002', 'OzT5lSz3': '49', '86SWOBTb': '0'},
+        ]
+        chk_rows += [
+            {'9ZCEWn0z': '99001', 'JwbkKrjA': str(alpha_cpk.stat().st_size), 'MLOSu5E0': '0'},
+            {'9ZCEWn0z': '99002', 'JwbkKrjA': str(raid_cpk.stat().st_size), 'MLOSu5E0': '0'},
+        ]
+        self.source(res).write_bytes(harness.master(res.key, res_rows, mode=res.cipher))
+        self.source(ver).write_bytes(harness.master(ver.key, ver_rows, mode=ver.cipher))
+        self.source(chk).write_bytes(harness.master(chk.key, chk_rows, mode=chk.cipher))
+        return raid_bg, alpha_cpk, raid_cpk
+
+    def test_given_loose_art_and_raid_cpks_when_inspected_then_match_collect_without_retaining_bytes_or_writes(self):
+        from ios_server import native_inputs
+        self._setup_raid_and_candidates()
+        encrypted = native_inputs.inspect(self.config, retain_tables=prep._resource_tables(vortex_art=True)).retained_sources
+        plaintext = {}
+        for name, (ver_num, raw) in encrypted.items():
+            table = rules.BY_NAME[name]
+            rows = [row for _, row, _ in master_rows(raw, table.key, mode=table.cipher)]
+            plaintext[name] = (ver_num, '\n'.join(json.dumps(r, separators=(',', ':')) for r in rows).encode('utf-8'))
+        for label, sources in (('encrypted', encrypted), ('plaintext', plaintext)):
+            with self.subTest(table_format=label):
+                before_root = {p: p.read_bytes() for p in self.config.root.rglob('*') if p.is_file()}
+                before_data = {p: p.read_bytes() for p in self.config.data.rglob('*') if p.is_file()}
+                modules = set(sys.modules)
+                with patch.object(cpk, 'inspect', side_effect=AssertionError('inspect used whole-pack cpk.inspect')), \
+                     patch.object(Path, 'mkdir', side_effect=AssertionError('inspect created dir')):
+                    inv = art.inspect(self.config, sources)
+                col = art.collect(self.config, sources)
+                self.assertIsInstance(inv, art.SourceInventory)
+                self.assertFalse(hasattr(inv, 'raw'))
+                self.assertFalse(hasattr(inv, 'images'))
+                self.assertEqual((inv.version, inv.provenance, inv.coverage),
+                                 (col.version, col.provenance, col.coverage))
+                self.assertEqual(before_root, {p: p.read_bytes() for p in self.config.root.rglob('*') if p.is_file()})
+                self.assertEqual(before_data, {p: p.read_bytes() for p in self.config.data.rglob('*') if p.is_file()})
+                self.assertFalse({'capture_server', 'ffbe_state', 'player_state', 'data_paths'} & (set(sys.modules) - modules))
+
+    def test_given_candidate_resource_cpks_when_inspected_then_skip_hashing_non_matching_cpks_and_detect_edits(self):
+        from ios_server import native_inputs, vortex_icons
+        raid_bg, alpha_cpk, raid_cpk = self._setup_raid_and_candidates()
+        sources = native_inputs.inspect(self.config, retain_tables=prep._resource_tables(vortex_art=True)).retained_sources
+        hashed_sizes, inspected_sizes = [], []
+        orig_hash = vortex_icons._hash_stream
+        orig_inspect_stream = cpk.inspect_stream
+        with patch.object(vortex_icons, '_hash_stream', side_effect=lambda s, sz: hashed_sizes.append(sz) or orig_hash(s, sz)), \
+             patch.object(cpk, 'inspect_stream', side_effect=lambda s, sz: inspected_sizes.append(sz) or orig_inspect_stream(s, sz)):
+            inv = art.inspect(self.config, sources)
+        self.assertIn(raid_bg, inv.provenance['images'])
+        self.assertIn(alpha_cpk.stat().st_size, inspected_sizes)
+        self.assertIn(raid_cpk.stat().st_size, inspected_sizes)
+        self.assertEqual(hashed_sizes, [raid_cpk.stat().st_size])
+
+        alpha_raw = alpha_cpk.read_bytes()
+        alpha_cpk.write_bytes(alpha_raw.replace(b'TOC ', b'BAD ', 1))
+        with self.assertRaisesRegex(ValueError, 'Invalid banner CPK'):
+            art.inspect(self.config, sources)
+        alpha_cpk.write_bytes(alpha_raw)
+
+        prep.prepare_data(self.config, vortex_art=True)
+        self.assertTrue(prep.verify_data(self.config)['ok'])
+
+        # Same-size edit to an unrelated member in the matched raid CPK must invalidate verify_data.
+        unrelated_edit = cpk.rebuild(fixture_pack(), {raid_bg: png(42), 'unrelated_raid.png': png(12)})[0]
+        self.assertEqual(len(unrelated_edit), raid_cpk.stat().st_size)
+        raid_cpk.write_bytes(unrelated_edit)
+        self.assertFalse(prep.verify_data(self.config)['ok'])
+
+        # Same-size edit to the matched member itself must also invalidate verify_data.
+        matched_edit = cpk.rebuild(fixture_pack(), {raid_bg: png(43), 'unrelated_raid.png': png(9)})[0]
+        self.assertEqual(len(matched_edit), len(unrelated_edit))
+        raid_cpk.write_bytes(matched_edit)
+        self.assertFalse(prep.verify_data(self.config)['ok'])
+
+    def test_given_symlinks_and_overlay_when_inspected_or_collected_then_preserve_containment_and_precedence(self):
+        from ios_server import native_inputs
+        raid_bg, alpha_cpk, raid_cpk = self._setup_raid_and_candidates()
+        overlay_root = Path(self.config.engine_environment()['CDN_OVERLAY'])
+        overlay_area = overlay_root / 'en/sd/area'
+        overlay_area.mkdir(parents=True, exist_ok=True)
+        (overlay_area / 'event_one.png').write_bytes(png(77))
+        overlay_common = overlay_root / 'common_lang/sd/area'
+        overlay_common.mkdir(parents=True, exist_ok=True)
+        (overlay_common / raid_cpk.name).write_bytes(cpk.rebuild(fixture_pack(), {raid_bg: png(88)})[0])
+        sources = native_inputs.inspect(self.config, retain_tables=prep._resource_tables(vortex_art=True)).retained_sources
+        inv = art.inspect(self.config, sources)
+        col = art.collect(self.config, sources)
+        self.assertEqual((inv.version, inv.provenance, inv.coverage), (col.version, col.provenance, col.coverage))
+        self.assertEqual(inv.provenance['images']['event_one.png']['path'],
+                         (overlay_area / 'event_one.png').relative_to(self.config.data).as_posix())
+        self.assertEqual(inv.provenance['images'][raid_bg]['path'],
+                         (overlay_common / raid_cpk.name).relative_to(self.config.data).as_posix())
+
+        outside_png = self.root / 'outside.png'
+        outside_png.write_bytes(png(5))
+        loose = overlay_area / 'event_one.png'
+        loose.unlink()
+        loose.symlink_to(outside_png)
+        for fn in (art.inspect, art.collect):
+            with self.assertRaisesRegex(ValueError, 'escapes shared data'):
+                fn(self.config, sources)
+        loose.unlink()
+        loose.symlink_to(self.config.data / 'missing_target.png')
+        for fn in (art.inspect, art.collect):
+            with self.assertRaisesRegex(ValueError, 'Invalid Vortex source link'):
+                fn(self.config, sources)
+        loose.unlink()
+
+        outside_cpk = self.root / 'outside_cand.cpk'
+        outside_cpk.write_bytes(fixture_pack())
+        cand_link = overlay_common / alpha_cpk.name
+        cand_link.symlink_to(outside_cpk)
+        for fn in (art.inspect, art.collect):
+            with self.assertRaisesRegex(ValueError, 'escapes shared data'):
+                fn(self.config, sources)
+        cand_link.unlink()
+        cand_link.symlink_to(self.config.data / 'missing_cand.cpk')
+        for fn in (art.inspect, art.collect):
+            with self.assertRaisesRegex(ValueError, 'Invalid Vortex source link'):
+                fn(self.config, sources)
+
+    def _mock_handler(self, method):
+        handler = type('Handler', (), {'command': method, 'wfile': io.BytesIO(), 'headers': {}, 'ended': False})()
+        handler.send_response = lambda value: setattr(handler, 'status', value)
+        handler.send_header = lambda key, value: handler.headers.update({key: value})
+        handler.end_headers = lambda: setattr(handler, 'ended', True)
+        return handler
+
+    def test_given_descriptor_backed_pack_when_served_then_stream_get_omit_head_body_and_refuse_stock_without_caching(self):
+        self.artwork()
+        prep.prepare_data(self.config, vortex_art=True)
+        pack = prep.load_prepared(self.config)
+        entry = pack.manifest['packs'][art.PACK]
+        expected_bytes = (pack.directory / entry['path']).read_bytes()
+        self.assertIsInstance(pack.packs, art.Delivery)
+        self.assertNotIn(entry['path'], pack.files)
+        for method in ('GET', 'HEAD'):
+            handler = self._mock_handler(method)
+            self.assertTrue(serve(handler, pack, entry['path']))
+            self.assertEqual(handler.status, 200)
+            self.assertEqual(handler.headers['Content-Length'], str(entry['size']))
+            self.assertEqual(handler.headers['Cache-Control'], 'no-store')
+            self.assertEqual(handler.wfile.getvalue(), expected_bytes if method == 'GET' else b'')
+            stock_handler = self._mock_handler(method)
+            self.assertTrue(serve(stock_handler, pack, art.pack_path(461)))
+            self.assertEqual(stock_handler.status, 404)
+            self.assertEqual(stock_handler.wfile.getvalue(), b'')
+        self.assertNotIn(entry['path'], pack.files)
+        self.assertEqual(list(vars(pack.packs).keys()), ['root', 'directory', 'artifacts'])
+
+    def test_given_bound_vortex_pack_when_tampered_deleted_fifo_or_symlinked_after_startup_then_return_empty_500(self):
+        from ios_server import verified_blob
+        self.artwork()
+        prep.prepare_data(self.config, vortex_art=True)
+        pack = prep.load_prepared(self.config)
+        entry = pack.manifest['packs'][art.PACK]
+        pack_file = pack.directory / entry['path']
+        raw = pack_file.read_bytes()
+
+        # 1. Same-size in-place edit after startup; verify descriptor closes cleanly.
+        opened_streams = []
+        orig_open_regular = verified_blob.open_regular
+        def tracking_open_regular(path):
+            stream = orig_open_regular(path)
+            opened_streams.append(stream)
+            return stream
+        pack_file.write_bytes(raw[:-1] + bytes([raw[-1] ^ 1]))
+        with patch.object(verified_blob, 'open_regular', tracking_open_regular):
+            for method in ('GET', 'HEAD'):
+                handler = self._mock_handler(method)
+                self.assertTrue(serve(handler, pack, entry['path']))
+                self.assertEqual(handler.status, 500)
+                self.assertEqual(handler.headers['Content-Length'], '0')
+                self.assertEqual(handler.wfile.getvalue(), b'')
+        self.assertEqual(len(opened_streams), 2)
+        self.assertTrue(all(s.closed for s in opened_streams))
+
+        # 2. Deleted after startup.
+        pack_file.unlink()
+        for method in ('GET', 'HEAD'):
+            handler = self._mock_handler(method)
+            self.assertTrue(serve(handler, pack, entry['path']))
+            self.assertEqual(handler.status, 500)
+            self.assertEqual(handler.wfile.getvalue(), b'')
+
+        # 3. Replaced by a FIFO after startup (must not block).
+        os.mkfifo(pack_file)
+        for method in ('GET', 'HEAD'):
+            handler = self._mock_handler(method)
+            self.assertTrue(serve(handler, pack, entry['path']))
+            self.assertEqual(handler.status, 500)
+            self.assertEqual(handler.wfile.getvalue(), b'')
+        pack_file.unlink()
+
+        # 4. Replaced by escaping symlink and private symlink after startup.
+        outside = self.root / 'outside_published.cpk'
+        outside.write_bytes(raw)
+        inside = pack.directory / 'inside_copy.cpk'
+        inside.write_bytes(raw)
+        for target in (outside, inside):
+            pack_file.symlink_to(target)
+            for method in ('GET', 'HEAD'):
+                handler = self._mock_handler(method)
+                self.assertTrue(serve(handler, pack, entry['path']))
+                self.assertEqual(handler.status, 500)
+                self.assertEqual(handler.wfile.getvalue(), b'')
+            pack_file.unlink()
+
+    def test_given_prepared_vortex_when_verify_or_open_prepared_called_then_use_inspect_without_collect(self):
+        import revival_economy
+        self.artwork()
+        state = {}
+        revival_economy.initialize(state)
+        self.config.state_file.parent.mkdir(parents=True, exist_ok=True)
+        self.config.state_file.write_text(json.dumps(state), encoding='utf-8')
+        prep.prepare_data(self.config, vortex_art=True)
+        with InstanceLock(self.config.root), \
+                patch.object(art, 'collect', side_effect=AssertionError('read-only query used vortex_art.collect')), \
+                patch.object(art, 'inspect', wraps=art.inspect) as inspect_spy:
+            report = prep.verify_data(self.config)
+            opened = prep.open_prepared(self.config)
+        self.assertTrue(report['ok'])
+        self.assertEqual(inspect_spy.call_count, 2)
+        self.assertEqual(len(opened.files), 364)
+        self.assertIsNotNone(opened.packs)
+        self.assertNotIn(opened.manifest['packs'][art.PACK]['path'], opened.files)
 
 
 if __name__ == '__main__': unittest.main()

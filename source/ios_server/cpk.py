@@ -4,9 +4,15 @@ Preserve original compressed payloads; additions use the native masked @UTF TOC,
 case-insensitive name order, TOC-relative offsets and eight-byte file alignment.
 """
 import struct
+from typing import Protocol
 
 FORMATS = {0: '>B', 1: '>b', 2: '>H', 3: '>h', 4: '>I', 5: '>i',
            6: '>Q', 7: '>q', 8: '>f', 10: '>I', 11: '>II'}
+
+
+class ChunkReader(Protocol):
+    """Read an exact slice of a CPK archive at a byte offset."""
+    def __call__(self, offset: int, length: int) -> bytes: ...
 
 
 def mask(raw):
@@ -134,30 +140,36 @@ def encode_table(name, columns, rows):
     return b'@UTF' + struct.pack('>I', len(result)) + result
 
 
-def inspect(raw):
-    """Validate the supported flat banner pack without extracting or writing it."""
+def _inspect(read_at: ChunkReader, total_len: int):
+    """Validate the supported flat banner pack via a bounded chunk reader."""
     try:
         def chunk(offset, tag):
-            if offset < 0 or raw[offset:offset + 4] != tag or offset + 16 > len(raw):
+            if offset < 0 or offset + 16 > total_len:
                 raise ValueError('Invalid CPK chunk')
-            size = struct.unpack_from('<Q', raw, offset + 8)[0]
-            if offset + 16 + size > len(raw):
+            head = read_at(offset, 16)
+            if len(head) != 16 or head[:4] != tag:
+                raise ValueError('Invalid CPK chunk')
+            size = struct.unpack_from('<Q', head, 8)[0]
+            if offset + 16 + size > total_len:
                 raise ValueError('Truncated CPK chunk')
-            return table(raw[offset + 16:offset + 16 + size])
-        name, columns, headers = chunk(0, b'CPK ')
+            payload = read_at(offset + 16, size)
+            if len(payload) != size:
+                raise ValueError('Truncated CPK chunk')
+            return 16 + size, table(payload)
+        header_len, (name, columns, headers) = chunk(0, b'CPK ')
         if name != 'CpkHeader' or len(headers) != 1:
             raise ValueError('Invalid CPK header table')
         header = headers[0]
         toc, start, size = (header[key] for key in ('TocOffset', 'ContentOffset', 'ContentSize'))
         if (header.get('Align') != 8 or any(header.get(key) for key in
                 ('EtocOffset', 'ItocOffset', 'GtocOffset', 'HtocOffset', 'HgtocOffset', 'EnableTocCrc', 'EnableFileCrc', 'CrcMode'))
-                or start + size < len(raw) or not 0 <= start + size - len(raw) <= 8
-                or header.get('FileSize', 0) not in (0, len(raw))
+                or start + size < total_len or not 0 <= start + size - total_len <= 8
+                or header.get('FileSize', 0) not in (0, total_len)
                 or header.get('TotalDataSize', 0) not in (0, size)):
             raise ValueError('Unsupported CPK layout or size')
-        name, toc_columns, entries = chunk(toc, b'TOC ')
-        header_end = 16 + struct.unpack_from('<Q', raw, 8)[0]
-        toc_end = toc + 16 + struct.unpack_from('<Q', raw, toc + 8)[0]
+        toc_len, (name, toc_columns, entries) = chunk(toc, b'TOC ')
+        header_end = header_len
+        toc_end = toc + toc_len
         if name != 'CpkTocInfo' or header['Files'] != len(entries) or not header_end <= toc < toc_end <= start:
             raise ValueError('Invalid CPK TOC layout')
         if header['TocSize'] != toc_end - toc:
@@ -172,12 +184,43 @@ def inspect(raw):
             name = row['FileName']
             begin = toc + row['FileOffset']; end = begin + row['FileSize']
             if (row['DirName'] or not isinstance(name, str) or not name or any(c in name for c in '/\\\0')
-                    or name in ('.', '..') or not start <= begin <= end <= len(raw) or begin % 8
+                    or name in ('.', '..') or not start <= begin <= end <= total_len or begin % 8
                     or row['ExtractSize'] < row['FileSize']):
                 raise ValueError('Invalid CPK file entry')
         return header, columns, toc_columns, entries
     except (KeyError, TypeError, IndexError, struct.error, UnicodeError, ValueError) as exc:
         raise ValueError(f'Invalid banner CPK: {exc}') from exc
+
+
+def inspect(raw):
+    """Validate the supported flat banner pack without extracting or writing it."""
+    try:
+        total_len = len(raw)
+    except TypeError as exc:
+        raise ValueError(f'Invalid banner CPK: {exc}') from exc
+    return _inspect(lambda offset, length: raw[offset:offset + length], total_len)
+
+
+def inspect_stream(stream, size: int):
+    """Validate a flat banner pack from a seekable binary stream without reading payloads."""
+    if type(size) is not int or size < 0:
+        raise ValueError('Invalid banner CPK: Invalid CPK size')
+
+    def read_at(offset: int, length: int) -> bytes:
+        stream.seek(offset)
+        if length == 0:
+            return b''
+        chunks = []
+        remaining = length
+        while remaining > 0:
+            block = stream.read(remaining)
+            if not block:
+                raise ValueError('Truncated CPK chunk')
+            chunks.append(block)
+            remaining -= len(block)
+        return chunks[0] if len(chunks) == 1 else b''.join(chunks)
+
+    return _inspect(read_at, size)
 
 
 def rebuild(raw, additions):
