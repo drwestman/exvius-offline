@@ -168,6 +168,100 @@ class ReplaySummonBehavior(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'Invalid pinned unit-release metadata'):
                     summons.unit_dates()
 
+    def test_given_sparse_catalogue_when_caching_identities_then_canonicalize_only_colliding_non_aliases(self):
+        self.addCleanup(setattr, summons, '_catalogue_identity_cache', summons._catalogue_identity_cache)
+        summons._catalogue_identity_cache = None
+        same_art = {'banner': 'shared.png'}
+        rows = (
+            banner(1, '2016-12-16'),
+            banner(2, '2016-12-16', art=same_art),
+            banner(3, '2016-12-16', art=same_art, cost={'kind': 'lapis', 'amount': 600}),
+            banner(4, '2016-12-23', art=same_art),
+            banner(5, '2016-12-23', art=same_art, alias_ids=['4']),
+        )
+        with patch.object(summons, '_offer_identity', wraps=summons._offer_identity) as spy:
+            identities = summons._catalogue_offer_identities(rows)
+            self.assertIs(summons._catalogue_offer_identities(rows), identities)
+        self.assertEqual(set(identities), {'2', '3'})
+        self.assertEqual(spy.call_count, 2)
+
+    def test_given_custom_families_when_planned_then_bypass_sparse_cache(self):
+        week = datetime(2016, 12, 20, 12, tzinfo=timezone.utc)
+        sentinel = ((), {})
+        rows = (
+            banner(1, '2016-12-16', name='Shared Custom'),
+            banner(2, '2016-12-23', name='Shared Custom'),
+        )
+        with patch.object(summons, '_catalogue_identity_cache', sentinel), \
+             patch.object(summons, 'catalogue', return_value=rows):
+            plan = summons.plan(campaign(week), week, families={'1', '2'})
+            self.assertIs(summons._catalogue_identity_cache, sentinel)
+        self.assertEqual(plan.ids, ('1',))
+
+    def test_given_failed_offer_identity_when_caching_then_leave_prior_cache_intact(self):
+        week = datetime(2016, 12, 20, 12, tzinfo=timezone.utc)
+        sentinel = ((), {'keep': 'yes'})
+        same_art = {'banner': 'shared.png'}
+        broken = (
+            banner(1, '2016-12-16', art=same_art),
+            banner(2, '2016-12-16', art=same_art, cost={object()}),
+        )
+        with patch.object(summons, '_catalogue_identity_cache', sentinel), \
+             patch.object(summons, 'catalogue', return_value=broken):
+            with self.assertRaises(TypeError):
+                summons.plan(campaign(week), week)
+            self.assertIs(summons._catalogue_identity_cache, sentinel)
+
+    def test_given_current_and_historical_catalogues_when_planned_then_match_full_identity_oracle(self):
+        self.addCleanup(setattr, summons, '_catalogue_identity_cache', summons._catalogue_identity_cache)
+        christmas = datetime(2026, 12, 21, 4, tzinfo=timezone.utc)
+        finished = NOW + timedelta(weeks=220)
+        for updated in (False, True):
+            rows = summons.catalogue(updated=updated)
+            for moment in (NOW, christmas, finished):
+                state = campaign(moment)
+                if updated:
+                    state['ios_revival']['update'] = {'enabled': True, 'late_banners': True, 'full_runs': True}
+                before = copy.deepcopy(state)
+                summons._catalogue_identity_cache = None
+                sparse = summons.plan(state, moment)
+                oracle = summons.plan(state, moment, banners=rows)
+                self.assertEqual(sparse.ids, oracle.ids, (updated, moment))
+                self.assertEqual(
+                    json.dumps(sparse.banners(), sort_keys=True),
+                    json.dumps(oracle.banners(), sort_keys=True),
+                    (updated, moment),
+                )
+                self.assertEqual(state, before)
+
+    def test_given_duplicate_heavy_catalogue_when_planned_concurrently_then_match_oracle_and_preserve_state(self):
+        self.addCleanup(setattr, summons, '_catalogue_identity_cache', summons._catalogue_identity_cache)
+        same_art = {'banner': 'dup.png'}
+        rows = (
+            banner(1, '2016-12-16', art=same_art),
+            banner(2, '2016-12-16', art=same_art),
+            banner(3, '2016-12-16', art=same_art, cost={'kind': 'lapis', 'amount': 600}),
+            banner(4, '2016-12-16', art=same_art, alias_ids=['3']),
+            banner(5, '2016-12-23'),
+            banner(6, '2016-12-23', art=same_art),
+            banner(7, '2016-12-23', art=same_art),
+            banner(8, name='Rare Summon', permanent=True),
+        )
+        moments = [NOW, NOW + timedelta(weeks=1)] * 8
+        state = campaign(NOW)
+        before = copy.deepcopy(state)
+        oracle_by_moment = {m: summons.plan(state, m, banners=rows) for m in set(moments)}
+        summons._catalogue_identity_cache = None
+        with patch.object(summons, 'catalogue', return_value=rows):
+            with ThreadPoolExecutor(max_workers=8) as workers:
+                results = list(workers.map(lambda m: summons.plan(state, m), moments))
+        for moment, actual in zip(moments, results):
+            expected = oracle_by_moment[moment]
+            self.assertEqual(actual.ids, expected.ids)
+            self.assertEqual(json.dumps(actual.banners(), sort_keys=True),
+                             json.dumps(expected.banners(), sort_keys=True))
+        self.assertEqual(state, before)
+
 
 class ReplaySummonIntegration(unittest.TestCase):
     # Reuse the foundation's synthetic-data and isolated-process harness, without
@@ -411,6 +505,42 @@ with patch.object(summons, 'catalogue', return_value=(base,)), patch.object(summ
     out = select_unit({}, {'u9jY6hQJ': [node]})
     assert out['u9jY6hQJ'][0]['UJz5QED2'].startswith('10:100000102:')
     assert player.item_count(23, 260) == 1
+''')
+
+    def test_given_encrypted_gacha_entry_when_queried_then_preserve_bytes_state_and_errors(self):
+        self.run_engine('''
+same_art = {'banner': 'same-art.png'}
+rows = (
+    banner(9800001, '2016-12-16', art=same_art),
+    banner(9800002, '2016-12-16', art=same_art),
+    banner(9800003, '2016-12-16', art=same_art, cost={'kind': 'lapis', 'amount': 600}),
+    banner(9800004, '2016-12-23'),
+)
+orig_plan = summons.plan
+def oracle_plan(data, now=None, *, banners=None, families=None):
+    return orig_plan(data, now, banners=rows if banners is None else banners, families=families)
+endpoint = endpoints['GachaEntryRequest']
+key = crypto.key16(endpoint['encode_key'])
+envelope = json.dumps({'TEAYk6R1': {'z5hB3P01': endpoint['request_id'], 'ytHoz4E2': '1', '9K0Pzcpd': '1167'},
+                       't7n6cVWf': {'qrVcDe48': crypto.cbc_encrypt(key, b'{}', double_pad=True)}})
+with patch.object(summons, 'catalogue', return_value=rows), patch.object(summons, 'clock', return_value=NOW):
+    before, saved = copy.deepcopy(player.data), config.state_file.read_bytes()
+    summons._catalogue_identity_cache = None
+    sparse_resp = LocalGame.request(engine, 'POST', endpoint['url'], envelope)
+    assert player.data == before and config.state_file.read_bytes() == saved
+    with patch.object(summons, 'plan', side_effect=oracle_plan):
+        oracle_resp = LocalGame.request(engine, 'POST', endpoint['url'], envelope)
+    assert sparse_resp.status == oracle_resp.status == 200
+    assert sparse_resp.body == oracle_resp.body
+    parsed = request('GachaEntryRequest')
+    assert {b['X1IuZnj2'] for b in parsed[GACHA_MST_TAG]} == {'9800001', '9800003', '9800004'}
+    player.data['ios_revival']['replay']['anchor_week'] = 'broken'
+    try:
+        LocalGame.request(engine, 'POST', endpoint['url'], envelope)
+    except ValueError as exc:
+        assert 'Invalid iOS replay anchor' in str(exc)
+    else:
+        raise AssertionError('corrupt anchor did not fail as expected')
 ''')
 
 

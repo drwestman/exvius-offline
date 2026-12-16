@@ -63,13 +63,32 @@ def _offer_identity(banner):
     return json.dumps({key: banner.get(key) for key in OFFER_KEYS}, sort_keys=True)
 
 
+def _selector_key(bid, banner, families, *, day=None):
+    """Deduplication selector key; only rows sharing this key can collide on offer."""
+    if bid in families:
+        return ('standard', banner.get('name'))
+    if day is None:
+        day = released(banner)
+    return ((banner.get('art') or {}).get('banner'), str(day))
+
+
 def _catalogue_offer_identities(banners):
-    """Memoized `{banner id: offer identity}` for one catalogue tuple (derived from `banners` alone)."""
+    """Memoized `{banner id: offer identity}` for colliding non-alias rows in one catalogue tuple."""
     global _catalogue_identity_cache
     cached = _catalogue_identity_cache
     if cached is not None and cached[0] is banners:
         return cached[1]
-    identities = {str(b['id']): _offer_identity(b) for b in banners}
+    families = {str(b['id']) for b in _standard()}
+    by_id = {str(b['id']): b for b in banners}
+    aliases = {str(alias) for b in banners for alias in b.get('alias_ids', []) if str(alias) != str(b['id'])}
+    groups = {}
+    for bid, banner in by_id.items():
+        if bid in aliases:
+            continue
+        groups.setdefault(_selector_key(bid, banner, families), []).append((bid, banner))
+    identities = {bid: _offer_identity(banner)
+                  for group in groups.values() if len(group) > 1
+                  for bid, banner in group}
     _catalogue_identity_cache = (banners, identities)
     return identities
 
@@ -370,8 +389,8 @@ def gate_calendar_facts(data, now=None, event_keys=None):
 def plan(data, now=None, *, banners=None, families=None):
     now, calendar, anchor, settings, window, week, update, finished = _replay_state(data, now)
     updated = update is not None
-    use_catalogue_cache = banners is None
-    banners = catalogue(updated and update['late_banners']) if use_catalogue_cache else banners
+    use_catalogue_cache = banners is None and families is None
+    banners = catalogue(updated and update['late_banners']) if banners is None else banners
     families = {str(b['id']) for b in _standard()} if families is None else families
     by_id = {str(b['id']): b for b in banners}
     aliases = {str(alias) for b in banners for alias in b.get('alias_ids', []) if str(alias) != str(b['id'])}
@@ -382,9 +401,12 @@ def plan(data, now=None, *, banners=None, families=None):
             continue
         is_fixed = bid in families or b.get('name') in PERMANENT_NAMES or b.get('type') == 'friend' or b.get('permanent')
         day = released(b)
-        identity = (('standard', b.get('name')) if bid in families else
-                    ((b.get('art') or {}).get('banner'), str(day)),
-                    offer_identities[bid] if offer_identities is not None else _offer_identity(b))
+        selector = _selector_key(bid, b, families, day=day)
+        if offer_identities is not None:
+            offer = offer_identities.get(bid)
+            identity = selector if offer is None else (selector, offer)
+        else:
+            identity = (selector, _offer_identity(b))
         if identity in seen:
             continue
         seen.add(identity)

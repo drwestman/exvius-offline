@@ -137,7 +137,7 @@ flowchart LR
   Selection --> Reply["Same native banner rows and JSON bytes"]
 ```
 
-The helper remains internal to `revival_summons.py`; `SummonPlan` remains the frozen result DTO. The explicitly supplied `banners=` path continues to use the current full offer comparison so test fixtures and alternate catalogue callers retain their established behavior. No public API or persistent cache is introduced.
+The helper remains internal to `revival_summons.py`; `SummonPlan` remains the frozen result DTO. Both the explicitly supplied `banners=` path and any call overriding `families=` continue to use the current full offer comparison (`use_catalogue_cache = banners is None and families is None`) so test fixtures, alternate catalogue callers, and custom family overrides cannot read sparse buckets built against the default standard families. No public API or persistent cache is introduced.
 
 Alternatives:
 
@@ -168,7 +168,7 @@ Alternatives:
 - A future catalogue field may affect equality → retain `_offer_identity()` as the sole canonical comparison for collision rows and keep its existing `OFFER_KEYS` definition; do not invent a second semantic identity.
 - The new sparse cache could become stale if its catalogue tuple changes → key the one-entry cache to the tuple object, replace it on tuple changes, and test updated/alternate tuples; never cache replay selection.
 - Cold host savings may not improve perceived iPhone time → the benchmark excludes request encryption, TLS, transport, and client work. After implementation, manually observe native Summon-screen opening on a physical iPhone; do not treat host measurements as device acceptance.
-- The cold first call remains dominated in part by catalogue loading and printing offer identities only saves part of the end-to-end inner projection → keep the target tied to paired measurements and do not broaden into prewarming or source-data rewrites if the target is missed.
+- The cold first call remains dominated in part by catalogue loading and pruning offer identities only saves part of the end-to-end inner projection → keep the target tied to paired measurements and do not broaden into prewarming or source-data rewrites if the target is missed.
 
 ## Migration Plan
 
