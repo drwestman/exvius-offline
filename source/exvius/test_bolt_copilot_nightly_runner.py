@@ -4,9 +4,11 @@ import json
 import os
 from pathlib import Path
 import select
+import shutil
 import signal
 import stat
 import subprocess
+import sys
 import tempfile
 import time
 import unittest
@@ -74,6 +76,15 @@ echo "stub-ok"
 
             rec = json.loads(record_file.read_text(encoding="utf-8"))
             self.assertEqual(rec["mode"], 0o700)
+            expected_extra: list[str] = []
+            venv_python = REPO_ROOT / ".venv-ios" / "bin" / "python"
+            if venv_python.exists():
+                toolchain_root = venv_python.resolve().parent.parent
+                try:
+                    toolchain_root.relative_to(REPO_ROOT.resolve())
+                except ValueError:
+                    if toolchain_root.is_dir():
+                        expected_extra = ["--add-dir", str(toolchain_root)]
             self.assertEqual(
                 rec["argv"],
                 [
@@ -81,6 +92,8 @@ echo "stub-ok"
                     "fusion",
                     "--sandbox",
                     "--allow-all-tools",
+                    "--allow-all-paths",
+                    *expected_extra,
                     "--trust-folder",
                     "--no-ask-user",
                     "--no-color",
@@ -511,6 +524,61 @@ while true; do sleep 0.05; done
             )
             self.assertNotEqual(res_missing.returncode, 0)
             self.assertIn("prompt file missing or empty", res_missing.stderr)
+
+    def test_dynamic_add_dir_for_venv_python_toolchain(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            tmp_base = root / "tmp_base"
+            tmp_base.mkdir()
+            fake_repo = root / "repo"
+            (fake_repo / "scripts").mkdir(parents=True)
+            fake_runner = fake_repo / "scripts" / "run_bolt_copilot_nightly.sh"
+            shutil.copy2(RUNNER, fake_runner)
+            fake_runner.chmod(0o755)
+
+            argv_file = root / "argv.txt"
+            stub = self._write_stub(root, f'printf "%s\\n" "$@" > "{argv_file}"\n')
+
+            def run_once() -> list[str]:
+                res = subprocess.run(
+                    [str(fake_runner)],
+                    input="prompt",
+                    text=True,
+                    capture_output=True,
+                    env=self._base_env(stub, tmp_base, BOLT_LOG_ROTATOR_PYTHON=sys.executable),
+                    check=False,
+                )
+                self.assertEqual(res.returncode, 0, res.stderr)
+                return argv_file.read_text(encoding="utf-8").splitlines()
+
+            # 1. Missing .venv-ios/bin/python omits --add-dir
+            argv_missing = run_once()
+            self.assertIn("--allow-all-paths", argv_missing)
+            self.assertNotIn("--add-dir", argv_missing)
+
+            # 2. In-repo .venv-ios/bin/python omits --add-dir
+            in_repo_bin = fake_repo / ".venv-ios" / "bin"
+            in_repo_bin.mkdir(parents=True)
+            in_repo_py = in_repo_bin / "python"
+            in_repo_py.write_text("#!/bin/sh\n", encoding="utf-8")
+            in_repo_py.chmod(0o755)
+            argv_in_repo = run_once()
+            self.assertIn("--allow-all-paths", argv_in_repo)
+            self.assertNotIn("--add-dir", argv_in_repo)
+
+            # 3. External symlinked .venv-ios/bin/python passes --add-dir <toolchain-root>
+            external_root = root / "external_uv" / "cpython-3.12"
+            (external_root / "bin").mkdir(parents=True)
+            external_py = external_root / "bin" / "python3.12"
+            external_py.write_text("#!/bin/sh\n", encoding="utf-8")
+            external_py.chmod(0o755)
+            in_repo_py.unlink()
+            in_repo_py.symlink_to(external_py)
+
+            argv_external = run_once()
+            self.assertIn("--allow-all-paths", argv_external)
+            add_dir_idx = argv_external.index("--add-dir")
+            self.assertEqual(argv_external[add_dir_idx + 1], str(external_root.resolve()))
 
 
 if __name__ == "__main__":

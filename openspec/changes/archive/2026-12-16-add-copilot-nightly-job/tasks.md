@@ -13,3 +13,8 @@
 ## 3. Integration Verification
 
 - [x] 3.1 Verify dynamic TUI discovery and existing nightly suites by running `python3 -m unittest scripts/test_manage_nightly_jobs.py source/exvius/test_bolt_copilot_nightly_runner.py source/exvius/test_nightly_log_rotation.py` and confirming `discover_jobs` detects `com.exvius-offline.bolt-copilot-nightly` with schedule `03:00 America/New_York` while leaving `~/Library/LaunchAgents/com.exvius-offline.bolt-copilot-nightly.plist` uninstalled for manual enablement via `./scripts/manage_nightly_jobs.sh`.
+
+## 4. Sandbox Path & Toolchain Resolution Fix
+
+- [x] 4.1 Update `scripts/run_bolt_copilot_nightly.sh` to pass `--allow-all-paths` and dynamically resolve the canonical toolchain root (parent of `bin/`) of `${REPO_ROOT}/.venv-ios/bin/python`, passing `--add-dir <toolchain-root>` to `copilot` whenever it resolves outside `${REPO_ROOT}`; verify syntax with `bash -n scripts/run_bolt_copilot_nightly.sh`.
+- [x] 4.2 Update `source/exvius/test_bolt_copilot_nightly_runner.py` to assert `--allow-all-paths` and cover dynamic `--add-dir` resolution (external symlinked `.venv-ios/bin/python` passes `--add-dir <toolchain-root>`; missing or in-repo interpreter omits `--add-dir`); verify all tests pass with `python3 -m unittest source/exvius/test_bolt_copilot_nightly_runner.py`.

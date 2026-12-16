@@ -179,11 +179,35 @@ fi
 printf '=== [bolt-copilot-nightly] start=%s persona=%s model=%s hard_timeout=%ss ===\n' \
     "$(date '+%Y-%m-%dT%H:%M:%S%z')" "${RESOLVED_PERSONA}" "${COPILOT_MODEL}" "${HARD_TIMEOUT_SECONDS}"
 
+COPILOT_EXTRA_ARGS=()
+VENV_PYTHON="${COPILOT_VENV_PYTHON:-${REPO_ROOT}/.venv-ios/bin/python}"
+if [[ -e "${VENV_PYTHON}" ]]; then
+    RESOLVED_TOOLCHAIN_ROOT="$(
+        "${HELPER_PYTHON}" -B -c '
+import os, sys
+repo_root = os.path.realpath(sys.argv[1])
+py_path = os.path.realpath(sys.argv[2])
+toolchain_root = os.path.dirname(os.path.dirname(py_path))
+try:
+    inside = os.path.commonpath([repo_root, toolchain_root]) == repo_root
+except ValueError:
+    inside = False
+if not inside and os.path.isdir(toolchain_root):
+    print(toolchain_root)
+' "${REPO_ROOT}" "${VENV_PYTHON}"
+    )"
+    if [[ -n "${RESOLVED_TOOLCHAIN_ROOT}" ]]; then
+        COPILOT_EXTRA_ARGS+=(--add-dir "${RESOLVED_TOOLCHAIN_ROOT}")
+    fi
+fi
+
 set -m
 "${COPILOT_BIN}" \
     --model "${COPILOT_MODEL}" \
     --sandbox \
     --allow-all-tools \
+    --allow-all-paths \
+    ${COPILOT_EXTRA_ARGS[@]+"${COPILOT_EXTRA_ARGS[@]}"} \
     --trust-folder \
     --no-ask-user \
     --no-color \

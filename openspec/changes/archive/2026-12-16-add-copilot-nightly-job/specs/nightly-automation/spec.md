@@ -3,14 +3,14 @@
 ## ADDED Requirements
 
 ### Requirement: Scheduled Copilot Bolt Nightly LaunchAgent
-The system SHALL define a git-tracked macOS `launchd` user agent plist at `scripts/launchd/com.exvius-offline.bolt-copilot-nightly.plist` (installable to `~/Library/LaunchAgents/com.exvius-offline.bolt-copilot-nightly.plist`) that runs daily at 03:00 `America/New_York` with alternating Bolt/Scout prompts, without running at load and without overlapping the 01:00 Agy or 02:00 Codex jobs.
+The system SHALL define a git-tracked macOS `launchd` user agent plist at `scripts/launchd/com.exvius-offline.bolt-copilot-nightly.plist` (installable to `~/Library/LaunchAgents/com.exvius-offline.bolt-copilot-nightly.plist`) that runs on a configurable daily `StartCalendarInterval` schedule in `America/New_York` with alternating Bolt/Scout prompts and without running at load.
 
-#### Scenario: Copilot LaunchAgent schedule and working directory avoid overlap with Agy and Codex
+#### Scenario: Copilot LaunchAgent schedule and working directory are configured for unattended daily execution
 - **GIVEN** `scripts/launchd/com.exvius-offline.bolt-copilot-nightly.plist` exists
 - **WHEN** `launchd` evaluates the plist configuration
 - **THEN** `Label` is `com.exvius-offline.bolt-copilot-nightly`
 - **AND** `WorkingDirectory` is `/Users/david/Projects/exvius-offline`
-- **AND** `StartCalendarInterval` is `Hour` `3`, `Minute` `0` with `TZ` set to `America/New_York`
+- **AND** `StartCalendarInterval` defines a valid daily `Hour` (`0`-`23`) and `Minute` (`0`-`59`) schedule with `TZ` set to `America/New_York`
 - **AND** `RunAtLoad` is `false`
 - **AND** `NIGHTLY_PROMPT_MODE` is `alternate`
 
@@ -27,9 +27,16 @@ The Copilot LaunchAgent MUST delegate execution to the standalone git-tracked ru
 #### Scenario: Runner invokes copilot non-interactively with configured model, sandboxed permissions, and alternating prompt
 - **GIVEN** `scripts/run_bolt_copilot_nightly.sh` executes with `NIGHTLY_PROMPT_MODE=alternate` and default `COPILOT_MODEL`
 - **WHEN** the runner resolves the prompt for the current `America/New_York` date (even ordinal day = `docs/bolt-prompt.md`, odd ordinal day = `docs/scout-prompt.md`)
-- **THEN** `copilot` is invoked with `--model fusion` (or the `COPILOT_MODEL` override), `--sandbox`, `--allow-all-tools`, `--trust-folder`, `--no-ask-user`, `--no-color`, `--no-auto-update`, `--output-format text`, and `-p` receiving the resolved prompt text
+- **THEN** `copilot` is invoked with `--model fusion` (or the `COPILOT_MODEL` override), `--sandbox`, `--allow-all-tools`, `--allow-all-paths`, `--trust-folder`, `--no-ask-user`, `--no-color`, `--no-auto-update`, `--output-format text`, and `-p` receiving the resolved prompt text
+- **AND** when `${REPO_ROOT}/.venv-ios/bin/python` resolves outside `${REPO_ROOT}`, `copilot` is also passed `--add-dir` with that interpreter's canonical toolchain root directory (parent of `bin/`)
 - **AND** `PATH` includes `/opt/homebrew/bin:/Users/david/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin`
 - **AND** stdout includes compact start and end run-boundary lines recording timestamp, persona, model, hard timeout, exit status, and elapsed duration
+
+#### Scenario: Runner resolves symlinked virtual environment toolchain root for Seatbelt sandbox
+- **GIVEN** `${REPO_ROOT}/.venv-ios/bin/python` is a symlink pointing to an external Python installation (such as `~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/bin/python3.12`)
+- **WHEN** `scripts/run_bolt_copilot_nightly.sh` builds the `copilot` invocation
+- **THEN** it resolves the canonical interpreter path and passes `--add-dir` with the toolchain root directory (parent of `bin/`) so Seatbelt permits loading shared libraries such as `libpython3.12.dylib`
+- **AND** when `.venv-ios/bin/python` is absent or resolves inside `${REPO_ROOT}`, no extra `--add-dir` flag is added
 
 #### Scenario: Hard OS watchdog terminates a wedged copilot process
 - **GIVEN** `scripts/run_bolt_copilot_nightly.sh` starts `copilot` under a configured hard timeout backstop (default `3000s` / `50m`)
@@ -58,7 +65,7 @@ The Copilot nightly runner SHALL create a private per-run temporary directory (`
 - **THEN** the runner's cleanup handler removes the per-run `TMPDIR` before exiting
 
 #### Scenario: Copilot logs remain isolated from the Agy and Codex Bolt jobs
-- **GIVEN** `com.exvius-offline.bolt-agy-nightly` (01:00), `com.exvius-offline.bolt-nightly` (02:00), and `com.exvius-offline.bolt-copilot-nightly` (03:00) are configured
+- **GIVEN** `com.exvius-offline.bolt-agy-nightly`, `com.exvius-offline.bolt-nightly`, and `com.exvius-offline.bolt-copilot-nightly` are configured
 - **WHEN** `com.exvius-offline.bolt-copilot-nightly` runs
 - **THEN** it writes stdout and stderr to `/Users/david/Library/Logs/Exvius Offline/Bolt-Copilot/run.log` and `/Users/david/Library/Logs/Exvius Offline/Bolt-Copilot/error.log` with `Umask` `63`
 - **AND** `/Users/david/Library/Logs/Exvius Offline/Bolt-Agy/` and `/Users/david/Library/Logs/Exvius Offline/Bolt/` files are untouched

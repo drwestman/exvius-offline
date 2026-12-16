@@ -10,16 +10,21 @@ import tempfile
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from manage_nightly_jobs import (
+from scripts.manage_nightly_jobs import (
     NightlyJob,
+    append_time_digit,
     apply_changes,
+    backspace_time_digits,
     derive_state,
     discover_jobs,
     format_schedule,
     format_summary,
+    format_time_digits,
     parse_disabled_map,
+    parse_time_digits,
+    resort_jobs_preserving_focus,
 )
 
 
@@ -126,6 +131,140 @@ class DiscoveryAndStateTests(unittest.TestCase):
             self.assertEqual(jobs, [])
             self.assertEqual(warnings, [])
 
+    def test_discover_jobs_sorts_chronologically_with_fallbacks(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            launchd_dir = root / "launchd"
+            agents_dir = root / "LaunchAgents"
+            launchd_dir.mkdir()
+            agents_dir.mkdir()
+
+            _write_plist(
+                launchd_dir / "copilot.plist",
+                {
+                    "Label": "com.exvius-offline.bolt-copilot-nightly",
+                    "StartCalendarInterval": {"Hour": 3, "Minute": 0},
+                },
+            )
+            _write_plist(
+                launchd_dir / "agy.plist",
+                {
+                    "Label": "com.exvius-offline.bolt-agy-nightly",
+                    "StartCalendarInterval": {"Hour": 1, "Minute": 0},
+                },
+            )
+            _write_plist(
+                launchd_dir / "codex.plist",
+                {
+                    "Label": "com.exvius-offline.bolt-nightly",
+                    "StartCalendarInterval": {"Hour": 2, "Minute": 0},
+                },
+            )
+            _write_plist(
+                launchd_dir / "tied_z.plist",
+                {
+                    "Label": "com.example.z",
+                    "StartCalendarInterval": {"Hour": 2, "Minute": 0},
+                },
+            )
+            _write_plist(
+                launchd_dir / "tied_a.plist",
+                {
+                    "Label": "com.example.a",
+                    "StartCalendarInterval": {"Hour": 2, "Minute": 0},
+                },
+            )
+            _write_plist(
+                launchd_dir / "multi.plist",
+                {
+                    "Label": "com.example.multi",
+                    "StartCalendarInterval": [
+                        {"Hour": 14, "Minute": 0},
+                        {"Hour": 1, "Minute": 30},
+                    ],
+                },
+            )
+            _write_plist(
+                launchd_dir / "periodic.plist",
+                {
+                    "Label": "com.example.periodic",
+                    "StartCalendarInterval": {"Minute": 15},
+                },
+            )
+            _write_plist(
+                launchd_dir / "unscheduled.plist",
+                {"Label": "com.example.unscheduled"},
+            )
+
+            def fake_run(cmd, **_kwargs):
+                if cmd[:2] == ["launchctl", "print-disabled"]:
+                    return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+                if cmd[:2] == ["launchctl", "list"]:
+                    return subprocess.CompletedProcess(cmd, 1, stdout="", stderr="")
+                raise AssertionError(f"Unexpected command: {cmd}")
+
+            jobs, warnings = discover_jobs(
+                launchd_dir=launchd_dir,
+                launch_agents_dir=agents_dir,
+                domain="gui/501",
+                run_cmd=fake_run,
+            )
+
+            self.assertEqual(warnings, [])
+            self.assertEqual(
+                [j.label for j in jobs],
+                [
+                    "com.exvius-offline.bolt-agy-nightly",
+                    "com.example.multi",
+                    "com.example.a",
+                    "com.example.z",
+                    "com.exvius-offline.bolt-nightly",
+                    "com.exvius-offline.bolt-copilot-nightly",
+                    "com.example.periodic",
+                    "com.example.unscheduled",
+                ],
+            )
+            by_label = {j.label: j for j in jobs}
+            self.assertTrue(by_label["com.exvius-offline.bolt-nightly"].editable_schedule)
+            self.assertFalse(by_label["com.example.multi"].editable_schedule)
+            self.assertFalse(by_label["com.example.periodic"].editable_schedule)
+            self.assertFalse(by_label["com.example.unscheduled"].editable_schedule)
+
+    def test_set_desired_time_preserves_metadata_and_marks_dirty(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            launchd_dir = root / "launchd"
+            agents_dir = root / "LaunchAgents"
+            launchd_dir.mkdir()
+            agents_dir.mkdir()
+
+            _write_plist(
+                launchd_dir / "weekly.plist",
+                {
+                    "Label": "com.example.weekly",
+                    "StartCalendarInterval": {"Weekday": 1, "Day": 15, "Hour": 2, "Minute": 0},
+                    "EnvironmentVariables": {"TZ": "America/New_York"},
+                },
+            )
+
+            def fake_run(cmd, **_kwargs):
+                return subprocess.CompletedProcess(cmd, 1, stdout="", stderr="")
+
+            jobs, _ = discover_jobs(
+                launchd_dir=launchd_dir,
+                launch_agents_dir=agents_dir,
+                domain="gui/501",
+                run_cmd=fake_run,
+            )
+            job = jobs[0]
+            self.assertFalse(job.is_dirty)
+            self.assertEqual(job.schedule, "Mon day 15 02:00 America/New_York")
+
+            job.set_desired_time((1, 30))
+            self.assertTrue(job.is_dirty)
+            self.assertEqual(job.desired_time, (1, 30))
+            self.assertEqual(job.schedule, "Mon day 15 01:30 America/New_York")
+
 
 class ApplyChangesTests(unittest.TestCase):
     def _make_job(
@@ -139,11 +278,16 @@ class ApplyChangesTests(unittest.TestCase):
     ) -> NightlyJob:
         src = root / "launchd" / f"{label}.plist"
         src.parent.mkdir(parents=True, exist_ok=True)
-        _write_plist(src, {"Label": label})
+        plist_data = {
+            "Label": label,
+            "StartCalendarInterval": {"Hour": 1, "Minute": 0},
+            "EnvironmentVariables": {"TZ": "America/New_York"},
+        }
+        _write_plist(src, plist_data)
         dst = root / "LaunchAgents" / f"{label}.plist"
         if installed:
             dst.parent.mkdir(parents=True, exist_ok=True)
-            _write_plist(dst, {"Label": label})
+            _write_plist(dst, plist_data)
         return NightlyJob(
             label=label,
             source_plist=src,
@@ -155,6 +299,10 @@ class ApplyChangesTests(unittest.TestCase):
             initial=initial,
             desired=desired,
             status_badge="loaded" if initial else "disabled",
+            initial_time=(1, 0),
+            desired_time=(1, 0),
+            editable_schedule=True,
+            schedule_tz="America/New_York",
         )
 
     def test_enable_existing_job_and_skip_unchanged(self) -> None:
@@ -248,6 +396,232 @@ class ApplyChangesTests(unittest.TestCase):
                 ],
             )
             self.assertIn("[OK]  com.example.disable: disabled", format_summary(results))
+
+    def test_reschedule_loaded_job_updates_both_plists_and_reloads(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            job = self._make_job(root, "com.example.loaded", True, True, loaded=True)
+            job.set_desired_time((2, 30))
+            calls: list[list[str]] = []
+
+            def fake_run(cmd, **_kwargs):
+                calls.append(cmd)
+                return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+
+            results = apply_changes([job], domain="gui/501", run_cmd=fake_run)
+            self.assertEqual(len(results), 1)
+            self.assertTrue(results[0].ok)
+            self.assertEqual(results[0].action, "rescheduled to 02:30")
+
+            with job.source_plist.open("rb") as fh:
+                src_data = plistlib.load(fh)
+            with job.installed_plist.open("rb") as fh:
+                dst_data = plistlib.load(fh)
+            self.assertEqual(src_data["StartCalendarInterval"], {"Hour": 2, "Minute": 30})
+            self.assertEqual(dst_data["StartCalendarInterval"], {"Hour": 2, "Minute": 30})
+            self.assertEqual(src_data["EnvironmentVariables"]["TZ"], "America/New_York")
+            self.assertEqual(job.installed_plist.stat().st_mode & 0o777, 0o600)
+            self.assertIn("    <key>Hour</key>", job.source_plist.read_text(encoding="utf-8"))
+            self.assertEqual(
+                [c[:2] for c in calls],
+                [
+                    ["plutil", "-lint"],
+                    ["launchctl", "list"],
+                    ["launchctl", "bootout"],
+                    ["launchctl", "bootstrap"],
+                ],
+            )
+
+    def test_reschedule_uninstalled_and_disabled_jobs_skip_launchctl(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            uninstalled = self._make_job(root, "com.example.uninst", False, False, installed=False)
+            uninstalled.set_desired_time((4, 15))
+            disabled = self._make_job(root, "com.example.disabled", False, False, installed=True, loaded=False)
+            disabled.set_desired_time((5, 45))
+            calls: list[list[str]] = []
+
+            def fake_run(cmd, **_kwargs):
+                calls.append(cmd)
+                return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+
+            results = apply_changes([uninstalled, disabled], domain="gui/501", run_cmd=fake_run)
+            self.assertEqual(len(results), 2)
+            self.assertTrue(all(r.ok for r in results))
+            self.assertFalse(uninstalled.installed_plist.exists())
+            with disabled.installed_plist.open("rb") as fh:
+                self.assertEqual(plistlib.load(fh)["StartCalendarInterval"], {"Hour": 5, "Minute": 45})
+            self.assertEqual(disabled.installed_plist.stat().st_mode & 0o777, 0o600)
+            self.assertEqual([c[:2] for c in calls], [["plutil", "-lint"], ["plutil", "-lint"]])
+
+    def test_enable_and_reschedule_uninstalled_job(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            job = self._make_job(root, "com.example.combo", False, True, installed=False, loaded=False)
+            job.set_desired_time((3, 15))
+            calls: list[list[str]] = []
+
+            def fake_run(cmd, **_kwargs):
+                calls.append(cmd)
+                if cmd[:2] == ["launchctl", "list"]:
+                    return subprocess.CompletedProcess(cmd, 1, stdout="", stderr="")
+                return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+
+            results = apply_changes([job], domain="gui/501", run_cmd=fake_run)
+            self.assertEqual(len(results), 1)
+            self.assertTrue(results[0].ok)
+            self.assertEqual(results[0].action, "installed & enabled & rescheduled to 03:15")
+            self.assertTrue(job.installed_plist.exists())
+            self.assertEqual(job.installed_plist.stat().st_mode & 0o777, 0o600)
+            self.assertEqual(
+                [c[:2] for c in calls],
+                [
+                    ["plutil", "-lint"],
+                    ["launchctl", "enable"],
+                    ["launchctl", "list"],
+                    ["launchctl", "bootstrap"],
+                ],
+            )
+
+    def test_disable_and_reschedule_loaded_job(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            job = self._make_job(root, "com.example.discombo", True, False, installed=True, loaded=True)
+            job.set_desired_time((6, 0))
+            calls: list[list[str]] = []
+
+            def fake_run(cmd, **_kwargs):
+                calls.append(cmd)
+                return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+
+            results = apply_changes([job], domain="gui/501", run_cmd=fake_run)
+            self.assertEqual(len(results), 1)
+            self.assertTrue(results[0].ok)
+            self.assertEqual(results[0].action, "disabled & rescheduled to 06:00")
+            with job.installed_plist.open("rb") as fh:
+                self.assertEqual(plistlib.load(fh)["StartCalendarInterval"], {"Hour": 6, "Minute": 0})
+            self.assertEqual(
+                [c[:2] for c in calls],
+                [
+                    ["plutil", "-lint"],
+                    ["launchctl", "disable"],
+                    ["launchctl", "list"],
+                    ["launchctl", "bootout"],
+                ],
+            )
+
+    def test_reschedule_plutil_failure_aborts_without_modifying_plists(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            job = self._make_job(root, "com.example.badlint", True, True, installed=True, loaded=True)
+            job.set_desired_time((2, 30))
+            calls: list[list[str]] = []
+
+            def fake_run(cmd, **_kwargs):
+                calls.append(cmd)
+                return subprocess.CompletedProcess(cmd, 1, stdout="", stderr="lint error")
+
+            results = apply_changes([job], domain="gui/501", run_cmd=fake_run)
+            self.assertEqual(len(results), 1)
+            self.assertFalse(results[0].ok)
+            self.assertIn("plutil -lint failed", results[0].detail)
+            with job.source_plist.open("rb") as fh:
+                self.assertEqual(plistlib.load(fh)["StartCalendarInterval"], {"Hour": 1, "Minute": 0})
+            with job.installed_plist.open("rb") as fh:
+                self.assertEqual(plistlib.load(fh)["StartCalendarInterval"], {"Hour": 1, "Minute": 0})
+            self.assertEqual(len(calls), 1)
+            self.assertEqual(list(job.source_plist.parent.glob("*.tmp")), [])
+
+
+class TimeInputTests(unittest.TestCase):
+    def test_format_time_digits_auto_colon(self) -> None:
+        self.assertEqual(format_time_digits(""), "")
+        self.assertEqual(format_time_digits("0"), "0")
+        self.assertEqual(format_time_digits("02"), "02:")
+        self.assertEqual(format_time_digits("023"), "02:3")
+        self.assertEqual(format_time_digits("0230"), "02:30")
+
+    def test_append_and_backspace_digits_only(self) -> None:
+        buf = ""
+        for ch in ["a", ":", " ", "0", "x", "1", "3", "0", "9"]:
+            buf = append_time_digit(buf, ch)
+        self.assertEqual(buf, "0130")
+        self.assertEqual(format_time_digits(buf), "01:30")
+
+        buf = backspace_time_digits(buf)
+        self.assertEqual(format_time_digits(buf), "01:3")
+        buf = backspace_time_digits(buf)
+        self.assertEqual(format_time_digits(buf), "01:")
+        buf = backspace_time_digits(buf)
+        self.assertEqual(format_time_digits(buf), "0")
+        buf = backspace_time_digits(buf)
+        self.assertEqual(format_time_digits(buf), "")
+        self.assertEqual(backspace_time_digits(buf), "")
+
+    def test_parse_time_digits_validation(self) -> None:
+        self.assertEqual(parse_time_digits("0000"), (0, 0))
+        self.assertEqual(parse_time_digits("2359"), (23, 59))
+        self.assertEqual(parse_time_digits("0130"), (1, 30))
+        self.assertIsNone(parse_time_digits(""))
+        self.assertIsNone(parse_time_digits("013"))
+        self.assertIsNone(parse_time_digits("2400"))
+        self.assertIsNone(parse_time_digits("2500"))
+        self.assertIsNone(parse_time_digits("1260"))
+        self.assertIsNone(parse_time_digits("12ab"))
+
+    def test_resort_jobs_preserving_focus(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            j1 = NightlyJob(
+                label="com.example.one",
+                source_plist=root / "1.plist",
+                installed_plist=root / "i1.plist",
+                schedule="01:00",
+                installed=True,
+                disabled=False,
+                loaded=True,
+                initial=True,
+                desired=True,
+                status_badge="loaded",
+                initial_time=(1, 0),
+                desired_time=(1, 0),
+                editable_schedule=True,
+            )
+            j2 = NightlyJob(
+                label="com.example.two",
+                source_plist=root / "2.plist",
+                installed_plist=root / "i2.plist",
+                schedule="02:00",
+                installed=True,
+                disabled=False,
+                loaded=True,
+                initial=True,
+                desired=True,
+                status_badge="loaded",
+                initial_time=(2, 0),
+                desired_time=(2, 0),
+                editable_schedule=True,
+            )
+            j3 = NightlyJob(
+                label="com.example.three",
+                source_plist=root / "3.plist",
+                installed_plist=root / "i3.plist",
+                schedule="03:00",
+                installed=True,
+                disabled=False,
+                loaded=True,
+                initial=True,
+                desired=True,
+                status_badge="loaded",
+                initial_time=(3, 0),
+                desired_time=(3, 0),
+                editable_schedule=True,
+            )
+            jobs = [j1, j2, j3]
+            j3.set_desired_time((0, 30))
+            new_idx = resort_jobs_preserving_focus(jobs, j3.label)
+            self.assertEqual(new_idx, 0)
+            self.assertEqual([j.label for j in jobs], ["com.example.three", "com.example.one", "com.example.two"])
 
 
 if __name__ == "__main__":
