@@ -40,6 +40,25 @@ def project(spec, reply_id, *, enabled):
     return {**spec, REPORT_BACK: [{'86f76840': '2020-01-01 00:00:00', 'da99ba05': '0'}]}
 
 
+def parse_report_payload(plaintext):
+    """Parse one JSON report document, allowing only JSON whitespace or native manual PKCS#7 padding."""
+    if not isinstance(plaintext, str):
+        raise ValueError('Report payload must be text')
+    start = len(plaintext) - len(plaintext.lstrip(' \t\n\r'))
+    document, end = json.JSONDecoder().raw_decode(plaintext, start)
+    tail = plaintext[end:]
+    if tail.strip(' \t\n\r'):
+        pad = ord(tail[-1])
+        if not 1 <= pad <= 16 or len(tail) < pad or tail[-pad:] != tail[-1] * pad:
+            raise ValueError('Trailing data after native report JSON')
+        prefix_tail = tail[:-pad]
+        if prefix_tail.strip(' \t\n\r'):
+            raise ValueError('Trailing data after native report JSON')
+        if (len((plaintext[:end] + prefix_tail).encode('utf-8')) + pad) % 16 != 0:
+            raise ValueError('Invalid native report padding alignment')
+    return document
+
+
 class ClientReports:
     owns = staticmethod(owns)
 
@@ -56,7 +75,7 @@ class ClientReports:
             return None
         if self.enabled:
             try:
-                document = json.JSONDecoder().raw_decode(plaintext)[0]
+                document = parse_report_payload(plaintext)
                 rows = document.get('a8035010') if isinstance(document, dict) else None
                 if (not isinstance(rows, list) or not rows
                         or not all(isinstance(row, dict) and isinstance(row.get('FPGJbL8x'), str) for row in rows)):

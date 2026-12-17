@@ -27,15 +27,19 @@ class ClientReportWire(unittest.TestCase):
     stop = hosting_fixture.NativeGameplayWire.stop
     request = hosting_fixture.NativeGameplayWire.request
 
-    def post(self, name, document):
+    def post_encrypted(self, name, plain_bytes):
         import ffbe_crypto as crypto
         endpoint = json.loads((SOURCE / 'server/endpoints.json').read_bytes())['by_class'][name]
         key = crypto.key16(endpoint['encode_key'])
         envelope = {'TEAYk6R1': {'z5hB3P01': endpoint['request_id'], 'ytHoz4E2': '1', '9K0Pzcpd': '1167'},
-                    't7n6cVWf': {'qrVcDe48': crypto.cbc_encrypt(key, json.dumps(document).encode(), double_pad=True)}}
+                    't7n6cVWf': {'qrVcDe48': crypto.cbc_encrypt(key, plain_bytes, double_pad=True)}}
         code, raw, _ = self.request(endpoint['url'], 'POST', json.dumps(envelope).encode(), secure=True)
         self.assertEqual(code, 200, raw[:200])
-        cipher = json.loads(raw)['t7n6cVWf']['qrVcDe48']
+        return json.loads(raw)['t7n6cVWf']['qrVcDe48'], key
+
+    def post(self, name, document):
+        import ffbe_crypto as crypto
+        cipher, key = self.post_encrypted(name, json.dumps(document).encode())
         self.assertTrue(cipher, 'The native report upload must receive an encrypted acknowledgement')
         return json.JSONDecoder().raw_decode(crypto.cbc_decrypt(key, cipher).decode())[0]
 
@@ -94,6 +98,22 @@ class ClientReportWire(unittest.TestCase):
                 response = http.client.HTTPResponse(peer); response.begin()
                 self.assertEqual(response.status, 413); response.read()
 
+    def test_given_enabled_reports_when_trailing_bytes_not_manual_padding_then_reject_without_saving(self):
+        from ios_server import client_reports as reports
+        self.prepare()
+        with patch.dict(os.environ, {'EXVIUS_CLIENT_REPORTS': '1'}):
+            self.start()
+        before = self.config.state_file.read_bytes()
+        document = {'a8035010': [{'FPGJbL8x': 'synthetic native report line'}]}
+        compact = json.dumps(document, separators=(',', ':')).encode()
+        malformed_cipher, _ = self.post_encrypted('sgStoreLogReportRequest', compact + b'NOT-JSON')
+        self.assertEqual(malformed_cipher, '')
+        self.assertFalse((self.config.root / 'client-reports').exists())
+        self.assertEqual(self.config.state_file.read_bytes(), before)
+        self.assertEqual(self.post('sgStoreLogReportRequest', document), reports.ACK)
+        self.assertEqual(len(list((self.config.root / 'client-reports').glob('report-*.json'))), 1)
+        self.assertEqual(self.config.state_file.read_bytes(), before)
+
 
 class ClientReportPolicy(unittest.TestCase):
     def test_given_report_policy_when_projected_then_never_repeat_on_home_or_mutate_input(self):
@@ -147,7 +167,34 @@ class ClientReportPolicy(unittest.TestCase):
             enabled = reports.ClientReports(root, enabled=True)
             self.assertIsNone(enabled.receive('{}'))
             self.assertIsNone(enabled.receive('invalid'))
+            valid = json.dumps({'a8035010': [{'FPGJbL8x': 'line'}]}, separators=(',', ':'))
+            self.assertIsNone(enabled.receive(valid + 'NOT-JSON\x0e'))
+            self.assertIsNone(enabled.receive(valid + 'NOT-JSON' + '\x0e' * 14))
+            self.assertIsNone(enabled.receive(valid + '\x08' * 7))
+            self.assertIsNone(enabled.receive(valid + '\x08' * 8))
+            self.assertIsNone(enabled.receive(valid + '\x08' * 8 + 'x'))
             self.assertFalse(list(root.iterdir()))
+
+            utf8_valid = json.dumps({'a8035010': [{'FPGJbL8x': 'é'}]}, ensure_ascii=False, separators=(',', ':'))
+            utf8_pad = 16 - (len(utf8_valid.encode('utf-8')) % 16)
+            self.assertEqual(enabled.receive(utf8_valid + chr(utf8_pad) * utf8_pad), reports.ACK)
+            self.assertEqual(enabled.receive('  ' + valid + ' \t\n\r'), reports.ACK)
+            self.assertEqual(len(list((root / 'client-reports').glob('report-*.json'))), 2)
+
+    def test_given_report_payload_when_parsed_directly_then_enforce_manual_padding_contract(self):
+        from ios_server import client_reports as reports
+        document = {'a8035010': [{'FPGJbL8x': 'line'}]}
+        compact = json.dumps(document, separators=(',', ':'))
+        self.assertEqual(reports.parse_report_payload(compact), document)
+        self.assertEqual(reports.parse_report_payload('  ' + compact + ' \t\n\r'), document)
+        utf8_doc = {'a8035010': [{'FPGJbL8x': 'é'}]}
+        utf8_compact = json.dumps(utf8_doc, ensure_ascii=False, separators=(',', ':'))
+        utf8_pad = 16 - (len(utf8_compact.encode('utf-8')) % 16)
+        self.assertEqual(reports.parse_report_payload(utf8_compact + chr(utf8_pad) * utf8_pad), utf8_doc)
+        for bad in (None, compact + 'NOT-JSON', compact + 'NOT-JSON' + '\x0e' * 14,
+                    compact + '\x08' * 7, compact + '\x08' * 8, compact + '\x08' * 8 + 'x'):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                reports.parse_report_payload(bad)
 
 
 if __name__ == '__main__':
