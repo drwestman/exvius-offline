@@ -64,6 +64,8 @@ BANNER_ART_ROOTS = [os.path.join(data_paths.ART_ROOT, "en", "banner"),
                     os.path.join(data_paths.ART_ROOT, "common_lang", "gacha"),
                     # the COMMUNITY calendar's fetched art (harness/fetch_gacha_community.py; gitignored)
                     data_paths.COMMUNITY_ART_ROOT,
+                    # Supplemental iOS deal/summon artwork pack (static/summon_art/{main,sub,base})
+                    os.path.join(os.path.dirname(data_paths.ART_ROOT), "summon_art"),
                     # Original loose cache images also answer the native basename requests.
                     os.path.join(data_paths.GAME_FILES, "en", "sd", "static_banner"),
                     os.path.join(data_paths.GAME_FILES, "common_lang", "sd", "static_banner"),

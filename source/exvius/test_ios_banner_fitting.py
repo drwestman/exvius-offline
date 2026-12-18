@@ -653,6 +653,48 @@ assert not {'capture_server','player_state','data_paths'}&set(sys.modules)
         done=self.child(script,str(self.config.root),str(self.config.data),str(self.documents))
         self.assertEqual(done.returncode,0,done.stdout+done.stderr)
 
+    def test_given_late_jp_banners_and_area_art_when_collected_then_hash_and_resolve_without_escaping(self):
+        import revival_late_summons
+        self.artwork()
+        area = self.config.data / 'client/files/en/sd/area'
+        area.mkdir(parents=True, exist_ok=True)
+        area_png = png((240, 120), (9, 80, 170, 255))
+        (area / 'event_4450.png').write_bytes(area_png)
+        summon_art = self.config.data / 'summon_art/sub'
+        summon_art.mkdir(parents=True, exist_ok=True)
+        deal_png = png((300, 150), (190, 60, 20, 255))
+        (summon_art / 'deal-9500001-detail.png').write_bytes(deal_png)
+        full_dir = self.documents / 'summon/full'
+        full_dir.mkdir(parents=True)
+        for bid in revival_late_summons.LATE_JP_BANNER_IDS:
+            art = {'banner': 'event_4450.png'} if bid == '9400177' else {'banner': 'short.png'}
+            (full_dir / f'{bid}.json').write_text(json.dumps({'id': bid, 'art': art}), encoding='utf-8')
+        (self.documents / 'gacha_deals.json').write_text(json.dumps({'banners': [
+            {'id': '9500001', 'art': {'banner': 'deal-9500001-main.png', 'detail_banner': 'deal-9500001-detail.png'}},
+        ]}), encoding='utf-8')
+        with patch.object(inputs, 'HERE', self.documents):
+            inv = inputs.inspect(self.config)
+            loaded = inputs.collect(self.config)
+            prep_report = snapshots.prepare(self.config)
+            ver_report = snapshots.verify(self.config)
+            loaded_snap = snapshots.load(self.config)
+        self.assertIn('summon/full/9400177.json', inv.sources['documents'])
+        self.assertIn('event_4450.png', loaded.images)
+        self.assertEqual(loaded.sources['images']['event_4450.png']['path'],
+                         'client/files/en/sd/area/event_4450.png')
+        self.assertIn('deal-9500001-detail.png', loaded.images)
+        self.assertEqual(loaded.sources['images']['deal-9500001-detail.png']['path'],
+                         'summon_art/sub/deal-9500001-detail.png')
+        self.assertTrue(prep_report['ok'] and prep_report['prepared_now'])
+        self.assertTrue(ver_report['ok'] and ver_report['prepared'])
+        self.assertIsNotNone(loaded_snap)
+        outside = self.documents.parent / 'outside_9400177.json'
+        outside.write_text('{}', encoding='utf-8')
+        (full_dir / '9400177.json').unlink()
+        (full_dir / '9400177.json').symlink_to(outside)
+        with patch.object(inputs, 'HERE', self.documents), self.assertRaisesRegex(ValueError, 'escapes'):
+            inputs.inspect(self.config)
+
 
 class PreparedBannerEngine(unittest.TestCase):
     setUp = native_harness.NativePreparation.setUp

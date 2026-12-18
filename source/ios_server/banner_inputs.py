@@ -7,9 +7,12 @@ import os
 from pathlib import Path
 
 from ios_server import banner_fit
+from revival_late_summons import LATE_JP_BANNER_IDS, load_banners as load_late_banners
 
 HERE = Path(__file__).resolve().parents[1] / 'server'
 DOCUMENTS = tuple('gacha_' + name + '.json' for name in ('catalogue', 'community', 'named', 'authored', 'deals', 'standard'))
+LATE_DOCUMENTS = tuple(f'summon/full/{bid}.json' for bid in LATE_JP_BANNER_IDS)
+ALL_DOCUMENTS = DOCUMENTS + LATE_DOCUMENTS
 DEFAULT = 'generalpu_bn_gacha1_blackfriday.png'
 DETAIL_URL = 'banner/en/sd/static_banner/gacha/sub'
 _DOCUMENT_KEYS = frozenset((
@@ -39,12 +42,16 @@ def safe_name(name):
             and not any(char in name for char in '/\\\0,:'))
 
 
-def names(documents, default):
+def names(documents, default, *, extra_banners=()):
     """Mirror catalogue identity precedence; collect both locale overrides and step extras."""
     by_id = {}
-    for name in DOCUMENTS[:-1]:
+    for name in DOCUMENTS[:-2]:
         for row in documents[name]['banners']:
             by_id[str(row['id'])] = row
+    for row in extra_banners:
+        by_id[str(row['id'])] = row
+    for row in documents[DOCUMENTS[-2]]['banners']:
+        by_id[str(row['id'])] = row
     for row in documents[DOCUMENTS[-1]]['banners']:
         if row.get('serve', True):
             by_id.setdefault(str(row['id']), row)
@@ -87,15 +94,20 @@ def _load_sources():
         hashes[name] = hashlib.sha256(raw).hexdigest()
         docs[name] = json.loads(raw, object_hook=_slim_object)
         del raw
-    wanted, count = names(docs, os.environ.get('GACHA_DEFAULT_BANNER_ART') or DEFAULT)
+    extra_banners, extra_hashes = load_late_banners(HERE, object_hook=_slim_object, with_hashes=True)
+    hashes.update(extra_hashes)
+    wanted, count = names(docs, os.environ.get('GACHA_DEFAULT_BANNER_ART') or DEFAULT, extra_banners=extra_banners)
     return hashes, wanted, count
 
 
 def _fallback_index(data_root, env, wanted):
     """Index canonical extracted and community artwork paths by filename within data_root."""
     native = Path(env['CDN_ROOT']); extracted = Path(env['ART_ROOT'])
+    summon_art = extracted.parent / 'summon_art'
     roots = [extracted / relative for relative in ('en/banner', 'en/gacha', 'common_lang/banner', 'common_lang/gacha')]
-    roots += [Path(env['COMMUNITY_ART_ROOT']), native/'en/sd/static_banner', native/'common_lang/sd/static_banner']
+    roots += [Path(env['COMMUNITY_ART_ROOT']), native/'en/sd/static_banner', native/'common_lang/sd/static_banner',
+              native/'en/sd/area', native/'common_lang/sd/area',
+              summon_art/'sub', summon_art/'main', summon_art/'base']
     index = {}
     for root in dict.fromkeys(roots):
         if not root.resolve().is_relative_to(data_root):

@@ -12,6 +12,7 @@ from reward_tuples import parse
 import revival_economy
 from revival_daily import text_rows
 import revival_summons
+from revival_late_summons import load_banners as load_late_banners
 from revival_summons import HERE
 from ios_server import native_tables as rules, table_codec
 from ios_server.native_text import SHIPPED_TEXT_TABLES, plan
@@ -102,6 +103,8 @@ class SlimBannerLabelLoader:
         for name in ('catalogue', 'community', 'named', 'authored'):
             for banner in read_banners(f'gacha_{name}.json'):
                 by_id[str(banner['id'])] = banner
+        for banner in load_late_banners(base, object_hook=_slim_banner_object):
+            by_id[str(banner['id'])] = banner
         try:
             deal_rows = read_banners('gacha_deals.json')
             if (not isinstance(deal_rows, list) or not deal_rows

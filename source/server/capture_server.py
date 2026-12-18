@@ -622,6 +622,7 @@ class Handler(BaseHTTPRequestHandler):
                 # Validate against top-level content roots, not their indexed subdirectories:
                 # a subdirectory itself may be a symlink out of the permitted tree.
                 art_roots = (data_paths.ART_ROOT, data_paths.COMMUNITY_ART_ROOT,
+                             os.path.join(os.path.dirname(data_paths.ART_ROOT), "summon_art") if data_paths.ART_ROOT else "",
                              data_paths.GAME_FILES, data_paths.CDN_ROOT,
                              os.path.join(HERE, "assets", "banner_art"))
                 safe_hit = next((safe for base in art_roots if base

@@ -12,7 +12,7 @@ import random
 from zoneinfo import ZoneInfo
 
 from replay_calendar import preview, read_anchor, rotation_week
-from revival_summons import unit_dates
+from revival_summons import replay_end_date, unit_dates
 
 ID_BASE = 910000000
 
@@ -162,7 +162,7 @@ class Directory:
         calendar = preview(data, self.now)
         self.window = calendar['windows'][0]
         self.week = rotation_week(self.now, read_anchor(data)[1]).number if calendar['anchored'] else 0
-        last = max(max(unit_dates().values()), '2024-08-22')
+        last = replay_end_date()
         self.cutoff = None if self.window['from'] > last else self.window['to']
         self._pools = {}
 

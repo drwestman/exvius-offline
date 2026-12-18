@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 
 from engine_profile import IOS_REVIVAL
 from replay_calendar import RotationWeek, historical_start, new_anchor, preview, read_anchor, rotation_week
+from revival_late_summons import LATE_JP_UNIT_DATES, load_banners as _load_late_banners
 
 HERE = Path(__file__).resolve().parent
 PERMANENT_NAMES = {'Standard Summon', 'Rare Summon', 'Premium 10+1 Summon',
@@ -45,6 +46,8 @@ def catalogue(updated=False):
     for name in ('catalogue', 'community', 'named', 'authored'):
         for banner in json.loads((HERE / f'gacha_{name}.json').read_text(encoding='utf-8'))['banners']:
             by_id[str(banner['id'])] = banner
+    for banner in _load_late_banners(HERE):
+        by_id[str(banner['id'])] = banner
     from revival_deals import banners, apply_printed
     for banner in banners():
         by_id[str(banner['id'])] = banner
@@ -98,7 +101,7 @@ def _standard():
     return json.loads((HERE / 'gacha_standard.json').read_text(encoding='utf-8'))['banners']
 
 
-@lru_cache(maxsize=1)
+@lru_cache(maxsize=2)
 def unit_dates(updated=False):
     # Fail visibly for damaged metadata rather than silently opening every future unit.
     try:
@@ -109,9 +112,18 @@ def unit_dates(updated=False):
         if updated:
             from revival_history import unit_dates as corrected
             dates = corrected(dates)
+        for uid, day in LATE_JP_UNIT_DATES.items():
+            dates.setdefault(uid, day)
         return dates
     except (KeyError, AttributeError, TypeError, ValueError) as exc:
         raise ValueError(f'Invalid pinned unit-release metadata: {exc}') from exc
+
+
+def replay_end_date(updated=False):
+    """Return the pinned replay history end date without letting late JP unit dates extend it."""
+    cap = '2024-10-30' if updated else '2024-08-22'
+    base_max = max((day for uid, day in unit_dates(updated).items() if uid not in LATE_JP_UNIT_DATES), default='')
+    return max(base_max, cap)
 
 
 @lru_cache(maxsize=1)
@@ -358,7 +370,7 @@ def _replay_state(data, now=None):
     from revival_update import settings as update_settings
     update = update_settings(data)
     updated = update is not None
-    last = max(max(unit_dates(updated).values()), '2024-10-30' if updated else '2024-08-22')
+    last = replay_end_date(updated)
     finished = window['from'] > last
     return now, calendar, anchor, settings, window, week, update, finished
 

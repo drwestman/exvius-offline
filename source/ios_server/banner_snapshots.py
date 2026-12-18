@@ -150,7 +150,7 @@ def _validate_sources(doc):
     """Validate recorded source inventory and expected frame keys before reading PNGs."""
     source = doc['sources']
     if (set(source) != {'documents', 'images', 'missing', 'requested', 'banners', 'pipeline', 'pillow'}
-            or set(source['documents']) != set(banner_inputs.DOCUMENTS)
+            or set(source['documents']) not in (set(banner_inputs.DOCUMENTS), set(banner_inputs.ALL_DOCUMENTS))
             or any(not re.fullmatch(r'[a-f0-9]{64}', value) for value in source['documents'].values())
             or type(source['pipeline']) is not int or source['pipeline'] < 1 or not isinstance(source['pillow'], str)
             or type(source['banners']) is not int or source['banners'] < 1

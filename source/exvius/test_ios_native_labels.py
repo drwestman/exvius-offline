@@ -257,6 +257,17 @@ class NativeLabelPolicy(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'escapes'):
                 native_inputs.SlimBannerLabelLoader(root=root).load()
 
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ('catalogue', 'community', 'named', 'authored', 'deals', 'standard'):
+                (root / f'gacha_{name}.json').write_text('{"banners":[]}', encoding='utf-8')
+            outside_full = root.parent / 'outside_full'
+            outside_full.mkdir(exist_ok=True)
+            (root / 'summon').mkdir()
+            (root / 'summon' / 'full').symlink_to(outside_full)
+            with self.assertRaisesRegex(ValueError, 'escapes'):
+                native_inputs.SlimBannerLabelLoader(root=root).load()
+
 
 class NativeLabelPreparation(unittest.TestCase):
     setUp=harness.NativePreparation.setUp

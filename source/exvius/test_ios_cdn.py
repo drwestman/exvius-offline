@@ -254,6 +254,21 @@ finally:
 ''', str(self.config.root), str(self.config.data), env={'EXVIUS_ENGINE_PROFILE': profile})
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_given_summon_art_pack_when_requesting_deal_banner_then_serve_main_and_reject_escaping_symlink(self):
+        self.prepared_data()
+        png = b'\x89PNG\r\n\x1a\n' + b'\x00' * 32
+        self.resource('summon_art/main/deal-9500001-main.png', png)
+        outside = self.root / 'outside-deal.png'
+        outside.write_bytes(b'\x89PNG\r\n\x1a\nescape')
+        escape = self.config.data / 'summon_art/main/deal-escape-main.png'
+        escape.symlink_to(outside)
+        self.check_profiles('''
+resp = fetch('/banner/en/sd/static_banner/gacha/main/deal-9500001-main.png')
+assert resp.status == 200 and resp.wfile.getvalue() == b'\\x89PNG\\r\\n\\x1a\\n' + b'\\x00' * 32, resp.status
+blocked = fetch('/banner/en/sd/static_banner/gacha/main/deal-escape-main.png')
+assert blocked.status == 404, blocked.status
+''')
+
 
 if __name__ == '__main__':
     unittest.main()

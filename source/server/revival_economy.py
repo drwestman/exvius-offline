@@ -97,10 +97,10 @@ def bundle_active(data, bundle, now=None):
     if not start and not until:
         return True
     from replay_calendar import preview
-    from revival_summons import unit_dates
+    from revival_summons import replay_end_date
     from revival_daily import clock
     window = preview(data, now if now is not None else clock())['windows'][0]
-    if window['from'] > max(max(unit_dates().values()), '2024-08-22'):
+    if window['from'] > replay_end_date():
         return not until
     return (not start or start < window['to']) and (not until or until >= window['from'])
 

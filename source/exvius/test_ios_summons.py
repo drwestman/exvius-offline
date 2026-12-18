@@ -13,6 +13,7 @@ sys.path[:0] = [str(SOURCE), str(SOURCE / 'server')]
 
 from engine_profile import IOS_REVIVAL
 from replay_calendar import new_anchor
+import revival_late_summons as late_summons
 import revival_summons as summons
 
 NOW = datetime(2026, 11, 9, 3, tzinfo=timezone.utc)
@@ -262,6 +263,91 @@ class ReplaySummonBehavior(unittest.TestCase):
                              json.dumps(expected.banners(), sort_keys=True))
         self.assertEqual(state, before)
 
+    def test_given_late_jp_unit_dates_when_evaluated_then_prevent_pool_and_exchange_leaks_and_keep_end_date(self):
+        import revival_economy
+        import revival_exchanges
+        import revival_friends
+        import revival_update
+        for updated in (False, True):
+            dates = summons.unit_dates(updated)
+            for uid, expected in late_summons.LATE_JP_UNIT_DATES.items():
+                self.assertEqual(dates[uid], expected)
+        self.assertEqual(summons.replay_end_date(False), '2024-08-22')
+        self.assertEqual(summons.replay_end_date(True), '2024-10-30')
+
+        state = campaign(NOW)
+        revival_update.initialize(state)
+        early_banner = summons.plan(state, NOW).configure(banner(999, '2016-12-16'))
+        for uid in ('100041507', '204002705', '810000707', '891000000', '891000056'):
+            self.assertFalse(summons.unit_allowed(early_banner, uid), uid)
+        early_policy = revival_exchanges.policy(state, NOW)
+        for uid in ('100041507', '204002705', '810000707', '891000000', '891000056'):
+            self.assertFalse(early_policy.rewards_allowed([{'kind': 10, 'id': uid}]), uid)
+
+        # Verify revival_economy and revival_friends keep 2024-08-22 as their replay end date.
+        before_gl_end = NOW + timedelta(weeks=165)
+        after_gl_end = NOW + timedelta(weeks=171)
+        self.assertLessEqual(summons.plan(state, before_gl_end).window['from'], '2024-08-22')
+        self.assertGreater(summons.plan(state, after_gl_end).window['from'], '2024-08-22')
+        self.assertLess(summons.plan(state, after_gl_end).window['from'], '2024-10-30')
+        self.assertTrue(revival_economy.bundle_active(state, {'until': '2024-09-01'}, before_gl_end))
+        self.assertFalse(revival_economy.bundle_active(state, {'until': '2024-09-01'}, after_gl_end))
+        self.assertIsNotNone(revival_friends.Directory(state, before_gl_end).cutoff)
+        self.assertIsNone(revival_friends.Directory(state, after_gl_end).cutoff)
+
+        # Verify units are allowed once their release window arrives.
+        so_moment = NOW + timedelta(weeks=163)
+        so_banner = summons.plan(state, so_moment).configure(banner(998, '2024-06-20'))
+        self.assertTrue(summons.unit_allowed(so_banner, '891000056'))
+        self.assertFalse(summons.unit_allowed(so_banner, '810000707'))
+
+    def test_given_late_jp_banners_when_planned_then_preserve_schedule_and_surface_by_release_and_ticket(self):
+        import revival_update
+        rows = {str(b['id']): b for b in summons.catalogue(True)}
+        self.assertTrue(set(late_summons.LATE_JP_BANNER_IDS) <= set(rows))
+        self.assertEqual(len({str(b['id']) for b in summons.catalogue(False)}), len(summons.catalogue(False)))
+
+        state = campaign(NOW)
+        revival_update.initialize(state)
+        # Pre-2024-10-30 non-holiday late JP banners appear in their replay weeks without shifting existing dates.
+        week0 = summons.plan(state, NOW)
+        self.assertEqual((week0.window['from'], week0.window['to']), ('2016-12-16', '2017-01-06'))
+        seen = set()
+        for step in range(230):
+            planned = summons.plan(state, NOW + timedelta(weeks=step))
+            if planned.finished:
+                break
+            seen.update(planned.ids)
+        pre_eos = {bid for bid in late_summons.LATE_JP_BANNER_IDS
+                   if (rows[bid].get('release') or '') <= '2024-10-30'}
+        post_eos = set(late_summons.LATE_JP_BANNER_IDS) - pre_eos
+        self.assertEqual(len(pre_eos), 48)
+        self.assertEqual(len(post_eos), 15)
+        self.assertEqual(pre_eos - seen, set())
+        self.assertEqual(post_eos & seen, set())
+
+        # Christmas Domino joins 2021 Christmas without altering Christmas holiday years.
+        finished = summons.plan(state, NOW + timedelta(weeks=230))
+        self.assertTrue(finished.finished)
+        xmas = finished.holiday_sets.get('Christmas', [])
+        self.assertEqual(sorted({k[:4] for k, _ in xmas}),
+                         ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023'])
+        xmas_2021 = dict(xmas)['2021-12-17']
+        self.assertEqual(set(xmas_2021), {'9400194', '9400203'})
+
+        # Post-EOS banners are eligible in post-replay weekly rotation and all-summons mode.
+        all_state = copy.deepcopy(state)
+        all_state['ios_revival_update']['settings']['summon_mode'] = 'all'
+        all_plan = summons.plan(all_state, NOW)
+        self.assertTrue((post_eos - {'9400219', '9400220', '9400221', '9400222', '9400223'}) <= set(all_plan.ids))
+
+        # Held tab=free ticket surfaces its post-EOS ticket banner immediately.
+        held_state = copy.deepcopy(state)
+        held_state['inventory'] = {'items': [{'item_type': '20', 'item_id': '882000031', 'count': 1}]}
+        held_plan = summons.plan(held_state, NOW)
+        self.assertIn('9400219', held_plan.permanent)
+        self.assertIn('9400219', held_plan.ids)
+
 
 class ReplaySummonIntegration(unittest.TestCase):
     # Reuse the foundation's synthetic-data and isolated-process harness, without
@@ -286,6 +372,14 @@ class ReplaySummonIntegration(unittest.TestCase):
         }) for uid, rarity in units))
         (masters / 'F_ITEM_MST.ndjson').write_text('\n'.join(json.dumps({'tL6G9egd': iid})
             for iid in ('106213050', '106213030', *getattr(self, 'extra_items', ()))))
+        if getattr(self, 'extra_equips', ()):
+            with (masters / 'F_EQUIP_ITEM_MST.ndjson').open('a', encoding='utf-8') as fh:
+                fh.write('\n' + '\n'.join(json.dumps({'J1YX9kmM': iid}) for iid in self.extra_equips))
+        if getattr(self, 'extra_important', ()):
+            with (masters / 'F_IMPORTANT_ITEM_MST.ndjson').open('a', encoding='utf-8') as fh:
+                fh.write('\n' + '\n'.join(json.dumps({'2dfixko3': iid}) for iid in self.extra_important))
+        for master_name in getattr(self, 'extra_masters', ()):
+            (masters / master_name).write_text('')
         (masters / 'F_GACHA_SELECT_UNIT_MST.ndjson').write_text('\n'.join(json.dumps({
             '3HriTp6B': uid, 'VjJQ51uG': '2016-01-01 00:00:00',
             'm8ivD4NX': '2099-12-31 23:59:59', 'e4mG8jTc': '1',
@@ -294,6 +388,8 @@ class ReplaySummonIntegration(unittest.TestCase):
         (text / 'F_TEXT_UNITS_NAME.ndjson').write_text('\n'.join(json.dumps({
             'key': 'MST_UNIT_NAME_' + uid, 'v': ['Unit ' + uid],
         }) for uid, _rarity in units))
+        for table, rows in getattr(self, 'extra_text_tables', {}).items():
+            (text / table).write_text('\n'.join(json.dumps(row) for row in rows))
         script = '''
 import sys, copy, json
 from pathlib import Path
@@ -541,6 +637,68 @@ with patch.object(summons, 'catalogue', return_value=rows), patch.object(summons
         assert 'Invalid iOS replay anchor' in str(exc)
     else:
         raise AssertionError('corrupt anchor did not fail as expected')
+''')
+
+    def test_given_late_jp_banners_when_rendered_boxed_and_exchanged_then_ignore_extra_keys_and_transact(self):
+        self.extra_units = [
+            ('204002705', 5), ('204002805', 5), ('891000056', 7), ('904000105', 5), ('905000104', 4),
+            ('900000301', 1), ('900001301', 1), ('900002301', 1), ('900003301', 1), ('900004301', 1),
+            ('900005301', 1), ('900010401', 1), ('900010501', 1),
+        ]
+        self.extra_items = [
+            '106211340', '106211640', '106211650', '106211660', '1209002071', '1209002074',
+            '1209002090', '1209002108', '882000430', '882000431', '882000432',
+            '271000100', '271000200', '271000400', '271000500', '271000700', '271000800',
+            '271001000', '271001100', '271001300', '271001400', '271001600', '271001700',
+            '290050400', '290050500', '290060000', '290060100', '290060200', '290060300', '290060400',
+        ]
+        self.extra_equips = ['409042500']
+        self.extra_important = ['110160', '110180', '260']
+        self.extra_masters = ('F_MEDAL_EXCHANGE_MST.ndjson',)
+        self.extra_text_tables = {
+            table: [{'key': prefix + iid, 'v': ['Item ' + iid]} for iid in ids]
+            for table, prefix, ids in (
+                ('F_TEXT_ITEM_NAME.ndjson', 'MST_ITEM_NAME_', self.extra_items),
+                ('F_TEXT_ITEM_EQUIP_NAME.ndjson', 'MST_EQUIP_NAME_', self.extra_equips),
+                ('F_TEXT_IMPORTANT_ITEM_NAME.ndjson', 'MST_IMPORTANT_ITEM_NAME_', self.extra_important),
+            )
+        }
+        self.run_engine('''
+import ffbe_gacha, gacha_box, gacha_rates, revival_late_summons, revival_update, exvius_shop_catalogue, revival_exchanges
+revival_update.initialize(player.data)
+cat = {str(b['id']): b for b in summons.catalogue(True)}
+late = [cat[bid] for bid in revival_late_summons.LATE_JP_BANNER_IDS]
+groups = ffbe_gacha.gacha_groups(late)
+assert len(groups['PcUrGH13']) == 63
+
+# Drop rates render cleanly across historical/all weeks (extra Android keys ignored).
+player.data['ios_revival_update']['settings']['summon_mode'] = 'all'
+for bid in revival_late_summons.LATE_JP_BANNER_IDS:
+    if bid in ('9400194', '9400203'):
+        continue
+    assert gacha_rates.page(bid), bid
+
+# Box summons 9400177, 9400178, 9400206 transact under ios-revival.
+for bid, iid, cost in (('9400177', 1209002071, 100), ('9400178', 1209002108, 100), ('9400206', 106211640, 1)):
+    player.grant_item(20, iid, cost)
+    res = gacha_box.roll(player, cat[bid], bid + '1', 1)
+    assert res and (res['awards'] or res['reward_awards']), bid
+
+# Special exchange ticket (882000430 Star Ocean) opens its shop, rejects before 2024-06-20, and transacts after.
+player.grant_item(20, 882000430, 12)
+player.data['ios_revival_update']['settings']['summon_mode'] = 'replay'
+shop_cat = exvius_shop_catalogue.catalogue()
+assert any('882000430' in str(row) for row in shop_cat[0])
+claude_pid = next(pid for pid, off in exvius_shop_catalogue._catalogue()[2].items()
+                  if off['cost'] == (20, '882000430') and any(r['kind'] == 10 and str(r['id']) == '891000056' for r in off['rewards']))
+req = {'4mrD6JuA': [{'jPV7Xc4N': claude_pid, 'Qy5EvcK1': '1'}]}
+with patch('revival_summons.clock', return_value=NOW):
+    refused = exvius_shop_catalogue.purchase({'4owH1uT2': [{'stale': '1'}]}, req)
+    assert '4owH1uT2' not in refused and player.item_count(20, 882000430) == 12
+with patch('revival_summons.clock', return_value=NOW + timedelta(weeks=163)):
+    bought = exvius_shop_catalogue.purchase({}, req)
+    assert bought.get('4owH1uT2') and player.item_count(20, 882000430) == 0
+    assert any(str(u['master_id']) == '891000056' for u in player.data['roster'])
 ''')
 
 
