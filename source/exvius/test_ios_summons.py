@@ -603,6 +603,33 @@ with patch.object(summons, 'catalogue', return_value=(base,)), patch.object(summ
     assert player.item_count(23, 260) == 1
 ''')
 
+    def test_given_select_summon_when_serialized_then_emit_ticket_group_10040_and_preserve_explicit_override(self):
+        self.run_engine('''
+import ffbe_gacha
+select_banner = banner(9200030, '2016-12-16', type='select', selection=True,
+                       cost={'kind': 'important', 'item_id': 260, 'amount': 10})
+explicit_select = banner(9200099, '2016-12-16', type='select', selection=True,
+                         cost={'kind': 'important', 'item_id': 260, 'amount': 10},
+                         ticket_group_id=10010)
+ticket_banner = banner(9200022, '2016-12-16', type='normal',
+                       cost={'kind': 'important', 'item_id': 110260, 'amount': 10})
+groups = ffbe_gacha.gacha_groups([
+    ffbe_gacha.with_global_buttons(select_banner),
+    ffbe_gacha.with_global_buttons(explicit_select),
+    ffbe_gacha.with_global_buttons(ticket_banner),
+])
+mst_by_id = {row['X1IuZnj2']: row for row in groups['PcUrGH13']}
+det_by_id = {row['X1IuZnj2']: row for row in groups['IC0ueV5s']}
+assert mst_by_id['9200030']['sx4kyW0i'] == '6'
+assert mst_by_id['9200030']['7xBNR2MH'] == '1', mst_by_id['9200030']
+assert det_by_id['9200030']['RZ6z12Dt'] == '10040', det_by_id['9200030']
+assert det_by_id['9200030']['0GgK6ytT'] == '23:260:10:1'
+assert det_by_id['9200030']['XFLm4Mx6'] == 'gacha_btn_r_ticket'
+assert det_by_id['9200099']['RZ6z12Dt'] == '10010', det_by_id['9200099']
+assert mst_by_id['9200022']['7xBNR2MH'] == '1'
+assert 'RZ6z12Dt' not in det_by_id['9200022'], det_by_id['9200022']
+''')
+
     def test_given_encrypted_gacha_entry_when_queried_then_preserve_bytes_state_and_errors(self):
         self.run_engine('''
 same_art = {'banner': 'same-art.png'}

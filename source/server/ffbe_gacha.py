@@ -393,6 +393,9 @@ def with_global_buttons(b: dict) -> dict:
             and not b.get('purchase_limit')
             and b.get('ticket_group_id') in (None, 10010, '10010')):
         b['ticket_group_id'] = 10020
+    # 5★ Select Summon tickets (23:260) belong to shipped F_TICKET_MST group 10040.
+    if (str(b.get('type')) == 'select' or b.get('selection')) and b.get('ticket_group_id') is None:
+        b['ticket_group_id'] = 10040
     if str(cost.get('kind')) in ('lapis', 'free'):
         b['img_btn_primary'] = _gold_button(cost, draws)
     else:
