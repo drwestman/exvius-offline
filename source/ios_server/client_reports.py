@@ -45,7 +45,10 @@ def parse_report_payload(plaintext):
     if not isinstance(plaintext, str):
         raise ValueError('Report payload must be text')
     start = len(plaintext) - len(plaintext.lstrip(' \t\n\r'))
-    document, end = json.JSONDecoder().raw_decode(plaintext, start)
+    try:
+        document, end = json.JSONDecoder().raw_decode(plaintext, start)
+    except RecursionError as exc:
+        raise ValueError('Native report JSON nesting exceeds parser limit') from exc
     tail = plaintext[end:]
     if tail.strip(' \t\n\r'):
         pad = ord(tail[-1])

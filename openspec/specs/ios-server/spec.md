@@ -1720,8 +1720,6 @@ SHALL request logs on `GameSetting` only. Uploads SHALL bypass gameplay commands
 and return encrypted acknowledgments without saving when disabled or failing on
 invalid/unsaved uploads when enabled. Closing SHALL unbind the adapter.
 
-- **Implementation**: `ClientReports::source/ios_server/client_reports.py`, `project::source/ios_server/client_reports.py`
-
 #### Scenario: Receive a queued log with diagnostics disabled
 
 - **GIVEN** a native campaign and disabled diagnostic storage
@@ -1741,6 +1739,16 @@ invalid/unsaved uploads when enabled. Closing SHALL unbind the adapter.
 - **WHEN** the decrypted upload is parsed
 - **THEN** it fails without saving a report or returning a successful encrypted acknowledgment
 - **AND** campaign state remains unchanged.
+
+#### Scenario: Reject a deeply nested malformed report without dropping the request
+
+- **GIVEN** opt-in diagnostics and an encrypted report whose JSON nesting exceeds the parser's supported depth
+- **WHEN** the native report upload is decrypted and parsed
+- **THEN** the response contains no successful encrypted acknowledgment
+- **AND** no report is saved and campaign state remains unchanged
+- **AND** a following valid report can still be received by the running service.
+
+- **Implementation**: `ClientReports::source/ios_server/client_reports.py`, `project::source/ios_server/client_reports.py`, `parse_report_payload::source/ios_server/client_reports.py`
 
 ### Requirement: BoundAndKeepNativeReportsPrivate
 

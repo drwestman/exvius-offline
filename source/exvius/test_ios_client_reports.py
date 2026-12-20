@@ -114,6 +114,25 @@ class ClientReportWire(unittest.TestCase):
         self.assertEqual(len(list((self.config.root / 'client-reports').glob('report-*.json'))), 1)
         self.assertEqual(self.config.state_file.read_bytes(), before)
 
+    def test_given_enabled_reports_when_json_deeply_nested_then_reject_without_saving_or_dropping(self):
+        from ios_server import client_reports as reports
+        self.prepare()
+        with patch.dict(os.environ, {'EXVIUS_CLIENT_REPORTS': '1'}):
+            self.start()
+        before = self.config.state_file.read_bytes()
+        nested = b'[' * 10000 + b'0' + b']' * 10000
+        malformed_cipher, _ = self.post_encrypted('sgStoreLogReportRequest', nested)
+        self.assertEqual(malformed_cipher, '')
+        self.assertFalse((self.config.root / 'client-reports').exists())
+        self.assertEqual(self.config.state_file.read_bytes(), before)
+        log_path = self.config.root / 'logs/connectivity.log'
+        log = log_path.read_text() if log_path.exists() else ''
+        self.assertNotIn('Request handler failed (RecursionError:', log)
+        document = {'a8035010': [{'FPGJbL8x': 'synthetic native report line'}]}
+        self.assertEqual(self.post('sgStoreLogReportRequest', document), reports.ACK)
+        self.assertEqual(len(list((self.config.root / 'client-reports').glob('report-*.json'))), 1)
+        self.assertEqual(self.config.state_file.read_bytes(), before)
+
 
 class ClientReportPolicy(unittest.TestCase):
     def test_given_report_policy_when_projected_then_never_repeat_on_home_or_mutate_input(self):
@@ -195,6 +214,17 @@ class ClientReportPolicy(unittest.TestCase):
                     compact + '\x08' * 7, compact + '\x08' * 8, compact + '\x08' * 8 + 'x'):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 reports.parse_report_payload(bad)
+
+    def test_given_deeply_nested_report_when_parsed_or_received_then_reject_without_saving(self):
+        from ios_server import client_reports as reports
+        nested = '[' * 10000 + '0' + ']' * 10000
+        with self.assertRaises(ValueError):
+            reports.parse_report_payload(nested)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            enabled = reports.ClientReports(root, enabled=True)
+            self.assertIsNone(enabled.receive(nested))
+            self.assertFalse((root / 'client-reports').exists())
 
 
 if __name__ == '__main__':
