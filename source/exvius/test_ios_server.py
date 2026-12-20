@@ -997,9 +997,34 @@ finally:
         self.assertEqual(mon_got, mon_rows_a)
         self.assertEqual(list(src_a._indexes.keys()), [('F_BATTLE_GROUP_MST', '2fY1IomW')])
 
-        # Generic Source scan fallback.
+        # Phase and lottery bounded indexes: stable order, duplicates, missing keys, and row references.
+        phase_fields = list(battle.PHASE_TOKENS)
+        phase_rows = [
+            {'qo3PECw6': 'm2', '6v7y3QcJ': '1', 'gou39JeI': '2', '6uIYE15X': 'l2'},
+            {'qo3PECw6': 'm1', '6v7y3QcJ': '2', 'gou39JeI': '2', '6uIYE15X': 'l1b'},
+            {'qo3PECw6': None, '6v7y3QcJ': '9', 'gou39JeI': '1', '6uIYE15X': ''},
+            {'qo3PECw6': 'm1', '6v7y3QcJ': '1', 'gou39JeI': '2', '6uIYE15X': 'l1a'},
+            {'qo3PECw6': 'm2', '6v7y3QcJ': '2', 'gou39JeI': '1', '6uIYE15X': ''},
+        ]
+        lottery_fields = ['c2gnh6Jd', 'ixDq7yJ8', '2fY1IomW']
+        lottery_rows = [
+            {'c2gnh6Jd': 'l2', 'ixDq7yJ8': '50', '2fY1IomW': 'g2'},
+            {'c2gnh6Jd': 'l1', 'ixDq7yJ8': '10', '2fY1IomW': 'g1b'},
+            {'c2gnh6Jd': 'l1', 'ixDq7yJ8': '10', '2fY1IomW': 'g1a'},
+            {'c2gnh6Jd': 'l1', 'ixDq7yJ8': '10', '2fY1IomW': 'g1a'},
+        ]
+        write_tsv(root_a, 'F_MISSION_PHASE_MST', phase_fields, [
+            {f: ('' if r.get(f) is None else r[f]) for f in phase_fields} for r in phase_rows
+        ])
+        write_tsv(root_a, 'F_BATTLE_LOTTERY_MST', lottery_fields, lottery_rows)
+
+        # Generic Source scan fallback: multi-key grouped order and None-key exclusion.
         class GenericSource(battle.Source):
             def load(self, table):
+                if table == 'F_MISSION_PHASE_MST':
+                    return phase_rows
+                if table == 'F_BATTLE_LOTTERY_MST':
+                    return lottery_rows
                 return group_rows_a
         generic = GenericSource()
         self.assertNotIsInstance(generic, battle.IndexedRows)
@@ -1007,43 +1032,93 @@ finally:
             [r['xqartN26'] for r in battle.rows_for_keys(generic, 'F_BATTLE_GROUP_MST', '2fY1IomW', ['g1', 'g1'])],
             ['p2', 'p1'],
         )
+        # Interleaved multi-key rows return grouped by requested key order, excluding None keys.
+        phase_multi_generic = battle.rows_for_keys(
+            generic, 'F_MISSION_PHASE_MST', 'qo3PECw6', ['m1', 'missing', 'm2', 'None', 'm1']
+        )
+        self.assertEqual(
+            [(r['qo3PECw6'], r['6v7y3QcJ']) for r in phase_multi_generic],
+            [('m1', '2'), ('m1', '1'), ('m2', '1'), ('m2', '2')],
+        )
+        # IndexSource unindexed fallback matches the same None-key exclusion and grouping contract.
+        mon_interleaved = [
+            {'xqartN26': 'p2', 'G4L0YIB2': 'B'},
+            {'xqartN26': None, 'G4L0YIB2': 'Skip'},
+            {'xqartN26': 'p1', 'G4L0YIB2': 'A1'},
+            {'xqartN26': 'p2', 'G4L0YIB2': 'B2'},
+            {'xqartN26': 'p1', 'G4L0YIB2': 'A2'},
+        ]
+        with patch.object(src_a, 'load', return_value=mon_interleaved):
+            self.assertEqual(
+                [r['G4L0YIB2'] for r in src_a.rows_for_keys('F_MONSTER_MST', 'xqartN26', ['p1', 'None', 'p2'])],
+                ['A1', 'A2', 'B', 'B2'],
+            )
+        # Indexed phase and lottery lookups match serial scan, preserve duplicates & row identity.
+        self.assertEqual(
+            [r['2fY1IomW'] for r in battle.rows_for_keys(src_a, 'F_BATTLE_LOTTERY_MST', 'c2gnh6Jd', ['l1', 'missing', 'l2'])],
+            [r['2fY1IomW'] for r in battle.rows_for_keys(generic, 'F_BATTLE_LOTTERY_MST', 'c2gnh6Jd', ['l1', 'missing', 'l2'])],
+        )
+        lot_got = battle.rows_for_keys(src_a, 'F_BATTLE_LOTTERY_MST', 'c2gnh6Jd', ['l1'])
+        self.assertEqual(len(lot_got), 3)
+        self.assertIs(lot_got[0], src_a.load('F_BATTLE_LOTTERY_MST')[1])
+        self.assertEqual(battle.rows_for_keys(src_a, 'F_MISSION_PHASE_MST', 'qo3PECw6', ['missing']), [])
+        self.assertIn(('F_MISSION_PHASE_MST', 'qo3PECw6'), src_a._indexes)
+        self.assertIn(('F_BATTLE_LOTTERY_MST', 'c2gnh6Jd'), src_a._indexes)
+        self.assertEqual(
+            set(src_a._indexes.keys()),
+            {('F_BATTLE_GROUP_MST', '2fY1IomW'), ('F_MISSION_PHASE_MST', 'qo3PECw6'), ('F_BATTLE_LOTTERY_MST', 'c2gnh6Jd')},
+        )
+        src_phase_none = battle.IndexSource(str(root_a))
+        with patch.object(src_phase_none, 'load', return_value=phase_rows):
+            self.assertEqual(
+                [(r['qo3PECw6'], r['6v7y3QcJ']) for r in src_phase_none.rows_for_keys(
+                    'F_MISSION_PHASE_MST', 'qo3PECw6', ['m1', 'missing', 'm2', 'None'])],
+                [(r['qo3PECw6'], r['6v7y3QcJ']) for r in phase_multi_generic],
+            )
 
-        # Concurrent first access builds once and publishes immutable RowIndex.
-        concurrent_src = battle.IndexSource(str(root_a))
-        load_calls = 0
-        orig_load = concurrent_src.load
-        barrier = threading.Barrier(4)
-        def counted_load(table):
-            nonlocal load_calls
-            load_calls += 1
-            return orig_load(table)
-        results = []
-        with patch.object(concurrent_src, 'load', side_effect=counted_load):
-            def worker():
-                barrier.wait(timeout=5)
-                results.append(concurrent_src.rows_for_keys('F_BATTLE_GROUP_MST', '2fY1IomW', ['g1']))
-            threads = [threading.Thread(target=worker) for _ in range(4)]
-            for t in threads:
-                t.start()
-            for t in threads:
-                t.join(timeout=5)
-        self.assertEqual(load_calls, 1)
-        self.assertEqual(len(results), 4)
-        for res in results:
-            self.assertEqual([r['xqartN26'] for r in res], ['p2', 'p1'])
-        with self.assertRaises(TypeError):
-            concurrent_src._indexes[('F_BATTLE_GROUP_MST', '2fY1IomW')].rows_by_key['g1'] = ()
+        # Concurrent first access builds once and publishes immutable RowIndex (for group, phase, lottery).
+        for table, key, qkey, expected_count in (
+            ('F_BATTLE_GROUP_MST', '2fY1IomW', 'g1', 2),
+            ('F_MISSION_PHASE_MST', 'qo3PECw6', 'm1', 2),
+            ('F_BATTLE_LOTTERY_MST', 'c2gnh6Jd', 'l1', 3),
+        ):
+            concurrent_src = battle.IndexSource(str(root_a))
+            load_calls = 0
+            orig_load = concurrent_src.load
+            barrier = threading.Barrier(4)
+            def counted_load(tbl):
+                nonlocal load_calls
+                load_calls += 1
+                return orig_load(tbl)
+            results = []
+            with patch.object(concurrent_src, 'load', side_effect=counted_load):
+                def worker():
+                    barrier.wait(timeout=5)
+                    results.append(concurrent_src.rows_for_keys(table, key, [qkey]))
+                threads = [threading.Thread(target=worker) for _ in range(4)]
+                for t in threads:
+                    t.start()
+                for t in threads:
+                    t.join(timeout=5)
+            self.assertEqual(load_calls, 1)
+            self.assertEqual(len(results), 4)
+            for res in results:
+                self.assertEqual(len(res), expected_count)
+            with self.assertRaises(TypeError):
+                concurrent_src._indexes[(table, key)].rows_by_key[qkey] = ()
 
         # Failed-build retry leaves no partial index and succeeds on retry.
-        retry_src = battle.IndexSource(str(root_a))
-        with patch.object(retry_src, 'load', side_effect=RuntimeError('boom')):
-            with self.assertRaises(RuntimeError):
-                retry_src.rows_for_keys('F_BATTLE_GROUP_MST', '2fY1IomW', ['g1'])
-        self.assertEqual(retry_src._indexes, {})
-        self.assertEqual(
-            [r['xqartN26'] for r in retry_src.rows_for_keys('F_BATTLE_GROUP_MST', '2fY1IomW', ['g1'])],
-            ['p2', 'p1'],
-        )
+        for table, key, qkey, expected_count in (
+            ('F_BATTLE_GROUP_MST', '2fY1IomW', 'g1', 2),
+            ('F_MISSION_PHASE_MST', 'qo3PECw6', 'm1', 2),
+            ('F_BATTLE_LOTTERY_MST', 'c2gnh6Jd', 'l1', 3),
+        ):
+            retry_src = battle.IndexSource(str(root_a))
+            with patch.object(retry_src, 'load', side_effect=RuntimeError('boom')):
+                with self.assertRaises(RuntimeError):
+                    retry_src.rows_for_keys(table, key, [qkey])
+            self.assertEqual(retry_src._indexes, {})
+            self.assertEqual(len(retry_src.rows_for_keys(table, key, [qkey])), expected_count)
 
     def test_given_legacy_profile_when_assembling_mission_then_derive_and_cache_byte_equivalently(self):
         script = '''
@@ -1086,6 +1161,127 @@ assert json.dumps(bundle_hit, sort_keys=True) == json.dumps(bundle_idx, sort_key
 '''
         root = self.root / 'legacy_assemble'
         result = self.child(script, str(root), env={'EXVIUS_ENGINE_PROFILE': 'legacy'})
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_given_regular_mission_when_deriving_with_index_then_match_serial_oracle_and_stay_read_only(self):
+        script = '''
+import copy, hashlib, json, random, sys
+from pathlib import Path
+sys.path[:0] = sys.argv[1:3]
+from engine_profile import select_profile
+select_profile('ios-revival')
+import battle_content as battle
+
+class SerialOnlySource(battle.Source):
+    def __init__(self, base):
+        self.base = base
+    def load(self, table):
+        return self.base.load(table)
+
+indexed = battle.IndexSource()
+oracle = SerialOnlySource(indexed)
+
+# 1. Tracked mission parity across Indexed vs SerialOnly, including exact JSON bytes and read-only audit.
+mid = '1110100'
+runtime = Path(sys.argv[3]) / 'runtime'
+runtime.mkdir(parents=True, exist_ok=True)
+save = runtime / 'state.json'
+save.write_text('{"save": 1}', encoding='utf-8')
+save_before = hashlib.sha256(save.read_bytes()).hexdigest()
+cache = runtime / 'cache' / 'battles'
+
+# Snapshot source rows before derivation to verify no mutation.
+for tbl in ('F_MISSION_PHASE_MST', 'F_BATTLE_LOTTERY_MST', 'F_BATTLE_GROUP_MST', 'F_MONSTER_PARTS_MST'):
+    indexed.load(tbl)
+snap_phases = copy.deepcopy(indexed._tables['F_MISSION_PHASE_MST'][0])
+snap_parts = copy.deepcopy(indexed._tables['F_MONSTER_PARTS_MST'][0])
+
+rng_before = random.getstate()
+def audit(event, args):
+    if (event == 'open' and len(args) > 2 and isinstance(args[1], str)
+            and any(flag in args[1] for flag in 'wax+')):
+        raise AssertionError(('write', args[:2]))
+    if event in ('socket.bind', 'socket.connect'):
+        raise AssertionError((event, args))
+sys.addaudithook(audit)
+
+out_idx = battle.assemble(mid, authored={}, source=indexed, cache_root=str(cache),
+                          mode='cache', write_cache=False, log=lambda msg: None)
+out_ora = battle.assemble(mid, authored={}, source=oracle, cache_root=str(cache),
+                          mode='cache', write_cache=False, log=lambda msg: None)
+assert out_idx is not None and out_ora is not None
+expected_json = json.dumps(out_ora, sort_keys=True)
+assert json.dumps(out_idx, sort_keys=True) == expected_json
+for _ in range(3):
+    again = battle.assemble(mid, authored={}, source=indexed, cache_root=str(cache),
+                            mode='cache', write_cache=False, log=lambda msg: None)
+    assert json.dumps(again, sort_keys=True) == expected_json
+
+assert not cache.exists()
+assert hashlib.sha256(save.read_bytes()).hexdigest() == save_before
+assert random.getstate() == rng_before
+assert indexed._tables['F_MISSION_PHASE_MST'][0] == snap_phases
+assert indexed._tables['F_MONSTER_PARTS_MST'][0] == snap_parts
+assert set(indexed._indexes.keys()) == {
+    ('F_MISSION_PHASE_MST', 'qo3PECw6'),
+    ('F_BATTLE_LOTTERY_MST', 'c2gnh6Jd'),
+    ('F_BATTLE_GROUP_MST', '2fY1IomW'),
+    ('F_MONSTER_PARTS_MST', 'xqartN26'),
+}
+
+# 2. Synthetic mission: verifies phase-order group_ids (g_b before g_a) & multi-part drop aggregation.
+syn_tables = {
+    'F_MISSION_PHASE_MST': [
+        {'qo3PECw6': '999', '6v7y3QcJ': '2', 'gou39JeI': '2', '6uIYE15X': 'lot_a'},
+        {'qo3PECw6': '999', '6v7y3QcJ': '1', 'gou39JeI': '2', '6uIYE15X': 'lot_b'},
+    ],
+    'F_BATTLE_LOTTERY_MST': [
+        {'c2gnh6Jd': 'lot_a', 'ixDq7yJ8': '10', '2fY1IomW': 'g_a'},
+        {'c2gnh6Jd': 'lot_b', 'ixDq7yJ8': '10', '2fY1IomW': 'g_b'},
+    ],
+    'F_BATTLE_GROUP_MST': [
+        {'2fY1IomW': 'g_a', 'xqartN26': 'p1', 'MxLFKZ13': '1', 'Z0EN6jSh': '1', '3t7pZM5V': '0', 'WJdBp9f0': '0', 'm9BvFk2X': '0'},
+        {'2fY1IomW': 'g_b', 'xqartN26': 'p1', 'MxLFKZ13': '1', 'Z0EN6jSh': '1', '3t7pZM5V': '0', 'WJdBp9f0': '0', 'm9BvFk2X': '0'},
+    ],
+    'F_MONSTER_MST': [
+        {'xqartN26': 'p1', 'G4L0YIB2': 'Chimera', 'V9j8wJcC': '1'},
+    ],
+    'F_MONSTER_PARTS_MST': [
+        {'xqartN26': 'p1', '6Yc4RkdM': '2', 'A5x02C6a': '0', '9BetM2Ds': '20:200:1:100', 'MZn8LC6H': '', 'g4voc2Aw': '', 'Vf5DGw07': ''},
+        {'xqartN26': 'p1', '6Yc4RkdM': '1', 'A5x02C6a': '0', '9BetM2Ds': '20:100:1:100', 'MZn8LC6H': '', 'g4voc2Aw': '', 'Vf5DGw07': ''},
+    ],
+    'F_MONSTER_SKILL_SET_MST': [],
+    'F_MONSTER_SKILL_MST': [],
+}
+class SyntheticIndexed(battle.Source):
+    def load(self, table):
+        return syn_tables[table]
+    def rows_for_keys(self, table, key, keys):
+        return battle._scan_rows_for_keys(syn_tables[table], key, list(dict.fromkeys(str(k) for k in keys)))
+
+class SyntheticSerial(battle.Source):
+    def load(self, table):
+        return syn_tables[table]
+
+syn_idx = battle.derive_mission(999, SyntheticIndexed(), break_status={})
+syn_ora = battle.derive_mission(999, SyntheticSerial(), break_status={})
+assert syn_idx == syn_ora
+# Phase 1 resolves to g_b, phase 2 to g_a: Bi6hVv34 preserves phase order, not sorted group IDs.
+assert [r['2fY1IomW'] for r in syn_idx['Bi6hVv34']] == ['g_b', 'g_a']
+# Multi-part drops sorted by 6Yc4RkdM (part 1 then part 2).
+assert syn_idx['y35YvQjZ'][0]['9BetM2Ds'] == '20:100:1:100,20:200:1:100'
+
+# 3. EventSource remains non-indexed so overridden tables are never bypassed.
+ev_src = battle.EventSource(indexed, '999', {'source': '1110100', 'waves': 1})
+assert not isinstance(ev_src, battle.IndexedRows)
+from unittest.mock import patch
+with patch.object(battle, 'original_party_turn_targets', return_value=set()):
+    ev_bundle = battle.derive_mission(999, ev_src, break_status={})
+assert len(ev_bundle['an6TB4WS']) == 1
+assert ev_bundle['an6TB4WS'][0]['qo3PECw6'] == '999'
+'''
+        root = self.root / 'regular_derive_parity'
+        result = self.child(script, str(root), env={'EXVIUS_ENGINE_PROFILE': 'ios-revival'})
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 

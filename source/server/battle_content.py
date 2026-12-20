@@ -283,9 +283,28 @@ class IndexedRows(Protocol):
 
 
 _BOUNDED_INDEXES = frozenset({
+    ("F_MISSION_PHASE_MST", "qo3PECw6"),
+    ("F_BATTLE_LOTTERY_MST", "c2gnh6Jd"),
     ("F_BATTLE_GROUP_MST", "2fY1IomW"),
     ("F_MONSTER_PARTS_MST", "xqartN26"),
 })
+
+
+def _scan_rows_for_keys(rows: Iterable[dict], key: str, wanted: list[str]) -> list[dict]:
+    """Stable scan matching `IndexSource.rows_for_keys`: exclude None keys, group by `wanted`."""
+    if len(wanted) == 1:
+        target = wanted[0]
+        return [row for row in rows if key in row and row[key] is not None and str(row[key]) == target]
+    by_key: dict[str, list[dict]] = {k: [] for k in wanted}
+    for row in rows:
+        if key in row and row[key] is not None:
+            bucket = by_key.get(str(row[key]))
+            if bucket is not None:
+                bucket.append(row)
+    out: list[dict] = []
+    for k in wanted:
+        out.extend(by_key[k])
+    return out
 
 
 def rows_for_keys(source: "Source", table: str, key: str, keys: Iterable[str]) -> list[dict]:
@@ -295,8 +314,7 @@ def rows_for_keys(source: "Source", table: str, key: str, keys: Iterable[str]) -
         return []
     if isinstance(source, IndexedRows):
         return source.rows_for_keys(table, key, wanted)
-    wanted_set = set(wanted)
-    return [row for row in source.load(table) if key in row and str(row[key]) in wanted_set]
+    return _scan_rows_for_keys(source.load(table), key, wanted)
 
 
 class Source:
@@ -413,8 +431,7 @@ class IndexSource(Source):
         if not wanted:
             return []
         if (table, key) not in _BOUNDED_INDEXES:
-            wanted_set = set(wanted)
-            return [row for row in self.load(table) if key in row and str(row[key]) in wanted_set]
+            return _scan_rows_for_keys(self.load(table), key, wanted)
         index = self._indexes.get((table, key))
         if index is None:
             with self._index_lock:
@@ -456,21 +473,20 @@ def derive_mission(mission: int, source: Source | str, break_status: dict[str, d
 
     phase_rows, group_ids, part_ids, drop_rows = [], {}, set(), []
     if field_groups is None:
-        phases = source.load("F_MISSION_PHASE_MST")
-        lottery = source.load("F_BATTLE_LOTTERY_MST")
-        groups = source.load("F_BATTLE_GROUP_MST")
-        mission_phases = sorted((p for p in phases if p.get("qo3PECw6") == str(mission)),
-                                key=lambda p: int(p["6v7y3QcJ"]))
+        mission_phases = sorted(
+            rows_for_keys(source, "F_MISSION_PHASE_MST", "qo3PECw6", [str(mission)]),
+            key=lambda p: int(p["6v7y3QcJ"]),
+        )
         if not mission_phases:
             raise SystemExit(f"mission {mission}: no F_MISSION_PHASE_MST rows")
-        parts_all: dict[str, list] = {}
-        for p in source.load("F_MONSTER_PARTS_MST"):
-            parts_all.setdefault(str(p["xqartN26"]), []).append(p)
-        for rows in parts_all.values():
-            rows.sort(key=lambda r: int(r.get("6Yc4RkdM") or 1))
+        combat_phases: list[tuple[dict, list[dict]]] = []
         for p in mission_phases:
             target = p.get("6uIYE15X", "")
-            resolved = resolve_pool(lottery, target) if p.get("gou39JeI") == "2" else None
+            if p.get("gou39JeI") == "2":
+                lottery_rows = rows_for_keys(source, "F_BATTLE_LOTTERY_MST", "c2gnh6Jd", [target])
+                resolved = resolve_pool(lottery_rows, target)
+            else:
+                resolved = None
             if p.get("gou39JeI") == "2" and resolved is None:
                 raise SystemExit(f"mission {mission} phase {p['6v7y3QcJ']}: lottery id {target} has no weighted member")
             group = resolved[0] if resolved else ""
@@ -480,14 +496,26 @@ def derive_mission(mission: int, source: Source | str, break_status: dict[str, d
             phase_rows.append(row)
             if not resolved:
                 continue
-            slot_rows = sorted((g for g in groups if g.get("2fY1IomW") == group), key=lambda g: int(g["Z0EN6jSh"]))
+            slot_rows = sorted(
+                rows_for_keys(source, "F_BATTLE_GROUP_MST", "2fY1IomW", [group]),
+                key=lambda g: int(g["Z0EN6jSh"]),
+            )
             if not slot_rows:
                 raise SystemExit(f"mission {mission} phase {p['6v7y3QcJ']}: group {group} has no slots")
             group_ids.setdefault(group, slot_rows)
+            for s in slot_rows:
+                part_ids.add(str(s["xqartN26"]))
+            combat_phases.append((p, slot_rows))
+        parts_all: dict[str, list] = {}
+        if part_ids:
+            for p in rows_for_keys(source, "F_MONSTER_PARTS_MST", "xqartN26", sorted(part_ids)):
+                parts_all.setdefault(str(p["xqartN26"]), []).append(p)
+            for rows in parts_all.values():
+                rows.sort(key=lambda r: int(r.get("6Yc4RkdM") or 1))
+        for p, slot_rows in combat_phases:
             drops = {channel: [] for channel in ("9BetM2Ds", "MZn8LC6H", "g4voc2Aw", "Vf5DGw07")}
             for s in slot_rows:
                 pid = str(s["xqartN26"])
-                part_ids.add(pid)
                 # Every part of the monster contributes drops, not just the body (PartsNum 1).
                 for pr in parts_all.get(pid, []):
                     for channel, candidates in drops.items():
