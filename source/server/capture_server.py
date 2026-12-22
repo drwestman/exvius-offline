@@ -492,6 +492,10 @@ class Handler(BaseHTTPRequestHandler):
             if owns(path):
                 with STATE_LOCK:
                     return serve_rates(self)
+            from ios_server.clash_delivery import owns as owns_clash, serve as serve_clash
+            if owns_clash(path):
+                with STATE_LOCK:
+                    return serve_clash(self)
         raid_page = re.fullmatch(r'/exvius/raid-rewards/(\d+)\.html', path)
         rates_page = re.fullmatch(r'/exvius/gacha-rates/(\d+)\.html', path)
         parade_page = path == '/exvius/parade-rewards.html'

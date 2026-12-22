@@ -270,7 +270,7 @@ def claim_selected(player, token):
     return bool(player.data['exvius_tfa'].get('claimed'))
 
 
-def rewards_page(player, ranking=False):
+def rewards_page(player, ranking=False, *, render_claim=None):
     from html import escape
     from gacha_rates import reward_name
     from player_state import emblem_mst
@@ -290,7 +290,10 @@ def rewards_page(player, ranking=False):
     else:
         token = claim_token(player)
         if token:
-            body += '<p><a class="claim" href="/exvius/clash-rewards.html?claim=' + token + '">Collect selected Fortuna rewards</a></p>'
+            if render_claim is not None:
+                body += render_claim(token)
+            else:
+                body += '<p><a class="claim" href="/exvius/clash-rewards.html?claim=' + token + '">Collect selected Fortuna rewards</a></p>'
         elif feature.get('claimed'):
             body += '<p class="received">Selected Fortuna rewards collected.</p>'
         body += '<p>Level rewards are added automatically when you clear each level.</p>'
