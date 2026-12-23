@@ -509,5 +509,80 @@ finally:
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(before, {p: p.read_bytes() for p in before})
 
+    def test_given_prepared_engine_when_initialized_then_bind_same_home_generation_without_source_pixel_decode(self):
+        self.prepare()
+        expected_home = home_banners.load(self.config)
+        expected_image = expected_home.image(self.area_id)
+        before_save = self.config.state_file.read_bytes()
+        result = self.child('''
+import json, sys
+from pathlib import Path
+from unittest.mock import patch
+sys.path[:0] = sys.argv[1:3]
+from ios_server import banner_fit, vortex_art
+vortex_art.HERE = Path(sys.argv[4])
+from ios_server.config import Configuration
+from ios_server.engine import Engine
+config = Configuration(Path(sys.argv[3]), Path(sys.argv[5]))
+saved = config.state_file.read_bytes()
+dim_calls = 0
+real_dims = banner_fit.inspect_dimensions
+def counted_dims(raw):
+    global dim_calls
+    dim_calls += 1
+    return real_dims(raw)
+engine = Engine(config, prepared=True)
+try:
+    with patch.object(banner_fit, 'inspect', side_effect=AssertionError('decoded unchanged home PNG')), \\
+            patch.object(banner_fit, 'inspect_dimensions', side_effect=counted_dims):
+        engine.initialize()
+    assert dim_calls > 0, dim_calls
+    assert engine.banners.home.manifest['generation'] == int(sys.argv[6])
+    assert engine.banners.home.manifest['fingerprint'] == sys.argv[7]
+    assert engine.banners.home.image(sys.argv[8]) == json.loads(sys.argv[9])
+    assert config.state_file.read_bytes() == saved
+finally:
+    engine.close()
+assert engine.banners is None
+''', str(self.config.root), str(self.docs), str(self.config.data),
+            str(expected_home.manifest['generation']), expected_home.manifest['fingerprint'],
+            self.area_id, json.dumps(expected_image))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(self.config.state_file.read_bytes(), before_save)
+
+        # Mutate the source PNG and confirm stale-source startup fails cleanly before engine import.
+        source_path = self.config.data / expected_home.manifest['sources']['images'][expected_image['source']]['path']
+        original_png = source_path.read_bytes()
+        try:
+            source_path.write_bytes(art_fixture.png(2))
+            stale = self.child('''
+import sys
+from pathlib import Path
+sys.path[:0] = sys.argv[1:3]
+from ios_server import vortex_art
+vortex_art.HERE = Path(sys.argv[4])
+from ios_server.config import Configuration
+from ios_server.engine import Engine
+config = Configuration(Path(sys.argv[3]), Path(sys.argv[5]))
+saved = config.state_file.read_bytes()
+engine = Engine(config, prepared=True)
+try:
+    try:
+        engine.initialize()
+    except ValueError as exc:
+        assert 'stale' in str(exc), str(exc)
+    else:
+        raise AssertionError('startup accepted a stale home source')
+    assert engine.banners is None
+    assert 'capture_server' not in sys.modules
+    assert config.state_file.read_bytes() == saved
+finally:
+    engine.close()
+''', str(self.config.root), str(self.docs), str(self.config.data))
+            self.assertEqual(stale.returncode, 0, stale.stdout + stale.stderr)
+        finally:
+            source_path.write_bytes(original_png)
+        self.assertEqual(self.config.state_file.read_bytes(), before_save)
+
 
 if __name__ == '__main__': unittest.main()

@@ -84,6 +84,24 @@ class NativeBannerFit(unittest.TestCase):
         with self.assertRaises(ValueError): fit.render(out.getvalue(), 'paid')
         with self.assertRaises(ValueError): fit.DEFAULT_RENDERER.render_frames(out.getvalue(), tuple(fit.FRAMES))
 
+    def test_given_png_inputs_when_inspect_dimensions_runs_then_validate_without_pixel_decode(self):
+        from PIL import ImageFile
+        for color_mode in ('RGB', 'RGBA', 'P'):
+            raw = png((320, 160), mode=color_mode)
+            with patch.object(ImageFile.ImageFile, 'load', side_effect=AssertionError('decoded pixels')):
+                self.assertEqual(fit.inspect_dimensions(raw), (320, 160))
+            self.assertEqual(fit.inspect(raw), (320, 160))
+        bad_crc = bytearray(png((16, 16)))
+        idat = bad_crc.index(b'IDAT')
+        bad_crc[idat + 8] ^= 0xFF
+        jpeg = io.BytesIO()
+        Image.new('RGB', (10, 10)).save(jpeg, 'JPEG')
+        for bad in (b'', b'not PNG', png()[:-8], bytes(bad_crc), jpeg.getvalue()):
+            with self.assertRaises(ValueError):
+                fit.inspect_dimensions(bad)
+            with self.assertRaises(ValueError):
+                fit.inspect(bad)
+
     def test_given_rgb_rgba_or_paletted_png_when_pair_rendered_then_match_optimized_pixels_losslessly(self):
         renderer = fit.PillowBannerFrameRenderer()
         self.assertEqual((renderer.optimize, renderer.compress_level, renderer.pipeline), (False, 6, fit.PIPELINE))

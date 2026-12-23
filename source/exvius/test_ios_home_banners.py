@@ -368,13 +368,20 @@ assert not {'capture_server','player_state','data_paths'}&set(sys.modules)
         self.assertGreater(total_bytes, 1024 * 1024)
 
         inspect_calls = 0
+        dim_calls = 0
         real_inspect = homes.banner_fit.inspect
+        real_inspect_dims = homes.banner_fit.inspect_dimensions
         def counted_inspect(raw):
             nonlocal inspect_calls
             inspect_calls += 1
             return real_inspect(raw)
+        def counted_inspect_dims(raw):
+            nonlocal dim_calls
+            dim_calls += 1
+            return real_inspect_dims(raw)
 
-        with patch.object(homes.banner_fit, 'inspect', new=counted_inspect):
+        with patch.object(homes.banner_fit, 'inspect', new=counted_inspect), \
+                patch.object(homes.banner_fit, 'inspect_dimensions', new=counted_inspect_dims):
             tracemalloc.start()
             try:
                 tracemalloc.reset_peak()
@@ -382,16 +389,21 @@ assert not {'capture_server','player_state','data_paths'}&set(sys.modules)
                 retained, peak = tracemalloc.get_traced_memory()
             finally:
                 tracemalloc.stop()
-        # current() validates source PNGs once in inspect() and skips the redundant output Pillow decode.
-        self.assertEqual(inspect_calls, 4)
+        # current() validates unchanged source PNGs via non-decoding inspect_dimensions()
+        # and skips the redundant output Pillow decode.
+        self.assertEqual(inspect_calls, 0)
+        self.assertEqual(dim_calls, 4)
         self.assertLess(retained, total_bytes // 4)
         self.assertLess(peak, total_bytes)
         self.assertTrue(all(isinstance(item, homes.ImageArtifact) for item in snapshot.files.values()))
 
         inspect_calls = 0
-        with patch.object(homes.banner_fit, 'inspect', new=counted_inspect):
+        dim_calls = 0
+        with patch.object(homes.banner_fit, 'inspect', new=counted_inspect), \
+                patch.object(homes.banner_fit, 'inspect_dimensions', new=counted_inspect_dims):
             standalone = homes.load(self.config)
         self.assertEqual(inspect_calls, 4)
+        self.assertEqual(dim_calls, 0)
         self.assertEqual(standalone.files, snapshot.files)
 
         writes = []
@@ -446,6 +458,165 @@ assert not {'capture_server','player_state','data_paths'}&set(sys.modules)
         self.assertEqual(refreshed['generation'], 2)
         with old.open_verified(old.image('100')['url']) as opened:
             self.assertEqual(opened.stream.read(opened.size), png_a)
+
+    def test_given_freshness_edge_cases_when_current_runs_then_route_only_exact_matches_without_decode(self):
+        class RecordingInspector:
+            def __init__(self):
+                self.full = []
+                self.dims = []
+            def reset(self):
+                self.full.clear()
+                self.dims.clear()
+            def inspect(self, raw):
+                self.full.append(homes.digest(raw))
+                return homes.banner_fit.inspect(raw)
+            def inspect_dimensions(self, raw):
+                self.dims.append(homes.digest(raw))
+                return homes.banner_fit.inspect_dimensions(raw)
+
+        self.artwork()
+        png_a = self._rgba_png((32, 32), 1)
+        png_b = self._rgba_png((32, 32), 2)
+        self.assertEqual(len(png_a), len(png_b))
+        (self.area / 'one.png').write_bytes(png_a)
+        homes.prepare(self.config)
+        spy = RecordingInspector()
+        before = self.tree()
+
+        # Unchanged snapshot: every source is hashed, dimensions checked, zero pixel decodes.
+        snap = homes.current(self.config, inspector=spy)
+        full_inv = homes.inspect(self.config)
+        self.assertEqual(snap.manifest['sources'], full_inv.sources)
+        self.assertEqual(snap.manifest['fingerprint'], full_inv.fingerprint)
+        self.assertEqual(spy.full, [])
+        self.assertEqual(sorted(spy.dims), sorted(r['sha256'] for r in full_inv.sources['images'].values()))
+        self.assertEqual(self.tree(), before)
+
+        # Standalone inspect() always uses full validation, never inspect_dimensions().
+        spy.reset()
+        homes.inspect(self.config, inspector=spy)
+        self.assertEqual(spy.dims, [])
+        self.assertEqual(len(spy.full), 2)
+
+        # Same-size edit with restored mtime routes changed file to full inspect and fails stale.
+        one_path = self.area / 'one.png'
+        one_stat = one_path.stat()
+        one_path.write_bytes(png_b)
+        os.utime(one_path, ns=(one_stat.st_atime_ns, one_stat.st_mtime_ns))
+        spy.reset()
+        with self.assertRaisesRegex(ValueError, 'stale'):
+            homes.current(self.config, inspector=spy)
+        self.assertEqual(spy.full, [homes.digest(png_b)])
+        self.assertEqual(spy.dims, [homes.digest(png(2))])
+        self.assertEqual(homes.verify(self.config)['ok'], False)
+
+        # Malformed changed PNG fails via full inspect without writes.
+        one_path.write_bytes(b'not-a-png')
+        spy.reset()
+        with self.assertRaisesRegex(ValueError, 'Invalid summon PNG'):
+            homes.current(self.config, inspector=spy)
+        self.assertEqual(spy.full, [homes.digest(b'not-a-png')])
+        one_path.write_bytes(png_a)
+
+        # Changed overlay selection (even with identical bytes) changes selected path -> full inspect + stale.
+        overlay = self.config.data / 'overlay/en/sd/area'
+        overlay.mkdir(parents=True)
+        (overlay / 'one.png').write_bytes(png_a)
+        spy.reset()
+        with self.assertRaisesRegex(ValueError, 'stale'):
+            homes.current(self.config, inspector=spy)
+        self.assertEqual(spy.full, [homes.digest(png_a)])
+        self.assertEqual(spy.dims, [homes.digest(png(2))])
+        (overlay / 'one.png').unlink()
+
+        # Newly available previously missing image uses full inspect and fails stale.
+        (self.area / 'missing.png').write_bytes(png(4))
+        spy.reset()
+        with self.assertRaisesRegex(ValueError, 'stale'):
+            homes.current(self.config, inspector=spy)
+        self.assertEqual(spy.full, [homes.digest(png(4))])
+        (self.area / 'missing.png').unlink()
+
+        # Missing previously present image fails stale.
+        two_path = self.area / 'two.png'
+        two_raw = two_path.read_bytes()
+        two_path.unlink()
+        spy.reset()
+        with self.assertRaisesRegex(ValueError, 'stale'):
+            homes.current(self.config, inspector=spy)
+        self.assertEqual(spy.full, [])
+        self.assertEqual(spy.dims, [homes.digest(png_a)])
+
+        # Escaping source symlink fails visibly before binding.
+        outside = self.root / 'escaped_source.png'
+        outside.write_bytes(two_raw)
+        two_path.symlink_to(outside)
+        with self.assertRaisesRegex(ValueError, 'escapes'):
+            homes.current(self.config, inspector=spy)
+        two_path.unlink()
+        two_path.write_bytes(two_raw)
+
+        # Tampered snapshot dimensions are still caught by inspect_dimensions() -> stale.
+        pointer = self.config.root / homes.POINTER
+        orig_pointer = pointer.read_bytes()
+        orig_doc = json.loads((snap.directory / 'manifest.json').read_bytes())
+        bad_doc = copy.deepcopy(orig_doc)
+        bad_doc['sources']['images']['one.png']['width'] += 1
+        bad_doc['images']['one.png']['width'] += 1
+        bad_doc['fingerprint'] = homes.digest(homes.encoded(bad_doc['sources']))
+        bad_dir = snap.directory.with_name(f"{bad_doc['generation']:08d}-{bad_doc['fingerprint']}")
+        bad_dir.mkdir()
+        raw_bad = homes.encoded(bad_doc)
+        (bad_dir / 'manifest.json').write_bytes(raw_bad)
+        pointer.write_bytes(homes.encoded({'version': 1, 'directory': bad_dir.name,
+                                           'manifest_sha256': homes.digest(raw_bad)}))
+        spy.reset()
+        with self.assertRaisesRegex(ValueError, 'stale'):
+            homes.current(self.config, inspector=spy)
+        self.assertEqual(spy.full, [])
+        self.assertEqual(len(spy.dims), 2)
+
+        # Malformed manifest sources.images (list instead of dict) fails as invalid snapshot.
+        list_doc = copy.deepcopy(orig_doc)
+        list_doc['sources']['images'] = []
+        list_doc['images'] = {}
+        list_doc['fingerprint'] = homes.digest(homes.encoded(list_doc['sources']))
+        list_dir = snap.directory.with_name(f"{list_doc['generation']:08d}-{list_doc['fingerprint']}")
+        list_dir.mkdir()
+        raw_list = homes.encoded(list_doc)
+        (list_dir / 'manifest.json').write_bytes(raw_list)
+        pointer.write_bytes(homes.encoded({'version': 1, 'directory': list_dir.name,
+                                           'manifest_sha256': homes.digest(raw_list)}))
+        with self.assertRaisesRegex(ValueError, 'Invalid home artwork snapshot'):
+            homes.current(self.config, inspector=spy)
+
+        # Mismatched source_root falls back to full inspect before reporting stale.
+        root_doc = copy.deepcopy(orig_doc)
+        root_doc['generation'] += 1
+        root_doc['source_root'] = str(self.root / 'other-data-root')
+        root_doc['fingerprint'] = homes.digest(homes.encoded(root_doc['sources']))
+        root_dir = snap.directory.with_name(f"{root_doc['generation']:08d}-{root_doc['fingerprint']}")
+        root_dir.mkdir()
+        raw_root = homes.encoded(root_doc)
+        (root_dir / 'manifest.json').write_bytes(raw_root)
+        pointer.write_bytes(homes.encoded({'version': 1, 'directory': root_dir.name,
+                                           'manifest_sha256': homes.digest(raw_root)}))
+        spy.reset()
+        with self.assertRaisesRegex(ValueError, 'stale'):
+            homes.current(self.config, inspector=spy)
+        self.assertEqual(len(spy.full), 2)
+        self.assertEqual(spy.dims, [])
+        pointer.write_bytes(orig_pointer)
+
+        # Output blob corruption during current() fails without repair.
+        image = snap.image('100')
+        out_path = snap.directory / image['path']
+        out_raw = out_path.read_bytes()
+        out_path.write_bytes(b'X' + out_raw[1:])
+        with self.assertRaisesRegex(ValueError, 'checksum'):
+            homes.current(self.config, inspector=spy)
+        self.assertEqual(out_path.read_bytes(), b'X' + out_raw[1:])
+        out_path.write_bytes(out_raw)
 
     def test_given_home_delivery_errors_concurrency_and_write_failures_then_fail_closed_and_close_descriptors(self):
         self.artwork()

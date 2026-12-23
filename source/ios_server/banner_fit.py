@@ -79,13 +79,30 @@ class PillowBannerFrameRenderer:
 DEFAULT_RENDERER = PillowBannerFrameRenderer()
 
 
+def _verify_png(raw, Image):
+    with Image.open(io.BytesIO(raw)) as image:
+        if image.format != 'PNG' or getattr(image, 'n_frames', 1) != 1:
+            raise ValueError('expected one native PNG image')
+        size = image.size
+        image.verify()
+    if min(size) < 1:
+        raise ValueError('invalid PNG dimensions')
+    return size
+
+
+def inspect_dimensions(raw):
+    """Validate PNG format, frame count, chunk CRCs, and dimensions without decoding pixels."""
+    from PIL import Image
+    try:
+        return _verify_png(raw, Image)
+    except (OSError, SyntaxError, ValueError, Image.DecompressionBombError) as exc:
+        raise ValueError(f'Invalid summon PNG: {exc}') from exc
+
+
 def inspect(raw):
     from PIL import Image
     try:
-        with Image.open(io.BytesIO(raw)) as image:
-            if image.format != 'PNG' or getattr(image, 'n_frames', 1) != 1:
-                raise ValueError('expected one native PNG image')
-            image.verify()
+        _verify_png(raw, Image)
         with Image.open(io.BytesIO(raw)) as image:
             image.load()
             return image.size

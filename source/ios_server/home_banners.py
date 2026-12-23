@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+from typing import Protocol
 
 from ios_server import banner_fit
 from ios_server.preparation import _publish
@@ -63,6 +64,28 @@ def _areas(documents):
 HomeSource = VerifiedBlobSource  # banner_delivery needs queries only
 
 
+class HomePngInspector(Protocol):
+    """Read-only PNG validation seam separating full decode from dimension/structure checks."""
+
+    def inspect(self, raw: bytes) -> tuple[int, int]: ...
+
+    def inspect_dimensions(self, raw: bytes) -> tuple[int, int]: ...
+
+
+@dataclass(frozen=True)
+class BannerFitPngInspector:
+    """Default inspector delegating to banner_fit's full and non-decoding PNG validators."""
+
+    def inspect(self, raw: bytes) -> tuple[int, int]:
+        return banner_fit.inspect(raw)
+
+    def inspect_dimensions(self, raw: bytes) -> tuple[int, int]:
+        return banner_fit.inspect_dimensions(raw)
+
+
+DEFAULT_PNG_INSPECTOR = BannerFitPngInspector()
+
+
 @dataclass(frozen=True)
 class SourceInventory:
     """Read-only home source metadata and fingerprint without retained PNG bodies."""
@@ -87,7 +110,7 @@ class Inputs:
     fingerprint: str
 
 
-def _build_inventory(config, *, keep_images: bool):
+def _resolve_sources(config):
     documents, hashes = {}, {}
     for name in DOCUMENTS:
         path = HERE / name
@@ -100,7 +123,7 @@ def _build_inventory(config, *, keep_images: bool):
     areas = _areas(documents)
     env = config.engine_environment()
     roots = list(dict.fromkeys(Path(env[key]) for key in ('CDN_OVERLAY', 'CDN_ROOT')))
-    records, images, missing = {}, {}, []
+    selected_paths, missing = [], []
     for name in sorted(set(areas.values())):
         selected = None
         for root in roots:
@@ -115,30 +138,59 @@ def _build_inventory(config, *, keep_images: bool):
         if selected is None:
             missing.append(name)
             continue
+        selected_paths.append((name, selected, str(selected.relative_to(config.data))))
+    return hashes, areas, selected_paths, missing
+
+
+def _source_matches_snapshot(snapshot_sources, name: str, relative_path: str, sha256: str) -> bool:
+    if not isinstance(snapshot_sources, dict):
+        return False
+    expected = snapshot_sources.get(name)
+    return (
+        isinstance(expected, dict)
+        and expected.get('path') == relative_path
+        and expected.get('sha256') == sha256
+    )
+
+
+def _inspect_inventory(config, *, inspector: HomePngInspector | None = None, snapshot_sources=None) -> SourceInventory:
+    active_inspector = DEFAULT_PNG_INSPECTOR if inspector is None else inspector
+    hashes, areas, selected_paths, missing = _resolve_sources(config)
+    records = {}
+    for name, selected, rel_path in selected_paths:
         raw = selected.read_bytes()
-        width, height = banner_fit.inspect(raw)
-        records[name] = {'path': str(selected.relative_to(config.data)), 'sha256': digest(raw),
-                         'width': width, 'height': height}
-        if keep_images:
-            images[name] = raw
+        sha = digest(raw)
+        if _source_matches_snapshot(snapshot_sources, name, rel_path, sha):
+            width, height = active_inspector.inspect_dimensions(raw)
+        else:
+            width, height = active_inspector.inspect(raw)
+        records[name] = {'path': rel_path, 'sha256': sha, 'width': width, 'height': height}
         del raw
     sources = {'pipeline': PIPELINE, 'documents': hashes, 'areas': areas, 'images': records, 'missing': missing}
-    fingerprint = digest(encoded(sources))
-    return Inputs(sources, images, fingerprint) if keep_images else SourceInventory(sources, fingerprint)
+    return SourceInventory(sources, digest(encoded(sources)))
 
 
 def collect(config) -> Inputs:
-    """Collect source metadata and raw PNG bytes for explicit snapshot preparation."""
+    """Collect source metadata and raw PNG bytes with full validation for snapshot preparation."""
     try:
-        return _build_inventory(config, keep_images=True)
+        hashes, areas, selected_paths, missing = _resolve_sources(config)
+        records, images = {}, {}
+        for name, selected, rel_path in selected_paths:
+            raw = selected.read_bytes()
+            width, height = banner_fit.inspect(raw)
+            records[name] = {'path': rel_path, 'sha256': digest(raw), 'width': width, 'height': height}
+            images[name] = raw
+            del raw
+        sources = {'pipeline': PIPELINE, 'documents': hashes, 'areas': areas, 'images': records, 'missing': missing}
+        return Inputs(sources, images, digest(encoded(sources)))
     except (KeyError, TypeError, AttributeError) as exc:
         raise ValueError(f'Invalid home artwork metadata: {exc}') from exc
 
 
-def inspect(config) -> SourceInventory:
-    """Inspect home source freshness facts without retaining PNG bodies."""
+def inspect(config, *, inspector: HomePngInspector | None = None) -> SourceInventory:
+    """Inspect home source freshness facts with full PNG validation and no retained bodies."""
     try:
-        return _build_inventory(config, keep_images=False)
+        return _inspect_inventory(config, inspector=inspector)
     except (KeyError, TypeError, AttributeError) as exc:
         raise ValueError(f'Invalid home artwork metadata: {exc}') from exc
 
@@ -206,6 +258,7 @@ def _validate_sources(source):
             or any(not isinstance(area, str) or not area.isascii() or not area.isdigit()
                    or not 1 <= int(area) <= 2147483647 - ID_BASE or str(int(area)) != area or not safe_name(name)
                    for area, name in source['areas'].items())
+            or not isinstance(source['images'], dict)
             or not set(source['images']) <= set(source['areas'].values())
             or source['missing'] != sorted(set(source['areas'].values()) - set(source['images']))):
         raise ValueError('Invalid home artwork inventory')
@@ -310,12 +363,16 @@ def load(config):
     return _load_images(config.root, directory, doc)
 
 
-def current(config):
+def current(config, *, inspector: HomePngInspector | None = None):
     header = _open_snapshot_header(config)
     if header is None:
         return None
     directory, doc = header
-    sources = inspect(config)
+    snapshot_sources = doc['sources']['images'] if doc['source_root'] == str(config.data) else None
+    try:
+        sources = _inspect_inventory(config, inspector=inspector, snapshot_sources=snapshot_sources)
+    except (KeyError, TypeError, AttributeError) as exc:
+        raise ValueError(f'Invalid home artwork metadata: {exc}') from exc
     if (doc['source_root'] != str(config.data) or doc['sources'] != sources.sources
             or doc['fingerprint'] != sources.fingerprint):
         raise ValueError('Home artwork is stale. Run prepare-home-banners.')
