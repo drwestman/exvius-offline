@@ -7,9 +7,10 @@ import sys
 from engine_profile import REVIVAL_COMMIT
 from replay_calendar import read_anchor
 from ios_server.runtime import read_service
+from state_validation import SaveMetadataValidator, require_valid_metadata
 
 
-def _saved(config):
+def _saved(config, *, metadata_validator: SaveMetadataValidator | None = None):
     try:
         with config.state_file.open(encoding='utf-8') as stream:
             data = json.load(stream)
@@ -19,6 +20,7 @@ def _saved(config):
         raise ValueError(f'Cannot read iOS save {config.state_file}: {exc}') from exc
     if not isinstance(data, dict):
         raise ValueError('The iOS campaign save must be a JSON object.')
+    require_valid_metadata(data, validator=metadata_validator)
     read_anchor(data)
     from revival_update import settings as update_settings
     update_settings(data)

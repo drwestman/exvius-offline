@@ -2250,6 +2250,30 @@ class LocalGameIntegration(unittest.TestCase):
         self.assertEqual(len(self.daily_mails()), 1)
         self.assertEqual(self.daily_mails()[0]['message'], '6')
 
+    def test_malformed_canonical_metadata_rejected_without_quarantine_or_mutation(self):
+        from player_state import PlayerState
+        malformed_cases = (
+            json.dumps({'version': 2, 'meta': {'overlay': 42}}),
+            json.dumps({'version': 2, 'meta': {'overlay': 'foo'}}),
+            json.dumps({'version': 2, 'meta': {'overlay': None}}),
+            json.dumps({'version': 2, 'meta': {'overlay': [1]}}),
+            json.dumps({'version': 2, 'meta': None}),
+            json.dumps({'version': 2, 'meta': 42}),
+            json.dumps({'version': 1, 'meta': {'overlay': 42}}),
+        )
+        folder = self.state_file.parent / 'malformed_meta'
+        folder.mkdir(parents=True, exist_ok=True)
+        for idx, raw in enumerate(malformed_cases):
+            target = folder / f'case_{idx}.json'
+            target.write_text(raw, encoding='utf-8')
+            before = target.read_bytes()
+            before_files = sorted(p.name for p in folder.iterdir())
+            with self.subTest(raw=raw):
+                with self.assertRaises(ValueError):
+                    PlayerState.load(str(target))
+                self.assertEqual(target.read_bytes(), before)
+                self.assertEqual(sorted(p.name for p in folder.iterdir()), before_files)
+
 
 if __name__ == '__main__':
     unittest.main()

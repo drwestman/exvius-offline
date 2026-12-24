@@ -195,6 +195,249 @@ class IosServerBehavior(unittest.TestCase):
                 self.assertEqual(self.config.state_file.read_text(), raw)
         self.assertEqual(list(self.config.state_file.parent.iterdir()), [self.config.state_file])
 
+    def test_given_malformed_canonical_metadata_when_queries_run_then_report_error_without_engine_imports(self):
+        malformed_cases = (
+            json.dumps({'version': 2, 'meta': {'overlay': 42}}),
+            json.dumps({'version': 2, 'meta': {'overlay': 'foo'}}),
+            json.dumps({'version': 2, 'meta': {'overlay': None}}),
+            json.dumps({'version': 2, 'meta': {'overlay': [1]}}),
+            json.dumps({'version': 2, 'meta': None}),
+            json.dumps({'version': 2, 'meta': 42}),
+        )
+        script = '''
+from datetime import datetime, timezone
+import json, sys
+from pathlib import Path
+sys.path[:0] = sys.argv[1:3]
+from ios_server.config import Configuration
+from ios_server.queries import doctor, rotation, status
+config = Configuration(Path(sys.argv[3]), Path(sys.argv[4]))
+now = datetime(2026, 11, 9, 3, 0, tzinfo=timezone.utc)
+raw = sys.argv[5]
+config.state_file.parent.mkdir(parents=True, exist_ok=True)
+config.state_file.write_text(raw, encoding='utf-8')
+before = config.state_file.read_bytes()
+before_files = sorted(p.name for p in config.state_file.parent.iterdir())
+stat = status(config)
+doc = doctor(config)
+assert stat.get('error'), f'status missed error for {raw}: {stat}'
+assert not stat.get('has_save'), f'status falsely reported has_save for {raw}: {stat}'
+assert doc.get('error'), f'doctor missed error for {raw}: {doc}'
+assert not doc['ok'], f'doctor falsely ok for {raw}: {doc}'
+try:
+    rotation(config, now=now)
+except ValueError:
+    pass
+else:
+    raise AssertionError(f'rotation did not raise ValueError for {raw}')
+assert config.state_file.read_bytes() == before, f'save mutated for {raw}'
+assert sorted(p.name for p in config.state_file.parent.iterdir()) == before_files, f'files created for {raw}'
+assert 'player_state' not in sys.modules, 'player_state imported during read-only query'
+assert 'capture_server' not in sys.modules, 'capture_server imported during read-only query'
+'''
+        for raw in malformed_cases:
+            with self.subTest(raw=raw):
+                result = self.child(script, str(self.config.root), str(self.config.data), raw)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_given_malformed_canonical_metadata_when_ios_engine_initializes_then_reject_with_value_error_and_preserve_save(self):
+        static, _ = self.prepared_data()
+        self.write_masters(static / 'mst_decoded')
+        malformed_cases = (
+            json.dumps({'version': 2, 'meta': {'overlay': 42}}),
+            json.dumps({'version': 2, 'meta': {'overlay': 'foo'}}),
+            json.dumps({'version': 2, 'meta': {'overlay': None}}),
+            json.dumps({'version': 2, 'meta': {'overlay': [1]}}),
+            json.dumps({'version': 2, 'meta': None}),
+            json.dumps({'version': 2, 'meta': 42}),
+            json.dumps({'version': 1, 'meta': {'overlay': 42}}),
+        )
+        script = '''
+import sys
+from pathlib import Path
+sys.path[:0] = sys.argv[1:3]
+from ios_server.config import Configuration
+from ios_server.engine import Engine
+config = Configuration(Path(sys.argv[3]), Path(sys.argv[4]))
+raw = sys.argv[5]
+config.state_file.parent.mkdir(parents=True, exist_ok=True)
+config.state_file.write_text(raw, encoding='utf-8')
+before = config.state_file.read_bytes()
+engine = Engine(config)
+try:
+    engine.initialize()
+except ValueError:
+    pass
+except Exception as exc:
+    raise AssertionError(f'expected ValueError for {raw}, got {type(exc).__name__}: {exc}')
+else:
+    raise AssertionError(f'Engine.initialize() accepted malformed metadata: {raw}')
+finally:
+    engine.close()
+assert config.state_file.read_bytes() == before, f'save mutated for {raw}'
+assert sorted(p.name for p in config.state_file.parent.iterdir()) == ['campaign.json'], (
+    f'unexpected files created for {raw}: {sorted(p.name for p in config.state_file.parent.iterdir())}'
+)
+import ffbe_state
+assert ffbe_state.State.player is None, f'State.player published for {raw}'
+'''
+        for raw in malformed_cases:
+            with self.subTest(raw=raw):
+                result = self.child(script, str(self.config.root), str(self.config.data), raw)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_given_malformed_canonical_metadata_when_legacy_loader_runs_then_reject_with_value_error_and_preserve_save(self):
+        static, _ = self.prepared_data()
+        masters = static / 'mst_decoded'
+        self.write_masters(masters)
+        malformed_cases = (
+            json.dumps({'version': 2, 'meta': {'overlay': 42}}),
+            json.dumps({'version': 2, 'meta': {'overlay': 'foo'}}),
+            json.dumps({'version': 2, 'meta': {'overlay': None}}),
+            json.dumps({'version': 2, 'meta': {'overlay': [1]}}),
+            json.dumps({'version': 2, 'meta': None}),
+            json.dumps({'version': 2, 'meta': 42}),
+            json.dumps({'version': 1, 'meta': {'overlay': 42}}),
+        )
+        script = '''
+import sys
+from pathlib import Path
+sys.path[:0] = sys.argv[1:3]
+from engine_profile import select_profile
+select_profile('legacy')
+import player_state
+player_state.MST_DIR = sys.argv[3]
+player_state._TABLES = {}
+save = Path(sys.argv[4])
+raw = sys.argv[5]
+save.parent.mkdir(parents=True, exist_ok=True)
+save.write_text(raw, encoding='utf-8')
+before = save.read_bytes()
+before_files = sorted(p.name for p in save.parent.iterdir())
+try:
+    player_state.PlayerState.load(str(save))
+except ValueError:
+    pass
+except Exception as exc:
+    raise AssertionError(f'expected ValueError for {raw}, got {type(exc).__name__}: {exc}')
+else:
+    raise AssertionError(f'legacy PlayerState.load() accepted malformed metadata: {raw}')
+assert save.read_bytes() == before, f'save mutated for {raw}'
+assert sorted(p.name for p in save.parent.iterdir()) == before_files, f'unexpected files for {raw}'
+'''
+        for raw in malformed_cases:
+            with self.subTest(raw=raw):
+                result = self.child(script, str(masters), str(self.config.state_file), raw)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_state_validation_dto_protocol_and_rules(self):
+        from state_validation import (
+            CanonicalSaveMetadataValidator,
+            DEFAULT_METADATA_VALIDATOR,
+            SaveMetadataResult,
+            SaveMetadataValidator,
+            require_valid_metadata,
+        )
+        self.assertIsInstance(DEFAULT_METADATA_VALIDATOR, SaveMetadataValidator)
+        self.assertIsInstance(CanonicalSaveMetadataValidator(), SaveMetadataValidator)
+
+        with self.assertRaises(ValueError):
+            SaveMetadataResult(True, 'unexpected')
+        with self.assertRaises(ValueError):
+            SaveMetadataResult(False, None)
+        with self.assertRaises(ValueError):
+            SaveMetadataResult(False, '   ')
+
+        for valid in (
+            {},
+            {'version': 2},
+            {'version': 2, 'meta': {}},
+            {'version': 2, 'meta': {'overlay': []}},
+            {'version': 2, 'meta': {'overlay': ['rank.level=80']}},
+        ):
+            with self.subTest(valid=valid):
+                result = DEFAULT_METADATA_VALIDATOR.validate(valid)
+                self.assertEqual(result, SaveMetadataResult(True, None))
+                require_valid_metadata(valid)
+
+        for invalid in (
+            [],
+            'not-an-object',
+            {'meta': None},
+            {'meta': 42},
+            {'meta': []},
+            {'meta': {'overlay': None}},
+            {'meta': {'overlay': 42}},
+            {'meta': {'overlay': 'foo'}},
+            {'meta': {'overlay': {'a': 1}}},
+            {'meta': {'overlay': [1]}},
+            {'meta': {'overlay': ['ok', 2]}},
+            {'meta': {'overlay': [{}]}},
+        ):
+            with self.subTest(invalid=invalid):
+                result = DEFAULT_METADATA_VALIDATOR.validate(invalid)
+                self.assertFalse(result.valid)
+                self.assertTrue(result.error)
+                with self.assertRaises(ValueError) as ctx:
+                    require_valid_metadata(invalid)
+                self.assertEqual(str(ctx.exception), result.error)
+
+        class StubValidator:
+            def __init__(self):
+                self.seen = []
+
+            def validate(self, data: object) -> SaveMetadataResult:
+                self.seen.append(data)
+                return SaveMetadataResult(False, 'stub rejected metadata')
+
+        stub = StubValidator()
+        self.assertIsInstance(stub, SaveMetadataValidator)
+        with self.assertRaisesRegex(ValueError, 'stub rejected metadata'):
+            require_valid_metadata({'version': 2}, validator=stub)
+        self.assertEqual(stub.seen, [{'version': 2}])
+
+    def test_player_state_init_validates_metadata_and_honors_injected_validator(self):
+        script = '''
+import sys
+sys.path[:0] = sys.argv[1:3]
+from player_state import PlayerState
+from state_validation import SaveMetadataResult
+
+for bad in (
+    {'version': 2, 'meta': None},
+    {'version': 2, 'meta': 42},
+    {'version': 2, 'meta': {'overlay': 42}},
+    {'version': 2, 'meta': {'overlay': 'foo'}},
+    {'version': 2, 'meta': {'overlay': [1]}},
+):
+    try:
+        PlayerState(bad)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError(f'PlayerState.__init__ accepted malformed metadata: {bad!r}')
+
+class StubValidator:
+    def __init__(self):
+        self.seen = []
+
+    def validate(self, data):
+        self.seen.append(data)
+        return SaveMetadataResult(False, 'custom init rejection')
+
+stub = StubValidator()
+sample = {'version': 2}
+try:
+    PlayerState(sample, metadata_validator=stub)
+except ValueError as exc:
+    assert str(exc) == 'custom init rejection', exc
+else:
+    raise AssertionError('PlayerState.__init__ ignored injected metadata_validator')
+assert stub.seen == [sample]
+'''
+        result = self.child(script)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_given_frozen_player_when_initializing_then_no_save_is_created(self):
         state = self.player_state()
         state.player.mode = 'frozen'

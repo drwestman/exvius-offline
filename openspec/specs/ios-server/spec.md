@@ -2392,3 +2392,14 @@ Native Clash reward collection SHALL accept only POST requests to the rewards pa
 - **GIVEN** a legacy-profile campaign with selected rewards and a valid claim token
 - **WHEN** its existing GET collection link is followed
 - **THEN** the legacy page and single-claim behavior remain unchanged
+
+### Requirement: ValidateCanonicalSaveMetadataEagerly
+
+Read-only iOS campaign queries (`ios_server.queries._saved`) SHALL validate canonical save metadata (`meta` must be a JSON object if present, and `meta.overlay` must be a list of strings if present) through the stdlib-only `state_validation` boundary before returning campaign data, without importing `player_state` or `capture_server` or modifying the save file.
+
+#### Scenario: Reject malformed canonical metadata in read-only queries
+
+- **GIVEN** an iOS campaign save whose `meta` is not an object or whose `meta.overlay` is not a list of strings
+- **WHEN** `status`, `doctor`, `rotation`, or a caller of `_saved` reads the save
+- **THEN** `_saved` raises `ValueError` (reported as an error by `status` and `doctor`) without importing engine modules
+- **AND** on-disk save bytes and directory contents remain unchanged

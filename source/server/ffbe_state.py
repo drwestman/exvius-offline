@@ -315,8 +315,9 @@ def repair_legacy_resource_skips(player, available):
 
 
 def load_state() -> None:
-    """Build the ONE player state from `STATE_FILE`. A v1 file is migrated; anything wrong starts FRESH and
-    says so -- a test run must never be blocked by a bad file it can simply delete.
+    """Build the ONE player state from `STATE_FILE`. A v1 file is migrated; malformed canonical
+    metadata (`meta`/`meta.overlay`) and `_upgrade` errors raise loudly rather than discarding
+    the save. Other unreadable/corrupt JSON starts FRESH and says so.
 
     The mechanism knobs come from main(): slot, mode (`live`/`ephemeral`/`frozen`) and the overlay.
     """

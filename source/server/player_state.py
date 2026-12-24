@@ -29,6 +29,7 @@ import tempfile
 import time
 
 from engine_profile import current_profile
+from state_validation import SaveMetadataValidator, require_valid_metadata
 
 import data_paths   # the data-root contract (`FFBE_DATA` / `--data`); see its docstring
 
@@ -2282,9 +2283,11 @@ def _serve_nv_ex() -> bool:
 
 
 class PlayerState:
-    def __init__(self, data: dict, mode: str = "live"):
+    def __init__(self, data: dict, mode: str = "live",
+                 metadata_validator: SaveMetadataValidator | None = None):
         if mode not in MODES:
             raise ValueError(f"unknown state mode {mode!r} (use one of {MODES})")
+        require_valid_metadata(data, validator=metadata_validator)
         self.data = data
         self.mode = mode
         self.dirty = False
@@ -2306,7 +2309,8 @@ class PlayerState:
     # --- lifecycle ---------------------------------------------------------------------------------
     @classmethod
     def load(cls, path: str, slot: str = "default", mode: str = "live",
-             overlay: list | None = None, sets: list | None = None) -> "PlayerState":
+             overlay: list | None = None, sets: list | None = None,
+             metadata_validator: SaveMetadataValidator | None = None) -> "PlayerState":
         data = None
         if path and os.path.exists(path):
             raw = None
@@ -2333,11 +2337,12 @@ class PlayerState:
                 # NOT in the try above, deliberately: a crash in _upgrade is a bug or a shape we do not
                 # understand, and falling back to a fresh account would silently discard the player's
                 # save on the next autosave. Let it be loud.
+                require_valid_metadata(raw, validator=metadata_validator)
                 data = _upgrade(raw)
         if data is None:
             data = _normalise(default_state())
         data.setdefault("meta", {})["slot"] = slot
-        ps = cls(data, mode=mode)
+        ps = cls(data, mode=mode, metadata_validator=metadata_validator)
         if mode != 'frozen':
             for mid in ps.data['progress']['cleared_missions']:
                 for stype, bit in _main_story_clear_switches(mid).values():

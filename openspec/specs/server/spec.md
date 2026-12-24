@@ -21147,3 +21147,13 @@ Avoids configuring all 22 replay banners and deep-copying read-only pool tables 
 UpdateUserInfoRequest (ey8mupb4) also submits handle_name and message edits that omit or zero Utx8P1Qo, so invalid/absent values must preserve existing profile.gift_id without failing profile text updates
 
 **Consequences:** 
+
+### Validate canonical save metadata eagerly via stdlib-only state_validation
+
+**Status:** Approved (draft decision `fbd3c82b`)
+**Date:** 2026-12-24
+**ID:** fbd3c82b
+
+`PlayerState.__init__` and `PlayerState.load` (prior to `_upgrade(raw)`) validate canonical save metadata through `source/server/state_validation.py` (`meta` must be a `dict` when present; `meta.overlay` must be a `list` of `str` when present), raising `ValueError` loudly instead of mutating, quarantining, or silently discarding a malformed save. Both accept an optional `metadata_validator: SaveMetadataValidator | None = None`.
+
+**Consequences:** Read-only `ios_server.queries._saved` enforces the same rules without importing engine modules. `ffbe_state.load_state()` propagates `ValueError` for malformed canonical metadata and `_upgrade` errors rather than starting fresh.
