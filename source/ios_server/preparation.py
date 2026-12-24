@@ -229,7 +229,8 @@ def load_prepared(config):
                 or ref['version'] != 1 or not re.fullmatch(r'[0-9]{8}-[a-f0-9]{64}', ref['directory'])):
             raise ValueError('invalid pointer')
         directory = private_path(config.root, 'assets/tables/' + ref['directory'])
-        manifest_raw = private_path(config.root, directory.relative_to(config.root) / 'manifest.json').read_bytes()
+        relative_directory = directory.relative_to(config.root)
+        manifest_raw = private_path(config.root, relative_directory / 'manifest.json').read_bytes()
         if _sha(manifest_raw) != ref['manifest_sha256']:
             raise ValueError('manifest checksum mismatch')
         manifest = json.loads(manifest_raw)
@@ -257,6 +258,7 @@ def load_prepared(config):
                 raise ValueError('invalid upfront_packs section')
         _validate_sources(manifest, registry)
         outputs, versions, files = {}, {}, {}
+        resolved_directory = directory.resolve()
         expected_table_keys = {'path', 'version', 'source_version', 'size', 'sha256', 'md5', 'changed_rows'}
         if manifest_version >= 3:
             expected_table_keys |= {'version_floor'}
@@ -279,8 +281,8 @@ def load_prepared(config):
             else:
                 version_policy.validate_version(
                     table_version, entry['version_generation'], floor, manifest['generation'], label='Native table')
-            path = private_path(config.root, directory.relative_to(config.root) / entry['path'])
-            if not path.resolve().is_relative_to(directory.resolve()):
+            path = private_path(config.root, relative_directory / entry['path'])
+            if not path.resolve().is_relative_to(resolved_directory):
                 raise ValueError('table escapes its generation: ' + name)
             raw = path.read_bytes()
             if len(raw) != entry['size'] or _sha(raw) != entry['sha256'] or hashlib.md5(raw).hexdigest() != entry['md5']:

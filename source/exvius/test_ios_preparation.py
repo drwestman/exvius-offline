@@ -540,6 +540,42 @@ class NativePreparation(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'checksum'): prep.prepare_data(self.config)
         self.assertEqual({str(p):p.read_bytes() for p in self.config.root.rglob('*') if p.is_file()},listing)
 
+    def test_given_generation_table_symlink_when_loaded_then_preserve_valid_bytes_and_reject_escapes_or_corruption(self):
+        self.fixture()
+        prep.prepare_data(self.config)
+        pack = prep.load_prepared(self.config)
+        self.assertEqual(
+            pack.files,
+            {entry['path']: (pack.directory / entry['path']).read_bytes() for entry in pack.manifest['tables'].values()},
+        )
+        quest_rel = pack.manifest['tables'][rules.QUEST.name]['path']
+        quest_path = pack.directory / quest_rel
+        original = quest_path.read_bytes()
+
+        # Escape the selected generation while staying inside the private runtime root.
+        sibling = self.config.root / 'assets' / 'tables' / 'other-gen'
+        sibling.mkdir(parents=True)
+        sibling_copy = sibling / Path(quest_rel).name
+        sibling_copy.write_bytes(original)
+        quest_path.unlink()
+        quest_path.symlink_to(sibling_copy)
+        with self.assertRaisesRegex(ValueError, 'escapes its generation'):
+            prep.load_prepared(self.config)
+
+        # Escape the private runtime root completely.
+        outside_copy = self.root / 'outside-quest.dat'
+        outside_copy.write_bytes(original)
+        quest_path.unlink()
+        quest_path.symlink_to(outside_copy)
+        with self.assertRaisesRegex(ValueError, 'escapes'):
+            prep.load_prepared(self.config)
+
+        # Corrupt published output bytes are rejected without repair.
+        quest_path.unlink()
+        quest_path.write_bytes(original[:-1] + bytes([original[-1] ^ 0xFF]))
+        with self.assertRaisesRegex(ValueError, 'checksum'):
+            prep.load_prepared(self.config)
+
     def test_given_escaping_shared_symlink_when_prepared_then_refuse_private_file_input(self):
         self.fixture(); secret=self.root/'secret.dat'; secret.write_bytes(self.source(rules.QUEST).read_bytes())
         self.source(rules.QUEST).unlink(); self.source(rules.QUEST).symlink_to(secret)
