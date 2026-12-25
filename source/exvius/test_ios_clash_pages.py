@@ -180,6 +180,40 @@ finally:
         assert player.item_count(kind, iid) == before_count
         assert player.data == before_data
         assert config.state_file.read_bytes() == before_save
+
+    # Extreme decimal Content-Length headers (>4,300 digits) classify cleanly without ValueError.
+    from email.message import Message
+    import io
+    from types import SimpleNamespace as _NS
+    from ios_server import clash_delivery
+    for cl in ('9' * 5000, str(clash_delivery.MAX_FORM + 1)):
+        headers = Message(); headers['Content-Length'] = cl
+        try:
+            clash_delivery.read_claim_token(_NS(headers=headers, rfile=io.BytesIO(b'')))
+        except OverflowError:
+            pass
+        else:
+            raise AssertionError(f'expected OverflowError for Content-Length len={len(cl)}')
+    body = ('claim=' + token).encode('ascii')
+    headers = Message(); headers['Content-Length'] = '0' * 5000 + str(len(body))
+    assert clash_delivery.read_claim_token(_NS(headers=headers, rfile=io.BytesIO(body))) == token
+    # Exact MAX_FORM boundary succeeds while MAX_FORM + 1 raises OverflowError.
+    exact = (b'claim=' + token.encode('ascii') + b'&p=').ljust(clash_delivery.MAX_FORM, b'x')
+    headers = Message(); headers['Content-Length'] = str(clash_delivery.MAX_FORM)
+    assert clash_delivery.read_claim_token(_NS(headers=headers, rfile=io.BytesIO(exact))) == token
+    # serve() maps >4,300-digit Content-Length to HTTP 413 without mutating campaign state.
+    statuses = []
+    headers = Message(); headers['Content-Length'] = '9' * 5000
+    fake_handler = _NS(
+        path='/exvius/clash-rewards.html', command='POST',
+        headers=headers, rfile=io.BytesIO(b''), wfile=io.BytesIO(),
+        send_response=statuses.append, send_header=lambda *_: None, end_headers=lambda: None,
+    )
+    clash_delivery.serve(fake_handler)
+    assert statuses == [413], statuses
+    assert player.item_count(kind, iid) == before_count
+    assert player.data == before_data
+    assert config.state_file.read_bytes() == before_save
 ''')
 
     def test_given_failing_save_when_valid_ios_post_claim_then_return_500_and_preserve_prior_state(self):

@@ -4,6 +4,8 @@ from html import escape
 import secrets
 from urllib.parse import parse_qs, urlsplit
 
+from ios_server.game_http import parse_content_length
+
 REWARDS_PATH = '/exvius/clash-rewards.html'
 RANKING_PATH = '/exvius/clash-ranking.html'
 MAX_FORM = 64 * 1024
@@ -25,13 +27,7 @@ def render_claim_form(token):
 
 def read_claim_token(handler):
     """Read and validate the claim token strictly from the bounded POST body."""
-    sizes = handler.headers.get_all('Content-Length', [])
-    if (len(sizes) != 1 or not sizes[0].isascii() or not sizes[0].isdigit()
-            or handler.headers.get('Transfer-Encoding') is not None):
-        raise ValueError('Invalid Clash claim body length')
-    length = int(sizes[0])
-    if length > MAX_FORM:
-        raise OverflowError('Clash claim form too large')
+    length = parse_content_length(handler.headers, MAX_FORM)
     raw = handler.rfile.read(length)
     if len(raw) != length:
         raise ValueError('Truncated Clash claim form')

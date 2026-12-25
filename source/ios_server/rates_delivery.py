@@ -1,6 +1,7 @@
 """Bounded native WebView transport for the existing read-only rates renderer."""
 from urllib.parse import parse_qs, urlsplit
 
+from ios_server.game_http import parse_content_length
 from ios_server.native_tables import RATE_URL
 
 PATH = urlsplit(RATE_URL).path
@@ -18,13 +19,7 @@ def banner_id(handler):
         raise OverflowError('Rates query too large')
     fields = parse_qs(query, keep_blank_values=True, max_num_fields=128)
     if handler.command == 'POST':
-        sizes = handler.headers.get_all('Content-Length', [])
-        if (len(sizes) != 1 or not sizes[0].isascii() or not sizes[0].isdigit()
-                or handler.headers.get('Transfer-Encoding') is not None):
-            raise ValueError('Invalid rates body length')
-        length = int(sizes[0])
-        if length + len(query) > MAX_FORM:
-            raise OverflowError('Rates form too large')
+        length = parse_content_length(handler.headers, MAX_FORM - len(query))
         # Match the native/reference form reader; its fields need no MIME label.
         raw = handler.rfile.read(length)
         if len(raw) != length:

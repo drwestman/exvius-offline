@@ -363,6 +363,42 @@ with patch.object(summons, 'catalogue', return_value=(eligible, future)), \
     assert set(config.root.rglob('requests/*.json')) == records
 ''')
 
+    def test_given_extreme_content_length_when_rates_banner_id_parsed_then_bound_without_value_error(self):
+        from email.message import Message
+        import io
+        from types import SimpleNamespace
+        from ios_server import rates_delivery
+
+        for cl in ('9' * 5000, str(rates_delivery.MAX_FORM + 1)):
+            headers = Message()
+            headers['Content-Length'] = cl
+            with self.subTest(length=len(cl)), self.assertRaises(OverflowError):
+                rates_delivery.banner_id(SimpleNamespace(
+                    command='POST', path=rates_delivery.PATH,
+                    headers=headers, rfile=io.BytesIO(b'')))
+
+        body = b'gacha_id=9800031'
+        headers = Message()
+        headers['Content-Length'] = '0' * 5000 + str(len(body))
+        parsed = rates_delivery.banner_id(SimpleNamespace(
+            command='POST', path=rates_delivery.PATH,
+            headers=headers, rfile=io.BytesIO(body)))
+        self.assertEqual(parsed, '9800031')
+
+        # Exact MAX_FORM boundary succeeds while MAX_FORM + 1 (with query length) raises OverflowError.
+        exact = body + b'&p=' + b'x' * (rates_delivery.MAX_FORM - len(body) - 3)
+        headers = Message()
+        headers['Content-Length'] = str(len(exact))
+        self.assertEqual(rates_delivery.banner_id(SimpleNamespace(
+            command='POST', path=rates_delivery.PATH,
+            headers=headers, rfile=io.BytesIO(exact))), '9800031')
+        headers = Message()
+        headers['Content-Length'] = str(rates_delivery.MAX_FORM)
+        with self.assertRaises(OverflowError):
+            rates_delivery.banner_id(SimpleNamespace(
+                command='POST', path=rates_delivery.PATH + '?a=1',
+                headers=headers, rfile=io.BytesIO(b'')))
+
 
 if __name__ == '__main__':
     unittest.main()

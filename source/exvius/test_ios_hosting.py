@@ -207,14 +207,147 @@ class GameplayLifecycle(unittest.TestCase):
         self.service.start()
         cases = [('Content-Length: -1', 400), ('Content-Length: 1\r\nContent-Length: 1', 400),
                  ('Transfer-Encoding: chunked', 400), ('', 400),
+                 ('Content-Length: +1', 400),
+                 ('Content-Length: \u0661', 400),
                  (f'Content-Length: {MAX_BODY + 1}', 413),
-                 (f'Content-Length: {MAX_BODY + 1}\r\nExpect: 100-continue', 413)]
+                 (f'Content-Length: {MAX_BODY + 1}\r\nExpect: 100-continue', 413),
+                 ('Content-Length: ' + '9' * 5000, 413)]
         for headers, expected in cases:
-            with self.subTest(headers=headers), socket.create_connection(('127.0.0.1', self.service.ports['http']), timeout=3) as peer:
+            with self.subTest(headers=headers[:60]), socket.create_connection(('127.0.0.1', self.service.ports['http']), timeout=3) as peer:
                 peer.sendall(('POST /actionSymbol/test.php HTTP/1.1\r\nHost: fixture\r\n' + headers + '\r\n\r\n').encode())
                 response = http.client.HTTPResponse(peer); response.begin()
                 self.assertEqual(response.status, expected); response.read()
         self.assertFalse(self.application.calls)
+        # Healthy follow-up request still succeeds after rejected extreme framing.
+        status, body, _ = self.request('/actionSymbol/test.php', 'POST', b'healthy')
+        self.assertEqual((status, body), (200, b'canonical reply'))
+
+    def test_given_leading_zero_or_http11_expect_framing_when_posted_then_handle_bounded(self):
+        from http.server import HTTPServer
+        calls = []
+
+        class Base11(PublicHandler):
+            protocol_version = 'HTTP/1.1'
+
+            def do_POST(self):
+                length = int(self.headers['Content-Length'])
+                calls.append(self.rfile.read(length))
+                self.send_body(200, b'canonical reply', 'application/json')
+
+        server = HTTPServer(('127.0.0.1', 0), handler(Base11))
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            def send_raw(raw):
+                with socket.create_connection(('127.0.0.1', server.server_port), timeout=3) as peer:
+                    peer.sendall(raw)
+                    chunks = []
+                    while True:
+                        block = peer.recv(4096)
+                        if not block:
+                            break
+                        chunks.append(block)
+                    return b''.join(chunks)
+
+            # Leading zeroes exceeding Python's 4,300-digit int() limit must canonicalize safely.
+            padded = send_raw(
+                ('POST /actionSymbol/test.php HTTP/1.1\r\nHost: fixture\r\nContent-Length: '
+                 + '0' * 5000 + '7\r\n\r\npayload').encode())
+            self.assertTrue(padded.startswith(b'HTTP/1.1 200 '), padded[:120])
+            self.assertEqual(calls, [b'payload'])
+            calls.clear()
+
+            # HTTP/1.1 Expect: 100-continue must reject with 400/413 without emitting 100 Continue.
+            for hdr, expected in (
+                (f'Content-Length: {MAX_BODY + 1}', b'HTTP/1.1 413 '),
+                ('Content-Length: ' + '9' * 5000, b'HTTP/1.1 413 '),
+                ('Content-Length: -1', b'HTTP/1.1 400 '),
+                ('Transfer-Encoding: chunked', b'HTTP/1.1 400 '),
+            ):
+                with self.subTest(hdr=hdr[:40]):
+                    reply = send_raw(
+                        (f'POST /actionSymbol/test.php HTTP/1.1\r\nHost: fixture\r\n'
+                         f'Expect: 100-continue\r\n{hdr}\r\n\r\n').encode())
+                    self.assertNotIn(b'100 Continue', reply)
+                    self.assertTrue(reply.startswith(expected), reply[:120])
+            self.assertFalse(calls)
+
+            # Healthy HTTP/1.1 Expect: 100-continue with >4,300 leading zeroes canonicalizes safely.
+            reply = send_raw(
+                ('POST /actionSymbol/test.php HTTP/1.1\r\nHost: fixture\r\n'
+                 'Expect: 100-continue\r\nContent-Length: '
+                 + '0' * 5000 + '7\r\n\r\npayload').encode())
+            self.assertTrue(reply.startswith(b'HTTP/1.1 100 Continue\r\n'), reply[:120])
+            self.assertIn(b'\r\n\r\nHTTP/1.1 200 OK\r\n', reply)
+            self.assertEqual(calls, [b'payload'])
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=3)
+
+    def test_given_route_limits_when_parse_content_length_called_then_enforce_exact_boundaries(self):
+        from email.message import Message
+        from ios_server.client_reports import ClientReports
+        from ios_server.game_http import parse_content_length
+
+        def headers_for(value):
+            msg = Message()
+            msg['Content-Length'] = value
+            return msg
+
+        for limit in (MAX_BODY, ClientReports.max_body):
+            self.assertEqual(parse_content_length(headers_for(str(limit)), limit), limit)
+            self.assertEqual(parse_content_length(headers_for('0' * 5000 + str(limit)), limit), limit)
+            with self.assertRaises(OverflowError):
+                parse_content_length(headers_for(str(limit + 1)), limit)
+            with self.assertRaises(OverflowError):
+                parse_content_length(headers_for('9' * 5000), limit)
+
+        self.assertEqual(parse_content_length(headers_for('0' * 5000), MAX_BODY), 0)
+        for bad in ('', '-1', '+1', '12a', ' 12', '12 ', '\u0661'):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                parse_content_length(headers_for(bad), MAX_BODY)
+        with self.assertRaises(ValueError):
+            parse_content_length(headers_for('1'), -1)
+        with self.assertRaises(ValueError):
+            parse_content_length(headers_for('1'), True)
+
+        # Injected reports collaborator drives route-limit selection without concrete imports.
+        seen = []
+
+        class CustomReports:
+            max_body = 64 * 1024 * 1024
+
+            @staticmethod
+            def owns(route):
+                seen.append(route)
+                return route == '/actionSymbol/custom.php'
+
+        class Base(PublicHandler):
+            def do_POST(self):
+                self.send_body(200, self.headers['Content-Length'].encode('ascii'), 'text/plain')
+
+        cls = handler(Base, reports=CustomReports())
+        for path, cl, expected in (
+            ('/actionSymbol/custom.php', str(CustomReports.max_body), 200),
+            ('/actionSymbol/custom.php', str(CustomReports.max_body + 1), 413),
+            ('/actionSymbol/other.php', str(MAX_BODY + 1), 413),
+        ):
+            msg = Message()
+            msg['Content-Length'] = cl
+            sent = []
+            inst = object.__new__(cls)
+            inst.path = path
+            inst.headers = msg
+            inst.send_body = lambda code, body, ctype, _s=sent: _s.append((code, body))
+            ok = inst.body_length()
+            if expected == 200:
+                self.assertTrue(ok)
+                self.assertEqual(sent, [])
+            else:
+                self.assertFalse(ok)
+                self.assertEqual(sent[0][0], expected)
+        self.assertIn('/actionSymbol/custom.php', seen)
 
     def test_given_start_from_system_python_when_dispatched_then_use_isolated_runtime_and_emit_json(self):
         import subprocess

@@ -64,6 +64,7 @@ def parse_report_payload(plaintext):
 
 class ClientReports:
     owns = staticmethod(owns)
+    max_body = MAX_BODY
 
     def __init__(self, root, *, enabled=False):
         self.root = Path(root).resolve()

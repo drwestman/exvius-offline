@@ -8,6 +8,23 @@ PUBLIC = frozenset(('/', '/__exvius/hello', '/ca.mobileconfig', '/__exvius/ca.mo
 MAX_BODY = 4 * 1024 * 1024
 
 
+def parse_content_length(headers, max_bytes):
+    """Parse one nonnegative ASCII decimal Content-Length within max_bytes."""
+    if type(max_bytes) is not int or max_bytes < 0:
+        raise ValueError('Body limit must be a nonnegative integer.')
+    values = headers.get_all('Content-Length', [])
+    if len(values) != 1 or headers.get('Transfer-Encoding') is not None:
+        raise ValueError('Expected one Content-Length.')
+    raw = values[0]
+    if not raw or not raw.isascii() or not raw.isdigit():
+        raise ValueError('Expected one Content-Length.')
+    canonical = raw.lstrip('0') or '0'
+    limit_text = str(max_bytes)
+    if len(canonical) > len(limit_text) or (len(canonical) == len(limit_text) and canonical > limit_text):
+        raise OverflowError('Request body too large.')
+    return int(canonical)
+
+
 def handler(base, *, reports=None):
     class GameHandler(base, PublicHandler):
         def end_headers(self):
@@ -32,16 +49,18 @@ def handler(base, *, reports=None):
         do_HEAD = do_GET
 
         def body_length(self):
-            values = self.headers.get_all('Content-Length', [])
-            if (len(values) != 1 or self.headers.get('Transfer-Encoding') is not None
-                    or not values[0].isascii() or not values[0].isdigit()):
-                self.send_body(400, b'Expected one Content-Length.', 'text/plain')
-                return False
-            from ios_server.client_reports import owns, MAX_BODY as report_limit
-            limit = report_limit if reports is not None and owns(self.route()) else MAX_BODY
-            if int(values[0]) > limit:
+            limit = reports.max_body if reports is not None and reports.owns(self.route()) else MAX_BODY
+            try:
+                length = parse_content_length(self.headers, limit)
+            except OverflowError:
                 self.send_body(413, b'Request body too large.', 'text/plain')
                 return False
+            except ValueError:
+                self.send_body(400, b'Expected one Content-Length.', 'text/plain')
+                return False
+            canonical = str(length)
+            if self.headers.get('Content-Length') != canonical:
+                self.headers.replace_header('Content-Length', canonical)
             return True
 
         def handle_expect_100(self):

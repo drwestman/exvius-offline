@@ -92,11 +92,14 @@ class ClientReportWire(unittest.TestCase):
         self.assertIsNone(record['plaintext']); self.assertIsNone(record['body_raw'])
         self.assertLess(len(json.dumps(record)), 10000)
         for path, length in (('/lapisProd/app/php/gme/actionSymbol/6611dc2f.php', reports.MAX_BODY + 1),
+                             ('/lapisProd/app/php/gme/actionSymbol/6611dc2f.php', '9' * 5000),
                              ('/actionSymbol/other.php', 4 * 1024 * 1024 + 1)):
-            with self.subTest(path=path), socket.create_connection(('127.0.0.1', self.report['ports']['http']), timeout=3) as peer:
+            with self.subTest(path=path, length=len(str(length))), socket.create_connection(('127.0.0.1', self.report['ports']['http']), timeout=3) as peer:
                 peer.sendall((f'POST {path} HTTP/1.1\r\nHost: fixture\r\nContent-Length: {length}\r\nExpect: 100-continue\r\n\r\n').encode())
                 response = http.client.HTTPResponse(peer); response.begin()
                 self.assertEqual(response.status, 413); response.read()
+        self.assertEqual(self.config.state_file.read_bytes(), before)
+        self.assertEqual(list((self.config.root / 'client-reports').glob('*.json')), files)
 
     def test_given_enabled_reports_when_trailing_bytes_not_manual_padding_then_reject_without_saving(self):
         from ios_server import client_reports as reports
