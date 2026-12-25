@@ -465,6 +465,7 @@ The system SHALL validate PlayerState according to these rules:
 - State mutations must be rejected when mode is 'frozen'
 - Natural orb and NRG recovery must respect authored maximum capacity thresholds
 - All units and beasts assigned to active decks must exist in player state collections
+- Persisted metadata overlay labels SHALL be a list of strings; malformed metadata SHALL fail loading explicitly before state publication.
 
 #### Scenario: LoadAndNormalizePlayerState
 - **GIVEN** A saved player state data payload
@@ -475,6 +476,13 @@ The system SHALL validate PlayerState according to these rules:
 - **GIVEN** An active player state
 - **WHEN** apply_to_reply() is called
 - **THEN** Projections for unit rows, deck rows, equipment, and orb statuses are assembled into the reply
+
+#### Scenario: Reject malformed persisted metadata
+
+- **GIVEN** a syntactically valid saved player state whose metadata overlay field is not a list of strings
+- **WHEN** the canonical state loader reads the save
+- **THEN** loading fails with a clear validation error rather than an uncaught shape exception
+- **AND** the original save remains byte-for-byte unchanged.
 
 ### Requirement: BeastValidation
 
@@ -1888,7 +1896,6 @@ The system SHALL the server shall identify a data-root value supplied as either 
 - **WHEN** The arguments are prescanned
 - **THEN** Null is returned
 
-
 **Sub-components**
 
 > `CaptureServer` is an orchestrator. Each sub-component below implements one logical block.
@@ -2616,7 +2623,6 @@ The system SHALL the service shall select a preserved season and prepare its ori
 - **GIVEN** The selected mode supports special party groups
 - **WHEN** The archived mode is activated
 - **THEN** The player's applicable party configuration is included in the mode setup
-
 
 **Sub-components**
 
@@ -3440,7 +3446,6 @@ The system SHALL the service shall restart a survival run when the request is va
 - **GIVEN** A restartable survival run
 - **WHEN** survival_restart is called
 - **THEN** The service returns the restarted run state.
-
 
 **Sub-components**
 
@@ -4568,7 +4573,6 @@ The system SHALL the service shall validate a medal exchange, collect its costs,
 - **GIVEN** The requested exchange is invalid or the player lacks required medals
 - **WHEN** medal_exchange is called
 - **THEN** The request is refused without granting rewards
-
 
 **Sub-components**
 
@@ -6833,7 +6837,6 @@ The system SHALL the service shall dispatch an action request to its registered 
 - **WHEN** serve_actions is called
 - **THEN** The matching handler processes the request and the reply is returned
 
-
 **Sub-components**
 
 > `ExviusActions` is an orchestrator. Each sub-component below implements one logical block.
@@ -7957,7 +7960,6 @@ The system SHALL the service shall settle one played week's arena reward at the 
 - **WHEN** settle_weekly_reward is called
 - **THEN** No reward is settled
 
-
 **Sub-components**
 
 > `Arena State Service` is an orchestrator. Each sub-component below implements one logical block.
@@ -8797,7 +8799,6 @@ The system SHALL the service shall render captured gate instants in the date-tex
 - **WHEN** Native gate dates are produced
 - **THEN** The dates are spelled for GL9's reader without changing the represented instants
 
-
 **Sub-components**
 
 > `EventPolicyService` is an orchestrator. Each sub-component below implements one logical block.
@@ -9273,7 +9274,6 @@ The system SHALL the service shall return a player's reward page, optionally inc
 - **GIVEN** A player requests their reward page
 - **WHEN** The page is retrieved with ranking enabled
 - **THEN** Reward information includes available ranking details
-
 
 **Sub-components**
 
@@ -10564,6 +10564,7 @@ The system SHALL the service shall use a durable completion receipt at most once
 - **THEN** Quest counters are not incremented again
 
 <!-- manual -->
+
 ### Requirement: PersistMapQuestDefeats
 
 All editions SHALL advance counted-monster map quests on completion via recorded
@@ -10637,7 +10638,6 @@ The system SHALL the service shall parse a raw reward descriptor into structured
 - **GIVEN** A reward descriptor contains invalid fields
 - **WHEN** parse is called with the descriptor
 - **THEN** The service raises ValueError
-
 
 **Sub-components**
 
@@ -10909,7 +10909,6 @@ The system SHALL the service shall validate a purchase request, enforce applicab
 - **GIVEN** A request that fails purchase validation
 - **WHEN** the purchase is processed
 - **THEN** the service rejects the request without granting the purchase rewards
-
 
 **Sub-components**
 
@@ -11399,7 +11398,6 @@ The system SHALL the service shall populate the marquee group in eligible replie
 - **WHEN** serve_home_marquee is called
 - **THEN** No marquee group is added
 
-
 **Sub-components**
 
 > `HomeMarqueeService` is an orchestrator. Each sub-component below implements one logical block.
@@ -11543,7 +11541,6 @@ The system SHALL the service shall put the current battle’s rolled drops into 
 - **GIVEN** A battle has rolled drops
 - **WHEN** result drops are applied
 - **THEN** The result item channels contain that battle’s drops
-
 
 **Sub-components**
 
@@ -12725,7 +12722,6 @@ The system SHALL the service shall extract the mission identifier named by a req
 - **GIVEN** Request plaintext contains a mission identifier
 - **WHEN** the mission identifier is resolved
 - **THEN** That identifier is returned for battle bundle selection
-
 
 **Sub-components**
 
@@ -13945,7 +13941,6 @@ The system SHALL the service shall credit the original normal drops once per loa
 - **WHEN** the operation is rolled back
 - **THEN** The saved player state is restored
 
-
 **Sub-components**
 
 > `Mission Result Processing` is an orchestrator. Each sub-component below implements one logical block.
@@ -15149,7 +15144,6 @@ The system SHALL the service shall attach every mission’s cleared challenge se
 - **WHEN** all challenge clears are served
 - **THEN** The response carries cleared challenge sets for every mission
 
-
 **Sub-components**
 
 > `Mission Challenge Rewards` is an orchestrator. Each sub-component below implements one logical block.
@@ -16332,7 +16326,6 @@ The system SHALL the service shall process command-line arguments and return an 
 - **WHEN** main is called
 - **THEN** The command processes the arguments and returns an integer exit status
 
-
 **Sub-components**
 
 > `CertificateGenerator` is an orchestrator. Each sub-component below implements one logical block.
@@ -16853,7 +16846,6 @@ The system SHALL the service shall handle supported read-only friend-page action
 - **WHEN** local_friend_action is called
 - **THEN** Matching local profiles are returned without changing player state
 
-
 **Sub-components**
 
 > `FriendRosterService` is an orchestrator. Each sub-component below implements one logical block.
@@ -17154,7 +17146,6 @@ The system SHALL the service shall attach the authored banner layer to the reply
 - **GIVEN** A reply opens the gacha screen
 - **WHEN** Gacha information is served
 - **THEN** The authored banner layer is attached to the reply
-
 
 **Sub-components**
 
@@ -18459,7 +18450,6 @@ The system SHALL the server must persist the active player state when it has cha
 - **WHEN** save_state is called
 - **THEN** The state is saved through PlayerState persistence
 
-
 **Sub-components**
 
 > `ServerState` is an orchestrator. Each sub-component below implements one logical block.
@@ -18994,7 +18984,6 @@ The system SHALL the archive shall produce the browsing menu for a player, optio
 - **WHEN** The archive builds the menu
 - **THEN** It returns the menu for the applicable group
 
-
 **Sub-components**
 
 > `GachaArchive` is an orchestrator. Each sub-component below implements one logical block.
@@ -19313,7 +19302,6 @@ The system SHALL the service shall process a box-advance request for the selecte
 - **GIVEN** The request identifies a banner with an available box draw
 - **WHEN** The box is advanced
 - **THEN** The applicable box state and resulting draw information are returned
-
 
 **Sub-components**
 
@@ -19929,7 +19917,6 @@ The system SHALL the service shall provide item naming data used to display rewa
 - **WHEN** Item names are requested
 - **THEN** The service returns the item name mapping
 
-
 **Sub-components**
 
 > `GachaRates` is an orchestrator. Each sub-component below implements one logical block.
@@ -20295,7 +20282,6 @@ The system SHALL the service shall handle a local http-style request and return 
 - **WHEN** The request is handled
 - **THEN** The service reports the error as a ValueError
 
-
 **Sub-components**
 
 > `LocalGame` is an orchestrator. Each sub-component below implements one logical block.
@@ -20511,7 +20497,6 @@ The system SHALL the service shall preserve the current save for recovery and in
 - **GIVEN** The recovery destination cannot be created or accessed
 - **WHEN** new_game is called
 - **THEN** The service reports the filesystem failure without silently replacing the existing save
-
 
 **Sub-components**
 
@@ -20935,7 +20920,6 @@ The system SHALL the service shall resolve and load the active season, preferrin
 - **WHEN** The season is loaded
 - **THEN** The off configuration is used
 
-
 **Sub-components**
 
 > `Season` is an orchestrator. Each sub-component below implements one logical block.
@@ -21094,8 +21078,6 @@ The system SHALL the operation shall return the value associated with the reques
 **Date:** 2026-11-09
 **ID:** 381df222
 
-
-
 Keep the current canonical engine and legacy defaults; select an immutable profile before engine imports, separate shared content from private runtime paths, and commit the replay anchor and initialization marker together in the existing atomic player save. Queries only inspect persisted state.
 
 **Consequences:** The iOS profile uses private runtime paths and explicit campaign initialization. Legacy defaults remain unchanged.
@@ -21105,8 +21087,6 @@ Keep the current canonical engine and legacy defaults; select an immutable profi
 **Status:** Rejected (auto-acceptance reverted 2026-12-10)
 **Date:** 2026-11-10
 **ID:** 1d81c246
-
-
 
 The current gacha_groups risk is 81. Move cohesive master-row and offer-detail projections into small helpers while preserving every wire field and the three synchronous refresh callers. Gate each extraction with full catalogue characterization and summon/deal/completion tests.
 
@@ -21118,8 +21098,6 @@ The current gacha_groups risk is 81. Move cohesive master-row and offer-detail p
 **Date:** 2026-11-14
 **ID:** d86cabfa
 
-
-
 The approved iPhone-only change restricts companions to current roster upgrade families and family level caps. Arena must retain its original generated pool and curated fallback, and all friend projections must remain read only.
 
 **Consequences:** Use a dedicated companion directory and an explicit curated Arena projection; keep native response and save contracts unchanged.
@@ -21130,8 +21108,6 @@ The approved iPhone-only change restricts companions to current roster upgrade f
 **Date:** 2026-12-02
 **ID:** f2f06c14
 
-
-
 Avoids configuring all 22 replay banners and deep-copying read-only pool tables under STATE_LOCK (-50.6% warm latency, 38.3% peak traced allocations) while keeping deep SummonPlan.configure() for command-side pull authorization and all_banners().
 
 **Consequences:**
@@ -21141,8 +21117,6 @@ Avoids configuring all 22 replay banners and deep-copying read-only pool tables 
 **Status:** Approved
 **Date:** 2026-12-04
 **ID:** 205aa4e0
-
-
 
 UpdateUserInfoRequest (ey8mupb4) also submits handle_name and message edits that omit or zero Utx8P1Qo, so invalid/absent values must preserve existing profile.gift_id without failing profile text updates
 

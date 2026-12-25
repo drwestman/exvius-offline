@@ -12,11 +12,11 @@ class Gameplay:
     def configuration(self):
         return {'data': str(self.config.data), 'content': str(self.config.content_root), 'slot': self.config.slot}
 
-    def preflight(self):
+    def preflight(self, *, metadata_validator=None):
         """Reject uninitialized saves before engine import; Engine owns asset validation."""
         from ios_server.queries import _saved
         from replay_calendar import read_anchor
-        data = _saved(self.config)
+        data = _saved(self.config, metadata_validator=metadata_validator)
         if data is None or read_anchor(data) is None:
             raise ValueError('Initialize this iOS campaign with init-campaign before gameplay hosting.')
 

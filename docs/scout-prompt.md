@@ -95,7 +95,7 @@ Populate each artifact under `openspec/changes/scout-<topic>/`:
   - Transport, startup, or shutdown: `test_ios_hosting.py`, `test_ios_connectivity.py`, and `test_ios_launcher.py`.
   - Prepared content and delivery: `test_ios_preparation.py`, `test_ios_full_tables.py`, `test_ios_sound_delivery.py`, and relevant sound/art/rates suites.
   - Gameplay projections or transactions: relevant summon, event, deal, friend, Arena, mail, daily/economy, trust, notice, or loot suites.
-  - Shared engine or launcher changes: affected legacy suites (`test_summon_transactions.py`, `test_mission_repeat.py`, `test_local_game.py`, `test_macos_emulator.py`, or `test_browser_launcher.py`).
+  - Shared engine or launcher changes: affected legacy suites (`test_summon_transactions.py`, `test_mission_repeat.py`, `test_macos_emulator.py`, or `test_browser_launcher.py`). Do **not** make running `test_local_game.py` a requirement (it depends on unpacked `data/` assets absent from standard checkouts); cover legacy behavior with synthetic fixtures instead.
 - Include diff hygiene (`git diff --check`, or `git -c core.whitespace=cr-at-eol diff --check` for existing CRLF files).
 - Include a `## Workflow follow-up` section reminding the implementer to perform manual physical-iPhone validation where relevant and archive the change (`openspec archive "scout-<topic>"`) only after implementation and verification pass.
 

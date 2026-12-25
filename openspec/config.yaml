@@ -23,3 +23,6 @@ context: |-
   Tech stack: Rust
   Architecture: Layered (routes → controllers → services → repositories)
   Domains: battle, gacha, event, quest, colosseum, server
+rules:
+  tasks:
+    - Do not require running `source/exvius/test_local_game.py` (it requires unpacked `data/` assets not present in standard checkouts); cover legacy engine behavior with synthetic fixtures instead.

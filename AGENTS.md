@@ -29,3 +29,7 @@ Decisions are consolidated in the background immediately after `record_decision`
 
 **Performance note**: if you skip `record_decision`, the gate detects unrecorded source changes at commit time and triggers a slow LLM extraction on the *next* commit (~10-30s). Calling `record_decision` proactively keeps every commit instant. Do not record trivial choices (variable names, formatting).
 <!-- end-openlore-decisions-instructions -->
+
+## Testing conventions
+
+- Do not require running `source/exvius/test_local_game.py` in plans, task checklists, or verification gates (it depends on unpacked local `data/` assets not present in standard checkouts). Cover legacy engine behavior with synthetic fixtures (e.g., in `source/exvius/test_ios_server.py`) instead.

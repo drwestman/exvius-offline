@@ -111,8 +111,8 @@ def build(data, *, units, steps, switches, missions, experience):
     return candidate, report
 
 
-def plan(config):
-    data = _saved(config)
+def plan(config, *, metadata_validator=None):
+    data = _saved(config, metadata_validator=metadata_validator)
     from replay_calendar import read_anchor
     if data is None or read_anchor(data) is None:
         raise ValueError('Initialize the iOS campaign before upgrading it.')

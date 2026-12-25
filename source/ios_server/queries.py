@@ -18,9 +18,9 @@ def _saved(config, *, metadata_validator: SaveMetadataValidator | None = None):
         return None
     except (OSError, ValueError) as exc:
         raise ValueError(f'Cannot read iOS save {config.state_file}: {exc}') from exc
+    require_valid_metadata(data, validator=metadata_validator)
     if not isinstance(data, dict):
         raise ValueError('The iOS campaign save must be a JSON object.')
-    require_valid_metadata(data, validator=metadata_validator)
     read_anchor(data)
     from revival_update import settings as update_settings
     update_settings(data)
@@ -43,12 +43,12 @@ def _saved(config, *, metadata_validator: SaveMetadataValidator | None = None):
     return data
 
 
-def status(config) -> dict:
+def status(config, *, metadata_validator: SaveMetadataValidator | None = None) -> dict:
     result = {'profile': 'ios-revival', 'root': str(config.root), 'state_file': str(config.state_file),
               'has_save': False, 'campaign_initialized': False,
               'hosting': 'stopped', 'ready': False, 'mode': 'connectivity-check', 'reference_commit': REVIVAL_COMMIT}
     try:
-        data = _saved(config)
+        data = _saved(config, metadata_validator=metadata_validator)
         result['has_save'] = data is not None
         result['campaign_initialized'] = data is not None and read_anchor(data) is not None
         service = read_service(config.root)
@@ -59,8 +59,8 @@ def status(config) -> dict:
     return result
 
 
-def doctor(config) -> dict:
-    result = status(config)
+def doctor(config, *, metadata_validator: SaveMetadataValidator | None = None) -> dict:
+    result = status(config, metadata_validator=metadata_validator)
     result['missing_data'] = config.missing_data()
     result['python'] = '.'.join(map(str, sys.version_info[:3]))
     result['python_supported'] = sys.version_info[:2] == (3, 12)
@@ -84,13 +84,13 @@ def doctor(config) -> dict:
     return result
 
 
-def rotation(config, *, now=None, weeks=1) -> dict:
+def rotation(config, *, now=None, weeks=1, metadata_validator: SaveMetadataValidator | None = None) -> dict:
     from revival_summons import rotation as summon_rotation
     from revival_events import plan
     from revival_exchanges import policy
     from replay_calendar import new_anchor
     from engine_profile import IOS_REVIVAL
-    data = _saved(config) or {}
+    data = _saved(config, metadata_validator=metadata_validator) or {}
     now = now if now is not None else datetime.now(timezone.utc)
     result = summon_rotation(data, now, weeks)
     selected = data if result['anchored'] else {

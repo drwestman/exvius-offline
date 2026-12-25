@@ -1933,7 +1933,8 @@ def _normalise(data: dict) -> dict:
     return data
 
 
-def state_coherence_issues(data: dict) -> list[str]:
+def state_coherence_issues(data: dict,
+                           metadata_validator: SaveMetadataValidator | None = None) -> list[str]:
     """Return invariant violations in a raw v2 player state.
 
     This is deliberately a pure, non-repairing audit. `_normalise` repairs known migrations; this
@@ -2142,7 +2143,8 @@ def state_coherence_issues(data: dict) -> list[str]:
     # The wire projection is the final adherence boundary. Build it from a throwaway frozen wrapper; any
     # KeyError/TypeError here is itself a coherence failure rather than a reason to hide the bad state.
     try:
-        groups = PlayerState(copy.deepcopy(data), mode="frozen").groups()
+        groups = PlayerState(copy.deepcopy(data), mode="frozen",
+                             metadata_validator=metadata_validator).groups()
         unit_ids = [str(r.get("og2GHy49")) for r in groups.get("B71MekS8", [])]
         if unit_ids != list(by_iid):
             issues.append("UserUnitInfo projection does not preserve roster instance order/identity")
@@ -2313,7 +2315,7 @@ class PlayerState:
              metadata_validator: SaveMetadataValidator | None = None) -> "PlayerState":
         data = None
         if path and os.path.exists(path):
-            raw = None
+            raw = _MISSING
             try:
                 with open(path, encoding="utf-8") as fh:
                     raw = json.load(fh)
@@ -2333,7 +2335,7 @@ class PlayerState:
                     raise ValueError(f"player state is invalid and could not be preserved: {path}") from quarantine_error
                 print(f"state: {path} is not valid JSON ({exc!r}); preserved at {backup} -- starting a FRESH account",
                       flush=True)
-            if raw is not None:
+            if raw is not _MISSING:
                 # NOT in the try above, deliberately: a crash in _upgrade is a bug or a shape we do not
                 # understand, and falling back to a fresh account would silently discard the player's
                 # save on the next autosave. Let it be loud.
@@ -2352,7 +2354,7 @@ class PlayerState:
             ps.apply_overlay(overlay)
         for path_, value in (sets or []):
             ps.apply_set(path_, value)
-        issues = state_coherence_issues(ps.data)
+        issues = state_coherence_issues(ps.data, metadata_validator=metadata_validator)
         if issues:
             for issue in issues:
                 print(f"state: INCOHERENT {path or '<fresh>'}: {issue}", file=sys.stderr, flush=True)

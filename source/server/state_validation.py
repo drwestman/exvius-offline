@@ -1,6 +1,7 @@
 """Pure canonical player-state metadata validation (stdlib-only, no I/O or engine imports)."""
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Protocol, runtime_checkable
 
@@ -32,12 +33,12 @@ class CanonicalSaveMetadataValidator:
     """Validates top-level save mapping, `meta` mapping, and `meta.overlay` list of strings."""
 
     def validate(self, data: object) -> SaveMetadataResult:
-        if not isinstance(data, dict):
+        if not isinstance(data, Mapping):
             return SaveMetadataResult(False, 'The player save must be a JSON object.')
         if 'meta' not in data:
             return SaveMetadataResult(True)
         meta = data['meta']
-        if not isinstance(meta, dict):
+        if not isinstance(meta, Mapping):
             return SaveMetadataResult(False, "Invalid canonical save metadata: 'meta' must be an object.")
         if 'overlay' not in meta:
             return SaveMetadataResult(True)

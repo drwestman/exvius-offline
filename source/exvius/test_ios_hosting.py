@@ -584,5 +584,19 @@ finally:
             source_path.write_bytes(original_png)
         self.assertEqual(self.config.state_file.read_bytes(), before_save)
 
+    def test_given_malformed_canonical_metadata_when_preflight_runs_then_fail_read_only_before_game_import(self):
+        self.config.state_file.parent.mkdir(parents=True, exist_ok=True)
+        for raw in (json.dumps({'version': 2, 'meta': {'overlay': 42}}), 'null'):
+            self.config.state_file.write_text(raw, encoding='utf-8')
+            before = self.config.state_file.read_bytes()
+            before_files = sorted(p.name for p in self.config.state_file.parent.iterdir())
+            modules = set(sys.modules)
+            with self.subTest(raw=raw):
+                with self.assertRaises(ValueError):
+                    Gameplay(self.config).preflight()
+                self.assertEqual(self.config.state_file.read_bytes(), before)
+                self.assertEqual(sorted(p.name for p in self.config.state_file.parent.iterdir()), before_files)
+                self.assertFalse({'capture_server', 'data_paths', 'player_state'} & (set(sys.modules) - modules))
+
 
 if __name__ == '__main__': unittest.main()

@@ -2260,6 +2260,7 @@ class LocalGameIntegration(unittest.TestCase):
             json.dumps({'version': 2, 'meta': None}),
             json.dumps({'version': 2, 'meta': 42}),
             json.dumps({'version': 1, 'meta': {'overlay': 42}}),
+            'null',
         )
         folder = self.state_file.parent / 'malformed_meta'
         folder.mkdir(parents=True, exist_ok=True)

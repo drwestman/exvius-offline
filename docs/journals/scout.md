@@ -15,3 +15,11 @@
 ## 2026-12-21 - Native Clash reward GET is a command route
 **Learning:** The prepared iOS WebView wraps the canonical game handler, so `GET /exvius/clash-rewards.html?claim=<token>` reaches `capture_server.Handler._cdn_fetch()` and invokes `claim_selected()` before saving. A disposable iOS-profile probe using the real engine and wrapper confirmed the GET grants the selected reward and changes the private save. The existing legacy `test_local_game.py` intentionally exercises GET collection, so a safe repair must separate iOS and legacy method behavior.
 **Action:** Trace query-looking WebView paths through the production adapter into shared handlers; test iOS and legacy profiles independently, and make any native read-only correction preserve the established legacy route.
+
+## 2026-12-23 - Status can mistake malformed canonical metadata for a usable save
+**Learning:** `ios_server.queries._saved()` validates iOS-specific records but not canonical `meta.overlay`; a disposable save with `{"version":2,"meta":{"overlay":42}}` is reported by `status()` as present with no error, while the real `Engine.initialize()` path reaches `PlayerState.__init__()` and raises `TypeError`. The save remains unchanged, so the failure is a diagnostic/validation gap rather than data repair.
+**Action:** Do not treat `has_save` as proof that the canonical loader can consume a save. Test malformed metadata through both diagnostics and the real loader, sharing a pure validator without importing the engine state loader into query paths.
+
+## 2026-12-25 - Oversized decimal headers bypass HTTP rejection as integer conversion errors
+**Learning:** `ios_server.game_http.body_length()` calls `int()` on the raw `Content-Length` text before comparing with route limits. Python 3.12.13 raises `ValueError` at more than 4,300 decimal digits, so a read-only loopback socket probe received no HTTP 400/413 response and no canonical dispatch; this is a transport-parser failure, not a gameplay or save defect.
+**Action:** Validate and normalize `Content-Length` text with an explicit bounded comparison before conversion, and retain socket regressions for extreme decimal headers, route limits, and `Expect: 100-continue`.

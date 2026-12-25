@@ -203,6 +203,7 @@ class IosServerBehavior(unittest.TestCase):
             json.dumps({'version': 2, 'meta': {'overlay': [1]}}),
             json.dumps({'version': 2, 'meta': None}),
             json.dumps({'version': 2, 'meta': 42}),
+            'null',
         )
         script = '''
 from datetime import datetime, timezone
@@ -251,6 +252,7 @@ assert 'capture_server' not in sys.modules, 'capture_server imported during read
             json.dumps({'version': 2, 'meta': None}),
             json.dumps({'version': 2, 'meta': 42}),
             json.dumps({'version': 1, 'meta': {'overlay': 42}}),
+            'null',
         )
         script = '''
 import sys
@@ -298,6 +300,7 @@ assert ffbe_state.State.player is None, f'State.player published for {raw}'
             json.dumps({'version': 2, 'meta': None}),
             json.dumps({'version': 2, 'meta': 42}),
             json.dumps({'version': 1, 'meta': {'overlay': 42}}),
+            'null',
         )
         script = '''
 import sys
@@ -348,12 +351,14 @@ assert sorted(p.name for p in save.parent.iterdir()) == before_files, f'unexpect
         with self.assertRaises(ValueError):
             SaveMetadataResult(False, '   ')
 
+        from types import MappingProxyType
         for valid in (
             {},
             {'version': 2},
             {'version': 2, 'meta': {}},
             {'version': 2, 'meta': {'overlay': []}},
             {'version': 2, 'meta': {'overlay': ['rank.level=80']}},
+            MappingProxyType({'version': 2, 'meta': MappingProxyType({'overlay': ['rank.level=80']})}),
         ):
             with self.subTest(valid=valid):
                 result = DEFAULT_METADATA_VALIDATOR.validate(valid)
@@ -437,6 +442,164 @@ assert stub.seen == [sample]
 '''
         result = self.child(script)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_queries_preflight_and_loader_honor_injected_metadata_validator(self):
+        static, _ = self.prepared_data()
+        masters = static / 'mst_decoded'
+        self.write_masters(masters)
+        query_script = '''
+from datetime import datetime, timezone
+import json, sys
+from pathlib import Path
+sys.path[:0] = sys.argv[1:3]
+from ios_server import campaign_upgrade
+from ios_server.config import Configuration
+from ios_server.hosting import Gameplay
+from ios_server.queries import _saved, doctor, rotation, status
+from state_validation import SaveMetadataResult
+
+config = Configuration(Path(sys.argv[3]), Path(sys.argv[4]))
+now = datetime(2026, 11, 9, 3, 0, tzinfo=timezone.utc)
+config.state_file.parent.mkdir(parents=True, exist_ok=True)
+config.state_file.write_text(json.dumps({'version': 2, 'meta': {'overlay': []}}), encoding='utf-8')
+before = config.state_file.read_bytes()
+
+class RejectingValidator:
+    def __init__(self):
+        self.calls = 0
+
+    def validate(self, data):
+        self.calls += 1
+        return SaveMetadataResult(False, 'injected validator rejected save')
+
+validator = RejectingValidator()
+try:
+    _saved(config, metadata_validator=validator)
+except ValueError as exc:
+    assert str(exc) == 'injected validator rejected save', exc
+else:
+    raise AssertionError('_saved ignored injected metadata_validator')
+
+stat = status(config, metadata_validator=validator)
+assert stat.get('error') == 'injected validator rejected save', stat
+assert not stat.get('has_save'), stat
+
+doc = doctor(config, metadata_validator=validator)
+assert doc.get('error') == 'injected validator rejected save', doc
+assert not doc['ok'], doc
+
+try:
+    rotation(config, now=now, metadata_validator=validator)
+except ValueError as exc:
+    assert str(exc) == 'injected validator rejected save', exc
+else:
+    raise AssertionError('rotation ignored injected metadata_validator')
+
+try:
+    Gameplay(config).preflight(metadata_validator=validator)
+except ValueError as exc:
+    assert str(exc) == 'injected validator rejected save', exc
+else:
+    raise AssertionError('Gameplay.preflight ignored injected metadata_validator')
+
+try:
+    campaign_upgrade.plan(config, metadata_validator=validator)
+except ValueError as exc:
+    assert str(exc) == 'injected validator rejected save', exc
+else:
+    raise AssertionError('campaign_upgrade.plan ignored injected metadata_validator')
+
+assert validator.calls == 6, validator.calls
+assert config.state_file.read_bytes() == before
+assert 'player_state' not in sys.modules
+assert 'capture_server' not in sys.modules
+
+# Default Gameplay.preflight() and campaign_upgrade.plan() also reject malformed metadata and JSON null read-only.
+for bad in (json.dumps({'version': 2, 'meta': {'overlay': 42}}), 'null'):
+    config.state_file.write_text(bad, encoding='utf-8')
+    raw_before = config.state_file.read_bytes()
+    for fn_name, fn in (('Gameplay.preflight', Gameplay(config).preflight),
+                        ('campaign_upgrade.plan', lambda: campaign_upgrade.plan(config))):
+        try:
+            fn()
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f'{fn_name} accepted {bad}')
+    assert config.state_file.read_bytes() == raw_before
+assert 'player_state' not in sys.modules
+assert 'capture_server' not in sys.modules
+'''
+        query_result = self.child(query_script, str(self.config.root), str(self.config.data))
+        self.assertEqual(query_result.returncode, 0, query_result.stdout + query_result.stderr)
+
+        loader_script = '''
+import json, sys
+from pathlib import Path
+sys.path[:0] = sys.argv[1:3]
+from engine_profile import select_profile
+select_profile('legacy')
+import player_state
+from state_validation import SaveMetadataResult
+player_state.MST_DIR = sys.argv[3]
+player_state._TABLES = {}
+save = Path(sys.argv[4])
+save.parent.mkdir(parents=True, exist_ok=True)
+save.write_text(json.dumps({'version': 2, 'meta': {'overlay': []}}), encoding='utf-8')
+before = save.read_bytes()
+before_files = sorted(p.name for p in save.parent.iterdir())
+
+class RejectingValidator:
+    def __init__(self):
+        self.seen = []
+
+    def validate(self, data):
+        self.seen.append(data)
+        return SaveMetadataResult(False, 'custom load rejection')
+
+validator = RejectingValidator()
+try:
+    player_state.PlayerState.load(str(save), metadata_validator=validator)
+except ValueError as exc:
+    assert str(exc) == 'custom load rejection', exc
+else:
+    raise AssertionError('PlayerState.load ignored injected metadata_validator')
+assert len(validator.seen) == 1, validator.seen
+assert save.read_bytes() == before
+assert sorted(p.name for p in save.parent.iterdir()) == before_files
+
+# Verify state_coherence_issues() forwards metadata_validator to its frozen PlayerState wrapper,
+# and PlayerState.load() forwards it into the post-sets coherence check.
+class CoherenceValidator:
+    def __init__(self):
+        self.calls = 0
+
+    def validate(self, data):
+        self.calls += 1
+        meta = data.get('meta') if isinstance(data, dict) else None
+        if isinstance(meta, dict) and meta.get('reject_coherence'):
+            return SaveMetadataResult(False, 'custom coherence rejection')
+        return SaveMetadataResult(True)
+
+coherence_validator = CoherenceValidator()
+fresh_data = player_state._normalise(player_state.default_state())
+fresh_data.setdefault('meta', {})['reject_coherence'] = True
+issues = player_state.state_coherence_issues(fresh_data, metadata_validator=coherence_validator)
+assert coherence_validator.calls == 1, coherence_validator.calls
+assert any('custom coherence rejection' in issue for issue in issues), issues
+
+load_coherence_validator = CoherenceValidator()
+try:
+    player_state.PlayerState.load('', sets=[('meta.reject_coherence', True)],
+                                  metadata_validator=load_coherence_validator)
+except ValueError as exc:
+    assert 'coherence issue' in str(exc), exc
+else:
+    raise AssertionError('PlayerState.load did not forward metadata_validator to state_coherence_issues')
+assert load_coherence_validator.calls == 2, load_coherence_validator.calls
+'''
+        loader_result = self.child(loader_script, str(masters), str(self.config.state_file))
+        self.assertEqual(loader_result.returncode, 0, loader_result.stdout + loader_result.stderr)
 
     def test_given_frozen_player_when_initializing_then_no_save_is_created(self):
         state = self.player_state()
