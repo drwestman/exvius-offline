@@ -615,6 +615,90 @@
       "gacha_id": "71106",
       "banner_id": "71106",
       "name": "The Unsent Fiend"
+    },
+    {
+      "event_id": "9150",
+      "dungeon_id": "915001",
+      "gacha_id": "9656015",
+      "banner_id": "9656015",
+      "name": "The Fall of El Magna"
+    },
+    {
+      "event_id": "9151",
+      "dungeon_id": "915101",
+      "gacha_id": "9656016",
+      "banner_id": "9656016",
+      "name": "Guardian Force of Legends"
+    },
+    {
+      "event_id": "9156",
+      "dungeon_id": "915601",
+      "gacha_id": "9656022",
+      "banner_id": "9656022",
+      "name": "The Farplane Express's True Identity"
+    },
+    {
+      "event_id": "6530",
+      "dungeon_id": "653001",
+      "gacha_id": "9656017",
+      "banner_id": "9656017",
+      "name": "Attack of the Ganma Army's Assassin!"
+    },
+    {
+      "event_id": "9152",
+      "dungeon_id": "915201",
+      "gacha_id": "9656018",
+      "banner_id": "9656018",
+      "name": "The Special Contest's Opening"
+    },
+    {
+      "event_id": "9153",
+      "dungeon_id": "915301",
+      "gacha_id": "9656019",
+      "banner_id": "9656019",
+      "name": "The Lunar Father of Eidolons"
+    },
+    {
+      "event_id": "9154",
+      "dungeon_id": "915401",
+      "gacha_id": "9656020",
+      "banner_id": "9656020",
+      "name": "Assault of the Silver Dragons"
+    },
+    {
+      "event_id": "9155",
+      "dungeon_id": "915501",
+      "gacha_id": "9656021",
+      "banner_id": "9656021",
+      "name": "Madly Dancing Dust of Chaos"
+    },
+    {
+      "event_id": "9157",
+      "dungeon_id": "915701",
+      "gacha_id": "9656023",
+      "banner_id": "9656023",
+      "name": "Destroyer with a Hatred for Mankind"
+    },
+    {
+      "event_id": "6500",
+      "dungeon_id": "650001",
+      "gacha_id": "9656024",
+      "banner_id": "9656024",
+      "name": "Knight with a Double-Edged Sword and a Greatshield"
+    },
+    {
+      "event_id": "6600",
+      "dungeon_id": "660001",
+      "gacha_id": "9656025",
+      "banner_id": "9656025",
+      "name": "Heavenly Capital Assault"
+    },
+    {
+      "event_id": "4510",
+      "dungeon_id": "451001",
+      "gacha_id": "9400900",
+      "banner_id": "9400900",
+      "name": "Plot Waiting in the Snowfield"
     }
   ]
 }

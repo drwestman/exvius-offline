@@ -1,0 +1,2230 @@
+{
+  "id": "9656025",
+  "name": "Heavenly Capital Assault Raid Summon",
+  "name_override": true,
+  "region": "JP",
+  "season": "season5",
+  "tab": "limited",
+  "type": "box",
+  "detail_id": "96560251",
+  "cost": {
+    "kind": "item",
+    "item_id": 106323800,
+    "amount": 400,
+    "is_coin": true
+  },
+  "draws": 1,
+  "exe_type": "primary",
+  "box_base_id": 981800,
+  "boxes": [
+    [
+      {
+        "reward": {
+          "kind": 21,
+          "id": 409042500,
+          "count": 1
+        },
+        "copies": 1,
+        "featured": true,
+        "label": "Ashe's Boots"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 882000228,
+          "count": 3
+        },
+        "copies": 1,
+        "featured": true,
+        "label": "FFBE Grand Finale Summon Ticket"
+      },
+      {
+        "copies": 4,
+        "featured": false,
+        "label": "5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900000301
+        }
+      },
+      {
+        "copies": 4,
+        "featured": false,
+        "label": "5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900001301
+        }
+      },
+      {
+        "copies": 4,
+        "featured": false,
+        "label": "5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900002301
+        }
+      },
+      {
+        "copies": 4,
+        "featured": false,
+        "label": "5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900003301
+        }
+      },
+      {
+        "copies": 4,
+        "featured": false,
+        "label": "5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900004301
+        }
+      },
+      {
+        "copies": 4,
+        "featured": false,
+        "label": "5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900005301
+        }
+      },
+      {
+        "copies": 4,
+        "featured": false,
+        "label": "5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 905000104
+        }
+      },
+      {
+        "copies": 7,
+        "featured": false,
+        "label": "Gil Snapper Family",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900010401
+        }
+      },
+      {
+        "copies": 4,
+        "featured": false,
+        "label": "Gil Snapper Tower",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900010501
+        }
+      },
+      {
+        "copies": 20,
+        "featured": false,
+        "label": "T1 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000100
+        }
+      },
+      {
+        "copies": 20,
+        "featured": false,
+        "label": "T1 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000400
+        }
+      },
+      {
+        "copies": 20,
+        "featured": false,
+        "label": "T1 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000700
+        }
+      },
+      {
+        "copies": 20,
+        "featured": false,
+        "label": "T1 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001000
+        }
+      },
+      {
+        "copies": 20,
+        "featured": false,
+        "label": "T1 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001300
+        }
+      },
+      {
+        "copies": 20,
+        "featured": false,
+        "label": "T1 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001600
+        }
+      },
+      {
+        "copies": 7,
+        "featured": false,
+        "label": "T2 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000200
+        }
+      },
+      {
+        "copies": 7,
+        "featured": false,
+        "label": "T2 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000500
+        }
+      },
+      {
+        "copies": 7,
+        "featured": false,
+        "label": "T2 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000800
+        }
+      },
+      {
+        "copies": 7,
+        "featured": false,
+        "label": "T2 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001100
+        }
+      },
+      {
+        "copies": 7,
+        "featured": false,
+        "label": "T2 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001400
+        }
+      },
+      {
+        "copies": 6,
+        "featured": false,
+        "label": "T2 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001700
+        }
+      },
+      {
+        "copies": 14,
+        "featured": false,
+        "label": "6-star  Awakening materials",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290050500
+        }
+      },
+      {
+        "copies": 14,
+        "featured": false,
+        "label": "6-star  Awakening materials",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290060100
+        }
+      },
+      {
+        "copies": 14,
+        "featured": false,
+        "label": "6-star  Awakening materials",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290060300
+        }
+      },
+      {
+        "copies": 14,
+        "featured": false,
+        "label": "6-star  Awakening materials",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290060000
+        }
+      },
+      {
+        "copies": 14,
+        "featured": false,
+        "label": "6-star  Awakening materials",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290060200
+        }
+      },
+      {
+        "copies": 14,
+        "featured": false,
+        "label": "6-star  Awakening materials",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290060400
+        }
+      },
+      {
+        "copies": 14,
+        "featured": false,
+        "label": "Holy Crystal",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290050400
+        }
+      }
+    ],
+    [
+      {
+        "reward": {
+          "kind": 21,
+          "id": 301002500,
+          "count": 1
+        },
+        "copies": 1,
+        "featured": true,
+        "label": "Highway Star"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 882000228,
+          "count": 5
+        },
+        "copies": 1,
+        "featured": true,
+        "label": "FFBE Grand Finale Summon Ticket"
+      },
+      {
+        "copies": 2,
+        "featured": false,
+        "label": "4-star  Trust Moogle (All 5%)",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "affinity_points": [
+            "50",
+            ""
+          ],
+          "display_name": "Trust Moogle (All 5%)",
+          "id": 904000104
+        }
+      },
+      {
+        "copies": 10,
+        "featured": false,
+        "label": "5-star  King Burst Pot",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 905000104
+        }
+      },
+      {
+        "copies": 6,
+        "featured": false,
+        "label": "other 5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900000301
+        }
+      },
+      {
+        "copies": 6,
+        "featured": false,
+        "label": "other 5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900001301
+        }
+      },
+      {
+        "copies": 6,
+        "featured": false,
+        "label": "other 5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900002301
+        }
+      },
+      {
+        "copies": 6,
+        "featured": false,
+        "label": "other 5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900003301
+        }
+      },
+      {
+        "copies": 6,
+        "featured": false,
+        "label": "other 5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900004301
+        }
+      },
+      {
+        "copies": 6,
+        "featured": false,
+        "label": "other 5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900005301
+        }
+      },
+      {
+        "copies": 5,
+        "featured": false,
+        "label": "Gil Snapper Family",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900010401
+        }
+      },
+      {
+        "copies": 4,
+        "featured": false,
+        "label": "Gil Snapper Tower",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900010501
+        }
+      },
+      {
+        "copies": 19,
+        "featured": false,
+        "label": "T1 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000100
+        }
+      },
+      {
+        "copies": 19,
+        "featured": false,
+        "label": "T1 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000400
+        }
+      },
+      {
+        "copies": 19,
+        "featured": false,
+        "label": "T1 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000700
+        }
+      },
+      {
+        "copies": 19,
+        "featured": false,
+        "label": "T1 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001000
+        }
+      },
+      {
+        "copies": 19,
+        "featured": false,
+        "label": "T1 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001300
+        }
+      },
+      {
+        "copies": 19,
+        "featured": false,
+        "label": "T1 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001600
+        }
+      },
+      {
+        "copies": 6,
+        "featured": false,
+        "label": "T2 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000200
+        }
+      },
+      {
+        "copies": 6,
+        "featured": false,
+        "label": "T2 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000500
+        }
+      },
+      {
+        "copies": 6,
+        "featured": false,
+        "label": "T2 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000800
+        }
+      },
+      {
+        "copies": 6,
+        "featured": false,
+        "label": "T2 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001100
+        }
+      },
+      {
+        "copies": 6,
+        "featured": false,
+        "label": "T2 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001400
+        }
+      },
+      {
+        "copies": 6,
+        "featured": false,
+        "label": "T2 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001700
+        }
+      },
+      {
+        "copies": 13,
+        "featured": false,
+        "label": "6-star  Awakening materials",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290050500
+        }
+      },
+      {
+        "copies": 13,
+        "featured": false,
+        "label": "6-star  Awakening materials",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290060100
+        }
+      },
+      {
+        "copies": 13,
+        "featured": false,
+        "label": "6-star  Awakening materials",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290060300
+        }
+      },
+      {
+        "copies": 13,
+        "featured": false,
+        "label": "6-star  Awakening materials",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290060000
+        }
+      },
+      {
+        "copies": 13,
+        "featured": false,
+        "label": "6-star  Awakening materials",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290060200
+        }
+      },
+      {
+        "copies": 13,
+        "featured": false,
+        "label": "6-star  Awakening materials",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290060400
+        }
+      },
+      {
+        "copies": 13,
+        "featured": false,
+        "label": "Holy Crystal",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290050400
+        }
+      }
+    ],
+    [
+      {
+        "reward": {
+          "kind": 21,
+          "id": 405010600,
+          "count": 1
+        },
+        "copies": 1,
+        "featured": true,
+        "label": "Ashe's Clothes"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 882000230,
+          "count": 1
+        },
+        "copies": 1,
+        "featured": true,
+        "label": "FFBE Grand Finale 5-Star or Higher Summon Ticket"
+      },
+      {
+        "copies": 4,
+        "featured": false,
+        "label": "4-star  Trust Moogle (All 5%)",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "affinity_points": [
+            "50",
+            ""
+          ],
+          "display_name": "Trust Moogle (All 5%)",
+          "id": 904000104
+        }
+      },
+      {
+        "copies": 10,
+        "featured": false,
+        "label": "5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900000301
+        }
+      },
+      {
+        "copies": 10,
+        "featured": false,
+        "label": "5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900001301
+        }
+      },
+      {
+        "copies": 10,
+        "featured": false,
+        "label": "5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900002301
+        }
+      },
+      {
+        "copies": 10,
+        "featured": false,
+        "label": "5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900003301
+        }
+      },
+      {
+        "copies": 10,
+        "featured": false,
+        "label": "5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900004301
+        }
+      },
+      {
+        "copies": 10,
+        "featured": false,
+        "label": "5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900005301
+        }
+      },
+      {
+        "copies": 10,
+        "featured": false,
+        "label": "5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 905000104
+        }
+      },
+      {
+        "copies": 8,
+        "featured": false,
+        "label": "Gil Snapper Family",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900010401
+        }
+      },
+      {
+        "copies": 7,
+        "featured": false,
+        "label": "Gil Snapper Tower",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900010501
+        }
+      },
+      {
+        "copies": 36,
+        "featured": false,
+        "label": "T1 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000100
+        }
+      },
+      {
+        "copies": 36,
+        "featured": false,
+        "label": "T1 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000400
+        }
+      },
+      {
+        "copies": 36,
+        "featured": false,
+        "label": "T1 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000700
+        }
+      },
+      {
+        "copies": 36,
+        "featured": false,
+        "label": "T1 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001000
+        }
+      },
+      {
+        "copies": 36,
+        "featured": false,
+        "label": "T1 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001300
+        }
+      },
+      {
+        "copies": 36,
+        "featured": false,
+        "label": "T1 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001600
+        }
+      },
+      {
+        "copies": 15,
+        "featured": false,
+        "label": "T2 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000200
+        }
+      },
+      {
+        "copies": 15,
+        "featured": false,
+        "label": "T2 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000500
+        }
+      },
+      {
+        "copies": 15,
+        "featured": false,
+        "label": "T2 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000800
+        }
+      },
+      {
+        "copies": 15,
+        "featured": false,
+        "label": "T2 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001100
+        }
+      },
+      {
+        "copies": 15,
+        "featured": false,
+        "label": "T2 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001400
+        }
+      },
+      {
+        "copies": 15,
+        "featured": false,
+        "label": "T2 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001700
+        }
+      },
+      {
+        "copies": 2,
+        "featured": false,
+        "label": "T3 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000300
+        }
+      },
+      {
+        "copies": 2,
+        "featured": false,
+        "label": "T3 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000600
+        }
+      },
+      {
+        "copies": 2,
+        "featured": false,
+        "label": "T3 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000900
+        }
+      },
+      {
+        "copies": 2,
+        "featured": false,
+        "label": "T3 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001200
+        }
+      },
+      {
+        "copies": 2,
+        "featured": false,
+        "label": "T3 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001500
+        }
+      },
+      {
+        "copies": 2,
+        "featured": false,
+        "label": "T3 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001800
+        }
+      },
+      {
+        "copies": 13,
+        "featured": false,
+        "label": "6-star  Awakening materials",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290050500
+        }
+      },
+      {
+        "copies": 13,
+        "featured": false,
+        "label": "6-star  Awakening materials",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290060100
+        }
+      },
+      {
+        "copies": 13,
+        "featured": false,
+        "label": "6-star  Awakening materials",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290060300
+        }
+      },
+      {
+        "copies": 13,
+        "featured": false,
+        "label": "6-star  Awakening materials",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290060000
+        }
+      },
+      {
+        "copies": 13,
+        "featured": false,
+        "label": "6-star  Awakening materials",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290060200
+        }
+      },
+      {
+        "copies": 13,
+        "featured": false,
+        "label": "6-star  Awakening materials",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290060400
+        }
+      },
+      {
+        "copies": 13,
+        "featured": false,
+        "label": "Holy Crystal",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290050400
+        }
+      }
+    ],
+    [
+      {
+        "reward": {
+          "kind": 20,
+          "id": 882000230,
+          "count": 1
+        },
+        "copies": 1,
+        "featured": true,
+        "label": "FFBE Grand Finale 5-Star or Higher Summon Ticket"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 106211240,
+          "count": 40
+        },
+        "copies": 1,
+        "featured": true,
+        "label": "Red Star Quartz"
+      },
+      {
+        "copies": 6,
+        "featured": false,
+        "label": "4-star  Trust Moogle (All 5%)",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "affinity_points": [
+            "50",
+            ""
+          ],
+          "display_name": "Trust Moogle (All 5%)",
+          "id": 904000104
+        }
+      },
+      {
+        "copies": 11,
+        "featured": false,
+        "label": "5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900000301
+        }
+      },
+      {
+        "copies": 10,
+        "featured": false,
+        "label": "5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900001301
+        }
+      },
+      {
+        "copies": 10,
+        "featured": false,
+        "label": "5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900002301
+        }
+      },
+      {
+        "copies": 10,
+        "featured": false,
+        "label": "5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900003301
+        }
+      },
+      {
+        "copies": 10,
+        "featured": false,
+        "label": "5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900004301
+        }
+      },
+      {
+        "copies": 10,
+        "featured": false,
+        "label": "5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900005301
+        }
+      },
+      {
+        "copies": 10,
+        "featured": false,
+        "label": "5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 905000104
+        }
+      },
+      {
+        "copies": 6,
+        "featured": false,
+        "label": "Gil Snapper Family",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900010401
+        }
+      },
+      {
+        "copies": 11,
+        "featured": false,
+        "label": "Gil Snapper Tower",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900010501
+        }
+      },
+      {
+        "copies": 10,
+        "featured": false,
+        "label": "King Metal Minituar",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900020401
+        }
+      },
+      {
+        "copies": 29,
+        "featured": false,
+        "label": "T1 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000100
+        }
+      },
+      {
+        "copies": 29,
+        "featured": false,
+        "label": "T1 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000400
+        }
+      },
+      {
+        "copies": 29,
+        "featured": false,
+        "label": "T1 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000700
+        }
+      },
+      {
+        "copies": 29,
+        "featured": false,
+        "label": "T1 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001000
+        }
+      },
+      {
+        "copies": 29,
+        "featured": false,
+        "label": "T1 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001300
+        }
+      },
+      {
+        "copies": 29,
+        "featured": false,
+        "label": "T1 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001600
+        }
+      },
+      {
+        "copies": 15,
+        "featured": false,
+        "label": "T2 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000200
+        }
+      },
+      {
+        "copies": 15,
+        "featured": false,
+        "label": "T2 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000500
+        }
+      },
+      {
+        "copies": 15,
+        "featured": false,
+        "label": "T2 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000800
+        }
+      },
+      {
+        "copies": 15,
+        "featured": false,
+        "label": "T2 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001100
+        }
+      },
+      {
+        "copies": 15,
+        "featured": false,
+        "label": "T2 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001400
+        }
+      },
+      {
+        "copies": 15,
+        "featured": false,
+        "label": "T2 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001700
+        }
+      },
+      {
+        "copies": 3,
+        "featured": false,
+        "label": "T3 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000300
+        }
+      },
+      {
+        "copies": 3,
+        "featured": false,
+        "label": "T3 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000600
+        }
+      },
+      {
+        "copies": 3,
+        "featured": false,
+        "label": "T3 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000900
+        }
+      },
+      {
+        "copies": 3,
+        "featured": false,
+        "label": "T3 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001200
+        }
+      },
+      {
+        "copies": 3,
+        "featured": false,
+        "label": "T3 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001500
+        }
+      },
+      {
+        "copies": 3,
+        "featured": false,
+        "label": "T3 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001800
+        }
+      },
+      {
+        "copies": 16,
+        "featured": false,
+        "label": "6-star  Awakening materials",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290050500
+        }
+      },
+      {
+        "copies": 16,
+        "featured": false,
+        "label": "6-star  Awakening materials",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290060100
+        }
+      },
+      {
+        "copies": 16,
+        "featured": false,
+        "label": "6-star  Awakening materials",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290060300
+        }
+      },
+      {
+        "copies": 16,
+        "featured": false,
+        "label": "6-star  Awakening materials",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290060000
+        }
+      },
+      {
+        "copies": 16,
+        "featured": false,
+        "label": "6-star  Awakening materials",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290060200
+        }
+      },
+      {
+        "copies": 16,
+        "featured": false,
+        "label": "6-star  Awakening materials",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290060400
+        }
+      },
+      {
+        "copies": 16,
+        "featured": false,
+        "label": "Holy Crystal",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290050400
+        }
+      }
+    ],
+    [
+      {
+        "reward": {
+          "kind": 20,
+          "id": 250031700,
+          "count": 50
+        },
+        "copies": 1,
+        "featured": true,
+        "label": "Princess of Liberty Ashe Fragment"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 882000230,
+          "count": 3
+        },
+        "copies": 1,
+        "featured": true,
+        "label": "FFBE Grand Finale 5-Star or Higher Summon Ticket"
+      },
+      {
+        "copies": 6,
+        "featured": false,
+        "label": "5-star  Trust Moogle (All 10%)",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "affinity_points": [
+            "100",
+            ""
+          ],
+          "display_name": "Trust Moogle (All 10%)",
+          "id": 904000105
+        }
+      },
+      {
+        "copies": 11,
+        "featured": false,
+        "label": "5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900000301
+        }
+      },
+      {
+        "copies": 11,
+        "featured": false,
+        "label": "5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900001301
+        }
+      },
+      {
+        "copies": 11,
+        "featured": false,
+        "label": "5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900002301
+        }
+      },
+      {
+        "copies": 11,
+        "featured": false,
+        "label": "5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900003301
+        }
+      },
+      {
+        "copies": 11,
+        "featured": false,
+        "label": "5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900004301
+        }
+      },
+      {
+        "copies": 11,
+        "featured": false,
+        "label": "5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900005301
+        }
+      },
+      {
+        "copies": 10,
+        "featured": false,
+        "label": "5-star  King Pots",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 905000104
+        }
+      },
+      {
+        "copies": 5,
+        "featured": false,
+        "label": "Gil Snapper Family",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900010401
+        }
+      },
+      {
+        "copies": 9,
+        "featured": false,
+        "label": "Gil Snapper Tower",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900010501
+        }
+      },
+      {
+        "copies": 10,
+        "featured": false,
+        "label": "King Metal Minituar",
+        "reward": {
+          "kind": 10,
+          "count": 1,
+          "id": 900020401
+        }
+      },
+      {
+        "copies": 29,
+        "featured": false,
+        "label": "T1 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000100
+        }
+      },
+      {
+        "copies": 29,
+        "featured": false,
+        "label": "T1 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000400
+        }
+      },
+      {
+        "copies": 29,
+        "featured": false,
+        "label": "T1 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000700
+        }
+      },
+      {
+        "copies": 29,
+        "featured": false,
+        "label": "T1 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001000
+        }
+      },
+      {
+        "copies": 29,
+        "featured": false,
+        "label": "T1 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001300
+        }
+      },
+      {
+        "copies": 29,
+        "featured": false,
+        "label": "T1 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001600
+        }
+      },
+      {
+        "copies": 15,
+        "featured": false,
+        "label": "T2 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000200
+        }
+      },
+      {
+        "copies": 15,
+        "featured": false,
+        "label": "T2 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000500
+        }
+      },
+      {
+        "copies": 15,
+        "featured": false,
+        "label": "T2 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000800
+        }
+      },
+      {
+        "copies": 15,
+        "featured": false,
+        "label": "T2 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001100
+        }
+      },
+      {
+        "copies": 15,
+        "featured": false,
+        "label": "T2 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001400
+        }
+      },
+      {
+        "copies": 15,
+        "featured": false,
+        "label": "T2 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001700
+        }
+      },
+      {
+        "copies": 5,
+        "featured": false,
+        "label": "T3 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000300
+        }
+      },
+      {
+        "copies": 5,
+        "featured": false,
+        "label": "T3 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000600
+        }
+      },
+      {
+        "copies": 5,
+        "featured": false,
+        "label": "T3 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271000900
+        }
+      },
+      {
+        "copies": 5,
+        "featured": false,
+        "label": "T3 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001200
+        }
+      },
+      {
+        "copies": 5,
+        "featured": false,
+        "label": "T3 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001500
+        }
+      },
+      {
+        "copies": 5,
+        "featured": false,
+        "label": "T3 Forticite",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 271001800
+        }
+      },
+      {
+        "copies": 14,
+        "featured": false,
+        "label": "6-star  Awakening materials",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290050500
+        }
+      },
+      {
+        "copies": 14,
+        "featured": false,
+        "label": "6-star  Awakening materials",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290060100
+        }
+      },
+      {
+        "copies": 14,
+        "featured": false,
+        "label": "6-star  Awakening materials",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290060300
+        }
+      },
+      {
+        "copies": 14,
+        "featured": false,
+        "label": "6-star  Awakening materials",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290060000
+        }
+      },
+      {
+        "copies": 14,
+        "featured": false,
+        "label": "6-star  Awakening materials",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290060200
+        }
+      },
+      {
+        "copies": 14,
+        "featured": false,
+        "label": "6-star  Awakening materials",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290060400
+        }
+      },
+      {
+        "copies": 14,
+        "featured": false,
+        "label": "Holy Crystal",
+        "reward": {
+          "kind": 20,
+          "count": 1,
+          "id": 290050400
+        }
+      }
+    ]
+  ],
+  "reward_pool": [
+    {
+      "kind": 10,
+      "count": 1,
+      "id": 900020401,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 10,
+      "count": 1,
+      "affinity_points": [
+        "10",
+        ""
+      ],
+      "display_name": "Trust Moogle (All 1%)",
+      "id": 904000101,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 10,
+      "count": 1,
+      "affinity_points": [
+        "50",
+        ""
+      ],
+      "display_name": "Trust Moogle (All 5%)",
+      "id": 904000104,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 10,
+      "count": 1,
+      "affinity_points": [
+        "100",
+        ""
+      ],
+      "display_name": "Trust Moogle (All 10%)",
+      "id": 904000105,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 10,
+      "count": 1,
+      "id": 900010501,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 271000100,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 271000400,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 271000700,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 271001000,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 271001300,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 271001600,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 271000200,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 271000500,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 271000800,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 271001100,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 271001400,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 271001700,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 271000300,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 271000600,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 271000900,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 271001200,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 271001500,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 271001800,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270000100,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270000600,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270001100,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270002600,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270003100,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270003600,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270004100,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270004600,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270000200,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270000700,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270001200,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270002700,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270003200,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270003700,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270004200,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270004700,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270000300,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270000800,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270001300,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270002800,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270003300,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270003800,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270004300,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270004800,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270000400,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270000900,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270001400,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270002900,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270003400,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270003900,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270004400,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270004900,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270000500,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270001000,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270001500,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270003000,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270003500,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270004000,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270004500,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 270005000,
+      "rate": 0.015806111696522636
+    },
+    {
+      "kind": 23,
+      "count": 1,
+      "id": 50,
+      "rate": 0.0021074815595363517
+    },
+    {
+      "kind": 20,
+      "count": 1,
+      "id": 900000001,
+      "rate": 0.0021074815595363517
+    }
+  ],
+  "release": "2025-09-16",
+  "raid_source_dungeon_id": "660001",
+  "raid_event_id": "6600",
+  "raid_currency_id": 106323800,
+  "activation_ready": true,
+  "art": {
+    "anime_file": "gacha_animation",
+    "anime_name": "gacha_moogle_rare/anime",
+    "img_btn": "gacha_btn_n",
+    "banner": "spd_20250916_bn_list_FF12_reprint_01.png",
+    "detail_banner": "spd_20250916_bn_list_FF12_reprint_01.png"
+  },
+  "img_btn_primary": "gacha_btns_gold_1",
+  "preview_units": [],
+  "pool_authored": true,
+  "source": "https://altema.jp/ffbe/shinntosyuugeki",
+  "provenance": [
+    "https://altema.jp/ffbe/shinntosyuugeki",
+    "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson#pvS5A4kE=40200",
+    "Japan content/Season 5/localization/banner-images/event/spd_20250916_bn_list_FF12_reprint_01.png",
+    "Japan content/Season 5/tools/prepare_reward_boxes.py",
+    "source/server/summon/full/9200031.json",
+    "approved_offline_adaptation (2026-11-30): Adopted finite capacities, common stock, draw costs, batch sizes and unlimited weights."
+  ],
+  "reconstruction": {
+    "status": "approved_offline_adaptation (2026-11-30)",
+    "historical": false,
+    "headline_source": "https://altema.jp/ffbe/shinntosyuugeki",
+    "pattern": "Japan content/Season 5/tools/prepare_reward_boxes.py",
+    "tickets": "Matching dated campaign ticket items from the active event milestone ladder."
+  },
+  "rate_notice": "Featured prizes follow the original event guide. Common stock and unlimited odds follow the Exvius raid Box pattern."
+}

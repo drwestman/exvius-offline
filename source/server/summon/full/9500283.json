@@ -7071,7 +7071,8 @@
  "ticket_group_id": 10020,
  "art": {
   "banner": "summon_list_1c08f09f90f9488d.png",
-  "detail_banner": "generalpu_bn_gacha1_FF16CidNVPremiumStepUpSummon.png",
+  "detail_banner": "summon_list_1c08f09f90f9488d.png",
+  "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_1c08f09f90f9488d.png (existing wide art for this summon, r54)",
   "anime_file": "gacha_animation",
   "anime_name": "gacha_moogle_rare/anime",
   "img_btn": "gacha_btn_n"

@@ -137,18 +137,19 @@ public final class SaveTransferActivity extends Activity {
                 try (OutputStream out = c.getContentResolver().openOutputStream(uri, "w")) { copy(file, out); }
                 values.clear(); values.put(MediaStore.MediaColumns.IS_PENDING, 0);
                 if (c.getContentResolver().update(uri, values, null, null) != 1) throw new IOException("Unable to publish export");
-                String actual;
-                try (android.database.Cursor cursor = c.getContentResolver().query(uri, new String[]{MediaStore.MediaColumns.DISPLAY_NAME}, null, null, null)) {
-                    if (cursor == null || !cursor.moveToFirst()) throw new IOException("Unable to read the exported filename");
-                    actual = cursor.getString(0);
-                }
-                Log.i("SaveTransferActivity", "SAVE_EXPORTED slot=" + name + " file=" + actual);
-                message("Save exported", "Exported to Download/Exvius Saves/" + actual);
             } catch (Exception error) {
                 logged(error);
                 if (uri != null) try { c.getContentResolver().delete(uri, null, null); } catch (RuntimeException cleanup) { logged(cleanup); }
                 throw error;
             }
+            String actual = null;
+            try (android.database.Cursor cursor = c.getContentResolver().query(uri, new String[]{MediaStore.MediaColumns.DISPLAY_NAME}, null, null, null)) {
+                if (cursor != null && cursor.moveToFirst()) actual = cursor.getString(0);
+            } catch (RuntimeException error) {
+                logged(error);
+            }
+            Log.i("SaveTransferActivity", "SAVE_EXPORTED slot=" + name + (actual == null ? "" : " file=" + actual));
+            message("Save exported", "Exported to Download/Exvius Saves/" + (actual == null ? "" : actual));
         } else {
             if (c.checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED)
                 throw new IOException("Download access is unavailable");

@@ -361,5 +361,53 @@ else:
 ''')
 
 
+class BlankNdjsonLinesTest(unittest.TestCase):
+    def test_given_blank_lines_in_quest_and_mission_text_ndjson_then_skip_without_error(self):
+        import json
+        from pathlib import Path
+        import tempfile
+        import ffbe_player
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            mst_dir = root / 'mst'
+            text_dir = root / 'text'
+            mst_dir.mkdir()
+            text_dir.mkdir()
+
+            (text_dir / 'F_TEXT_PANEL_QUEST_NAME.ndjson').write_text(
+                '\n' + json.dumps({'key': 'MST_PANEL_QUEST_NAME_100', 'v': ['Complete a chain in 1 turn']}) + '\n   \n',
+                encoding='utf-8',
+            )
+            (text_dir / 'F_TEXT_SPCHALLENGE.ndjson').write_text(
+                json.dumps({'key': 'MST_SPCHALLENGE_NAME_200', 'v': ['Element chain in a quest']}) + '\n\n',
+                encoding='utf-8',
+            )
+            (mst_dir / 'F_SP_CHALLENGE_MST.ndjson').write_text(
+                json.dumps({'V36ygRYs': '200', 'Pzn5h0Ga': '25:0', 'oz5Vt6AR': '1'}) + '\n\n',
+                encoding='utf-8',
+            )
+            (mst_dir / 'F_PANEL_QUEST_MST.ndjson').write_text(
+                '\n' + json.dumps({'V36ygRYs': '100', 'Pzn5h0Ga': '24:0', 'oz5Vt6AR': '1'}) + '\n',
+                encoding='utf-8',
+            )
+            (text_dir / 'F_TEXT_MISSION.ndjson').write_text(
+                '\n' + json.dumps({'key': 'MST_MISSION_NAME_12345', 'v': ['Latius Woods - Exploration']}) + '\n\n',
+                encoding='utf-8',
+            )
+
+            ffbe_player._exploration_missions.cache_clear()
+            self.addCleanup(ffbe_player._exploration_missions.cache_clear)
+            with patch.object(ffbe_player, 'MST_DIR', str(mst_dir)), \
+                 patch.object(ffbe_player, 'TEXT_DIR', str(text_dir)), \
+                 patch.object(ffbe_player, '_QUEST_INDEX', {}):
+                index = ffbe_player._quest_index()
+                self.assertIn('100', index)
+                self.assertIn('200', index)
+                self.assertEqual(index['100']['chain'], ('all', 'turn'))
+                self.assertEqual(index['200']['chain'], ('element', 'battle'))
+                self.assertEqual(ffbe_player._exploration_missions(), {'12345'})
+
+
 if __name__ == '__main__':
     unittest.main()

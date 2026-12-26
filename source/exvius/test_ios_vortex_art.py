@@ -200,6 +200,24 @@ class BannerCpk(unittest.TestCase):
             with self.subTest(case=label), self.assertRaisesRegex(ValueError, 'Invalid banner CPK'):
                 cpk.inspect_stream(io.BytesIO(data), size)
 
+    def test_given_sector_padded_toc_size_and_indexed_companion_when_inspected_then_accept(self):
+        raw = bytearray(fixture_pack())
+        head_sz = struct.unpack_from('<Q', raw, 8)[0]
+        _, hcols, hrows = cpk.table(bytes(raw[16:16 + head_sz]))
+        h = dict(hrows[0])
+        h['TocSize'] = h['ContentOffset'] - h['TocOffset']  # sector-aligned padded TOC size
+        new_hdr = cpk.encode_table('CpkHeader', hcols, [h])
+        padded = b'CPK ' + struct.pack('<IQ', 0, len(new_hdr)) + cpk.mask(new_hdr) + bytes(raw[16 + head_sz:])
+        header, _, _, entries = cpk.inspect(padded)
+        self.assertEqual(header['TocSize'], header['ContentOffset'] - header['TocOffset'])
+        self.assertTrue(entries)
+        # Indexed CPK stays rejected for rebuild/inspect(), accepted only with allow_indexed=True.
+        indexed = fixture_pack(indexed=64) + b'\0' * 16
+        with self.assertRaisesRegex(ValueError, 'Invalid banner CPK'):
+            cpk.inspect(indexed)
+        header_idx, _, _, _ = cpk.inspect(indexed, allow_indexed=True)
+        self.assertEqual(header_idx['ItocOffset'], 64)
+
 
 class VortexPreparation(unittest.TestCase):
     setUp = harness.NativePreparation.setUp
@@ -483,7 +501,7 @@ class VortexPreparation(unittest.TestCase):
     def test_given_source_size_mismatch_when_preparing_then_refuse_before_publication(self):
         self.artwork(); prep.prepare_data(self.config); before = self.pointer().read_bytes()
         path = self.native/art.pack_path(461); path.write_bytes(path.read_bytes()+b'extra')
-        with self.assertRaisesRegex(ValueError, 'size disagrees'): prep.prepare_data(self.config, vortex_art=True)
+        with self.assertRaisesRegex(ValueError, 'Invalid banner CPK|size'): prep.prepare_data(self.config, vortex_art=True)
         self.assertEqual(self.pointer().read_bytes(), before)
 
     def test_given_source_symlink_escape_or_invalid_image_when_preparing_then_refuse_without_fallback(self):
@@ -755,7 +773,7 @@ finally:engine.close()
         orig_hash = vortex_icons._hash_stream
         orig_inspect_stream = cpk.inspect_stream
         with patch.object(vortex_icons, '_hash_stream', side_effect=lambda s, sz: hashed_sizes.append(sz) or orig_hash(s, sz)), \
-             patch.object(cpk, 'inspect_stream', side_effect=lambda s, sz: inspected_sizes.append(sz) or orig_inspect_stream(s, sz)):
+             patch.object(cpk, 'inspect_stream', side_effect=lambda s, sz, **kw: inspected_sizes.append(sz) or orig_inspect_stream(s, sz, **kw)):
             inv = art.inspect(self.config, sources)
         self.assertIn(raid_bg, inv.provenance['images'])
         self.assertIn(alpha_cpk.stat().st_size, inspected_sizes)
@@ -935,6 +953,51 @@ finally:engine.close()
         self.assertEqual(len(opened.files), 364)
         self.assertIsNotNone(opened.packs)
         self.assertNotIn(opened.manifest['packs'][art.PACK]['path'], opened.files)
+
+    def test_given_drifted_spdungeon1_size_and_companion_area_cpk_when_prepared_then_embed_all_banners(self):
+        self.artwork()
+        # Simulate upstream content-r44 / content-r49: stale MLOSu5E0 on spdungeon1.cpk
+        chk_rows = [row for _, row, _ in master_rows(self.source(art.CHECKSUM).read_bytes(), art.CHECKSUM.key)]
+        for row in chk_rows:
+            if row.get('9ZCEWn0z') == art.RESOURCE_ID:
+                row['MLOSu5E0'] = '123'
+        self.source(art.CHECKSUM).write_bytes(harness.master(art.CHECKSUM.key, chk_rows))
+
+        # Add a required event banner stored uncompressed inside companion Ver1_spdungeon9.cpk.
+        companion_img = png(9)
+        companion_cpk, _ = cpk.rebuild(fixture_pack(), {'companion_event.png': companion_img})
+        (self.area / 'Ver1_spdungeon9.cpk').write_bytes(companion_cpk)
+        ev_doc = json.loads((self.docs / 'event_archive.json').read_text())
+        ev_doc['events'].append({'filename': 'companion_event.png'})
+        (self.docs / 'event_archive.json').write_text(json.dumps(ev_doc))
+        ea_doc = json.loads((self.docs / 'event_art.json').read_text())
+        ea_doc['dungeons']['2'] = {'filename': 'companion_event.png'}
+        (self.docs / 'event_art.json').write_text(json.dumps(ea_doc))
+        entries = {
+            art.RESOURCE.name: {'9ZCEWn0z': '108109', '81fTkEDP': '', 'pJ56sAEo': 'spdungeon9.cpk', '3LHdc6Qa': 'area'},
+            art.VERSIONS.name: {'9ZCEWn0z': '108109', 'OzT5lSz3': '0', '86SWOBTb': '1'},
+        }
+        for table in (art.RESOURCE, art.VERSIONS):
+            rows = [row for _, row, _ in master_rows(self.source(table).read_bytes(), table.key)]
+            self.source(table).write_bytes(harness.master(table.key, rows + [entries[table.name]]))
+
+        # Checksum row is missing for spdungeon9.cpk too; prepare_data with upfront should synthesize it.
+        report = prep.prepare_data(self.config, vortex_art=True)
+        self.assertTrue(report['ok'])
+        snap = prep.load_prepared(self.config)
+        pack_entry = snap.manifest['packs'][art.PACK]
+        self.assertIn('companion_event.png', pack_entry['added'])
+        packed = dict((n, b) for n, _, _, b in payloads(snap.lookup(pack_entry['path'])))
+        self.assertEqual(packed['companion_event.png'], companion_img)
+        chk_after = {
+            r.get('9ZCEWn0z'): r for _, r, _ in master_rows(
+                snap.lookup(snap.manifest['tables'][art.CHECKSUM.name]['path']), art.CHECKSUM.key
+            )
+            if r.get('9ZCEWn0z')
+        }
+        self.assertEqual(chk_after[art.RESOURCE_ID]['MLOSu5E0'], str(pack_entry['size']))
+        self.assertEqual(chk_after['108109']['MLOSu5E0'], str(len(companion_cpk)))
+        self.assertTrue(prep.verify_data(self.config)['ok'])
 
 
 if __name__ == '__main__': unittest.main()

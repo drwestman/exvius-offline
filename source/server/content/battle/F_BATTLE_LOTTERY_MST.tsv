@@ -1,4 +1,4 @@
-#{"table":"F_BATTLE_LOTTERY_MST","source":"F_BATTLE_LOTTERY_MST.ndjson","oracle":"jp_battle_oracle/decoded","sha256":"705f7298541489ad58e5dd1ceba2fe5e4dea927fa0b277890aff19130d6bae8f","token":"9VK5gHyN","version":null,"rows":30081,"fields":["c2gnh6Jd","ixDq7yJ8","2fY1IomW"],"absent":[],"escape":"json-notab","built_by":"harness/build_battle_index.py"}
+#{"table":"F_BATTLE_LOTTERY_MST","source":"F_BATTLE_LOTTERY_MST.ndjson","oracle":"jp_battle_oracle/decoded","sha256":"705f7298541489ad58e5dd1ceba2fe5e4dea927fa0b277890aff19130d6bae8f","token":"9VK5gHyN","version":null,"rows":30085,"fields":["c2gnh6Jd","ixDq7yJ8","2fY1IomW"],"absent":[],"escape":"json-notab","built_by":"harness/build_battle_index.py"}
 666	100	260401011
 6666	100	260401011
 700403	100	700403
@@ -30080,3 +30080,7 @@
 900011149	100	900011149
 900011065	100	900011065
 900011140	100	900011140
+760300001	100	760300001
+760600101	100	760600101
+760600102	100	760600102
+760600103	100	760600103

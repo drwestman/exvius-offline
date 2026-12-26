@@ -56,7 +56,17 @@ def catalogue(updated=False):
             by_id.setdefault(str(banner['id']), banner)
     if updated:
         from revival_history import late_banners, apply
-        by_id.update((str(b['id']), b) for b in late_banners())
+        late = late_banners()
+        late_ids = {str(b['id']) for b in late}
+        # Upstream gacha_authored.json added Promo Units Summon as 9700001, colliding with
+        # checksum-pinned late_banners.json. Relocate Promo Units Summon so both stay visible.
+        promo = by_id.get('9700001')
+        if promo is not None and promo.get('campaign_identity') == 'offline:promo-units' and '9700001' in late_ids:
+            remap_id = '9700999'
+            if remap_id in by_id or remap_id in late_ids:
+                raise ValueError('Remapped Promo Units Summon ID collides: ' + remap_id)
+            by_id[remap_id] = dict(promo, id=remap_id, detail_id=remap_id + '1')
+        by_id.update((str(b['id']), b) for b in late)
         apply(by_id)
     return tuple(apply_printed(banner) for banner in by_id.values())
 

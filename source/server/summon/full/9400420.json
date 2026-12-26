@@ -1,0 +1,325 @@
+{
+  "id": "9400420",
+  "detail_id": "94004201",
+  "type": "normal",
+  "name": "Blessing of the Crystals Category NV Guaranteed Ticket Summon (June 2025)",
+  "name_override": true,
+  "exe_type": "primary",
+  "draws": 1,
+  "region": "jp",
+  "release": "2025-06-16",
+  "season": "season5",
+  "tab": "free",
+  "schedule": {
+    "disp_order": 400420,
+    "banner_type": 0,
+    "window": {
+      "from": "2025-06-16 00:00:00",
+      "to": "2099-12-31 23:59:59"
+    }
+  },
+  "art": {
+    "banner": "gacha_20250616_NVticket.png",
+    "detail_banner": "gacha_20250616_NVticket_top.png",
+    "detail_extra": [],
+    "anime_file": "gacha_animation",
+    "anime_name": "gacha_moogle_rare/anime",
+    "img_btn": "gacha_btn_n"
+  },
+  "cost": {
+    "kind": "item",
+    "amount": 1,
+    "item_id": 882000191,
+    "is_coin": false
+  },
+  "img_btn_primary": "gacha_btn_r_ticket",
+  "pool_authored": true,
+  "pool": [
+    {
+      "unit_id": "100031607",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "100038007",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "100038107",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "100038607",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "100041307",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "100043007",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "100043107",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "100043207",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "100043607",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "100043807",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "201000607",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "201000807",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "203004207",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "203004407",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "203004507",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "205001407",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "205001607",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "205001707",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "205001807",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "205001907",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "215002907",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "215003107",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "254002207",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "254002307",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "254002507",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "254002607",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "401009907",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "401010007",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "401011607",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "401013207",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "401014807",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "401014907",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "401016407",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "401016507",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "891000000",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "891000004",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "891000008",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "810000107",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "810000407",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "810000307",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "810003507",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "810003607",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "810003707",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "810004007",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "810004707",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "810005007",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "810004507",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "891000016",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "810004107",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "891000054",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "891000068",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    },
+    {
+      "unit_id": "810003307",
+      "rarity": 7,
+      "rate": 0.019230769230769232
+    }
+  ],
+  "guarantee": {
+    "rarity": 7
+  },
+  "preview_units": [],
+  "source": "Japan content/Season 5/summon-preparation.json#/prepared_offers/240",
+  "sources": [
+    "Japan content/Season 5/summon-preparation.json#/prepared_offers/240",
+    "Japan content/Season 5/summon-preparation.json#/pools/pool-5d308872160459636ad579d5",
+    "Japan content/Season 5/dependency-preparation.json#/typed_registry/jp:F_ITEM_MST:106237760",
+    "/rows/2/discovered_offers/132",
+    "native:F_ITEM_EXPLAIN_MST:line:1374",
+    "native:F_ITEM_MST:line:1374",
+    "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/40/products/1",
+    "Japan content/Season 5/recovery/summons.json#/rows/65/recovered_facts/1"
+  ],
+  "rate_notice": {
+    "ordinary": "One guaranteed Neo Vision unit from the Blessing of the Crystals category."
+  },
+  "provenance": "Saved JP category-ticket identity, one-ticket price and one guaranteed NV. The original per-unit odds were not recovered. Preserve the checked Season 5 prepared weights and typed acquisition identities.",
+  "art_presentation": {
+    "presentation": "established_generic_curated_nv_ticket_art",
+    "reference": "source/server/summon/full/9400259.json"
+  },
+  "archive_ordering_basis": "Related saved source campaign date for Archive ordering. The exact ticket opening time is unconfirmed.",
+  "_list_permanent": false,
+  "_list_only": true
+}

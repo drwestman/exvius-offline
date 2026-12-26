@@ -789,5 +789,64 @@ class Launch1EarlyResourceCatalog(unittest.TestCase):
         self.assertIn(('serve_version_table', 'synchronize_revival_boot'), edges)
 
 
+class MissingChecksumRowSynthesis(unittest.TestCase):
+    setUp = harness.NativePreparation.setUp
+    fixture = harness.NativePreparation.fixture
+    source = harness.NativePreparation.source
+    add_resource = ForegroundCpkPreparation.add_resource
+    _install_early_packs = ForegroundCpkPreparation._install_early_packs
+
+    def test_given_audited_cpk_absent_from_checksum_table_when_prepared_then_synthesize_and_verify(self):
+        self.fixture(False)
+        self._install_early_packs()
+        # Register a 19-column-style checksum template with a non-schema 'source' key to verify cloning.
+        t_chk = rules.BY_NAME['F_RESOURCE_CHECKSUM_MST']
+        rows = [r for _, r, _ in master_rows(self.source(t_chk).read_bytes(), t_chk.key)]
+        rows[0] = {
+            **rows[0],
+            'mYtcPkQQ': '123',
+            'MLOSu5E0': '0',
+            'GSYaHAxh': '',
+            'source': 'comment-must-be-dropped',
+        }
+        self.source(t_chk).write_bytes(harness.master(t_chk.key, rows))
+        # Register an audited CPK in F_RESOURCE_MST and F_RESOURCE_VERSION_MST_LOCALIZE with NO checksum row.
+        payload = b'NEW-SEASON5-CPK'
+        for tname, row in (
+            ('F_RESOURCE_MST', {'9ZCEWn0z': '108109', '3LHdc6Qa': 'area', 'pJ56sAEo': 'spdungeon9.cpk', '81fTkEDP': ''}),
+            ('F_RESOURCE_VERSION_MST_LOCALIZE', {'9ZCEWn0z': '108109', 'OzT5lSz3': '1', '86SWOBTb': '1'}),
+        ):
+            table = rules.BY_NAME[tname]
+            trows = [r for _, r, _ in master_rows(self.source(table).read_bytes(), table.key, mode=table.cipher)]
+            trows.append(row)
+            self.source(table).write_bytes(harness.master(table.key, trows, mode=table.cipher))
+        for locale in ('common_lang', 'en'):
+            p = self.native / f'{locale}/sd/area/Ver1_spdungeon9.cpk'
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(payload)
+
+        report = prep.prepare_data(self.config)
+        self.assertTrue(report['ok'])
+        snap = prep.load_prepared(self.config)
+        # Multi-locale missing keys for 108109 must synthesize exactly ONE row.
+        chk_after = [
+            r for _, r, _ in master_rows(
+                snap.lookup(snap.manifest['tables']['F_RESOURCE_CHECKSUM_MST']['path']), t_chk.key
+            )
+            if r.get('9ZCEWn0z') == '108109'
+        ]
+        self.assertEqual(len(chk_after), 1)
+        synthesized = chk_after[0]
+        self.assertEqual(synthesized['JwbkKrjA'], str(len(payload)))
+        self.assertEqual(synthesized['MLOSu5E0'], str(len(payload)))
+        self.assertEqual(synthesized['GSYaHAxh'], '')
+        self.assertNotIn('source', synthesized)
+        self.assertEqual(snap.manifest['sources']['upfront']['files']['108109:JwbkKrjA']['advertised'], 0)
+        self.assertEqual(snap.manifest['sources']['upfront']['files']['108109:MLOSu5E0']['advertised'], 0)
+        self.assertIn('108109:JwbkKrjA', snap.manifest['upfront_packs'])
+        self.assertIn('108109:MLOSu5E0', snap.manifest['upfront_packs'])
+        self.assertTrue(prep.verify_data(self.config)['ok'])
+
+
 if __name__ == '__main__':
     unittest.main()

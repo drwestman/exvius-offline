@@ -1,0 +1,205 @@
+{
+  "id": "9400701",
+  "detail_id": "94007011",
+  "region": "jp",
+  "season": "season5",
+  "type": "normal",
+  "name": "FFBE 9th Anniversary CLIMAX NV+-Awakenable Unit 1 Unit Guaranteed Coin Summon",
+  "name_override": true,
+  "release": "2024-11-11",
+  "tab": "free",
+  "exe_type": "primary",
+  "draws": 1,
+  "art": {
+    "anime_file": "gacha_animation",
+    "anime_name": "gacha_moogle_rare/anime",
+    "img_btn": "gacha_btn_n"
+  },
+  "preview_units": [],
+  "schedule": {
+    "disp_order": 400701,
+    "banner_type": 0,
+    "window": {
+      "from": "2024-11-11 00:00:00",
+      "to": "2099-12-31 23:59:59"
+    }
+  },
+  "cost": {
+    "kind": "item",
+    "amount": 1,
+    "item_id": 882000029,
+    "is_coin": true
+  },
+  "img_btn_primary": "gacha_btn_r_ticket",
+  "pool_authored": true,
+  "pool": [
+    {
+      "unit_id": "100031507",
+      "rarity": 7,
+      "rate": 0.03225806451612903
+    },
+    {
+      "unit_id": "100035907",
+      "rarity": 7,
+      "rate": 0.03225806451612903
+    },
+    {
+      "unit_id": "100037807",
+      "rarity": 7,
+      "rate": 0.03225806451612903
+    },
+    {
+      "unit_id": "100038607",
+      "rarity": 7,
+      "rate": 0.03225806451612903
+    },
+    {
+      "unit_id": "100040107",
+      "rarity": 7,
+      "rate": 0.03225806451612903
+    },
+    {
+      "unit_id": "100040307",
+      "rarity": 7,
+      "rate": 0.03225806451612903
+    },
+    {
+      "unit_id": "100040607",
+      "rarity": 7,
+      "rate": 0.03225806451612903
+    },
+    {
+      "unit_id": "100041207",
+      "rarity": 7,
+      "rate": 0.03225806451612903
+    },
+    {
+      "unit_id": "100041907",
+      "rarity": 7,
+      "rate": 0.03225806451612903
+    },
+    {
+      "unit_id": "100043107",
+      "rarity": 7,
+      "rate": 0.03225806451612903
+    },
+    {
+      "unit_id": "100043607",
+      "rarity": 7,
+      "rate": 0.03225806451612903
+    },
+    {
+      "unit_id": "100043807",
+      "rarity": 7,
+      "rate": 0.03225806451612903
+    },
+    {
+      "unit_id": "201000607",
+      "rarity": 7,
+      "rate": 0.03225806451612903
+    },
+    {
+      "unit_id": "203004507",
+      "rarity": 7,
+      "rate": 0.03225806451612903
+    },
+    {
+      "unit_id": "206003307",
+      "rarity": 7,
+      "rate": 0.03225806451612903
+    },
+    {
+      "unit_id": "207002307",
+      "rarity": 7,
+      "rate": 0.03225806451612903
+    },
+    {
+      "unit_id": "207002407",
+      "rarity": 7,
+      "rate": 0.03225806451612903
+    },
+    {
+      "unit_id": "207002607",
+      "rarity": 7,
+      "rate": 0.03225806451612903
+    },
+    {
+      "unit_id": "207002807",
+      "rarity": 7,
+      "rate": 0.03225806451612903
+    },
+    {
+      "unit_id": "208002507",
+      "rarity": 7,
+      "rate": 0.03225806451612903
+    },
+    {
+      "unit_id": "209003207",
+      "rarity": 7,
+      "rate": 0.03225806451612903
+    },
+    {
+      "unit_id": "210002907",
+      "rarity": 7,
+      "rate": 0.03225806451612903
+    },
+    {
+      "unit_id": "211001607",
+      "rarity": 7,
+      "rate": 0.03225806451612903
+    },
+    {
+      "unit_id": "213001407",
+      "rarity": 7,
+      "rate": 0.03225806451612903
+    },
+    {
+      "unit_id": "216000107",
+      "rarity": 7,
+      "rate": 0.03225806451612903
+    },
+    {
+      "unit_id": "253001807",
+      "rarity": 7,
+      "rate": 0.03225806451612903
+    },
+    {
+      "unit_id": "253001907",
+      "rarity": 7,
+      "rate": 0.03225806451612903
+    },
+    {
+      "unit_id": "253002007",
+      "rarity": 7,
+      "rate": 0.03225806451612903
+    },
+    {
+      "unit_id": "254002307",
+      "rarity": 7,
+      "rate": 0.03225806451612903
+    },
+    {
+      "unit_id": "401014507",
+      "rarity": 7,
+      "rate": 0.03225806451612903
+    },
+    {
+      "unit_id": "891000000",
+      "rarity": 7,
+      "rate": 0.03225806451612903
+    }
+  ],
+  "source": "Japan content/Season 5/summon-preparation.json#/prepared_offers/308",
+  "sources": [
+    "/rows/2/discovered_offers/246",
+    "/rows/6/discovered_offers/5",
+    "blog:1679",
+    "official:5280"
+  ],
+  "historical_preparation_key": "coin.anniv9.climax",
+  "historical_offer_family": "coin",
+  "provenance": "Saved JP item and original summon terms, with the exact prepared runtime pool, typed identity and approved odds fill where weights were unpublished.",
+  "_list_only": true,
+  "_list_permanent": false,
+  "purchase_limit": 1
+}

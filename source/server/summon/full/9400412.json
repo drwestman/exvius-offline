@@ -1,0 +1,185 @@
+{
+  "id": "9400412",
+  "detail_id": "94004121",
+  "type": "normal",
+  "name": "Transcendents Category NV Guaranteed Ticket Summon (March 19, 2025)",
+  "name_override": true,
+  "exe_type": "primary",
+  "draws": 1,
+  "region": "jp",
+  "release": "2025-03-19",
+  "season": "season5",
+  "tab": "free",
+  "schedule": {
+    "disp_order": 400412,
+    "banner_type": 0,
+    "window": {
+      "from": "2025-03-19 00:00:00",
+      "to": "2099-12-31 23:59:59"
+    }
+  },
+  "art": {
+    "banner": "2cac0c125a8b1286ec21c373fdc5a8dd.png",
+    "detail_banner": "2cac0c125a8b1286ec21c373fdc5a8dd_01.png",
+    "detail_extra": [],
+    "anime_file": "gacha_animation",
+    "anime_name": "gacha_moogle_rare/anime",
+    "img_btn": "gacha_btn_n"
+  },
+  "cost": {
+    "kind": "item",
+    "amount": 1,
+    "item_id": 882000126,
+    "is_coin": false
+  },
+  "img_btn_primary": "gacha_btn_r_ticket",
+  "pool_authored": true,
+  "pool": [
+    {
+      "unit_id": "891000008",
+      "rarity": 7,
+      "rate": 0.04166666666666667
+    },
+    {
+      "unit_id": "810000407",
+      "rarity": 7,
+      "rate": 0.04166666666666667
+    },
+    {
+      "unit_id": "810003707",
+      "rarity": 7,
+      "rate": 0.04166666666666667
+    },
+    {
+      "unit_id": "810004007",
+      "rarity": 7,
+      "rate": 0.04166666666666667
+    },
+    {
+      "unit_id": "810004707",
+      "rarity": 7,
+      "rate": 0.04166666666666667
+    },
+    {
+      "unit_id": "810004607",
+      "rarity": 7,
+      "rate": 0.04166666666666667
+    },
+    {
+      "unit_id": "810005007",
+      "rarity": 7,
+      "rate": 0.04166666666666667
+    },
+    {
+      "unit_id": "810004507",
+      "rarity": 7,
+      "rate": 0.04166666666666667
+    },
+    {
+      "unit_id": "810002407",
+      "rarity": 7,
+      "rate": 0.04166666666666667
+    },
+    {
+      "unit_id": "810002507",
+      "rarity": 7,
+      "rate": 0.04166666666666667
+    },
+    {
+      "unit_id": "891000024",
+      "rarity": 7,
+      "rate": 0.04166666666666667
+    },
+    {
+      "unit_id": "810002007",
+      "rarity": 7,
+      "rate": 0.04166666666666667
+    },
+    {
+      "unit_id": "810001707",
+      "rarity": 7,
+      "rate": 0.04166666666666667
+    },
+    {
+      "unit_id": "810001907",
+      "rarity": 7,
+      "rate": 0.04166666666666667
+    },
+    {
+      "unit_id": "810001107",
+      "rarity": 7,
+      "rate": 0.04166666666666667
+    },
+    {
+      "unit_id": "810002907",
+      "rarity": 7,
+      "rate": 0.04166666666666667
+    },
+    {
+      "unit_id": "810003007",
+      "rarity": 7,
+      "rate": 0.04166666666666667
+    },
+    {
+      "unit_id": "810003207",
+      "rarity": 7,
+      "rate": 0.04166666666666667
+    },
+    {
+      "unit_id": "891000048",
+      "rarity": 7,
+      "rate": 0.04166666666666667
+    },
+    {
+      "unit_id": "891000054",
+      "rarity": 7,
+      "rate": 0.04166666666666667
+    },
+    {
+      "unit_id": "810002807",
+      "rarity": 7,
+      "rate": 0.04166666666666667
+    },
+    {
+      "unit_id": "810002707",
+      "rarity": 7,
+      "rate": 0.04166666666666667
+    },
+    {
+      "unit_id": "810003307",
+      "rarity": 7,
+      "rate": 0.04166666666666667
+    },
+    {
+      "unit_id": "810001607",
+      "rarity": 7,
+      "rate": 0.04166666666666667
+    }
+  ],
+  "guarantee": {
+    "rarity": 7
+  },
+  "preview_units": [],
+  "source": "Japan content/Season 5/summon-preparation.json#/prepared_offers/205",
+  "sources": [
+    "Japan content/Season 5/summon-preparation.json#/prepared_offers/205",
+    "Japan content/Season 5/summon-preparation.json#/pools/pool-709e5db9364eef1389f21f7d",
+    "Japan content/Season 5/dependency-preparation.json#/typed_registry/jp:F_ITEM_MST:106237090",
+    "/rows/2/discovered_offers/82",
+    "native:F_ITEM_EXPLAIN_MST:line:1309",
+    "native:F_ITEM_MST:line:1309",
+    "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/33/products/2",
+    "Japan content/Season 5/recovery/summons.json#/rows/43/recovered_facts/6"
+  ],
+  "rate_notice": {
+    "ordinary": "One guaranteed Neo Vision unit from the Transcendents category."
+  },
+  "provenance": "Saved JP category-ticket identity, one-ticket price and one guaranteed NV. The original per-unit odds were not recovered. Preserve the checked Season 5 prepared weights and typed acquisition identities.",
+  "art_presentation": {
+    "presentation": "established_generic_curated_nv_ticket_art",
+    "reference": "source/server/summon/full/9400259.json"
+  },
+  "archive_ordering_basis": "Exact date printed in the currency name. Archive ordering only.",
+  "_list_permanent": false,
+  "_list_only": true
+}

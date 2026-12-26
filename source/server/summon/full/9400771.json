@@ -1,0 +1,275 @@
+{
+  "id": "9400771",
+  "detail_id": "94007711",
+  "type": "normal",
+  "name": "Rerun: Dark Category NV Guaranteed Ticket Summon",
+  "name_override": true,
+  "exe_type": "primary",
+  "draws": 1,
+  "region": "jp",
+  "release": "2025-09-01",
+  "season": "season5",
+  "tab": "free",
+  "schedule": {
+    "disp_order": 400771,
+    "banner_type": 0,
+    "window": {
+      "from": "2025-09-01 00:00:00",
+      "to": "2099-12-31 23:59:59"
+    }
+  },
+  "cost": {
+    "kind": "item",
+    "amount": 1,
+    "item_id": 106233390,
+    "is_coin": false
+  },
+  "img_btn_primary": "gacha_btn_r_ticket",
+  "pool_authored": true,
+  "pool": [
+    {
+      "unit_id": "100031607",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "100033007",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "100033907",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "100034407",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "100037607",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "100037807",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "100038007",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "100039307",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "100039407",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "100040607",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "100041707",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "100041807",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "100042507",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "100042707",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "100043607",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "204003207",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "205002007",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "207002407",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "208002107",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "210002807",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "210003007",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "211001607",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "212002207",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "215003007",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "249000607",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "401012107",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "401014307",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "401014407",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "401015207",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "401016307",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "401016507",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "891000000",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "891000006",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "810003507",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "810003607",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "810003707",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "810004007",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "810005007",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "810002307",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "810002007",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "810001907",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "810003007",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "810002807",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "810003307",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    },
+    {
+      "unit_id": "810002107",
+      "rarity": 7,
+      "rate": 0.022222222222222223
+    }
+  ],
+  "preview_units": [],
+  "source": "Japan content/Season 5/summon-preparation.json#/prepared_offers/330",
+  "sources": [
+    "Japan content/Season 5/summon-preparation.json#/prepared_offers/330",
+    "Japan content/Season 5/summon-preparation.json#/pools/pool-e154766e58cf350cf5510405",
+    "Japan content/Season 5/dependency-preparation.json#/typed_registry/jp:F_ITEM_MST:106233390",
+    "/rows/2/discovered_offers/175",
+    "blog:3466"
+  ],
+  "rate_notice": {
+    "ordinary": "The odds follow the saved distribution for this ticket option."
+  },
+  "provenance": "Saved JP ticket currency identity, exact draw count, prices, guaranteed slots and the checked Season 5 prepared weights. Original unpublished residual rates remain identified in the source contract.",
+  "art_presentation": {
+    "presentation": "pending_runtime_visual_binding"
+  },
+  "archive_ordering_basis": "Saved occurrence month used for Archive ordering. Historical currency expiry remains in source metadata.",
+  "_list_permanent": false,
+  "_list_only": true
+}

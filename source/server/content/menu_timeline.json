@@ -158,55 +158,1013 @@
     1209001665,
     1209001670
   ],
+  "fragment_shop_banners": {
+    "106213510": {
+      "kind": "event",
+      "filename": "event_clash_of_wills.png",
+      "source": "data/mst_decoded/F_CHALLENGE_MST.ndjson:41673"
+    },
+    "106229310": {
+      "kind": "summon",
+      "filename": "ffbe-20211216-christmas-domino-pickup-english.png",
+      "source": "source/server/summon/full/9400194.json#/secondary_offer/bonus_rewards/0"
+    },
+    "106230790": {
+      "kind": "event",
+      "filename": "event_4260.png",
+      "source": "source/server/summon/full/71130.json#/boxes/1/1/reward | data/mst_decoded/F_BUTTON_REDIRECT_MST.ndjson:30"
+    },
+    "106230830": {
+      "kind": "summon",
+      "filename": "arus-original-summon-english.png",
+      "source": "source/server/summon/full/9400101.json#/secondary_offer/bonus_rewards/0"
+    },
+    "106231300": {
+      "kind": "summon",
+      "filename": "ff0-20230210-cater-pickup-english.png",
+      "source": "source/server/summon/full/9400186.json#/secondary_offer/bonus_rewards/0"
+    },
+    "106231920": {
+      "kind": "summon",
+      "filename": "ff123-20230511-shared-stepup-english.png",
+      "source": "source/server/summon/full/9400200.json#/steps/1/bonus_rewards/0"
+    },
+    "106232190": {
+      "kind": "summon",
+      "filename": "ff4-20230620-rydia-pickup-english.png",
+      "source": "source/server/summon/full/9400188.json#/secondary_offer/bonus_rewards/0"
+    },
+    "106232670": {
+      "kind": "summon",
+      "filename": "fma-20230831-edward-pickup-english.png",
+      "source": "source/server/summon/full/9400182.json#/secondary_offer/bonus_rewards/0"
+    },
+    "106232720": {
+      "kind": "summon",
+      "filename": "fma-20230911-olivier-pickup-english.png",
+      "source": "source/server/summon/full/9400184.json#/secondary_offer/bonus_rewards/0"
+    },
+    "106233120": {
+      "kind": "summon",
+      "filename": "ffbe-20231031-paladin-grandshelt-pickup-english.png",
+      "source": "source/server/summon/full/9400190.json#/secondary_offer/bonus_rewards/0"
+    },
+    "106233670": {
+      "kind": "summon",
+      "filename": "saga-20240111-rocbouquet-pickup-english.png",
+      "source": "source/server/summon/full/9400118.json#/secondary_offer/bonus_rewards/0"
+    },
+    "106233740": {
+      "kind": "summon",
+      "filename": "saga-20240119-asellus-pickup-english.png",
+      "source": "source/server/summon/full/9400130.json#/secondary_offer/bonus_rewards/0"
+    },
+    "106233930": {
+      "kind": "summon",
+      "filename": "roto-20240219-alan-pickup-english.png",
+      "source": "source/server/summon/full/9400136.json#/secondary_offer/bonus_rewards/0"
+    },
+    "106234070": {
+      "kind": "summon",
+      "filename": "roto-20240229-hero-arus-pickup-english.png",
+      "source": "source/server/summon/full/9400145.json#/secondary_offer/bonus_rewards/0"
+    },
+    "106234120": {
+      "kind": "event",
+      "filename": "jp_event_4500_en.png",
+      "source": "source/server/raid_archive.json#/events/82/personal_milestones/53/rewards/0"
+    },
+    "106234130": {
+      "kind": "summon",
+      "filename": "roto-20240229-guaranteed-stepup-english.png",
+      "source": "source/server/summon/full/9400175.json#/steps/4/bonus_rewards/0"
+    },
+    "106311800": {
+      "kind": "event",
+      "filename": "event_3205.png",
+      "source": "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson:3030 | data/mst_decoded/F_BANNER_MST.ndjson:235"
+    },
+    "106312200": {
+      "kind": "event",
+      "filename": "event_3225.png",
+      "source": "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson:88 | data/mst_decoded/F_BANNER_MST.ndjson:237"
+    },
+    "106312700": {
+      "kind": "event",
+      "filename": "event_3246.png",
+      "source": "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson:1188 | data/mst_decoded/F_BANNER_MST.ndjson:239"
+    },
+    "106312900": {
+      "kind": "event",
+      "filename": "event_4000.png",
+      "source": "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson:2619 | data/mst_decoded/F_BANNER_MST.ndjson:240"
+    },
+    "106313100": {
+      "kind": "event",
+      "filename": "event_4010.png",
+      "source": "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson:1925 | data/mst_decoded/F_BANNER_MST.ndjson:241"
+    },
+    "106313200": {
+      "kind": "event",
+      "filename": "event_4020.png",
+      "source": "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson:127 | data/mst_decoded/F_BANNER_MST.ndjson:242"
+    },
+    "106313400": {
+      "kind": "event",
+      "filename": "event_4030.png",
+      "source": "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson:1565 | data/mst_decoded/F_BANNER_MST.ndjson:243"
+    },
+    "106313600": {
+      "kind": "event",
+      "filename": "event_4040.png",
+      "source": "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson:1326 | data/mst_decoded/F_BANNER_MST.ndjson:244"
+    },
+    "106313800": {
+      "kind": "event",
+      "filename": "event_4050.png",
+      "source": "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson:186 | data/mst_decoded/F_BANNER_MST.ndjson:245"
+    },
+    "106314000": {
+      "kind": "event",
+      "filename": "event_4061.png",
+      "source": "data/mst_decoded/F_CHALLENGE_MST.ndjson:32882"
+    },
+    "106315300": {
+      "kind": "event",
+      "filename": "event_4100.png",
+      "source": "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson:1758 | data/mst_decoded/F_BANNER_MST.ndjson:249"
+    },
+    "106315500": {
+      "kind": "event",
+      "filename": "event_4121.png",
+      "source": "data/mst_decoded/F_CHALLENGE_MST.ndjson:33086"
+    },
+    "106315900": {
+      "kind": "event",
+      "filename": "event_4140.png",
+      "source": "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson:864 | data/mst_decoded/F_BANNER_MST.ndjson:253"
+    },
+    "106316100": {
+      "kind": "event",
+      "filename": "event_4150.png",
+      "source": "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson:2114 | data/mst_decoded/F_BANNER_MST.ndjson:254"
+    },
+    "106316300": {
+      "kind": "event",
+      "filename": "event_4160.png",
+      "source": "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson:2172 | data/mst_decoded/F_BANNER_MST.ndjson:255"
+    },
+    "106316700": {
+      "kind": "event",
+      "filename": "event_4180.png",
+      "source": "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson:1133 | data/mst_decoded/F_BANNER_MST.ndjson:257"
+    },
+    "106316800": {
+      "kind": "event",
+      "filename": "event_4190.png",
+      "source": "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson:3301 | data/mst_decoded/F_BANNER_MST.ndjson:258"
+    },
+    "106317200": {
+      "kind": "event",
+      "filename": "event_5120.png",
+      "source": "data/mst_decoded/F_CHALLENGE_MST.ndjson:37251"
+    },
+    "106324500": {
+      "kind": "event",
+      "filename": "event_4540.png",
+      "source": "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson:638 | data/mst_decoded/F_BANNER_MST.ndjson:285"
+    },
+    "235046200": {
+      "kind": "event",
+      "filename": "event_957.png",
+      "source": "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson:12532 | data/mst_decoded/F_RECIPE_MST.ndjson:74"
+    },
+    "235048400": {
+      "kind": "event",
+      "filename": "event_961.png",
+      "source": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_SP_CHALLENGE_MST.ndjson:2118"
+    },
+    "882000020": {
+      "kind": "summon",
+      "filename": "bnr_20241031_rotation_FFBE_pickup1.png",
+      "source": "source/server/summon/full/9400255.json#/secondary_offer/bonus_rewards/0"
+    },
+    "882000025": {
+      "kind": "event",
+      "filename": "spd_20241031_bn_list_FFBE_01.png",
+      "source": "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson:24349"
+    },
+    "882000027": {
+      "kind": "summon",
+      "filename": "bnr_20241111_rotation_FFBE_pickup.png",
+      "source": "source/server/summon/full/9400257.json#/secondary_offer/bonus_rewards/0"
+    },
+    "882000030": {
+      "kind": "summon",
+      "filename": "ffbe-20241120-visions-of-mana-val-pickup-english.png",
+      "source": "source/server/summon/full/9400209.json#/secondary_offer/bonus_rewards/0"
+    },
+    "882000035": {
+      "kind": "event",
+      "filename": "spd_20241120_bn_list_VoM_01.png",
+      "source": "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson:23589"
+    },
+    "882000044": {
+      "kind": "summon",
+      "filename": "ffbe-20241130-ffviii-squall-pickup-english.png",
+      "source": "source/server/summon/full/9400213.json#/secondary_offer/bonus_rewards/0"
+    },
+    "882000049": {
+      "kind": "event",
+      "filename": "spd_20241130_bn_list_FF8_01.png",
+      "source": "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson:23643"
+    },
+    "882000052": {
+      "kind": "summon",
+      "filename": "ffbe-20241209-ffviii-rinoa-pickup-english.png",
+      "source": "source/server/summon/full/9400217.json#/secondary_offer/bonus_rewards/0"
+    },
+    "882000055": {
+      "kind": "native",
+      "filename": "bn_20241220_nv_shop.png",
+      "source": "source/server/summon/full/9400347.json#/secondary_offer/bonus_rewards/0; Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_BANNER_MST.ndjson:3256"
+    },
+    "882000062": {
+      "kind": "summon",
+      "filename": "bnr_20241227_rotation_papuwa_pickup1.png",
+      "source": "source/server/summon/full/9400281.json#/secondary_offer/bonus_rewards/0"
+    },
+    "882000067": {
+      "kind": "summon",
+      "filename": "bnr_20241227_rotation_FF7_pickup1.png",
+      "source": "source/server/summon/full/9400285.json#/secondary_offer/bonus_rewards/0"
+    },
+    "882000071": {
+      "kind": "event",
+      "filename": "spd_20241227_bn_list_FF7_01.png",
+      "source": "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson:23810"
+    },
+    "882000076": {
+      "kind": "summon",
+      "filename": "bnr_20250110_rotation_FF7_pickup1.png",
+      "source": "source/server/summon/full/9400291.json#/secondary_offer/bonus_rewards/0"
+    },
+    "882000078": {
+      "kind": "summon",
+      "filename": "bnr_20250120_rotation_guruguru_pickup1.png",
+      "source": "source/server/summon/full/9400295.json#/secondary_offer/bonus_rewards/0"
+    },
+    "882000082": {
+      "kind": "event",
+      "filename": "spd_20250120_bn_list_guruguru_01.png",
+      "source": "Japan content/Season 5/prepared-rewards/boxes.json#/native_fragment_ticket_earn_batch/shop_positions/468001/fragment_ticket"
+    },
+    "882000091": {
+      "kind": "summon",
+      "filename": "bnr_20250131_rotation_FF4_pickup1.png",
+      "source": "source/server/summon/full/9400299.json#/secondary_offer/bonus_rewards/0"
+    },
+    "882000096": {
+      "kind": "event",
+      "filename": "spd_20250131_bn_list_FF4_01.png",
+      "source": "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson:23864"
+    },
+    "882000099": {
+      "kind": "summon",
+      "filename": "bnr_20250210_rotation_FF4_pickup.png",
+      "source": "source/server/summon/full/9400301.json#/secondary_offer/bonus_rewards/0"
+    },
+    "882000102": {
+      "kind": "summon",
+      "filename": "bnr_20250220_rotation_xeno_pickup1.png",
+      "source": "source/server/summon/full/9400305.json#/secondary_offer/bonus_rewards/0"
+    },
+    "882000106": {
+      "kind": "event",
+      "filename": "spd_20250220_bn_list_xeno_01.png",
+      "source": "Japan content/Season 5/prepared-rewards/boxes.json#/native_fragment_ticket_earn_batch/shop_positions/470001/fragment_ticket"
+    },
+    "882000115": {
+      "kind": "summon",
+      "filename": "bnr_20250228_rotation_FF9_pickup1.png",
+      "source": "source/server/summon/full/9400307.json#/secondary_offer/bonus_rewards/0"
+    },
+    "882000119": {
+      "kind": "event",
+      "filename": "spd_20250228_bn_list_FF9_01.png",
+      "source": "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson:23918"
+    },
+    "882000122": {
+      "kind": "summon",
+      "filename": "bnr_20250310_rotation_FF9_pickup.png",
+      "source": "source/server/summon/full/9400311.json#/secondary_offer/bonus_rewards/0"
+    },
+    "882000125": {
+      "kind": "summon",
+      "filename": "bnr_20250319_rotation_FFBE_pickup.png",
+      "source": "source/server/summon/full/9400346.json#/secondary_offer/bonus_rewards/0"
+    },
+    "882000129": {
+      "kind": "event",
+      "filename": "spd_20250319_bn_list_WOTV_01.png",
+      "source": "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson:23972"
+    },
+    "882000138": {
+      "kind": "summon",
+      "filename": "bnr_20250331_rotation_FFBE_pickup1.png",
+      "source": "source/server/summon/full/9400316.json#/secondary_offer/bonus_rewards/0"
+    },
+    "882000143": {
+      "kind": "event",
+      "filename": "spd_20250331_bn_list_FFBE_01.png",
+      "source": "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson:24026"
+    },
+    "882000148": {
+      "kind": "summon",
+      "filename": "bnr_20250411_rotation_FFBE_pickup.png",
+      "source": "source/server/summon/full/9400320.json#/secondary_offer/bonus_rewards/0"
+    },
+    "882000151": {
+      "kind": "summon",
+      "filename": "bnr_20250421_rotation_FFBE_pickup.png",
+      "source": "source/server/summon/full/9400322.json#/secondary_offer/bonus_rewards/0"
+    },
+    "882000163": {
+      "kind": "summon",
+      "filename": "bnr_20250430_rotation_FFBE_pickup1.png",
+      "source": "source/server/summon/full/9400324.json#/secondary_offer/bonus_rewards/0"
+    },
+    "882000167": {
+      "kind": "event",
+      "filename": "spd_20250430_bn_list_FFBE_01.png",
+      "source": "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson:24080"
+    },
+    "882000170": {
+      "kind": "summon",
+      "filename": "bnr_20250515_rotation_FF5_pickup1.png",
+      "source": "source/server/summon/full/9400328.json#/secondary_offer/bonus_rewards/0"
+    },
+    "882000174": {
+      "kind": "event",
+      "filename": "spd_20250515_bn_list_FF5_01.png",
+      "source": "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson:24134"
+    },
+    "882000183": {
+      "kind": "summon",
+      "filename": "bnr_20250530_rotation_FFBE_pickup1.png",
+      "source": "source/server/summon/full/9400330.json#/secondary_offer/bonus_rewards/0"
+    },
+    "882000187": {
+      "kind": "event",
+      "filename": "spd_20250530_bn_list_FFBE_01.png",
+      "source": "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson:24188"
+    },
+    "882000190": {
+      "kind": "summon",
+      "filename": "bnr_20250616_rotation_FFBE_pickup.png",
+      "source": "source/server/summon/full/9400334.json#/secondary_offer/bonus_rewards/0"
+    },
+    "882000198": {
+      "kind": "summon",
+      "filename": "bnr_20250630_rotation_FFBE_pickup1.png",
+      "source": "source/server/summon/full/9400338.json#/secondary_offer/bonus_rewards/0"
+    },
+    "882000202": {
+      "kind": "event",
+      "filename": "spd_20250630_bn_list_FFBE_01.png",
+      "source": "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson:23697"
+    },
+    "882000207": {
+      "kind": "summon",
+      "filename": "bnr_20250715_rotation_FFBE_pickup.png",
+      "source": "source/server/summon/full/9400340.json#/secondary_offer/bonus_rewards/0"
+    },
+    "882000216": {
+      "kind": "summon",
+      "filename": "bnr_20250731_rotation_FFBE_pickup1.png",
+      "source": "source/server/summon/full/9400342.json#/secondary_offer/bonus_rewards/0"
+    },
+    "882000221": {
+      "kind": "event",
+      "filename": "spd_20250731_bn_list_FFBE_01.png",
+      "source": "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson:23751"
+    },
+    "882000430": {
+      "kind": "summon",
+      "filename": "ffbe-20240620-star-ocean-claude-pickup-english.png",
+      "source": "source/server/summon/full/9400225.json#/secondary_offer/bonus_rewards/0"
+    },
+    "882000433": {
+      "kind": "summon",
+      "filename": "ffbe-20240831-lost-nation-rain-pickup-english.png",
+      "source": "source/server/summon/full/9400229.json#/secondary_offer/bonus_rewards/0"
+    },
+    "882000436": {
+      "kind": "summon",
+      "filename": "ffbe-20240911-lost-nation-fina-pickup-english.png",
+      "source": "source/server/summon/full/9400233.json#/secondary_offer/bonus_rewards/0"
+    },
+    "882000437": {
+      "kind": "summon",
+      "filename": "ffbe-20240920-lost-nation-kog-pickup-english.png",
+      "source": "source/server/summon/full/9400235.json#/secondary_offer/bonus_rewards/0"
+    },
+    "882000439": {
+      "kind": "summon",
+      "filename": "bnr_20241022_rotation_FFBE_pickup1.png",
+      "source": "source/server/summon/full/9400249.json#/secondary_offer/bonus_rewards/0"
+    },
+    "1209001869": {
+      "kind": "native",
+      "filename": "tixexchange_top_ffbeNVfragselectrookiepanel.png",
+      "source": "data/mst_decoded/F_PANEL_QUEST_MST.ndjson:110"
+    },
+    "1209002104": {
+      "kind": "summon",
+      "filename": "43eca28c60532db1a6ebf98bf646c244.png",
+      "source": "source/server/summon/full/9200006.json#/steps/2/bonus_rewards/1"
+    }
+  },
   "shops": {
+    "850001017": {
+      "group": "collaborations",
+      "season": "season4",
+      "release": "2022-11-22",
+      "permanent": false,
+      "currency": "20:106230830",
+      "source": "source/server/summon/index.json#9400101"
+    },
+    "850001019": {
+      "group": "collaborations",
+      "season": "season4",
+      "release": "2024-01-11",
+      "permanent": false,
+      "currency": "20:106233670",
+      "source": "source/server/summon/index.json#9400118"
+    },
+    "850001020": {
+      "group": "collaborations",
+      "season": "season4",
+      "release": "2024-01-19",
+      "permanent": false,
+      "currency": "20:106233740",
+      "source": "source/server/summon/index.json#9400130"
+    },
+    "850001021": {
+      "group": "collaborations",
+      "season": "season4",
+      "release": "2024-02-19",
+      "permanent": false,
+      "currency": "20:106233930",
+      "source": "source/server/summon/index.json#9400136"
+    },
+    "850001022": {
+      "group": "collaborations",
+      "season": "season4",
+      "release": "2024-02-29",
+      "permanent": false,
+      "currency": "20:106234070",
+      "source": "source/server/summon/index.json#9400145"
+    },
+    "850001023": {
+      "group": "season4",
+      "season": "season4",
+      "release": "2024-02-29",
+      "permanent": false,
+      "currency": "20:106234130",
+      "source": "source/server/summon/index.json#9400175"
+    },
+    "850001024": {
+      "group": "collaborations",
+      "season": "season4",
+      "release": "2024-02-29",
+      "permanent": false,
+      "currency": "20:106234120",
+      "source": "source/server/event_archive.json#4500"
+    },
+    "850001025": {
+      "group": "season4",
+      "season": "season4",
+      "release": "2024-08-29",
+      "permanent": false,
+      "currency": "20:1209002104",
+      "source": "source/server/summon/index.json#9200006"
+    },
+    "850001030": {
+      "group": "collaborations",
+      "season": "season4",
+      "release": "2023-08-31",
+      "permanent": false,
+      "currency": "20:106232670",
+      "source": "source/server/summon/index.json#9400182"
+    },
+    "850001031": {
+      "group": "collaborations",
+      "season": "season4",
+      "release": "2023-09-11",
+      "permanent": false,
+      "currency": "20:106232720",
+      "source": "source/server/summon/index.json#9400184"
+    },
+    "850001032": {
+      "group": "season4",
+      "season": "season4",
+      "release": "2023-02-10",
+      "permanent": false,
+      "currency": "20:106231300",
+      "source": "source/server/summon/index.json#9400186"
+    },
+    "850001033": {
+      "group": "season4",
+      "season": "season4",
+      "release": "2023-05-11",
+      "permanent": false,
+      "currency": "20:106231920",
+      "source": "source/server/summon/index.json#9400200"
+    },
+    "850001034": {
+      "group": "season4",
+      "season": "season4",
+      "release": "2023-06-20",
+      "permanent": false,
+      "currency": "20:106232190",
+      "source": "source/server/summon/index.json#9400188"
+    },
+    "850001035": {
+      "group": "season4",
+      "season": "season4",
+      "release": "2023-10-31",
+      "permanent": false,
+      "currency": "20:106233120",
+      "source": "source/server/summon/index.json#9400190"
+    },
+    "850001036": {
+      "group": "season4",
+      "season": "season4",
+      "release": "2021-12-17",
+      "permanent": false,
+      "currency": "20:106229310",
+      "source": "source/server/summon/index.json#9400194"
+    },
+    "850001044": {
+      "group": "season5",
+      "season": "season5",
+      "release": "2024-10-31",
+      "permanent": false,
+      "currency": "20:882000020",
+      "source": "source/server/summon/index.json#9400255"
+    },
+    "850001045": {
+      "group": "season5",
+      "season": "season5",
+      "release": "2024-11-11",
+      "permanent": false,
+      "currency": "20:882000027",
+      "source": "source/server/summon/index.json#9400257"
+    },
+    "850001046": {
+      "group": "season5",
+      "season": "season5",
+      "release": "2024-10-22",
+      "permanent": false,
+      "currency": "20:882000439",
+      "source": "source/server/summon/index.json#9400249"
+    },
+    "850000000": {
+      "group": "season4",
+      "season": "season4",
+      "release": "2023-04-13",
+      "permanent": false,
+      "currency": "20:106230790",
+      "source": "source/server/event_archive.json#4260"
+    },
+    "850000001": {
+      "group": "collaborations",
+      "season": "season3",
+      "release": "2020-11-26",
+      "permanent": false,
+      "currency": "20:106311800",
+      "source": "source/server/event_archive.json#3205"
+    },
+    "850000002": {
+      "group": "season3",
+      "season": "season3",
+      "release": "2021-01-21",
+      "permanent": false,
+      "currency": "20:106312200",
+      "source": "source/server/event_archive.json#3225"
+    },
+    "850000003": {
+      "group": "season3",
+      "season": "season3",
+      "release": "2021-03-18",
+      "permanent": false,
+      "currency": "20:106312700",
+      "source": "source/server/event_archive.json#3246"
+    },
+    "850000004": {
+      "group": "season3",
+      "season": "season3",
+      "release": "2021-04-15",
+      "permanent": false,
+      "currency": "20:106312900",
+      "source": "source/server/event_archive.json#4000"
+    },
+    "850000005": {
+      "group": "season3",
+      "season": "season3",
+      "release": "2021-05-20",
+      "permanent": false,
+      "currency": "20:106313100",
+      "source": "source/server/event_archive.json#4010"
+    },
+    "850000006": {
+      "group": "season3",
+      "season": "season3",
+      "release": "2021-07-08",
+      "permanent": false,
+      "currency": "20:106313200",
+      "source": "source/server/event_archive.json#4020"
+    },
+    "850000007": {
+      "group": "season3",
+      "season": "season3",
+      "release": "2021-07-22",
+      "permanent": false,
+      "currency": "20:106313400",
+      "source": "source/server/event_archive.json#4030"
+    },
+    "850000008": {
+      "group": "season3",
+      "season": "season3",
+      "release": "2021-08-19",
+      "permanent": false,
+      "currency": "20:106313600",
+      "source": "source/server/event_archive.json#4040"
+    },
+    "850000009": {
+      "group": "season3",
+      "season": "season3",
+      "release": "2021-10-07",
+      "permanent": false,
+      "currency": "20:106313800",
+      "source": "source/server/event_archive.json#4050"
+    },
+    "850000010": {
+      "group": "season4",
+      "season": "season4",
+      "release": "2021-12-02",
+      "permanent": false,
+      "currency": "20:106314000",
+      "source": "source/server/event_archive.json#4061"
+    },
+    "850000011": {
+      "group": "season4",
+      "season": "season4",
+      "release": "2022-04-28",
+      "permanent": false,
+      "currency": "20:106315300",
+      "source": "source/server/event_archive.json#4100"
+    },
+    "850000012": {
+      "group": "season4",
+      "season": "season4",
+      "release": "2022-05-19",
+      "permanent": false,
+      "currency": "20:106315500",
+      "source": "source/server/event_archive.json#4121"
+    },
+    "850000013": {
+      "group": "season4",
+      "season": "season4",
+      "release": "2022-06-16",
+      "permanent": false,
+      "currency": "20:106315900",
+      "source": "source/server/event_archive.json#4140"
+    },
+    "850000014": {
+      "group": "season4",
+      "season": "season4",
+      "release": "2022-08-04",
+      "permanent": false,
+      "currency": "20:106316100",
+      "source": "source/server/event_archive.json#4150"
+    },
+    "850000015": {
+      "group": "season4",
+      "season": "season4",
+      "release": "2022-08-25",
+      "permanent": false,
+      "currency": "20:106316300",
+      "source": "source/server/event_archive.json#4160"
+    },
+    "850000016": {
+      "group": "season4",
+      "season": "season4",
+      "release": "2022-10-20",
+      "permanent": false,
+      "currency": "20:106316700",
+      "source": "source/server/event_archive.json#4180"
+    },
+    "850000017": {
+      "group": "collaborations",
+      "season": "season4",
+      "release": "2022-11-04",
+      "permanent": false,
+      "currency": "20:106316800",
+      "source": "source/server/event_archive.json#4190"
+    },
+    "850000018": {
+      "group": "season4",
+      "season": "season4",
+      "release": "2022-12-01",
+      "permanent": false,
+      "currency": "20:106317200",
+      "source": "source/server/event_archive.json#5120"
+    },
+    "850000019": {
+      "group": "season4",
+      "season": "season4",
+      "release": "2024-08-01",
+      "permanent": false,
+      "currency": "20:106324500",
+      "source": "source/server/event_archive.json#4540"
+    },
+    "850000020": {
+      "group": "collaborations",
+      "season": "season4",
+      "release": "2022-06-09",
+      "permanent": false,
+      "currency": "20:235046200",
+      "source": "source/server/event_archive.json#957"
+    },
+    "850000021": {
+      "group": "season4",
+      "season": "season4",
+      "release": "2022-09-01",
+      "permanent": false,
+      "currency": "20:235048400",
+      "source": "source/server/event_archive.json#961"
+    },
+    "850001047": {
+      "group": "season5",
+      "release": "2024-12-27",
+      "permanent": false,
+      "season": "season5",
+      "name": "Papuwa Collaboration Special Exchange (December 2024)",
+      "currency": "20:882000062",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/24"
+    },
+    "850001048": {
+      "group": "season5",
+      "release": "2024-12-31",
+      "permanent": false,
+      "season": "season5",
+      "name": "FFVII Rebirth Special Exchange (January 2025)",
+      "currency": "20:882000067",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/25"
+    },
+    "850001049": {
+      "group": "season5",
+      "release": "2025-01-10",
+      "permanent": false,
+      "season": "season5",
+      "name": "FFVII Rebirth Special Exchange (January 10, 2025)",
+      "currency": "20:882000076",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/26"
+    },
+    "850001050": {
+      "group": "season5",
+      "release": "2025-01-20",
+      "permanent": false,
+      "season": "season5",
+      "name": "Magical Circle Guru Guru Collaboration Special Exchange (January 2025)",
+      "currency": "20:882000078",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/27"
+    },
+    "850001051": {
+      "group": "season5",
+      "release": "2025-01-31",
+      "permanent": false,
+      "season": "season5",
+      "name": "FFIV Special Exchange (February 2025)",
+      "currency": "20:882000091",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/28"
+    },
+    "850001052": {
+      "group": "season5",
+      "release": "2025-02-12",
+      "permanent": false,
+      "season": "season5",
+      "name": "FFIV Special Exchange (February 12, 2025)",
+      "currency": "20:882000099",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/29"
+    },
+    "850001053": {
+      "group": "season5",
+      "release": "2025-02-18",
+      "permanent": false,
+      "season": "season5",
+      "name": "Xenogears Collaboration Special Exchange (February 2025)",
+      "currency": "20:882000102",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/30"
+    },
+    "850001054": {
+      "group": "season5",
+      "release": "2025-02-28",
+      "permanent": false,
+      "season": "season5",
+      "name": "FFIX Special Exchange (March 2025)",
+      "currency": "20:882000115",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/31"
+    },
+    "850001055": {
+      "group": "season5",
+      "release": "2025-03-10",
+      "permanent": false,
+      "season": "season5",
+      "name": "FFIX Special Exchange (March 10, 2025)",
+      "currency": "20:882000122",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/32"
+    },
+    "850001056": {
+      "group": "season5",
+      "release": "2025-03-19",
+      "permanent": false,
+      "season": "season5",
+      "name": "FFBE Special Exchange (March 2025)",
+      "currency": "20:882000125",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/33"
+    },
+    "850001057": {
+      "group": "season5",
+      "release": "2025-03-31",
+      "permanent": false,
+      "season": "season5",
+      "name": "FFBE Special Exchange (April 2025)",
+      "currency": "20:882000138",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/34"
+    },
+    "850001058": {
+      "group": "season5",
+      "release": "2025-04-11",
+      "permanent": false,
+      "season": "season5",
+      "name": "FFBE Special Exchange (April 11, 2025)",
+      "currency": "20:882000148",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/35"
+    },
+    "850001059": {
+      "group": "season5",
+      "release": "2025-04-21",
+      "permanent": false,
+      "season": "season5",
+      "name": "FFBE Special Exchange (April 21, 2025)",
+      "currency": "20:882000151",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/36"
+    },
+    "850001060": {
+      "group": "season5",
+      "release": "2025-04-30",
+      "permanent": false,
+      "season": "season5",
+      "name": "FFBE Special Exchange (May 2025)",
+      "currency": "20:882000163",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/37"
+    },
+    "850001061": {
+      "group": "season5",
+      "release": "2025-05-15",
+      "permanent": false,
+      "season": "season5",
+      "name": "FFV Special Exchange (May 2025)",
+      "currency": "20:882000170",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/38"
+    },
+    "850001062": {
+      "group": "season5",
+      "release": "2025-05-31",
+      "permanent": false,
+      "season": "season5",
+      "name": "FFBE Special Exchange (June 2025)",
+      "currency": "20:882000183",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/39"
+    },
+    "850001063": {
+      "group": "season5",
+      "release": "2025-06-16",
+      "permanent": false,
+      "season": "season5",
+      "name": "FFBE Special Exchange (June 16, 2025)",
+      "currency": "20:882000190",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/40"
+    },
+    "850001064": {
+      "group": "season5",
+      "release": "2025-06-30",
+      "permanent": false,
+      "season": "season5",
+      "name": "FFBE Special Exchange (July 2025)",
+      "currency": "20:882000198",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/41"
+    },
+    "850001066": {
+      "group": "season5",
+      "release": "2025-07-31",
+      "permanent": false,
+      "season": "season5",
+      "name": "FFBE Special Exchange (August 2025)",
+      "currency": "20:882000216",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/43"
+    },
+    "850001067": {
+      "group": "season5",
+      "release": "2024-12-20",
+      "permanent": false,
+      "season": "season5",
+      "name": "FFBE Special Exchange (December 2024)",
+      "currency": "20:882000055",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/23"
+    },
+    "850001065": {
+      "group": "season5",
+      "release": "2025-07-15",
+      "permanent": false,
+      "season": "season5",
+      "name": "FFBE Special Exchange (July 15, 2025)",
+      "currency": "20:882000207",
+      "basis": "Original July 15, 2025 JP exchange and exact curated Step-Up ticket",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/42"
+    },
     "850001037": {
       "name": "Visions of Mana Special Exchange (11/2024)",
       "release": "2024-11-20",
       "group": "collaborations",
       "permanent": false,
-      "source": "https://altema.jp/ffbe/seikenhikubekika"
+      "source": "https://altema.jp/ffbe/seikenhikubekika",
+      "season": "season4",
+      "currency": "20:882000030",
+      "filter_source": "source/server/summon/index.json#9400209"
     },
     "850001038": {
       "name": "FFVIII Special Exchange (12/2024)",
       "release": "2024-11-30",
       "group": "season4",
       "permanent": false,
-      "source": "https://altema.jp/ffbe/ff8hikubekika2"
+      "source": "https://altema.jp/ffbe/ff8hikubekika2",
+      "season": "season4",
+      "currency": "20:882000044",
+      "filter_source": "source/server/summon/index.json#9400213"
     },
     "850001039": {
       "name": "FFVIII Special Exchange (12/9/2024)",
       "release": "2024-12-09",
       "group": "season4",
       "permanent": false,
-      "source": "https://altema.jp/ffbe/ff8hikubekika3"
+      "source": "https://altema.jp/ffbe/ff8hikubekika3",
+      "season": "season4",
+      "currency": "20:882000052",
+      "filter_source": "source/server/summon/index.json#9400217"
     },
     "850001040": {
       "name": "Star Ocean The Second Story R Collaboration Special Exchange (2024/6)",
       "release": "2024-06-20",
       "group": "collaborations",
       "permanent": false,
-      "source": "https://altema.jp/ffbe/sogachahikubekika#017"
+      "source": "https://altema.jp/ffbe/sogachahikubekika#017",
+      "season": "season4",
+      "currency": "20:882000430",
+      "filter_source": "source/server/summon/index.json#9400225"
     },
     "850001041": {
       "name": "FFBE Special Exchange (2024/9)",
       "release": "2024-08-31",
       "group": "season4",
       "permanent": false,
-      "source": "https://altema.jp/ffbe/FFBE9hikubekika#017"
+      "source": "https://altema.jp/ffbe/FFBE9hikubekika#017",
+      "season": "season4",
+      "currency": "20:882000433",
+      "filter_source": "source/server/summon/index.json#9400229"
     },
     "850001042": {
       "name": "FFBE Special Exchange (2024/9/11)",
       "release": "2024-09-11",
       "group": "season4",
       "permanent": false,
-      "source": "https://altema.jp/ffbe/FFBE9hikubekika2#017"
+      "source": "https://altema.jp/ffbe/FFBE9hikubekika2#017",
+      "season": "season4",
+      "currency": "20:882000436",
+      "filter_source": "source/server/summon/index.json#9400233"
     },
     "850001043": {
       "name": "FFBE Special Exchange (2024/9/20)",
       "release": "2024-09-20",
       "group": "season4",
       "permanent": false,
-      "source": "https://altema.jp/ffbe/FFBE9hikubekika3#017"
+      "source": "https://altema.jp/ffbe/FFBE9hikubekika3#017",
+      "season": "season4",
+      "currency": "20:882000437",
+      "filter_source": "source/server/summon/index.json#9400235"
     },
     "7000009": {
       "group": "season2",
@@ -15830,6 +16788,145 @@
       "name": "Mystery Crystal Exchange",
       "currency": "Mystery Crystal",
       "source": "https://www.jp.square-enix.com/FFBE/blog/2021/09/update0831.html"
+    },
+    "850001082": {
+      "group": "season5",
+      "release": "2025-07-31",
+      "permanent": false,
+      "season": "season5",
+      "name": "The Elite Caledfwlch Unit NV Fragment Exchange",
+      "currency": "20:882000221",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/14"
+    },
+    "850001068": {
+      "group": "season5",
+      "release": "2024-10-31",
+      "permanent": false,
+      "season": "season5",
+      "name": "Cactuar Family's Visit NV Fragment Exchange",
+      "currency": "20:882000025",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/0"
+    },
+    "850001069": {
+      "group": "collaborations",
+      "release": "2024-11-20",
+      "permanent": false,
+      "season": "season5",
+      "name": "The Alm and Her Guardian's Journey NV Fragment Exchange",
+      "currency": "20:882000035",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/1",
+      "provenance": "source/server/event_archive.json, existing Collab and Season 5 classification for area 4650."
+    },
+    "850001070": {
+      "group": "season5",
+      "release": "2024-11-30",
+      "permanent": false,
+      "season": "season5",
+      "name": "Battle of the Gardens NV Fragment Exchange",
+      "currency": "20:882000049",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/2"
+    },
+    "850001071": {
+      "group": "season5",
+      "release": "2024-12-31",
+      "permanent": false,
+      "season": "season5",
+      "name": "Searching for the Black Materia NV Fragment Exchange",
+      "currency": "20:882000071",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/3"
+    },
+    "850001072": {
+      "group": "collaborations",
+      "release": "2025-01-20",
+      "permanent": false,
+      "season": "season5",
+      "name": "The Adventures of the Hero and the Guru Guru User NV Fragment Exchange",
+      "currency": "20:882000082",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/4",
+      "provenance": "source/server/event_archive.json, existing Collab and Season 5 classification for area 4680."
+    },
+    "850001073": {
+      "group": "season5",
+      "release": "2025-01-31",
+      "permanent": false,
+      "season": "season5",
+      "name": "The Reawakened Giant of Babil NV Fragment Exchange",
+      "currency": "20:882000096",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/5"
+    },
+    "850001074": {
+      "group": "collaborations",
+      "release": "2025-02-18",
+      "permanent": false,
+      "season": "season5",
+      "name": "Collapse and Overcoming NV Fragment Exchange",
+      "currency": "20:882000106",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/6",
+      "provenance": "source/server/event_archive.json, existing Collab and Season 5 classification for area 4700."
+    },
+    "850001075": {
+      "group": "season5",
+      "release": "2025-02-28",
+      "permanent": false,
+      "season": "season5",
+      "name": "Tracing the Planet's Memories NV Fragment Exchange",
+      "currency": "20:882000119",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/7"
+    },
+    "850001076": {
+      "group": "collaborations",
+      "release": "2025-03-19",
+      "permanent": false,
+      "season": "season5",
+      "name": "A Tale for the Ages NV Fragment Exchange",
+      "currency": "20:882000129",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/8",
+      "provenance": "source/server/event_archive.json, existing Collab and Season 5 classification for area 4720."
+    },
+    "850001077": {
+      "group": "season5",
+      "release": "2025-03-31",
+      "permanent": false,
+      "season": "season5",
+      "name": "The Encroaching Army of Chaos NV Fragment Exchange",
+      "currency": "20:882000143",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/9"
+    },
+    "850001078": {
+      "group": "season5",
+      "release": "2025-04-30",
+      "permanent": false,
+      "season": "season5",
+      "name": "Conspiracy Afoot in the Empire NV Fragment Exchange",
+      "currency": "20:882000167",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/10"
+    },
+    "850001079": {
+      "group": "season5",
+      "release": "2025-05-15",
+      "permanent": false,
+      "season": "season5",
+      "name": "Clash on the Big Bridge NV Fragment Exchange",
+      "currency": "20:882000174",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/11"
+    },
+    "850001080": {
+      "group": "season5",
+      "release": "2025-05-31",
+      "permanent": false,
+      "season": "season5",
+      "name": "The Rampaging Elites of the Empire NV Fragment Exchange",
+      "currency": "20:882000187",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/12"
+    },
+    "850001081": {
+      "group": "season5",
+      "release": "2025-06-30",
+      "permanent": false,
+      "season": "season5",
+      "name": "The True Hollow Keepers NV Fragment Exchange",
+      "currency": "20:882000202",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/13"
     }
   },
   "summons": {

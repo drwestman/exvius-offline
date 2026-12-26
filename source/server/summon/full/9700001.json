@@ -1,0 +1,119 @@
+{
+  "region": "jp",
+  "type": "friend",
+  "exe_type": "friend",
+  "cost": {
+    "kind": "friend_point",
+    "amount": 200
+  },
+  "draws": 1,
+  "schedule": {
+    "disp_order": 1,
+    "banner_type": 0,
+    "window": {
+      "from": "2026-01-01 00:00:00",
+      "to": "2030-12-31 23:59:59"
+    }
+  },
+  "art": {
+    "banner": "promo_units_summon.png",
+    "detail_banner": "promo_units_summon.png",
+    "anime_file": "gacha_animation",
+    "anime_name": "gacha_moogle_normal/anime",
+    "img_btn": "gacha_btn_n"
+  },
+  "name_override": true,
+  "permanent": true,
+  "img_btn_primary": "gacha_btn_n_default_l",
+  "secondary_offer": {
+    "cost": {
+      "kind": "friend_point",
+      "amount": 2000
+    },
+    "draws": 10,
+    "exe_count": 1,
+    "img_btn": "gacha_btn_n_default_r"
+  },
+  "id": "9700001",
+  "detail_id": "97000011",
+  "name": "Promo Units Summon",
+  "campaign_identity": "offline:promo-units",
+  "source": "authored",
+  "provenance": "approved_offline_adaptation (2026-12-03). New Exvius banner using the verified promotional units and the Standard Summon+ Friend Point prices and equal weighting.",
+  "promo_unit_sources": {
+    "100023605": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_UNIT_MST.ndjson (100023605), https://altema.jp/ffbe/chara/1609. approved_offline_adaptation (2026-12-05), replaces the Madam placeholder in Promo Units Summon.",
+    "100025305": "SITUATION.md:320",
+    "100026505": "SITUATION.md:320",
+    "100028003": "SITUATION.md:320",
+    "100029003": "SITUATION.md:320",
+    "100029105": "SITUATION.md:320",
+    "301000103": "SITUATION.md:320",
+    "256000101": "content/free_event_units.json (unit 256000101), https://magazine.jp.square-enix.com/top/comics/detail/9784757557994/",
+    "257000104": "content/free_event_units.json (unit 257000104), https://www.4gamer.net/games/282/G028200/20181107003/",
+    "401001705": "source/server/summon/full/800370.json, original Global 5-star Reberta. approved_offline_adaptation (2026-12-03), user-approved addition to Promo Units Summon.",
+    "312000505": "Data dump/FFBE JP EOS Archive/ffbe-jp-master/units.json#312000505, original 5-star Duran. approved_offline_adaptation (2026-12-03), user-approved addition to Promo Units Summon.",
+    "312000605": "Data dump/FFBE JP EOS Archive/ffbe-jp-master/units.json#312000605, original 5-star Angela. approved_offline_adaptation (2026-12-03), user-approved addition to Promo Units Summon."
+  },
+  "pool": [
+    {
+      "unit_id": "100023605",
+      "rarity": 5,
+      "rate": 0.08333333333333333
+    },
+    {
+      "unit_id": "100025305",
+      "rarity": 5,
+      "rate": 0.08333333333333333
+    },
+    {
+      "unit_id": "100026505",
+      "rarity": 5,
+      "rate": 0.08333333333333333
+    },
+    {
+      "unit_id": "100028003",
+      "rarity": 3,
+      "rate": 0.08333333333333333
+    },
+    {
+      "unit_id": "100029003",
+      "rarity": 3,
+      "rate": 0.08333333333333333
+    },
+    {
+      "unit_id": "100029105",
+      "rarity": 5,
+      "rate": 0.08333333333333333
+    },
+    {
+      "unit_id": "256000101",
+      "rarity": 1,
+      "rate": 0.08333333333333333
+    },
+    {
+      "unit_id": "257000104",
+      "rarity": 4,
+      "rate": 0.08333333333333333
+    },
+    {
+      "unit_id": "301000103",
+      "rarity": 3,
+      "rate": 0.08333333333333333
+    },
+    {
+      "unit_id": "401001705",
+      "rarity": 5,
+      "rate": 0.08333333333333333
+    },
+    {
+      "unit_id": "312000505",
+      "rarity": 5,
+      "rate": 0.08333333333333333
+    },
+    {
+      "unit_id": "312000605",
+      "rarity": 5,
+      "rate": 0.08333333333333333
+    }
+  ]
+}

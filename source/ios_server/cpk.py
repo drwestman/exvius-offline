@@ -140,7 +140,7 @@ def encode_table(name, columns, rows):
     return b'@UTF' + struct.pack('>I', len(result)) + result
 
 
-def _inspect(read_at: ChunkReader, total_len: int):
+def _inspect(read_at: ChunkReader, total_len: int, *, allow_indexed: bool = False):
     """Validate the supported flat banner pack via a bounded chunk reader."""
     try:
         def chunk(offset, tag):
@@ -161,9 +161,16 @@ def _inspect(read_at: ChunkReader, total_len: int):
             raise ValueError('Invalid CPK header table')
         header = headers[0]
         toc, start, size = (header[key] for key in ('TocOffset', 'ContentOffset', 'ContentSize'))
-        if (header.get('Align') != 8 or any(header.get(key) for key in
-                ('EtocOffset', 'ItocOffset', 'GtocOffset', 'HtocOffset', 'HgtocOffset', 'EnableTocCrc', 'EnableFileCrc', 'CrcMode'))
-                or start + size < total_len or not 0 <= start + size - total_len <= 8
+        disallowed_sections = ('HtocOffset', 'HgtocOffset', 'EnableTocCrc', 'EnableFileCrc', 'CrcMode')
+        if not allow_indexed:
+            disallowed_sections = ('EtocOffset', 'ItocOffset', 'GtocOffset', *disallowed_sections)
+        bounds_ok = (start + size <= total_len + 8) if allow_indexed else (
+            start + size >= total_len and 0 <= start + size - total_len <= 8
+        )
+        align = header.get('Align')
+        align_ok = (type(align) is int and align >= 8 and align & (align - 1) == 0) if allow_indexed else (align == 8)
+        if (not align_ok or any(header.get(key) for key in disallowed_sections)
+                or not bounds_ok
                 or header.get('FileSize', 0) not in (0, total_len)
                 or header.get('TotalDataSize', 0) not in (0, size)):
             raise ValueError('Unsupported CPK layout or size')
@@ -172,7 +179,7 @@ def _inspect(read_at: ChunkReader, total_len: int):
         toc_end = toc + toc_len
         if name != 'CpkTocInfo' or header['Files'] != len(entries) or not header_end <= toc < toc_end <= start:
             raise ValueError('Invalid CPK TOC layout')
-        if header['TocSize'] != toc_end - toc:
+        if not toc_end - toc <= header['TocSize'] <= start - toc:
             raise ValueError('Invalid CPK TOC size')
         expected = {'DirName', 'FileName', 'FileSize', 'ExtractSize', 'FileOffset', 'ID', 'UserString'}
         if {column[0] for column in toc_columns} != expected:
@@ -192,16 +199,16 @@ def _inspect(read_at: ChunkReader, total_len: int):
         raise ValueError(f'Invalid banner CPK: {exc}') from exc
 
 
-def inspect(raw):
+def inspect(raw, *, allow_indexed: bool = False):
     """Validate the supported flat banner pack without extracting or writing it."""
     try:
         total_len = len(raw)
     except TypeError as exc:
         raise ValueError(f'Invalid banner CPK: {exc}') from exc
-    return _inspect(lambda offset, length: raw[offset:offset + length], total_len)
+    return _inspect(lambda offset, length: raw[offset:offset + length], total_len, allow_indexed=allow_indexed)
 
 
-def inspect_stream(stream, size: int):
+def inspect_stream(stream, size: int, *, allow_indexed: bool = False):
     """Validate a flat banner pack from a seekable binary stream without reading payloads."""
     if type(size) is not int or size < 0:
         raise ValueError('Invalid banner CPK: Invalid CPK size')
@@ -220,7 +227,7 @@ def inspect_stream(stream, size: int):
             remaining -= len(block)
         return chunks[0] if len(chunks) == 1 else b''.join(chunks)
 
-    return _inspect(read_at, size)
+    return _inspect(read_at, size, allow_indexed=allow_indexed)
 
 
 def rebuild(raw, additions):

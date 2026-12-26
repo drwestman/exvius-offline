@@ -9,6 +9,7 @@ import unicodedata
 from urllib.parse import urlsplit
 
 DEFAULT = Path(__file__).resolve().parents[2] / 'data/latest.json'
+IGNORED_MANAGED_ENTRIES = frozenset({'static/client/game-assets.apk'})
 POLICY = 1
 SHA = r'[a-f0-9]{64}'
 

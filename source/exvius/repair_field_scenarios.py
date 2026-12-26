@@ -689,6 +689,8 @@ def write_field_ai():
     original = source.read_bytes()
     original_index = source.with_name('PCm9K3no.i').read_bytes()
     content = ROOT/'source/server/content/battle/ai_repairs.json'
+    ai_paths = {'mst/Ver335_PCm9K3no.dat', 'mst/PCm9K3no.i'}
+    other_native_files = []
     wanted = definition['tables']['F_AI_MST']['rows']
     if content.exists():
         prior = json.loads(content.read_text(encoding='utf8'))
@@ -696,13 +698,14 @@ def write_field_ai():
                       if row['8a6gAwN9'] != '204171001')
         definition['provenance'] = {**prior['provenance'], **definition['provenance']}
         files = prior.get('native_overlay',{}).get('files',[])
+        other_native_files = [item for item in files if item['path'] not in ai_paths]
         checked = prior.get('validation',{})
         authored_hash = hashlib.sha256(json.dumps(wanted, sort_keys=True).encode()).hexdigest()
         if (prior.get('tables')==definition['tables'] and prior.get('provenance')==definition['provenance']
                 and checked.get('authored_rows_sha256')==authored_hash
                 and checked.get('source_master_sha256')==hashlib.sha256(original).hexdigest()
                 and checked.get('original_index_sha256')==hashlib.sha256(original_index).hexdigest()
-                and {r['path']for r in files}=={'mst/Ver335_PCm9K3no.dat','mst/PCm9K3no.i'}
+                and ai_paths <= {r['path'] for r in files}
                 and all((ROOT/'data/overlay'/r['path']).is_file() and
                     hashlib.sha256((ROOT/'data/overlay'/r['path']).read_bytes()).hexdigest()==r['sha256']for r in files)):
             print('CHECKPOINT preserved verified field AI ciphertext and paired index')
@@ -735,7 +738,7 @@ def write_field_ai():
     if target.read_bytes()!=output or index_target.read_bytes()!=index:
         raise ValueError('Native AI overlay read-back differs')
     definition['native_overlay'] = {'files':[{'path':p.relative_to(ROOT/'data/overlay').as_posix(),
-        'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}for p in (target,index_target)]}
+        'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}for p in (target,index_target)] + other_native_files}
     definition['validation'] = {'original_ciphertext_lines_unchanged':len(original_rows),
         'own_ai_rules':len(definition['tables']['F_AI_MST']['rows']),
         'authored_rows_sha256':hashlib.sha256(json.dumps(wanted, sort_keys=True).encode()).hexdigest(),

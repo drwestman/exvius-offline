@@ -865,7 +865,8 @@
                     "payload_hex": ""
                   }
                 ],
-                "npc": null
+                "npc": null,
+                "pickup_image": 10000
               }
             ]
           }
@@ -1434,13 +1435,14 @@
   "provenance": {
     "objectives": "Exact retained English F_TEXT_QUEST_SUB_NAME/STORY/DETAIL records.",
     "roles": "Original F_NPC_MST and English F_TEXT_NPC_NAME.",
-    "scripts": "Original GL op38/74/75, NPC plus interaction plus marker arrangement from 131010411 and 131010414.",
+    "scripts": "Original GL op38/74/75, NPC, markers and success/end label offsets from data/client/files/common_lang/sd/event/sub31/Ver20_131010411.cpk and Ver18_131010414.cpk.",
     "rewards": "1000 gil per chain is authored, not recovered retail reward. Original quest 1003009 supplies the 30:0:1000:100:1 contract.",
     "placement": "Nichol uses the vacated early Arsha floor position after flags 10077600 and 10063003. Arsha uses her original poststory position. Manager/worker use original generic NPC positions with identical models. Ring uses the Water Shrine header entry tile (22,24), map 1.",
     "navigation": "Town goals use adjacent native 58px-grid tiles with original collision byte 0: Arsha (13,18) above foot (13,19); worker (2,10) below foot (2,9); manager (9,19) below foot (9,18). Ring mission navigation stays empty because its world-area destination was not recovered.",
     "switches": "New IDs are absent in GL and JP. New bit positions follow JP maxima 1220/525, preserving all previous mappings.",
     "append_format": "Original loadAppendData at 0x1fabcec skips plane writing below version 1015. Version 1014 uses short event IDs and no encounter plane.",
-    "dialogue": "All added speech is authored from preserved objectives, not recovered original dialogue."
+    "dialogue": "All added speech is authored from preserved objectives, not recovered original dialogue.",
+    "pickup_image": "data/client/files/common_lang/sd/event/sub12/Ver29_112010611.cpk, room 55 event 200002, Water of Life. Native ground pickup image and animation in version 1014 layout."
   },
   "native_overlay": {
     "files": [
@@ -1478,19 +1480,19 @@
       },
       {
         "path": "common_lang/sd/event/sub31/Ver1_131010416.cpk",
-        "sha256": "3c78f580d17201a6bf05679ce3740f771ed1644cb38ead409ce30c3014972450"
+        "sha256": "b49a61f68b7fab69c9a25b982d03b965a454c768917f462a5315261948fc5a68"
       },
       {
         "path": "common_lang/sd/event/sub32/Ver1_132010916.cpk",
-        "sha256": "145f88a844648254b0d52d101ec2919470b46dba7cdcedfe5fd93bfb0a98b18b"
+        "sha256": "5fe5b772e080eb51ab200a6cfbda3b272cb59a988434ccf4096a725619892b84"
       },
       {
         "path": "common_lang/sd/event2/sub02/Ver1_550220413.cpk",
-        "sha256": "06f16e4377c091a6a0f4ebbf3a0529c08167e453300dd54930a7404eb0e552bf"
+        "sha256": "51da430c1d475dbd7316bd8be83c858b88f1d2507fe37da3534486f88a837389"
       },
       {
         "path": "common_lang/sd/event2/sub02/Ver1_550220313.cpk",
-        "sha256": "63fe52d1a35a97ea7cfc105cea8fa03d3be36402a4ca1454cc1ce47906729e62"
+        "sha256": "4ea438254807ef58b1c8e501158974864ee4df9e273fc49cb342dd3bc28dcd81"
       },
       {
         "path": "localized_texts/en/Ver6_NMwfx1lf.dat",

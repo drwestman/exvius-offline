@@ -424,7 +424,8 @@
           "limit": 1,
           "reward": "20:293000100:1"
         }
-      ]
+      ],
+      "source": "https://exvius.fandom.com/wiki/EX_Coin"
     },
     {
       "name": "Daily Coin Shop",
@@ -1839,9 +1840,11 @@
           "limit": 1
         },
         {
-          "reward": "60:1000000239:1",
+          "reward": "60:1000000239:1,60:1000000250:1,60:1000000248:1,60:1000000246:1,60:1000000247:1",
           "price": 1000,
-          "limit": 1
+          "limit": 1,
+          "restore_owned_recipe_bundle": true,
+          "provenance": "https://exvius.fandom.com/wiki/Xenostone_Shard"
         },
         {
           "reward": "60:1000000251:1",
@@ -1924,9 +1927,11 @@
           "limit": 1
         },
         {
-          "reward": "60:1000000269:1",
+          "reward": "60:1000000269:1,60:1000000279:1,60:1000000274:1,60:1000000246:1,60:1000000247:1",
           "price": 1000,
-          "limit": 1
+          "limit": 1,
+          "restore_owned_recipe_bundle": true,
+          "provenance": "https://exvius.fandom.com/wiki/Xenostone_Shard"
         },
         {
           "reward": "60:1000000275:1",
@@ -2009,9 +2014,11 @@
           "limit": 1
         },
         {
-          "reward": "60:1000000295:1",
+          "reward": "60:1000000295:1,60:1000000305:1,60:1000000300:1,60:1000000246:1,60:1000000247:1",
           "price": 1000,
-          "limit": 1
+          "limit": 1,
+          "restore_owned_recipe_bundle": true,
+          "provenance": "https://exvius.fandom.com/wiki/Xenostone_Shard"
         },
         {
           "reward": "60:1000000301:1",
@@ -2099,9 +2106,11 @@
           "limit": 1
         },
         {
-          "reward": "60:1000000312:1",
+          "reward": "60:1000000312:1,60:1000000322:1,60:1000000317:1,60:1000000246:1,60:1000000247:1",
           "price": 1000,
-          "limit": 1
+          "limit": 1,
+          "restore_owned_recipe_bundle": true,
+          "provenance": "https://exvius.fandom.com/wiki/Xenostone_Shard"
         },
         {
           "reward": "60:1000000320:1",
@@ -2234,9 +2243,11 @@
           "limit": 1
         },
         {
-          "reward": "60:1000000363:1",
+          "reward": "60:1000000363:1,60:1000000372:1,60:1000000367:1,60:1000000246:1,60:1000000247:1",
           "price": 1000,
-          "limit": 1
+          "limit": 1,
+          "restore_owned_recipe_bundle": true,
+          "provenance": "https://exvius.fandom.com/wiki/Xenostone_Shard"
         },
         {
           "reward": "60:1000000371:1",
@@ -2319,9 +2330,11 @@
           "limit": 1
         },
         {
-          "reward": "60:1000000460:1",
+          "reward": "60:1000000460:1,60:1000000468:1,60:1000000463:1,60:1000000246:1,60:1000000247:1",
           "price": 1000,
-          "limit": 1
+          "limit": 1,
+          "restore_owned_recipe_bundle": true,
+          "provenance": "https://exvius.fandom.com/wiki/Xenostone_Shard"
         },
         {
           "reward": "60:1000000466:1",
@@ -2697,6 +2710,78 @@
           "reward": "60:1000000453:1",
           "price": 2000,
           "limit": 1
+        },
+        {
+          "reward": "20:1209002087:1",
+          "price": 250,
+          "limit": 1,
+          "provenance": "approved_offline_adaptation (2026-12-05), original High Celestite equipment and recipe records"
+        },
+        {
+          "reward": "20:1209002088:1",
+          "price": 250,
+          "limit": 1,
+          "provenance": "approved_offline_adaptation (2026-12-05), original High Celestite equipment and recipe records"
+        },
+        {
+          "reward": "20:1209002089:1",
+          "price": 250,
+          "limit": 1,
+          "provenance": "approved_offline_adaptation (2026-12-05), original High Celestite equipment and recipe records"
+        },
+        {
+          "reward": "60:1000000494:1",
+          "price": 500,
+          "limit": 1,
+          "provenance": "approved_offline_adaptation (2026-12-05), original High Celestite equipment and recipe records"
+        },
+        {
+          "reward": "60:1000000495:1",
+          "price": 500,
+          "limit": 1,
+          "provenance": "approved_offline_adaptation (2026-12-05), original High Celestite equipment and recipe records"
+        },
+        {
+          "reward": "60:1000000496:1",
+          "price": 500,
+          "limit": 1,
+          "provenance": "approved_offline_adaptation (2026-12-05), original High Celestite equipment and recipe records"
+        },
+        {
+          "reward": "60:1000000499:1",
+          "price": 1000,
+          "limit": 1,
+          "provenance": "approved_offline_adaptation (2026-12-05), original High Celestite equipment and recipe records"
+        },
+        {
+          "reward": "60:1000000500:1",
+          "price": 1000,
+          "limit": 1,
+          "provenance": "approved_offline_adaptation (2026-12-05), original High Celestite equipment and recipe records"
+        },
+        {
+          "reward": "60:1000000501:1",
+          "price": 1000,
+          "limit": 1,
+          "provenance": "approved_offline_adaptation (2026-12-05), original High Celestite equipment and recipe records"
+        },
+        {
+          "reward": "60:1000000502:1",
+          "price": 1000,
+          "limit": 1,
+          "provenance": "approved_offline_adaptation (2026-12-05), original High Celestite equipment and recipe records"
+        },
+        {
+          "reward": "60:1000000503:1",
+          "price": 1000,
+          "limit": 1,
+          "provenance": "approved_offline_adaptation (2026-12-05), original High Celestite equipment and recipe records"
+        },
+        {
+          "reward": "60:1000000504:1",
+          "price": 1000,
+          "limit": 1,
+          "provenance": "approved_offline_adaptation (2026-12-05), original High Celestite equipment and recipe records"
         }
       ]
     },
@@ -2997,7 +3082,7 @@
           "label": "Lightning Fragment x25"
         },
         {
-          "reward": "20:250000560:25",
+          "reward": "20:310000620:25",
           "price": 10,
           "limit": 2147483647,
           "label": "Grim Lord Sakura Fragment x25"
@@ -6037,7 +6122,8 @@
             "fragment_item_id": "310001250"
           }
         ]
-      }
+      },
+      "source": "https://exvius.fandom.com/wiki/NV_Fragment_Select_Ticket_(8th_Anniversary)"
     },
     {
       "name": "NV Materials",
@@ -6182,14 +6268,39 @@
         {
           "price": 100,
           "limit": 2147483647,
+          "reward": "20:882000410:1",
+          "source": "Original Dark Fortress Azure Pearl, moved to the existing NV Materials shop on 2026-11-30 at its standard price."
+        },
+        {
+          "price": 100,
+          "limit": 2147483647,
           "reward": "20:360001600:1"
+        },
+        {
+          "price": 100,
+          "limit": 2147483647,
+          "reward": "20:360000800:1",
+          "source": "https://altema.jp/ffbe/seimeiwoubauzetugi; approved_offline_adaptation (2026-11-28): standard NV Materials terms."
+        },
+        {
+          "price": 100,
+          "limit": 2147483647,
+          "reward": "20:360000900:1",
+          "source": "https://altema.jp/ffbe/ougonnokensi; approved_offline_adaptation (2026-11-28): standard NV Materials terms."
+        },
+        {
+          "price": 100,
+          "limit": 2147483647,
+          "reward": "20:360001200:1",
+          "source": "https://altema.jp/ffbe/meiougorugona; approved_offline_adaptation (2026-11-28): standard NV Materials terms."
         }
       ],
       "awakening_material_provenance": {
         "policy": "approved_offline_adaptation (2026-11-28): Original NV+ materials use the existing NV Materials price and availability.",
         "unit_class_up": "data/mst_decoded/F_UNIT_CLASS_UP_MST.ndjson",
         "price_reference": "Sapphire of Intrigue in the City of Water in NV Materials"
-      }
+      },
+      "source": "approved_offline_adaptation (permanent offline Gil shop)"
     },
     {
       "name": "Tickets",
@@ -6236,7 +6347,8 @@
           "reward": "23:110160:1",
           "reset_daily": true
         }
-      ]
+      ],
+      "source": "approved_offline_adaptation (permanent offline Gil shop)"
     },
     {
       "name": "Fragments",
@@ -6652,7 +6764,8 @@
           "limit": 2147483647,
           "reward": "20:250006900:10"
         }
-      ]
+      ],
+      "source": "approved_offline_adaptation (permanent offline Gil shop)"
     },
     {
       "name": "Boosts",
@@ -6690,7 +6803,8 @@
           "reward": "10:900010501:1",
           "reset_daily": true
         }
-      ]
+      ],
+      "source": "approved_offline_adaptation (permanent offline Gil shop)"
     },
     {
       "name": "Fullmetal Alchemist Collaboration Special Exchange (2023/9)",
@@ -7392,8 +7506,9 @@
         {
           "price": 8,
           "limit": 1,
-          "reward": "20:250036200:50",
-          "label": "Revenge of the Lost Kingdom Ibara Fragment x50"
+          "reward": "20:310001030:50",
+          "provenance": "JP EOS F_ITEM_MST 250036200, Exvius F_NV_EX_CLASS_UP_MST 401014407",
+          "label": "Blade of Vengeance Ibara Fragment x50"
         },
         {
           "price": 8,
@@ -8151,6 +8266,3533 @@
           "price": 1,
           "limit": 2147483647,
           "reward": "20:400000040:1"
+        }
+      ]
+    },
+    {
+      "name": "FFBE 9th Anniversary Special Exchange (November 2024)",
+      "source": "https://altema.jp/ffbe/FFBE9hikubekika6",
+      "currency": [
+        20,
+        "882000020"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "products": [
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810000407:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810000307:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000021:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000022:1"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000282:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250032800:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250021400:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250017400:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250033800:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250033000:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250018800:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250017200:50"
+        },
+        {
+          "price": 5,
+          "limit": 5,
+          "reward": "20:235037300:1"
+        },
+        {
+          "price": 5,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 10,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 2,
+          "limit": 1,
+          "reward": "20:900000001:1"
+        },
+        {
+          "price": 1,
+          "limit": 2,
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "20:106213510:1"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "23:260:1"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "23:110:10"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "10:900020401:1:100:60"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "20:400000040:1"
+        }
+      ]
+    },
+    {
+      "name": "FFBE 9th Anniversary Special Exchange (November 11, 2024)",
+      "source": "https://altema.jp/ffbe/FFBE9hikubekika7",
+      "currency": [
+        20,
+        "882000027"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "products": [
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810000507:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000022:1"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000289:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000290:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250030600:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250023900:50"
+        },
+        {
+          "price": 5,
+          "limit": 5,
+          "reward": "20:235037300:1"
+        },
+        {
+          "price": 5,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 10,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 2,
+          "limit": 1,
+          "reward": "20:900000001:1"
+        },
+        {
+          "price": 1,
+          "limit": 2,
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "20:106213510:1"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "23:260:1"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "23:110:10"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "10:900020401:1:100:60"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "20:400000040:1"
+        }
+      ]
+    },
+    {
+      "name": "FFBE 9th Anniversary Special Exchange (October 22, 2024)",
+      "source": "https://altema.jp/ffbe/FFBE9hikubekika5",
+      "currency": [
+        20,
+        "882000439"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "products": [
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810000107:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810000207:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000010:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000011:1"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000292:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000283:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250031700:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250025400:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250033900:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250033200:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250031500:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250023900:50"
+        },
+        {
+          "price": 5,
+          "limit": 5,
+          "reward": "20:235037300:1"
+        },
+        {
+          "price": 5,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 10,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 2,
+          "limit": 1,
+          "reward": "20:900000001:1"
+        },
+        {
+          "price": 1,
+          "limit": 2,
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "20:106213510:1"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "23:260:1"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "23:110:10"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "10:900020401:1:100:60"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "20:400000040:1"
+        }
+      ]
+    },
+    {
+      "name": "Papuwa Collaboration Special Exchange (December 2024)",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/24",
+      "currency": [
+        20,
+        "882000062"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "products": [
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810001507:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810001607:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000063:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000064:1"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000307:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000301:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000280:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000304:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000302:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000295:50"
+        },
+        {
+          "price": 5,
+          "limit": 5,
+          "reward": "20:235037300:1"
+        },
+        {
+          "price": 5,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 10,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 2,
+          "limit": 1,
+          "reward": "20:900000001:1"
+        },
+        {
+          "price": 1,
+          "limit": 2,
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "20:106213510:1"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "23:260:1"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "23:110:10"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "10:900020401:1:100:60"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "20:400000040:1"
+        }
+      ]
+    },
+    {
+      "name": "FFVII Rebirth Special Exchange (January 2025)",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/25",
+      "currency": [
+        20,
+        "882000067"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "products": [
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810001707:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810001807:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000068:1"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000311:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000305:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000289:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000310:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000303:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250033000:50"
+        },
+        {
+          "price": 5,
+          "limit": 5,
+          "reward": "20:235037300:1"
+        },
+        {
+          "price": 5,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 10,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 2,
+          "limit": 1,
+          "reward": "20:900000001:1"
+        },
+        {
+          "price": 1,
+          "limit": 2,
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "20:106213510:1"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "23:260:1"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "23:110:10"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "10:900020401:1:100:60"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "20:400000040:1"
+        }
+      ]
+    },
+    {
+      "name": "FFVII Rebirth Special Exchange (January 10, 2025)",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/26",
+      "currency": [
+        20,
+        "882000076"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "products": [
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810002007:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810001907:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000077:1"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000068:1"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000312:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000308:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000290:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000309:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000300:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000282:50"
+        },
+        {
+          "price": 5,
+          "limit": 5,
+          "reward": "20:235037300:1"
+        },
+        {
+          "price": 5,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 10,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 2,
+          "limit": 1,
+          "reward": "20:900000001:1"
+        },
+        {
+          "price": 1,
+          "limit": 2,
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "20:106213510:1"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "23:260:1"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "23:110:10"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "10:900020401:1:100:60"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "20:400000040:1"
+        }
+      ]
+    },
+    {
+      "name": "Magical Circle Guru Guru Collaboration Special Exchange (January 2025)",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/27",
+      "currency": [
+        20,
+        "882000078"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "products": [
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810002207:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810002107:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000079:1"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000313:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000302:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000282:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000307:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000304:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000295:50"
+        },
+        {
+          "price": 5,
+          "limit": 5,
+          "reward": "20:235037300:1"
+        },
+        {
+          "price": 5,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 10,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 2,
+          "limit": 1,
+          "reward": "20:900000001:1"
+        },
+        {
+          "price": 1,
+          "limit": 2,
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "20:106213510:1"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "23:260:1"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "23:110:10"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "10:900020401:1:100:60"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "20:400000040:1"
+        }
+      ]
+    },
+    {
+      "name": "FFIV Special Exchange (February 2025)",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/28",
+      "currency": [
+        20,
+        "882000091"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "products": [
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810002407:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810002307:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000092:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000093:1"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000310:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000303:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250033200:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000304:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000301:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000282:50"
+        },
+        {
+          "price": 5,
+          "limit": 5,
+          "reward": "20:235037300:1"
+        },
+        {
+          "price": 5,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 10,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 2,
+          "limit": 1,
+          "reward": "20:900000001:1"
+        },
+        {
+          "price": 1,
+          "limit": 2,
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "20:106213510:1"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "23:260:1"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "23:110:10"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "10:900020401:1:100:60"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "20:400000040:1"
+        }
+      ]
+    },
+    {
+      "name": "FFIV Special Exchange (February 12, 2025)",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/29",
+      "currency": [
+        20,
+        "882000099"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "products": [
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810002507:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000100:1"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000309:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000302:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "10:892000030:1"
+        },
+        {
+          "price": 5,
+          "limit": 5,
+          "reward": "20:235037300:1"
+        },
+        {
+          "price": 5,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 10,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 2,
+          "limit": 1,
+          "reward": "20:900000001:1"
+        },
+        {
+          "price": 1,
+          "limit": 2,
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "20:106213510:1"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "23:260:1"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "23:110:10"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "10:900020401:1:100:60"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "20:400000040:1"
+        }
+      ]
+    },
+    {
+      "name": "Xenogears Collaboration Special Exchange (February 2025)",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/30",
+      "currency": [
+        20,
+        "882000102"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "products": [
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810002807:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810002707:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000103:1"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000305:25"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000300:25"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250029500:25"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000308:25"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000303:25"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250029200:25"
+        },
+        {
+          "price": 5,
+          "limit": 5,
+          "reward": "20:235037300:1"
+        },
+        {
+          "price": 5,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 10,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 2,
+          "limit": 1,
+          "reward": "20:900000001:1"
+        },
+        {
+          "price": 1,
+          "limit": 2,
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "20:106213510:1"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "23:260:1"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "23:110:10"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "10:900020401:1:100:60"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "20:400000040:1"
+        }
+      ]
+    },
+    {
+      "name": "FFIX Special Exchange (March 2025)",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/31",
+      "currency": [
+        20,
+        "882000115"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "products": [
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810002907:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810003007:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000116:1"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000311:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000307:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000294:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000310:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000304:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250033500:50"
+        },
+        {
+          "price": 5,
+          "limit": 5,
+          "reward": "20:235037300:1"
+        },
+        {
+          "price": 5,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 10,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 2,
+          "limit": 1,
+          "reward": "20:900000001:1"
+        },
+        {
+          "price": 1,
+          "limit": 2,
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "20:106213510:1"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "23:260:1"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "23:110:10"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "10:900020401:1:100:60"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "20:400000040:1"
+        }
+      ]
+    },
+    {
+      "name": "FFIX Special Exchange (March 10, 2025)",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/32",
+      "currency": [
+        20,
+        "882000122"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "products": [
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810003207:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000123:1"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000312:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000305:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250034000:50"
+        },
+        {
+          "price": 5,
+          "limit": 5,
+          "reward": "20:235037300:1"
+        },
+        {
+          "price": 5,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 10,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 2,
+          "limit": 1,
+          "reward": "20:900000001:1"
+        },
+        {
+          "price": 1,
+          "limit": 2,
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "20:106213510:1"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "23:260:1"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "23:110:10"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "10:900020401:1:100:60"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "20:400000040:1"
+        }
+      ]
+    },
+    {
+      "name": "FFBE Special Exchange (March 2025)",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/33",
+      "currency": [
+        20,
+        "882000125"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "products": [
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810003307:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810003407:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000126:1"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000313:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000308:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000298:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000307:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000302:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000289:50"
+        },
+        {
+          "price": 5,
+          "limit": 5,
+          "reward": "20:235037300:1"
+        },
+        {
+          "price": 5,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 10,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 2,
+          "limit": 1,
+          "reward": "20:900000001:1"
+        },
+        {
+          "price": 1,
+          "limit": 2,
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "20:106213510:1"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "23:260:1"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "23:110:10"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "10:900020401:1:100:60"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "20:400000040:1"
+        }
+      ]
+    },
+    {
+      "name": "FFBE Special Exchange (April 2025)",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/34",
+      "currency": [
+        20,
+        "882000138"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "products": [
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810003507:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810003607:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000139:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000140:1"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000333:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000312:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000301:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000317:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000309:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000303:50"
+        },
+        {
+          "price": 5,
+          "limit": 5,
+          "reward": "20:235037300:1"
+        },
+        {
+          "price": 5,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 10,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 2,
+          "limit": 1,
+          "reward": "20:900000001:1"
+        },
+        {
+          "price": 1,
+          "limit": 2,
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "20:106213510:1"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "23:260:1"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "23:110:10"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "10:900020401:1:100:60"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "20:400000040:1"
+        }
+      ]
+    },
+    {
+      "name": "FFBE Special Exchange (April 11, 2025)",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/35",
+      "currency": [
+        20,
+        "882000148"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "products": [
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810003707:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000149:1"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000313:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000308:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000302:50"
+        },
+        {
+          "price": 5,
+          "limit": 5,
+          "reward": "20:235037300:1"
+        },
+        {
+          "price": 5,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 10,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 2,
+          "limit": 1,
+          "reward": "20:900000001:1"
+        },
+        {
+          "price": 1,
+          "limit": 2,
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "20:106213510:1"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "23:260:1"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "23:110:10"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "10:900020401:1:100:60"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "20:400000040:1"
+        }
+      ]
+    },
+    {
+      "name": "FFBE Special Exchange (April 21, 2025)",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/36",
+      "currency": [
+        20,
+        "882000151"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "products": [
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810003807:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000152:1"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000311:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000310:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000304:50"
+        },
+        {
+          "price": 5,
+          "limit": 5,
+          "reward": "20:235037300:1"
+        },
+        {
+          "price": 5,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 10,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 2,
+          "limit": 1,
+          "reward": "20:900000001:1"
+        },
+        {
+          "price": 1,
+          "limit": 2,
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "20:106213510:1"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "23:260:1"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "23:110:10"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "10:900020401:1:100:60"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "20:400000040:1"
+        }
+      ]
+    },
+    {
+      "name": "FFBE Special Exchange (May 2025)",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/37",
+      "currency": [
+        20,
+        "882000163"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "products": [
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810003907:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810004007:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000164:1"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000317:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000309:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000303:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000318:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000305:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250033900:50"
+        },
+        {
+          "price": 5,
+          "limit": 5,
+          "reward": "20:235037300:1"
+        },
+        {
+          "price": 5,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 10,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 2,
+          "limit": 1,
+          "reward": "20:900000001:1"
+        },
+        {
+          "price": 1,
+          "limit": 2,
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "20:106213510:1"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "23:260:1"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "23:110:10"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "10:900020401:1:100:60"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "20:400000040:1"
+        }
+      ]
+    },
+    {
+      "name": "FFV Special Exchange (May 2025)",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/38",
+      "currency": [
+        20,
+        "882000170"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "products": [
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810004107:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000171:1"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000319:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000308:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000280:50"
+        },
+        {
+          "price": 5,
+          "limit": 5,
+          "reward": "20:235037300:1"
+        },
+        {
+          "price": 5,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 10,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 2,
+          "limit": 1,
+          "reward": "20:900000001:1"
+        },
+        {
+          "price": 1,
+          "limit": 2,
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "20:106213510:1"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "23:260:1"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "23:110:10"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "10:900020401:1:100:60"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "20:400000040:1"
+        }
+      ]
+    },
+    {
+      "name": "FFBE Special Exchange (June 2025)",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/39",
+      "currency": [
+        20,
+        "882000183"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "products": [
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810004307:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810004407:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000184:1"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000323:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000307:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000282:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000333:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000305:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250033100:50"
+        },
+        {
+          "price": 5,
+          "limit": 5,
+          "reward": "20:235037300:1"
+        },
+        {
+          "price": 5,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 10,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 2,
+          "limit": 1,
+          "reward": "20:900000001:1"
+        },
+        {
+          "price": 1,
+          "limit": 2,
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "20:106213510:1"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "23:260:1"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "23:110:10"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "10:900020401:1:100:60"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "20:400000040:1"
+        }
+      ]
+    },
+    {
+      "name": "FFBE Special Exchange (June 16, 2025)",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/40",
+      "currency": [
+        20,
+        "882000190"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "products": [
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810004507:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000191:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810003907:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810004007:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810003807:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810003507:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810003607:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810003407:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810003207:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810002007:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810001707:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810001307:1"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000312:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000310:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000294:50"
+        },
+        {
+          "price": 5,
+          "limit": 5,
+          "reward": "20:235037300:1"
+        },
+        {
+          "price": 5,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 10,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 2,
+          "limit": 1,
+          "reward": "20:900000001:1"
+        },
+        {
+          "price": 1,
+          "limit": 2,
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "20:106213510:1"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "23:260:1"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "23:110:10"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "10:900020401:1:100:60"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "20:400000040:1"
+        }
+      ]
+    },
+    {
+      "name": "FFBE Special Exchange (July 2025)",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/41",
+      "currency": [
+        20,
+        "882000198"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "products": [
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810004707:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810004607:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000199:1"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000329:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000319:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000303:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000331:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000311:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000308:50"
+        },
+        {
+          "price": 5,
+          "limit": 5,
+          "reward": "20:235037300:1"
+        },
+        {
+          "price": 5,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 10,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 2,
+          "limit": 1,
+          "reward": "20:900000001:1"
+        },
+        {
+          "price": 1,
+          "limit": 2,
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "20:106213510:1"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "23:260:1"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "23:110:10"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "10:900020401:1:100:60"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "20:400000040:1"
+        }
+      ]
+    },
+    {
+      "name": "FFBE Special Exchange (July 15, 2025)",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/42",
+      "currency": [
+        20,
+        "882000207"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "products": [
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810004807:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000208:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810004307:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810004407:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810004007:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810003807:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810003507:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810002507:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810002407:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810002307:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810001907:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810001707:1"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000325:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000310:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000289:50"
+        },
+        {
+          "price": 5,
+          "limit": 5,
+          "reward": "20:235037300:1"
+        },
+        {
+          "price": 5,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 10,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 2,
+          "limit": 1,
+          "reward": "20:900000001:1"
+        },
+        {
+          "price": 1,
+          "limit": 2,
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "20:106213510:1"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "23:260:1"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "23:110:10"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "10:900020401:1:100:60"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "20:400000040:1"
+        }
+      ]
+    },
+    {
+      "name": "FFBE Special Exchange (August 2025)",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/43",
+      "currency": [
+        20,
+        "882000216"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "products": [
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810004907:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810005007:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000217:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000218:1"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000343:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000317:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000305:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000337:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000323:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000311:50"
+        },
+        {
+          "price": 5,
+          "limit": 5,
+          "reward": "20:235037300:1"
+        },
+        {
+          "price": 5,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 10,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 2,
+          "limit": 1,
+          "reward": "20:900000001:1"
+        },
+        {
+          "price": 1,
+          "limit": 2,
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "20:106213510:1"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "23:260:1"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "23:110:10"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "10:900020401:1:100:60"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "20:400000040:1"
+        }
+      ]
+    },
+    {
+      "name": "FFBE Special Exchange (December 2024)",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/23",
+      "currency": [
+        20,
+        "882000055"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "products": [
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:810001307:1"
+        },
+        {
+          "price": 12,
+          "limit": 1,
+          "reward": "10:401014507:1"
+        },
+        {
+          "price": 2,
+          "limit": 5,
+          "reward": "20:882000056:1"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000303:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:882000300:50"
+        },
+        {
+          "price": 8,
+          "limit": 1,
+          "reward": "20:250034000:50"
+        },
+        {
+          "price": 5,
+          "limit": 5,
+          "reward": "20:235037300:1"
+        },
+        {
+          "price": 5,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 10,
+          "limit": 2,
+          "reward": "20:235037700:1"
+        },
+        {
+          "price": 2,
+          "limit": 1,
+          "reward": "20:900000001:1"
+        },
+        {
+          "price": 1,
+          "limit": 2,
+          "reward": "10:906000105:1:100:1:1000:0:0:1100000100"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "20:106213510:1"
+        },
+        {
+          "price": 1,
+          "limit": 10,
+          "reward": "23:260:1"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "23:110:10"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "10:900020401:1:100:60"
+        },
+        {
+          "price": 1,
+          "limit": 2147483647,
+          "reward": "20:400000040:1"
+        }
+      ]
+    },
+    {
+      "name": "Cactuar Family's Visit NV Fragment Exchange",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/0",
+      "currency": [
+        20,
+        "882000025"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-event-fragment-exchange",
+      "products": [
+        {
+          "reward": "20:250032900:50",
+          "price": 1,
+          "limit": 1,
+          "label": "Red XIII Fragment",
+          "source_key": "JP:event-fragments:464001:currency:106236050:product:fragment:250032900"
+        },
+        {
+          "reward": "20:250006600:50",
+          "price": 1,
+          "limit": 1,
+          "label": "Knights of Grandshelt Fragment",
+          "source_key": "JP:event-fragments:464001:currency:106236050:product:fragment:250006600"
+        },
+        {
+          "reward": "20:250031500:50",
+          "price": 1,
+          "limit": 1,
+          "label": "Unshakable Loyalty Basch Fragment",
+          "source_key": "JP:event-fragments:464001:currency:106236050:product:fragment:250031500"
+        },
+        {
+          "reward": "20:250006300:50",
+          "price": 1,
+          "limit": 1,
+          "label": "Fina -The Return- Fragment",
+          "source_key": "JP:event-fragments:464001:currency:106236050:product:fragment:250006300"
+        },
+        {
+          "reward": "20:250018000:50",
+          "price": 1,
+          "limit": 1,
+          "label": "Sorceress's Knight Squall Fragment",
+          "source_key": "JP:event-fragments:464001:currency:106236050:product:fragment:250018000"
+        },
+        {
+          "reward": "20:250007600:50",
+          "price": 1,
+          "limit": 1,
+          "label": "Fledgling Warrior Fragment",
+          "source_key": "JP:event-fragments:464001:currency:106236050:product:fragment:250007600"
+        },
+        {
+          "reward": "20:250017400:50",
+          "price": 1,
+          "limit": 1,
+          "label": "Genesis Fragment",
+          "source_key": "JP:event-fragments:464001:currency:106236050:product:fragment:250017400"
+        },
+        {
+          "reward": "20:250033200:50",
+          "price": 1,
+          "limit": 1,
+          "label": "Clive Rosfield Fragment",
+          "source_key": "JP:event-fragments:464001:currency:106236050:product:fragment:250033200"
+        }
+      ]
+    },
+    {
+      "name": "The Alm and Her Guardian's Journey NV Fragment Exchange",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/1",
+      "currency": [
+        20,
+        "882000035"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-event-fragment-exchange",
+      "products": [
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250000860:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250026000:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250025900:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250026400:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250017700:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250017600:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250003200:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250003100:50"
+        }
+      ]
+    },
+    {
+      "name": "Battle of the Gardens NV Fragment Exchange",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/2",
+      "currency": [
+        20,
+        "882000049"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-event-fragment-exchange",
+      "products": [
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250017900:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250018200:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250032800:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250031500:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:882000282:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250018000:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250007100:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250007000:50"
+        }
+      ]
+    },
+    {
+      "name": "Searching for the Black Materia NV Fragment Exchange",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/3",
+      "currency": [
+        20,
+        "882000071"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-event-fragment-exchange",
+      "products": [
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:882000289:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250033000:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250032900:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250017400:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250001100:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250014400:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250017300:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250014500:50"
+        }
+      ]
+    },
+    {
+      "name": "The Adventures of the Hero and the Guru Guru User NV Fragment Exchange",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/4",
+      "currency": [
+        20,
+        "882000082"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-event-fragment-exchange",
+      "products": [
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250000530:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250021200:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250030600:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:882000282:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:882000292:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250028400:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250007600:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250016700:50"
+        }
+      ]
+    },
+    {
+      "name": "The Reawakened Giant of Babil NV Fragment Exchange",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/5",
+      "currency": [
+        20,
+        "882000096"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-event-fragment-exchange",
+      "products": [
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:882000294:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250033200:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:882000298:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250017300:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250017400:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250024400:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250013000:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250005500:50"
+        }
+      ]
+    },
+    {
+      "name": "Collapse and Overcoming NV Fragment Exchange",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/6",
+      "currency": [
+        20,
+        "882000106"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-event-fragment-exchange",
+      "products": [
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:882000289:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250033900:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250011300:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250034100:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250014000:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250014100:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250033800:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250004800:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250004700:50"
+        }
+      ]
+    },
+    {
+      "name": "Tracing the Planet's Memories NV Fragment Exchange",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/7",
+      "currency": [
+        20,
+        "882000119"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-event-fragment-exchange",
+      "products": [
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250020100:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250000820:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250000810:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250019900:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250020400:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:882000303:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:310001030:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250033500:50"
+        }
+      ]
+    },
+    {
+      "name": "A Tale for the Ages NV Fragment Exchange",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/8",
+      "currency": [
+        20,
+        "882000129"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-event-fragment-exchange",
+      "products": [
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250030700:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:882000295:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250020500:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250007200:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:882000298:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250020700:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250007300:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250000920:50"
+        }
+      ]
+    },
+    {
+      "name": "The Encroaching Army of Chaos NV Fragment Exchange",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/9",
+      "currency": [
+        20,
+        "882000143"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-event-fragment-exchange",
+      "products": [
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250028500:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250018800:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:882000295:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:882000309:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250028600:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250034000:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250022400:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250029600:50"
+        }
+      ]
+    },
+    {
+      "name": "Conspiracy Afoot in the Empire NV Fragment Exchange",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/10",
+      "currency": [
+        20,
+        "882000167"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-event-fragment-exchange",
+      "products": [
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250031500:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250033900:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250016300:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:882000310:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:882000298:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250015600:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250017400:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:882000304:50"
+        }
+      ]
+    },
+    {
+      "name": "Clash on the Big Bridge NV Fragment Exchange",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/11",
+      "currency": [
+        20,
+        "882000174"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-event-fragment-exchange",
+      "products": [
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250017200:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250032500:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250028500:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:882000308:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:882000312:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:882000282:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250018000:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:310001030:50"
+        }
+      ]
+    },
+    {
+      "name": "The Rampaging Elites of the Empire NV Fragment Exchange",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/12",
+      "currency": [
+        20,
+        "882000187"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-event-fragment-exchange",
+      "products": [
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250032500:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250021000:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:882000308:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:882000319:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250033000:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:882000282:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250024800:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250033500:50"
+        }
+      ]
+    },
+    {
+      "name": "The True Hollow Keepers NV Fragment Exchange",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/13",
+      "currency": [
+        20,
+        "882000202"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-event-fragment-exchange",
+      "products": [
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:882000294:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:882000317:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250024200:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250024300:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250018000:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250034000:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250012500:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:882000298:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:882000311:50"
+        }
+      ]
+    },
+    {
+      "name": "The Elite Caledfwlch Unit NV Fragment Exchange",
+      "source": "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/14",
+      "currency": [
+        20,
+        "882000221"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-event-fragment-exchange",
+      "products": [
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:882000305:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250032500:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:882000289:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250030000:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250033900:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:882000280:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:882000323:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:250025000:50"
+        },
+        {
+          "price": 1,
+          "limit": 1,
+          "reward": "20:882000300:50"
+        }
+      ]
+    },
+    {
+      "name": "FFBE Special Exchange (2023/10/22)",
+      "source": "https://altema.jp/ffbe/hametugacha3hikubeki",
+      "currency": [
+        20,
+        "106232980"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "evidence": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_ITEM_MST.ndjson:906; https://altema.jp/ffbe/hametugacha3hikubeki original 12-ticket exchange, original one-unit cap.",
+      "provenance": "Original currency and unit reward restored with the established Exvius permanent exchange shop rules.",
+      "products": [
+        {
+          "reward": "10:100043707:1",
+          "price": 12,
+          "limit": 1,
+          "label": "Rhus -Esper of Destruction-"
+        }
+      ]
+    },
+    {
+      "name": "War of the Visions Special Exchange (2023/11)",
+      "source": "https://altema.jp/ffbe/geneigacha",
+      "currency": [
+        20,
+        "106233170"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "evidence": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_ITEM_MST.ndjson:924; https://altema.jp/ffbe/geneigacha original 12-ticket exchange, original one-unit cap.",
+      "provenance": "Original currency and unit reward restored with the established Exvius permanent exchange shop rules.",
+      "products": [
+        {
+          "reward": "10:339001007:1",
+          "price": 12,
+          "limit": 1,
+          "label": "Alaya Rundall"
+        }
+      ]
+    },
+    {
+      "name": "FFX Special Exchange (2023/12/20)",
+      "source": "https://altema.jp/ffbe/ff10hikubekika3",
+      "currency": [
+        20,
+        "106233460"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "jp_original_scope": "jp-featured-11-exchange",
+      "evidence": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_ITEM_MST.ndjson:953; https://altema.jp/ffbe/ff10hikubekika3 original 12-ticket exchange, original one-unit cap.",
+      "provenance": "Original currency and unit reward restored with the established Exvius permanent exchange shop rules.",
+      "products": [
+        {
+          "reward": "10:210003107:1",
+          "price": 12,
+          "limit": 1,
+          "label": "Burning Blitz Soul Wakka"
+        }
+      ]
+    },
+    {
+      "name": "Plot Waiting in the Snowfield NV Fragment Exchange",
+      "source": "Japan content/Season 5/web-sources/summons/blog-summon-records-1.json (post 3550); https://otakuhatanosii.com/ffbe-376/",
+      "currency": [
+        20,
+        "106234190"
+      ],
+      "category": 5,
+      "reset_months": 0,
+      "provenance": "approved_offline_adaptation 2026-12-06",
+      "products": [
+        {
+          "reward": "20:250028600:50",
+          "price": 1,
+          "limit": 2147483647,
+          "label": "Chaos Bismarck Fragments x50"
+        },
+        {
+          "reward": "20:250023800:50",
+          "price": 1,
+          "limit": 2147483647,
+          "label": "Treasure Hunter Locke Fragments x50"
+        },
+        {
+          "reward": "20:250024800:50",
+          "price": 1,
+          "limit": 2147483647,
+          "label": "Sword Saint Orlandeau Fragments x50"
+        },
+        {
+          "reward": "20:250022600:50",
+          "price": 1,
+          "limit": 2147483647,
+          "label": "Rebel Archer Maria Fragments x50"
+        },
+        {
+          "reward": "20:250019200:50",
+          "price": 1,
+          "limit": 2147483647,
+          "label": "Vermilion Class Zero Cater Fragments x50"
+        },
+        {
+          "reward": "20:250010000:50",
+          "price": 1,
+          "limit": 2147483647,
+          "label": "Emperor of Palamecia Fragments x50"
+        },
+        {
+          "reward": "20:250010100:50",
+          "price": 1,
+          "limit": 2147483647,
+          "label": "Ricard & Wyvern Fragments x50"
+        },
+        {
+          "reward": "20:250000170:50",
+          "price": 1,
+          "limit": 2147483647,
+          "label": "Firion -Neo Vision- Fragments x50"
         }
       ]
     }

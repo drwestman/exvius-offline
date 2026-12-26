@@ -20,14 +20,19 @@ def load(root, pack, *, verify=False, expected=None):
         if expected is not None and policy.digest(raw) != expected:
             raise ValueError('layer record checksum mismatch')
         doc = json.loads(raw)
-        if (set(doc) != {'version', 'archive_sha256', 'archive_size', 'unpacked_size', 'files'}
+        skipped_bytes = doc.get('skipped_bytes', 0)
+        expected_keys = {'version', 'archive_sha256', 'archive_size', 'unpacked_size', 'files'}
+        if 'skipped_bytes' in doc:
+            expected_keys.add('skipped_bytes')
+        if (set(doc) != expected_keys
                 or type(doc['version']) is not int or doc['version'] != 1
                 or doc['archive_sha256'] != pack.sha256 or type(doc['archive_size']) is not int
                 or doc['archive_size'] != pack.size or type(doc['unpacked_size']) is not int
-                or doc['unpacked_size'] != pack.unpacked_size):
+                or doc['unpacked_size'] != pack.unpacked_size
+                or ('skipped_bytes' in doc and (type(skipped_bytes) is not int or skipped_bytes <= 0))):
             raise ValueError('invalid layer metadata')
         content.validate_inventory(doc['files'])
-        if sum(row['size'] for row in doc['files'].values()) != pack.unpacked_size:
+        if sum(row['size'] for row in doc['files'].values()) + skipped_bytes != pack.unpacked_size:
             raise ValueError('expanded layer size mismatch')
         if verify:
             content.verify_files(directory, doc['files'], extras=('layer.json',))
@@ -41,6 +46,8 @@ def members(archive, pack):
     if len(entries) > 100000:
         raise ValueError('Data pack has too many ZIP entries')
     files = {}
+    skipped_seen = set()
+    skipped_bytes = 0
     for entry in entries:
         mode = stat.S_IFMT(entry.external_attr >> 16)
         if entry.flag_bits & 1 or mode not in (0, stat.S_IFREG, stat.S_IFDIR):
@@ -54,14 +61,20 @@ def members(archive, pack):
             continue
         if mode == stat.S_IFDIR:
             raise ValueError('Invalid ZIP directory entry')
+        if entry.filename in policy.IGNORED_MANAGED_ENTRIES:
+            if entry.filename in skipped_seen:
+                raise ValueError('Duplicate data pack entry: ' + entry.filename)
+            skipped_seen.add(entry.filename)
+            skipped_bytes += entry.file_size
+            continue
         relative = policy.destination(entry.filename)
         if relative in files:
             raise ValueError('Duplicate data pack entry: ' + relative)
         files[relative] = entry
     content.validate_inventory({name: {'size': row.file_size, 'sha256': '0' * 64} for name, row in files.items()})
-    if sum(row.file_size for row in files.values()) != pack.unpacked_size:
+    if sum(row.file_size for row in files.values()) + skipped_bytes != pack.unpacked_size:
         raise ValueError('Data pack expanded size disagrees with manifest: ' + pack.id)
-    return files
+    return files, skipped_bytes
 
 
 def _extract(archive, stage, entries):
@@ -95,12 +108,14 @@ def extract(root, pack, archive_path):
     try:
         try:
             with zipfile.ZipFile(archive_path) as archive:
-                entries = members(archive, pack)
+                entries, skipped_bytes = members(archive, pack)
                 files = _extract(archive, stage, entries)
         except (zipfile.BadZipFile, NotImplementedError, RuntimeError) as exc:
             raise ValueError(f'Invalid data pack ZIP {pack.id}: {exc}') from exc
         doc = {'version': 1, 'archive_sha256': pack.sha256, 'archive_size': pack.size,
                'unpacked_size': pack.unpacked_size, 'files': files}
+        if skipped_bytes:
+            doc['skipped_bytes'] = skipped_bytes
         raw = policy.encoded(doc)
         with (stage / 'layer.json').open('wb') as stream:
             stream.write(raw); stream.flush(); os.fsync(stream.fileno())

@@ -1,0 +1,93 @@
+{
+  "id": "9400688",
+  "detail_id": "94006881",
+  "region": "jp",
+  "season": "season5",
+  "type": "normal",
+  "name": "Tracing the Planet's Memories NV Guaranteed Ticket Summon",
+  "name_override": true,
+  "release": "2025-02-28",
+  "tab": "free",
+  "exe_type": "primary",
+  "draws": 1,
+  "art": {
+    "anime_file": "gacha_animation",
+    "anime_name": "gacha_moogle_rare/anime",
+    "img_btn": "gacha_btn_n"
+  },
+  "preview_units": [],
+  "schedule": {
+    "disp_order": 400688,
+    "banner_type": 0,
+    "window": {
+      "from": "2025-02-28 00:00:00",
+      "to": "2099-12-31 23:59:59"
+    }
+  },
+  "cost": {
+    "kind": "item",
+    "amount": 1,
+    "item_id": 882000118,
+    "is_coin": false
+  },
+  "img_btn_primary": "gacha_btn_r_ticket",
+  "pool_authored": true,
+  "pool": [
+    {
+      "unit_id": "891000008",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "401014407",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "216000307",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "209003707",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "209003507",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "209003607",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "209002907",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "209002807",
+      "rarity": 7,
+      "rate": 0.125
+    }
+  ],
+  "source": "Japan content/Season 5/summon-preparation.json#/prepared_offers/281",
+  "sources": [
+    "/rows/39/discovered_offers/4",
+    "/rows/39/discovered_offers/5",
+    "/rows/39/discovered_offers/6",
+    "official:5430"
+  ],
+  "historical_preparation_key": "ticket.event.tracing-star-memories.nv",
+  "historical_offer_family": "event-ticket",
+  "provenance": "Verified JP 8-unit roster from Japan content/Season 5/web-sources/summons/blog-summon-records-3.json (blog:2411, blog:2414; https://otakuhatanosii.com/ffbe-224/) cross-confirmed against permanent_shops.json NV Fragment Exchange. Equal 12.5% per unit.",
+  "_list_only": true,
+  "_list_permanent": false,
+  "guarantee": {
+    "rarity": 7,
+    "count": 1
+  }
+}

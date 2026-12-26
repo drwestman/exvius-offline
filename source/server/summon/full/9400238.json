@@ -1,0 +1,204 @@
+{
+  "id": "9400238",
+  "detail_id": "94002381",
+  "region": "jp",
+  "season": "collaborations",
+  "type": "normal",
+  "name": "【 Visions of Mana Collaboration Celebration 】 Mana Series Collaboration Unit Guaranteed 10 Coin Summon 2024/11",
+  "name_override": true,
+  "release": "2024-11-20",
+  "tab": "free",
+  "exe_type": "primary",
+  "draws": 10,
+  "art": {
+    "anime_file": "gacha_animation",
+    "anime_name": "gacha_moogle_rare/anime",
+    "img_btn": "gacha_btn_n"
+  },
+  "preview_units": [],
+  "schedule": {
+    "disp_order": 400238,
+    "banner_type": 0,
+    "window": {
+      "from": "2024-11-20 17:00:00",
+      "to": "2099-12-31 23:59:59"
+    }
+  },
+  "cost": {
+    "kind": "item",
+    "amount": 5,
+    "item_id": 882000036,
+    "is_coin": true
+  },
+  "img_btn_primary": "gacha_btn_r_ticket",
+  "pool_authored": true,
+  "pool": [
+    {
+      "unit_id": "312000404",
+      "rarity": 4,
+      "rate": 0.32323232323232326
+    },
+    {
+      "unit_id": "312000105",
+      "rarity": 5,
+      "rate": 0.0010705382020824168
+    },
+    {
+      "unit_id": "312000205",
+      "rarity": 5,
+      "rate": 0.0010705382020824168
+    },
+    {
+      "unit_id": "312000305",
+      "rarity": 5,
+      "rate": 0.0010705382020824168
+    },
+    {
+      "unit_id": "820005505",
+      "rarity": 5,
+      "rate": 0.014664906877841326
+    },
+    {
+      "unit_id": "820006605",
+      "rarity": 5,
+      "rate": 0.014664906877841326
+    },
+    {
+      "unit_id": "312000705",
+      "rarity": 5,
+      "rate": 0.014664906877841326
+    },
+    {
+      "unit_id": "312000805",
+      "rarity": 5,
+      "rate": 0.014664906877841326
+    },
+    {
+      "unit_id": "312000905",
+      "rarity": 5,
+      "rate": 0.014664906877841326
+    },
+    {
+      "unit_id": "304000105",
+      "rarity": 5,
+      "rate": 0.011731925502273062
+    },
+    {
+      "unit_id": "304000405",
+      "rarity": 5,
+      "rate": 0.011731925502273062
+    },
+    {
+      "unit_id": "304000204",
+      "rarity": 4,
+      "rate": 0.07676767676767678
+    },
+    {
+      "unit_id": "304000303",
+      "rarity": 3,
+      "rate": 0.45
+    },
+    {
+      "unit_id": "304000607",
+      "rarity": 7,
+      "rate": 0.00625
+    },
+    {
+      "unit_id": "342000407",
+      "rarity": 7,
+      "rate": 0.00625
+    },
+    {
+      "unit_id": "342000307",
+      "rarity": 7,
+      "rate": 0.00625
+    },
+    {
+      "unit_id": "304000707",
+      "rarity": 7,
+      "rate": 0.00625
+    },
+    {
+      "unit_id": "342000107",
+      "rarity": 7,
+      "rate": 0.00625
+    },
+    {
+      "unit_id": "342000207",
+      "rarity": 7,
+      "rate": 0.00625
+    },
+    {
+      "unit_id": "312001007",
+      "rarity": 7,
+      "rate": 0.00625
+    },
+    {
+      "unit_id": "312000717",
+      "rarity": 7,
+      "rate": 0.00625
+    }
+  ],
+  "source": "Japan content/Season 5/summon-preparation.json#/prepared_offers/160",
+  "sources": [
+    "/rows/2/discovered_offers/12",
+    "/rows/2/discovered_offers/244",
+    "blog:1721",
+    "native:F_ITEM_EXPLAIN_MST:line:1219",
+    "native:F_ITEM_MST:line:1219"
+  ],
+  "historical_preparation_key": "coin.mana.2024-11",
+  "historical_offer_family": "coin",
+  "provenance": "Saved JP item and original summon terms, with the exact prepared runtime pool, typed identity and approved odds fill where weights were unpublished.",
+  "_list_only": true,
+  "_list_permanent": false,
+  "purchase_limit": 1,
+  "guarantee_slots": [
+    {
+      "count": 1,
+      "label": "NV",
+      "pool": [
+        {
+          "unit_id": "304000607",
+          "rarity": 7,
+          "rate": 0.125
+        },
+        {
+          "unit_id": "342000407",
+          "rarity": 7,
+          "rate": 0.125
+        },
+        {
+          "unit_id": "342000307",
+          "rarity": 7,
+          "rate": 0.125
+        },
+        {
+          "unit_id": "304000707",
+          "rarity": 7,
+          "rate": 0.125
+        },
+        {
+          "unit_id": "342000107",
+          "rarity": 7,
+          "rate": 0.125
+        },
+        {
+          "unit_id": "342000207",
+          "rarity": 7,
+          "rate": 0.125
+        },
+        {
+          "unit_id": "312001007",
+          "rarity": 7,
+          "rate": 0.125
+        },
+        {
+          "unit_id": "312000717",
+          "rarity": 7,
+          "rate": 0.125
+        }
+      ]
+    }
+  ]
+}

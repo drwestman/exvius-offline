@@ -159,7 +159,9 @@ def main():
                 mission_groups.setdefault(mid, set()).add(group)
                 scenario_links.setdefault(mid, []).append({'scenario': sid, 'group': str(group)})
     field_output = output.with_name('field_group_bindings.json')
+    existing = json.loads(field_output.read_bytes()) if field_output.exists() else {}
     field_output.write_text(json.dumps({
+        **{key: existing[key] for key in ('encounter_fields', 'encounter_field_sources') if key in existing},
         'database_sha256': previous['database_sha256'],
         'note': 'Existing native group IDs referenced in original field map binaries, plus '
                 'the original location_scenario_battle -> scenario_battle_group relationships. '

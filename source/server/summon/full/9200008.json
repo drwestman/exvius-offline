@@ -727,5 +727,31 @@
     "policy": "Global acquisition eligibility; Collaboration, Seasonal and Yes are limited. Only this banner evidenced limited units are permitted. Known future releases are excluded.",
     "original_server_pool_recovered": false
   },
-  "img_btn_primary": "gacha_btns_gold_1"
+  "img_btn_primary": "gacha_btns_gold_1",
+  "secondary_offer": {
+    "cost": {
+      "kind": "lapis",
+      "amount": 5000
+    },
+    "draws": 11,
+    "exe_count": 1,
+    "img_btn": "gacha_btns_gold_11",
+    "guarantee": {
+      "rarity": 5,
+      "count": 1
+    },
+    "bonus_rewards": [
+      {
+        "kind": 20,
+        "id": 1209002138,
+        "count": 1
+      },
+      {
+        "kind": 20,
+        "id": 1209002139,
+        "count": 1
+      }
+    ],
+    "provenance": "data/client/files/en/sd/static_banner/gacha/main/437ed7b5e3b0166da04b446dfd2bf3b1.png data/text_decoded/F_TEXT_ITEM_NAME.ndjson, ds_gacha.cpp GACHA_MULTI_LAPIS"
+  }
 }

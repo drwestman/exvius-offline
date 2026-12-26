@@ -14904,6 +14904,1709 @@
           "name": "Earth Cryst"
         }
       ]
+    },
+    "1310506": {
+      "name": "Mystic Woods",
+      "points": [
+        13101,
+        13102,
+        13103,
+        13104
+      ],
+      "draws": 3,
+      "pool": [
+        {
+          "kind": 20,
+          "id": 203000200,
+          "count": 1,
+          "weight": 100,
+          "name": "Iron Ore"
+        },
+        {
+          "kind": 20,
+          "id": 203000300,
+          "count": 1,
+          "weight": 100,
+          "name": "Silver Ore"
+        },
+        {
+          "kind": 20,
+          "id": 203000400,
+          "count": 1,
+          "weight": 100,
+          "name": "Mythril Ore"
+        },
+        {
+          "kind": 20,
+          "id": 201000800,
+          "count": 1,
+          "weight": 100,
+          "name": "Dark Cryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001600,
+          "count": 1,
+          "weight": 100,
+          "name": "Dark Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201000500,
+          "count": 1,
+          "weight": 100,
+          "name": "Earth Cryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001300,
+          "count": 1,
+          "weight": 100,
+          "name": "Earth Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201000600,
+          "count": 1,
+          "weight": 100,
+          "name": "Wind Cryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001400,
+          "count": 1,
+          "weight": 100,
+          "name": "Wind Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 107000100,
+          "count": 1,
+          "weight": 100,
+          "name": "Magicite Shard"
+        },
+        {
+          "kind": 20,
+          "id": 107000200,
+          "count": 1,
+          "weight": 100,
+          "name": "Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 107001300,
+          "count": 1,
+          "weight": 100,
+          "name": "Green Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 107001800,
+          "count": 1,
+          "weight": 100,
+          "name": "Green Megacite"
+        }
+      ],
+      "map_sources": [
+        {
+          "path": "data/client/files/common_lang/sd/map/31/Ver31_131010400.cpk",
+          "member": "map.bin",
+          "map_bin_sha256": "1884fa19bbecb0cdd72eca81c6a500d3e4154921f6122ac4bddb5c660176291d"
+        }
+      ],
+      "source": "https://exvius.fandom.com/wiki/Mystic_Woods/Exploration",
+      "provenance": "Guide collection pool. Map command 80 identifies the points. approved_offline_adaptation 2026-12-11: three draws per active point, equal item weights."
+    },
+    "1410105": {
+      "name": "Timber Tracks",
+      "points": [
+        14101,
+        14102,
+        14103
+      ],
+      "draws": 3,
+      "pool": [
+        {
+          "kind": 20,
+          "id": 203000200,
+          "count": 1,
+          "weight": 100,
+          "name": "Iron Ore"
+        },
+        {
+          "kind": 20,
+          "id": 203000300,
+          "count": 1,
+          "weight": 100,
+          "name": "Silver Ore"
+        },
+        {
+          "kind": 20,
+          "id": 203000400,
+          "count": 1,
+          "weight": 100,
+          "name": "Mythril Ore"
+        },
+        {
+          "kind": 20,
+          "id": 201000500,
+          "count": 1,
+          "weight": 100,
+          "name": "Earth Cryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001300,
+          "count": 1,
+          "weight": 100,
+          "name": "Earth Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201000800,
+          "count": 1,
+          "weight": 100,
+          "name": "Dark Cryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001600,
+          "count": 1,
+          "weight": 100,
+          "name": "Dark Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201000300,
+          "count": 1,
+          "weight": 100,
+          "name": "Lightning Cryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001100,
+          "count": 1,
+          "weight": 100,
+          "name": "Lightning Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 107000200,
+          "count": 1,
+          "weight": 100,
+          "name": "Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 107001500,
+          "count": 1,
+          "weight": 100,
+          "name": "Black Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 107002000,
+          "count": 1,
+          "weight": 100,
+          "name": "Black Megacite"
+        }
+      ],
+      "map_sources": [
+        {
+          "path": "data/client/files/common_lang/sd/map/41/Ver29_141010100.cpk",
+          "member": "map.bin",
+          "map_bin_sha256": "e6dd9393080769a838123795ecfe0917cc0a563925bc5c5eefacadf7fdf96cf1"
+        }
+      ],
+      "source": "https://exvius.fandom.com/wiki/Timber_Tracks/Exploration",
+      "provenance": "Guide collection pool. Map command 80 identifies the points. approved_offline_adaptation 2026-12-11: three draws per active point, equal item weights."
+    },
+    "1510507": {
+      "name": "Magic Library",
+      "points": [
+        15201,
+        15202,
+        15203,
+        15204
+      ],
+      "draws": 3,
+      "pool": [
+        {
+          "kind": 20,
+          "id": 203000300,
+          "count": 1,
+          "weight": 100,
+          "name": "Silver Ore"
+        },
+        {
+          "kind": 20,
+          "id": 203000400,
+          "count": 1,
+          "weight": 100,
+          "name": "Mythril Ore"
+        },
+        {
+          "kind": 20,
+          "id": 203000500,
+          "count": 1,
+          "weight": 100,
+          "name": "Gold Ore"
+        },
+        {
+          "kind": 20,
+          "id": 201000100,
+          "count": 1,
+          "weight": 100,
+          "name": "Fire Cryst"
+        },
+        {
+          "kind": 20,
+          "id": 201000900,
+          "count": 1,
+          "weight": 100,
+          "name": "Fire Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201000700,
+          "count": 1,
+          "weight": 100,
+          "name": "Light Cryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001500,
+          "count": 1,
+          "weight": 100,
+          "name": "Light Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201000600,
+          "count": 1,
+          "weight": 100,
+          "name": "Wind Cryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001400,
+          "count": 1,
+          "weight": 100,
+          "name": "Wind Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 107000200,
+          "count": 1,
+          "weight": 100,
+          "name": "Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 107001300,
+          "count": 1,
+          "weight": 100,
+          "name": "Green Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 107001800,
+          "count": 1,
+          "weight": 100,
+          "name": "Green Megacite"
+        }
+      ],
+      "map_sources": [
+        {
+          "path": "data/client/files/common_lang/sd/map/51/Ver37_151010500.cpk",
+          "member": "map.bin",
+          "map_bin_sha256": "1ac89d3ca00991a0b42586bc4d8d4fb046f1aac0ba90032f452d284ddaafa5df"
+        }
+      ],
+      "source": "https://exvius.fandom.com/wiki/Magic_Library/Exploration",
+      "provenance": "Guide collection pool. Map command 80 identifies the points. approved_offline_adaptation 2026-12-11: three draws per active point, equal item weights."
+    },
+    "1620806": {
+      "name": "Gronoa Shrine Depths",
+      "points": [
+        16401,
+        16402,
+        16403,
+        16404,
+        16405,
+        16406
+      ],
+      "draws": 3,
+      "pool": [
+        {
+          "kind": 20,
+          "id": 203000300,
+          "count": 1,
+          "weight": 100,
+          "name": "Silver Ore"
+        },
+        {
+          "kind": 20,
+          "id": 203000400,
+          "count": 1,
+          "weight": 100,
+          "name": "Mythril Ore"
+        },
+        {
+          "kind": 20,
+          "id": 203000500,
+          "count": 1,
+          "weight": 100,
+          "name": "Gold Ore"
+        },
+        {
+          "kind": 20,
+          "id": 201000900,
+          "count": 1,
+          "weight": 100,
+          "name": "Fire Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001000,
+          "count": 1,
+          "weight": 100,
+          "name": "Ice Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001100,
+          "count": 1,
+          "weight": 100,
+          "name": "Lightning Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001200,
+          "count": 1,
+          "weight": 100,
+          "name": "Water Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001400,
+          "count": 1,
+          "weight": 100,
+          "name": "Wind Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001300,
+          "count": 1,
+          "weight": 100,
+          "name": "Earth Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001500,
+          "count": 1,
+          "weight": 100,
+          "name": "Light Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001600,
+          "count": 1,
+          "weight": 100,
+          "name": "Dark Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 107000200,
+          "count": 1,
+          "weight": 100,
+          "name": "Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 107002300,
+          "count": 1,
+          "weight": 100,
+          "name": "Violet Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 107002600,
+          "count": 1,
+          "weight": 100,
+          "name": "Violet Megacite"
+        }
+      ],
+      "map_sources": [
+        {
+          "path": "data/client/files/common_lang/sd/map/62/Ver19_162010200.cpk",
+          "member": "map.bin",
+          "map_bin_sha256": "eeadba8e2ad36e8a3773b89199359431feaf6dc21e507241d89a93c23bba2226"
+        }
+      ],
+      "source": "https://exvius.fandom.com/wiki/Gronoa_Shrine_Depths/Exploration",
+      "provenance": "Guide collection pool. Map command 80 identifies the points. approved_offline_adaptation 2026-12-11: three draws per active point, equal item weights."
+    },
+    "1710306": {
+      "name": "Foggy Thicket",
+      "points": [
+        17101,
+        17102,
+        17103,
+        17104
+      ],
+      "draws": 3,
+      "pool": [
+        {
+          "kind": 20,
+          "id": 203000300,
+          "count": 1,
+          "weight": 100,
+          "name": "Silver Ore"
+        },
+        {
+          "kind": 20,
+          "id": 203000400,
+          "count": 1,
+          "weight": 100,
+          "name": "Mythril Ore"
+        },
+        {
+          "kind": 20,
+          "id": 203000500,
+          "count": 1,
+          "weight": 100,
+          "name": "Gold Ore"
+        },
+        {
+          "kind": 20,
+          "id": 201000600,
+          "count": 1,
+          "weight": 100,
+          "name": "Wind Cryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001400,
+          "count": 1,
+          "weight": 100,
+          "name": "Wind Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201000500,
+          "count": 1,
+          "weight": 100,
+          "name": "Earth Cryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001300,
+          "count": 1,
+          "weight": 100,
+          "name": "Earth Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201000700,
+          "count": 1,
+          "weight": 100,
+          "name": "Light Cryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001500,
+          "count": 1,
+          "weight": 100,
+          "name": "Light Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 107000200,
+          "count": 1,
+          "weight": 100,
+          "name": "Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 107001300,
+          "count": 1,
+          "weight": 100,
+          "name": "Green Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 107001800,
+          "count": 1,
+          "weight": 100,
+          "name": "Green Megacite"
+        }
+      ],
+      "map_sources": [
+        {
+          "path": "data/client/files/common_lang/sd/map/71/Ver33_171010300.cpk",
+          "member": "map.bin",
+          "map_bin_sha256": "b9aa8ddbb60edd2d3d6949d63e7ba5f51b366502287d9caa5410453d0f8539e0"
+        }
+      ],
+      "source": "https://exvius.fandom.com/wiki/Foggy_Thicket/Exploration",
+      "provenance": "Guide collection pool. Map command 80 identifies the points. approved_offline_adaptation 2026-12-11: three draws per active point, equal item weights."
+    },
+    "1810606": {
+      "name": "Clouds of Lasting Light",
+      "points": [
+        18201,
+        18202,
+        18203,
+        18204
+      ],
+      "draws": 3,
+      "pool": [
+        {
+          "kind": 20,
+          "id": 203000300,
+          "count": 1,
+          "weight": 100,
+          "name": "Silver Ore"
+        },
+        {
+          "kind": 20,
+          "id": 203000400,
+          "count": 1,
+          "weight": 100,
+          "name": "Mythril Ore"
+        },
+        {
+          "kind": 20,
+          "id": 203000500,
+          "count": 1,
+          "weight": 100,
+          "name": "Gold Ore"
+        },
+        {
+          "kind": 20,
+          "id": 201000200,
+          "count": 1,
+          "weight": 100,
+          "name": "Ice Cryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001000,
+          "count": 1,
+          "weight": 100,
+          "name": "Ice Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201000400,
+          "count": 1,
+          "weight": 100,
+          "name": "Water Cryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001200,
+          "count": 1,
+          "weight": 100,
+          "name": "Water Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201000600,
+          "count": 1,
+          "weight": 100,
+          "name": "Wind Cryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001400,
+          "count": 1,
+          "weight": 100,
+          "name": "Wind Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 107000200,
+          "count": 1,
+          "weight": 100,
+          "name": "Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 107001200,
+          "count": 1,
+          "weight": 100,
+          "name": "Blue Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 107001700,
+          "count": 1,
+          "weight": 100,
+          "name": "Blue Megacite"
+        }
+      ],
+      "map_sources": [
+        {
+          "path": "data/client/files/common_lang/sd/map/81/Ver25_181010600.cpk",
+          "member": "map.bin",
+          "map_bin_sha256": "8ee2b344b9f936cdfe62dd0f1a05f8ea8650ae77bd583e6bd1cf88edf5e08f87"
+        }
+      ],
+      "source": "https://exvius.fandom.com/wiki/Clouds_of_Lasting_Light/Exploration",
+      "provenance": "Guide collection pool. Map command 80 identifies the points. approved_offline_adaptation 2026-12-11: three draws per active point, equal item weights."
+    },
+    "7030101": {
+      "name": "Orbonne Vaults",
+      "points": [
+        70301
+      ],
+      "draws": 3,
+      "pool": [
+        {
+          "kind": 20,
+          "id": 107001500,
+          "count": 1,
+          "weight": 100,
+          "name": "Black Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 107001200,
+          "count": 1,
+          "weight": 100,
+          "name": "Blue Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 107001300,
+          "count": 1,
+          "weight": 100,
+          "name": "Green Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 107002200,
+          "count": 1,
+          "weight": 100,
+          "name": "Orange Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 107002600,
+          "count": 1,
+          "weight": 100,
+          "name": "Violet Megacite"
+        },
+        {
+          "kind": 20,
+          "id": 107001400,
+          "count": 1,
+          "weight": 100,
+          "name": "White Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 107001900,
+          "count": 1,
+          "weight": 100,
+          "name": "White Megacite"
+        },
+        {
+          "kind": 20,
+          "id": 107002100,
+          "count": 1,
+          "weight": 100,
+          "name": "Yellow Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 201001600,
+          "count": 1,
+          "weight": 100,
+          "name": "Dark Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001300,
+          "count": 1,
+          "weight": 100,
+          "name": "Earth Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001500,
+          "count": 1,
+          "weight": 100,
+          "name": "Light Megacryst"
+        }
+      ],
+      "map_sources": [
+        {
+          "path": "data/overlay/common_lang/sd/event/SP/Ver23_70301010101.cpk",
+          "member": "70301010101_event.bin",
+          "map_bin_sha256": "5d9e6aea72da9d958fdf12d36216516f6e2670edbdaf6499d6dd885e5a4aabb0"
+        }
+      ],
+      "source": "https://exvius.fandom.com/wiki/Orbonne_Monastery_Vaults",
+      "provenance": "Guide collection pool (BGN). Map command 80 identifies the points. approved_offline_adaptation 2026-12-11: three draws per active point, equal item weights."
+    },
+    "7030102": {
+      "name": "Orbonne Vaults",
+      "points": [
+        70311,
+        70312,
+        70313
+      ],
+      "draws": 3,
+      "pool": [
+        {
+          "kind": 20,
+          "id": 107002000,
+          "count": 1,
+          "weight": 100,
+          "name": "Black Megacite"
+        },
+        {
+          "kind": 20,
+          "id": 107001700,
+          "count": 1,
+          "weight": 100,
+          "name": "Blue Megacite"
+        },
+        {
+          "kind": 20,
+          "id": 107002200,
+          "count": 1,
+          "weight": 100,
+          "name": "Orange Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 107002500,
+          "count": 1,
+          "weight": 100,
+          "name": "Orange Megacite"
+        },
+        {
+          "kind": 20,
+          "id": 107001600,
+          "count": 1,
+          "weight": 100,
+          "name": "Red Megacite"
+        },
+        {
+          "kind": 20,
+          "id": 107002400,
+          "count": 1,
+          "weight": 100,
+          "name": "Yellow Megacite"
+        },
+        {
+          "kind": 20,
+          "id": 107001900,
+          "count": 1,
+          "weight": 100,
+          "name": "White Megacite"
+        },
+        {
+          "kind": 20,
+          "id": 201000900,
+          "count": 1,
+          "weight": 100,
+          "name": "Fire Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001100,
+          "count": 1,
+          "weight": 100,
+          "name": "Lightning Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201000400,
+          "count": 1,
+          "weight": 100,
+          "name": "Water Cryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001200,
+          "count": 1,
+          "weight": 100,
+          "name": "Water Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 203000200,
+          "count": 1,
+          "weight": 100,
+          "name": "Iron Ore"
+        }
+      ],
+      "map_sources": [
+        {
+          "path": "data/overlay/common_lang/sd/event/SP/Ver24_70301010201.cpk",
+          "member": "70301010201_event.bin",
+          "map_bin_sha256": "07c5ba91b661bd9e710c88e1ddc4b7adc804e236e869e7113c6b547a62fec94e"
+        }
+      ],
+      "source": "https://exvius.fandom.com/wiki/Orbonne_Monastery_Vaults",
+      "provenance": "Guide collection pool (INT). Map command 80 identifies the points. approved_offline_adaptation 2026-12-11: three draws per active point, equal item weights."
+    },
+    "7030103": {
+      "name": "Orbonne Vaults",
+      "points": [
+        70321,
+        70322,
+        70323,
+        70324,
+        70325
+      ],
+      "draws": 3,
+      "pool": [
+        {
+          "kind": 20,
+          "id": 107001200,
+          "count": 1,
+          "weight": 100,
+          "name": "Blue Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 107001700,
+          "count": 1,
+          "weight": 100,
+          "name": "Blue Megacite"
+        },
+        {
+          "kind": 20,
+          "id": 107001500,
+          "count": 1,
+          "weight": 100,
+          "name": "Black Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 107002000,
+          "count": 1,
+          "weight": 100,
+          "name": "Black Megacite"
+        },
+        {
+          "kind": 20,
+          "id": 107001300,
+          "count": 1,
+          "weight": 100,
+          "name": "Green Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 107001800,
+          "count": 1,
+          "weight": 100,
+          "name": "Green Megacite"
+        },
+        {
+          "kind": 20,
+          "id": 107002200,
+          "count": 1,
+          "weight": 100,
+          "name": "Orange Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 107002500,
+          "count": 1,
+          "weight": 100,
+          "name": "Orange Megacite"
+        },
+        {
+          "kind": 20,
+          "id": 107001100,
+          "count": 1,
+          "weight": 100,
+          "name": "Red Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 107001600,
+          "count": 1,
+          "weight": 100,
+          "name": "Red Megacite"
+        },
+        {
+          "kind": 20,
+          "id": 107002300,
+          "count": 1,
+          "weight": 100,
+          "name": "Violet Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 107002600,
+          "count": 1,
+          "weight": 100,
+          "name": "Violet Megacite"
+        },
+        {
+          "kind": 20,
+          "id": 107001400,
+          "count": 1,
+          "weight": 100,
+          "name": "White Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 107001900,
+          "count": 1,
+          "weight": 100,
+          "name": "White Megacite"
+        },
+        {
+          "kind": 20,
+          "id": 107002100,
+          "count": 1,
+          "weight": 100,
+          "name": "Yellow Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 107002400,
+          "count": 1,
+          "weight": 100,
+          "name": "Yellow Megacite"
+        },
+        {
+          "kind": 20,
+          "id": 201001600,
+          "count": 1,
+          "weight": 100,
+          "name": "Dark Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201000100,
+          "count": 1,
+          "weight": 100,
+          "name": "Fire Cryst"
+        },
+        {
+          "kind": 20,
+          "id": 201000900,
+          "count": 1,
+          "weight": 100,
+          "name": "Fire Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001000,
+          "count": 1,
+          "weight": 100,
+          "name": "Ice Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201000700,
+          "count": 1,
+          "weight": 100,
+          "name": "Light Cryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001500,
+          "count": 1,
+          "weight": 100,
+          "name": "Light Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001100,
+          "count": 1,
+          "weight": 100,
+          "name": "Lightning Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001200,
+          "count": 1,
+          "weight": 100,
+          "name": "Water Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201000600,
+          "count": 1,
+          "weight": 100,
+          "name": "Wind Cryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001400,
+          "count": 1,
+          "weight": 100,
+          "name": "Wind Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 203000200,
+          "count": 1,
+          "weight": 100,
+          "name": "Iron Ore"
+        },
+        {
+          "kind": 20,
+          "id": 203000400,
+          "count": 1,
+          "weight": 100,
+          "name": "Mythril Ore"
+        }
+      ],
+      "map_sources": [
+        {
+          "path": "data/overlay/common_lang/sd/event/SP/Ver24_70301010301.cpk",
+          "member": "70301010301_event.bin",
+          "map_bin_sha256": "e7b17f7ab2b7d6d67a15b66a5aa2de42542136d3fbade3b37dfaf2a8dce474cb"
+        }
+      ],
+      "source": "https://exvius.fandom.com/wiki/Orbonne_Monastery_Vaults",
+      "provenance": "Guide collection pool (ADV). Map command 80 identifies the points. approved_offline_adaptation 2026-12-11: three draws per active point, equal item weights."
+    },
+    "7260101": {
+      "name": "Macalania Woods",
+      "points": [
+        72601,
+        72602,
+        72603,
+        72604
+      ],
+      "draws": 1,
+      "pool": [
+        {
+          "kind": 20,
+          "id": 201001600,
+          "count": 1,
+          "weight": 100,
+          "name": "Dark Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001300,
+          "count": 1,
+          "weight": 100,
+          "name": "Earth Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201000900,
+          "count": 1,
+          "weight": 100,
+          "name": "Fire Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001000,
+          "count": 1,
+          "weight": 100,
+          "name": "Ice Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001500,
+          "count": 1,
+          "weight": 100,
+          "name": "Light Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001100,
+          "count": 1,
+          "weight": 100,
+          "name": "Lightning Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001200,
+          "count": 1,
+          "weight": 100,
+          "name": "Water Megacryst"
+        }
+      ],
+      "map_sources": [
+        {
+          "path": "data/overlay/common_lang/sd/map/SP2/Ver17_726010100.cpk",
+          "member": "map.bin",
+          "map_bin_sha256": "38aa325c18bdf9c3a7fbdc4ff0be3bfe7243965456c0c30f492089d892892fb0"
+        }
+      ],
+      "source": "https://exvius.fandom.com/wiki/Macalania_Woods",
+      "provenance": "Guide collection pool. Map command 80 identifies the points. approved_offline_adaptation 2026-12-11: one draw per active point, equal item weights."
+    },
+    "7260102": {
+      "name": "Macalania Woods",
+      "points": [
+        72601,
+        72602,
+        72603,
+        72604
+      ],
+      "draws": 1,
+      "pool": [
+        {
+          "kind": 20,
+          "id": 201001600,
+          "count": 1,
+          "weight": 100,
+          "name": "Dark Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001300,
+          "count": 1,
+          "weight": 100,
+          "name": "Earth Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201000900,
+          "count": 1,
+          "weight": 100,
+          "name": "Fire Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001000,
+          "count": 1,
+          "weight": 100,
+          "name": "Ice Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001500,
+          "count": 1,
+          "weight": 100,
+          "name": "Light Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001100,
+          "count": 1,
+          "weight": 100,
+          "name": "Lightning Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001200,
+          "count": 1,
+          "weight": 100,
+          "name": "Water Megacryst"
+        }
+      ],
+      "map_sources": [
+        {
+          "path": "data/overlay/common_lang/sd/map/SP2/Ver17_726010100.cpk",
+          "member": "map.bin",
+          "map_bin_sha256": "38aa325c18bdf9c3a7fbdc4ff0be3bfe7243965456c0c30f492089d892892fb0"
+        }
+      ],
+      "source": "https://exvius.fandom.com/wiki/Macalania_Woods",
+      "provenance": "Guide collection pool. Map command 80 identifies the points. approved_offline_adaptation 2026-12-11: one draw per active point, equal item weights."
+    },
+    "7260103": {
+      "name": "Macalania Woods",
+      "points": [
+        72601,
+        72602,
+        72603,
+        72604
+      ],
+      "draws": 1,
+      "pool": [
+        {
+          "kind": 20,
+          "id": 201001600,
+          "count": 1,
+          "weight": 100,
+          "name": "Dark Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001300,
+          "count": 1,
+          "weight": 100,
+          "name": "Earth Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201000900,
+          "count": 1,
+          "weight": 100,
+          "name": "Fire Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001000,
+          "count": 1,
+          "weight": 100,
+          "name": "Ice Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001500,
+          "count": 1,
+          "weight": 100,
+          "name": "Light Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001100,
+          "count": 1,
+          "weight": 100,
+          "name": "Lightning Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001200,
+          "count": 1,
+          "weight": 100,
+          "name": "Water Megacryst"
+        }
+      ],
+      "map_sources": [
+        {
+          "path": "data/overlay/common_lang/sd/map/SP2/Ver17_726010100.cpk",
+          "member": "map.bin",
+          "map_bin_sha256": "38aa325c18bdf9c3a7fbdc4ff0be3bfe7243965456c0c30f492089d892892fb0"
+        }
+      ],
+      "source": "https://exvius.fandom.com/wiki/Macalania_Woods",
+      "provenance": "Guide collection pool. Map command 80 identifies the points. approved_offline_adaptation 2026-12-11: one draw per active point, equal item weights."
+    },
+    "7260104": {
+      "name": "Macalania Woods",
+      "points": [
+        72601,
+        72602,
+        72603,
+        72604
+      ],
+      "draws": 1,
+      "pool": [
+        {
+          "kind": 20,
+          "id": 201001600,
+          "count": 1,
+          "weight": 100,
+          "name": "Dark Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001300,
+          "count": 1,
+          "weight": 100,
+          "name": "Earth Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201000900,
+          "count": 1,
+          "weight": 100,
+          "name": "Fire Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001000,
+          "count": 1,
+          "weight": 100,
+          "name": "Ice Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001500,
+          "count": 1,
+          "weight": 100,
+          "name": "Light Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001100,
+          "count": 1,
+          "weight": 100,
+          "name": "Lightning Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001200,
+          "count": 1,
+          "weight": 100,
+          "name": "Water Megacryst"
+        }
+      ],
+      "map_sources": [
+        {
+          "path": "data/overlay/common_lang/sd/map/SP2/Ver17_726010100.cpk",
+          "member": "map.bin",
+          "map_bin_sha256": "38aa325c18bdf9c3a7fbdc4ff0be3bfe7243965456c0c30f492089d892892fb0"
+        }
+      ],
+      "source": "https://exvius.fandom.com/wiki/Macalania_Woods",
+      "provenance": "Guide collection pool. Map command 80 identifies the points. approved_offline_adaptation 2026-12-11: one draw per active point, equal item weights."
+    },
+    "7260105": {
+      "name": "Macalania Woods",
+      "points": [
+        72601,
+        72602,
+        72603,
+        72604
+      ],
+      "draws": 1,
+      "pool": [
+        {
+          "kind": 20,
+          "id": 201001600,
+          "count": 1,
+          "weight": 100,
+          "name": "Dark Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001300,
+          "count": 1,
+          "weight": 100,
+          "name": "Earth Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201000900,
+          "count": 1,
+          "weight": 100,
+          "name": "Fire Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001000,
+          "count": 1,
+          "weight": 100,
+          "name": "Ice Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001500,
+          "count": 1,
+          "weight": 100,
+          "name": "Light Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001100,
+          "count": 1,
+          "weight": 100,
+          "name": "Lightning Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001200,
+          "count": 1,
+          "weight": 100,
+          "name": "Water Megacryst"
+        }
+      ],
+      "map_sources": [
+        {
+          "path": "data/overlay/common_lang/sd/map/SP2/Ver17_726010100.cpk",
+          "member": "map.bin",
+          "map_bin_sha256": "38aa325c18bdf9c3a7fbdc4ff0be3bfe7243965456c0c30f492089d892892fb0"
+        }
+      ],
+      "source": "https://exvius.fandom.com/wiki/Macalania_Woods",
+      "provenance": "Guide collection pool. Map command 80 identifies the points. approved_offline_adaptation 2026-12-11: one draw per active point, equal item weights."
+    },
+    "12510701": {
+      "name": "East Side District Block A4",
+      "points": [
+        125101,
+        125102,
+        125103
+      ],
+      "draws": 3,
+      "pool": [
+        {
+          "kind": 20,
+          "id": 203000400,
+          "count": 1,
+          "weight": 100,
+          "name": "Mythril Ore"
+        },
+        {
+          "kind": 20,
+          "id": 203000500,
+          "count": 1,
+          "weight": 100,
+          "name": "Gold Ore"
+        },
+        {
+          "kind": 20,
+          "id": 203000600,
+          "count": 1,
+          "weight": 100,
+          "name": "Adamantite Lump"
+        },
+        {
+          "kind": 20,
+          "id": 201000600,
+          "count": 1,
+          "weight": 100,
+          "name": "Wind Cryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001400,
+          "count": 1,
+          "weight": 100,
+          "name": "Wind Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201000500,
+          "count": 1,
+          "weight": 100,
+          "name": "Earth Cryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001300,
+          "count": 1,
+          "weight": 100,
+          "name": "Earth Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 107002100,
+          "count": 1,
+          "weight": 100,
+          "name": "Yellow Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 107002400,
+          "count": 1,
+          "weight": 100,
+          "name": "Yellow Megacite"
+        },
+        {
+          "kind": 20,
+          "id": 107001500,
+          "count": 1,
+          "weight": 100,
+          "name": "Black Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 107002000,
+          "count": 1,
+          "weight": 100,
+          "name": "Black Megacite"
+        }
+      ],
+      "map_sources": [
+        {
+          "path": "data/client/files/common_lang/sd/map3/05/Ver3_551410800.cpk",
+          "member": "map.bin",
+          "map_bin_sha256": "a4e38e4b9d3a79414800dfc42c752dd9aec58d69c891878261a225207213dba5"
+        }
+      ],
+      "source": "https://exvius.fandom.com/wiki/East_Side_District_Block_A4",
+      "provenance": "Guide collection pool. Map command 80 identifies the points. approved_offline_adaptation 2026-12-11: three draws per active point, equal item weights."
+    },
+    "12510702": {
+      "name": "East Side District Block A4",
+      "points": [
+        125101,
+        125102,
+        125103
+      ],
+      "draws": 3,
+      "pool": [
+        {
+          "kind": 20,
+          "id": 203000400,
+          "count": 1,
+          "weight": 100,
+          "name": "Mythril Ore"
+        },
+        {
+          "kind": 20,
+          "id": 203000500,
+          "count": 1,
+          "weight": 100,
+          "name": "Gold Ore"
+        },
+        {
+          "kind": 20,
+          "id": 203000600,
+          "count": 1,
+          "weight": 100,
+          "name": "Adamantite Lump"
+        },
+        {
+          "kind": 20,
+          "id": 201000600,
+          "count": 1,
+          "weight": 100,
+          "name": "Wind Cryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001400,
+          "count": 1,
+          "weight": 100,
+          "name": "Wind Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201000500,
+          "count": 1,
+          "weight": 100,
+          "name": "Earth Cryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001300,
+          "count": 1,
+          "weight": 100,
+          "name": "Earth Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 107002100,
+          "count": 1,
+          "weight": 100,
+          "name": "Yellow Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 107002400,
+          "count": 1,
+          "weight": 100,
+          "name": "Yellow Megacite"
+        },
+        {
+          "kind": 20,
+          "id": 107001500,
+          "count": 1,
+          "weight": 100,
+          "name": "Black Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 107002000,
+          "count": 1,
+          "weight": 100,
+          "name": "Black Megacite"
+        }
+      ],
+      "map_sources": [
+        {
+          "path": "data/client/files/common_lang/sd/map3/05/Ver3_551410800.cpk",
+          "member": "map.bin",
+          "map_bin_sha256": "a4e38e4b9d3a79414800dfc42c752dd9aec58d69c891878261a225207213dba5"
+        }
+      ],
+      "source": "https://exvius.fandom.com/wiki/East_Side_District_Block_A4",
+      "provenance": "Guide collection pool. Map command 80 identifies the points. approved_offline_adaptation 2026-12-11: three draws per active point, equal item weights."
+    },
+    "12511505": {
+      "name": "North Side District Block A3",
+      "points": [
+        125111,
+        125112,
+        125113
+      ],
+      "draws": 3,
+      "pool": [
+        {
+          "kind": 20,
+          "id": 203000400,
+          "count": 1,
+          "weight": 100,
+          "name": "Mythril Ore"
+        },
+        {
+          "kind": 20,
+          "id": 203000500,
+          "count": 1,
+          "weight": 100,
+          "name": "Gold Ore"
+        },
+        {
+          "kind": 20,
+          "id": 201000400,
+          "count": 1,
+          "weight": 100,
+          "name": "Water Cryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001200,
+          "count": 1,
+          "weight": 100,
+          "name": "Water Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 201000600,
+          "count": 1,
+          "weight": 100,
+          "name": "Wind Cryst"
+        },
+        {
+          "kind": 20,
+          "id": 201001400,
+          "count": 1,
+          "weight": 100,
+          "name": "Wind Megacryst"
+        },
+        {
+          "kind": 20,
+          "id": 107001200,
+          "count": 1,
+          "weight": 100,
+          "name": "Blue Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 107001700,
+          "count": 1,
+          "weight": 100,
+          "name": "Blue Megacite"
+        },
+        {
+          "kind": 20,
+          "id": 107001400,
+          "count": 1,
+          "weight": 100,
+          "name": "White Magicite"
+        },
+        {
+          "kind": 20,
+          "id": 107001900,
+          "count": 1,
+          "weight": 100,
+          "name": "White Megacite"
+        }
+      ],
+      "map_sources": [
+        {
+          "path": "data/client/files/common_lang/sd/map3/05/Ver4_551411600.cpk",
+          "member": "map.bin",
+          "map_bin_sha256": "d677dd3a6c7170a35cf51356e6a53aaecb159589df0a136765531473dfca7b64"
+        }
+      ],
+      "source": "https://exvius.fandom.com/wiki/North_Side_District_Block_A3/Exploration",
+      "provenance": "Guide collection pool. Map command 80 identifies the points. approved_offline_adaptation 2026-12-11: three draws per active point, equal item weights."
     }
   }
 }

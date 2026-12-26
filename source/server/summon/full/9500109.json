@@ -36411,7 +36411,8 @@
  ],
  "art": {
   "banner": "summon_list_6c6c88ad532b2f95.png",
-  "detail_banner": "generalpu_bn_gacha1_FF7RStepup.png",
+  "detail_banner": "summon_list_6c6c88ad532b2f95.png",
+  "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_6c6c88ad532b2f95.png (existing wide art for this summon, r54)",
   "anime_file": "gacha_animation",
   "anime_name": "gacha_moogle_rare/anime",
   "img_btn": "gacha_btn_n"

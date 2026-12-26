@@ -1,0 +1,1980 @@
+{
+  "provenance": "approved_offline_adaptation (2026-12-04). Milestones: data/mst_decoded/F_MISSION_MST.ndjson; recruitment: content/story_reward_repairs.json; gifts: content/free_event_units.json; amounts: data/mst_decoded/F_UNIT_CLASS_UP_MST.ndjson and F_NV_EX_CLASS_UP_MST.ndjson. Approved redistribution (2026-12-05) binds each existing gift to one actual story quest and keeps the original 23 tier and awakening milestones. Rain & Lasswell is the final Season 4 gift. Approved compact cards (2026-12-05) distribute the existing awakening material stacks across real quests in the same season and keep the total of each reward unchanged.",
+  "seasons": [
+    {
+      "id": 1,
+      "name": "Lapis",
+      "milestones": [
+        {
+          "mission": "1110103",
+          "quest": "Earth Shrine - Exit",
+          "tier_index": 0,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "290010000",
+              "count": 56
+            }
+          ],
+          "material_origin": "1110103"
+        },
+        {
+          "mission": "1110201",
+          "quest": "Latius Woods - North",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "290060000",
+              "count": 30
+            },
+            {
+              "kind": 20,
+              "id": "290060100",
+              "count": 6
+            },
+            {
+              "kind": 20,
+              "id": "290060200",
+              "count": 10
+            },
+            {
+              "kind": 20,
+              "id": "290060300",
+              "count": 16
+            }
+          ],
+          "material_origin": "1110103",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:6, existing awakening materials from 1110103"
+        },
+        {
+          "mission": "1110202",
+          "quest": "Latius Woods - Central",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "290020000",
+              "count": 52
+            },
+            {
+              "kind": 20,
+              "id": "290030100",
+              "count": 22
+            },
+            {
+              "kind": 20,
+              "id": "290040000",
+              "count": 6
+            },
+            {
+              "kind": 20,
+              "id": "290050100",
+              "count": 40
+            }
+          ],
+          "material_origin": "1110103",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:7, existing awakening materials from 1110103"
+        },
+        {
+          "mission": "1110203",
+          "quest": "Latius Woods - South",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "290050200",
+              "count": 30
+            },
+            {
+              "kind": 20,
+              "id": "290050300",
+              "count": 16
+            },
+            {
+              "kind": 20,
+              "id": "290050400",
+              "count": 6
+            },
+            {
+              "kind": 20,
+              "id": "290050500",
+              "count": 6
+            }
+          ],
+          "material_origin": "1110103",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:8, existing awakening materials from 1110103"
+        },
+        {
+          "mission": "1110301",
+          "quest": "Dalnakya Cavern - Entrance",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 30,
+              "id": "0",
+              "count": 17500
+            }
+          ],
+          "material_origin": "1110103",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11, existing awakening materials from 1110103"
+        },
+        {
+          "mission": "1110601",
+          "quest": "Grandshelt Catacombs - Entrance",
+          "tier_index": -1,
+          "gifts": [
+            "100021304"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:26, existing gift from 1120704"
+        },
+        {
+          "mission": "1120101",
+          "quest": "Deserted Highroad - Northeast",
+          "tier_index": -1,
+          "gifts": [
+            "401000804"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:48, existing gift from 1120704"
+        },
+        {
+          "mission": "1120403",
+          "quest": "Kol Badlands - Central",
+          "tier_index": -1,
+          "gifts": [
+            "401000704"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:62, existing gift from 1120704"
+        },
+        {
+          "mission": "1120704",
+          "quest": "Lechios Hills - Bandit's Hideout",
+          "tier_index": 1
+        },
+        {
+          "mission": "1120801",
+          "quest": "Lanzelt Lowlands - Base",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "290010100",
+              "count": 28
+            },
+            {
+              "kind": 20,
+              "id": "290020400",
+              "count": 26
+            },
+            {
+              "kind": 20,
+              "id": "290030100",
+              "count": 11
+            },
+            {
+              "kind": 20,
+              "id": "290040400",
+              "count": 3
+            }
+          ],
+          "material_origin": "1120704",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:79, existing awakening materials from 1120704"
+        },
+        {
+          "mission": "1120802",
+          "quest": "Lanzelt Lowlands - Rock Wall",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "290050100",
+              "count": 20
+            },
+            {
+              "kind": 20,
+              "id": "290050200",
+              "count": 15
+            },
+            {
+              "kind": 20,
+              "id": "290050300",
+              "count": 8
+            },
+            {
+              "kind": 20,
+              "id": "290050400",
+              "count": 3
+            }
+          ],
+          "material_origin": "1120704",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:80, existing awakening materials from 1120704"
+        },
+        {
+          "mission": "1120803",
+          "quest": "Lanzelt Lowlands - Cliffs",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "290050500",
+              "count": 3
+            },
+            {
+              "kind": 20,
+              "id": "290060000",
+              "count": 8
+            },
+            {
+              "kind": 20,
+              "id": "290060100",
+              "count": 15
+            },
+            {
+              "kind": 20,
+              "id": "290060300",
+              "count": 3
+            }
+          ],
+          "material_origin": "1120704",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:81, existing awakening materials from 1120704"
+        },
+        {
+          "mission": "1120804",
+          "quest": "Lanzelt Lowlands - Beast Trail",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "290060400",
+              "count": 5
+            },
+            {
+              "kind": 30,
+              "id": "0",
+              "count": 8750
+            }
+          ],
+          "material_origin": "1120704",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:82, existing awakening materials from 1120704"
+        },
+        {
+          "mission": "1135101",
+          "quest": "Kolobos Marsh - East",
+          "tier_index": -1,
+          "gifts": [
+            "401000604"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:122, existing gift from 1220505"
+        },
+        {
+          "mission": "1135702",
+          "quest": "Miasmatic Grotto - Home of the Dead",
+          "tier_index": -1,
+          "gifts": [
+            "100008804"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:163, existing gift from 1220505"
+        },
+        {
+          "mission": "1210503",
+          "quest": "Whispering Pass - Tailwind Slope",
+          "tier_index": -1,
+          "gifts": [
+            "100009405"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:199, existing gift from 1220505"
+        },
+        {
+          "mission": "1220505",
+          "quest": "Galebreak - Beast in the Storm",
+          "tier_index": 2,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "290010200",
+              "count": 20
+            }
+          ],
+          "material_origin": "1220505"
+        },
+        {
+          "mission": "1220601",
+          "quest": "Wind Shrine - Mossy Pass",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "290020600",
+              "count": 23
+            },
+            {
+              "kind": 20,
+              "id": "290030000",
+              "count": 11
+            },
+            {
+              "kind": 20,
+              "id": "290040100",
+              "count": 3
+            },
+            {
+              "kind": 20,
+              "id": "290050200",
+              "count": 10
+            }
+          ],
+          "material_origin": "1220505",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:236, existing awakening materials from 1220505"
+        },
+        {
+          "mission": "1220602",
+          "quest": "Wind Shrine - Hissing Hallway",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "290050300",
+              "count": 8
+            },
+            {
+              "kind": 20,
+              "id": "290050400",
+              "count": 3
+            },
+            {
+              "kind": 20,
+              "id": "290050500",
+              "count": 5
+            },
+            {
+              "kind": 20,
+              "id": "290060000",
+              "count": 10
+            }
+          ],
+          "material_origin": "1220505",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:237, existing awakening materials from 1220505"
+        },
+        {
+          "mission": "1220603",
+          "quest": "Wind Shrine - Foyer Pursuit",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "290060100",
+              "count": 10
+            },
+            {
+              "kind": 20,
+              "id": "290060200",
+              "count": 5
+            },
+            {
+              "kind": 20,
+              "id": "290060300",
+              "count": 20
+            },
+            {
+              "kind": 30,
+              "id": "0",
+              "count": 8000
+            }
+          ],
+          "material_origin": "1220505",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:238, existing awakening materials from 1220505"
+        },
+        {
+          "mission": "1310303",
+          "quest": "Tokkle Coast - Shallows",
+          "tier_index": -1,
+          "gifts": [
+            "204002405"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:262, existing gift from 1320905"
+        },
+        {
+          "mission": "1310801",
+          "quest": "Lake Dorr - Muddy Waters",
+          "tier_index": -1,
+          "gifts": [
+            "202002205"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:287, existing gift from 1320905"
+        },
+        {
+          "mission": "1320502",
+          "quest": "Ghost Ship - Call from the Bow",
+          "tier_index": -1,
+          "gifts": [
+            "215002605"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:314, existing gift from 1320905"
+        },
+        {
+          "mission": "1320803",
+          "quest": "Waterfall Way - Encroaching Torrent",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "290020600",
+              "count": 23
+            },
+            {
+              "kind": 20,
+              "id": "290030200",
+              "count": 11
+            },
+            {
+              "kind": 20,
+              "id": "290040200",
+              "count": 3
+            },
+            {
+              "kind": 20,
+              "id": "290050200",
+              "count": 10
+            }
+          ],
+          "material_origin": "1320905",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:331, existing awakening materials from 1320905"
+        },
+        {
+          "mission": "1320804",
+          "quest": "Waterfall Way - Gushing Waters",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "290050300",
+              "count": 8
+            },
+            {
+              "kind": 20,
+              "id": "290050400",
+              "count": 3
+            },
+            {
+              "kind": 20,
+              "id": "290050500",
+              "count": 3
+            },
+            {
+              "kind": 20,
+              "id": "290060100",
+              "count": 8
+            }
+          ],
+          "material_origin": "1320905",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:332, existing awakening materials from 1320905"
+        },
+        {
+          "mission": "1320805",
+          "quest": "Waterfall Way - Dino Den",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "290060200",
+              "count": 5
+            },
+            {
+              "kind": 20,
+              "id": "290060300",
+              "count": 15
+            },
+            {
+              "kind": 20,
+              "id": "290060400",
+              "count": 3
+            },
+            {
+              "kind": 30,
+              "id": "0",
+              "count": 8000
+            }
+          ],
+          "material_origin": "1320905",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:333, existing awakening materials from 1320905"
+        },
+        {
+          "mission": "1320905",
+          "quest": "Visit Aquapolis Olderion after Water Shrine",
+          "town": "3101",
+          "later_mission": "1410101",
+          "recruit": "100000403",
+          "tier_index": 3,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "290010200",
+              "count": 20
+            }
+          ],
+          "material_origin": "1320905"
+        },
+        {
+          "mission": "1410402",
+          "quest": "Electric Tower - Lower",
+          "tier_index": -1,
+          "gifts": [
+            "401001004"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:364, existing gift from 1420606"
+        },
+        {
+          "mission": "1410802",
+          "quest": "Fire Shrine - Through the Hallway",
+          "tier_index": -1,
+          "gifts": [
+            "100015005"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:383, existing gift from 1420606"
+        },
+        {
+          "mission": "1420304",
+          "quest": "Magic Research Center - Entrance",
+          "tier_index": -1,
+          "gifts": [
+            "251000105"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:401, existing gift from 1420606"
+        },
+        {
+          "mission": "1420603",
+          "quest": "Invincible Interior - Assault",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "290020200",
+              "count": 23
+            },
+            {
+              "kind": 20,
+              "id": "290030200",
+              "count": 11
+            },
+            {
+              "kind": 20,
+              "id": "290040200",
+              "count": 3
+            },
+            {
+              "kind": 20,
+              "id": "290050200",
+              "count": 10
+            }
+          ],
+          "material_origin": "1420606",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:416, existing awakening materials from 1420606"
+        },
+        {
+          "mission": "1420604",
+          "quest": "Invincible Interior - Advance",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "290050300",
+              "count": 8
+            },
+            {
+              "kind": 20,
+              "id": "290050400",
+              "count": 3
+            },
+            {
+              "kind": 20,
+              "id": "290050500",
+              "count": 3
+            },
+            {
+              "kind": 20,
+              "id": "290060000",
+              "count": 5
+            }
+          ],
+          "material_origin": "1420606",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:417, existing awakening materials from 1420606"
+        },
+        {
+          "mission": "1420605",
+          "quest": "Invincible Interior - Center",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "290060100",
+              "count": 8
+            },
+            {
+              "kind": 20,
+              "id": "290060200",
+              "count": 3
+            },
+            {
+              "kind": 20,
+              "id": "290060400",
+              "count": 15
+            },
+            {
+              "kind": 30,
+              "id": "0",
+              "count": 8000
+            }
+          ],
+          "material_origin": "1420606",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:418, existing awakening materials from 1420606"
+        },
+        {
+          "mission": "1420606",
+          "quest": "Visit Downtown Zoldaad after Invincible Interior",
+          "town": "4202",
+          "later_mission": "1510101",
+          "recruit": "100000703",
+          "tier_index": 4,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "290010000",
+              "count": 20
+            }
+          ],
+          "material_origin": "1420606"
+        },
+        {
+          "mission": "1510104",
+          "quest": "Snow Plains - Beast on the Plains",
+          "tier_index": -1,
+          "gifts": [
+            "401000904"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:431, existing gift from 1510506"
+        },
+        {
+          "mission": "1510302",
+          "quest": "Mountaintop Village - Unyielding Madness",
+          "tier_index": -1,
+          "gifts": [
+            "206000905"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:438, existing gift from 1510506"
+        },
+        {
+          "mission": "1510404",
+          "quest": "Nameless Ruins - Howl of the Beasts",
+          "tier_index": -1,
+          "gifts": [
+            "208000305"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:444, existing gift from 1510506"
+        },
+        {
+          "mission": "1510506",
+          "quest": "Visit Magi Nation Mysidia after Magic Library - Showdown of Destiny",
+          "town": "5101",
+          "later_mission": "1610101",
+          "recruit": "100000603",
+          "tier_index": 5
+        },
+        {
+          "mission": "1510601",
+          "quest": "Downtown Mysidia - Escape",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "250026500",
+              "count": 25
+            },
+            {
+              "kind": 20,
+              "id": "250026600",
+              "count": 25
+            },
+            {
+              "kind": 20,
+              "id": "250026700",
+              "count": 25
+            },
+            {
+              "kind": 20,
+              "id": "290010100",
+              "count": 20
+            }
+          ],
+          "material_origin": "1510506",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:452, existing awakening materials from 1510506"
+        },
+        {
+          "mission": "1510602",
+          "quest": "Downtown Mysidia - Main Plaza",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "290020300",
+              "count": 23
+            },
+            {
+              "kind": 20,
+              "id": "290030300",
+              "count": 11
+            },
+            {
+              "kind": 20,
+              "id": "290040300",
+              "count": 3
+            },
+            {
+              "kind": 20,
+              "id": "290050200",
+              "count": 10
+            }
+          ],
+          "material_origin": "1510506",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:453, existing awakening materials from 1510506"
+        },
+        {
+          "mission": "1510603",
+          "quest": "Downtown Mysidia - Alleyway",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "290050300",
+              "count": 8
+            },
+            {
+              "kind": 20,
+              "id": "290050400",
+              "count": 3
+            },
+            {
+              "kind": 20,
+              "id": "290050500",
+              "count": 3
+            },
+            {
+              "kind": 20,
+              "id": "290060000",
+              "count": 15
+            }
+          ],
+          "material_origin": "1510506",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:454, existing awakening materials from 1510506"
+        },
+        {
+          "mission": "1510604",
+          "quest": "Downtown Mysidia - Pursuit of the Beast",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "290060100",
+              "count": 8
+            },
+            {
+              "kind": 20,
+              "id": "290060200",
+              "count": 5
+            },
+            {
+              "kind": 20,
+              "id": "290060400",
+              "count": 3
+            },
+            {
+              "kind": 20,
+              "id": "293000200",
+              "count": 3
+            }
+          ],
+          "material_origin": "1510506",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:455, existing awakening materials from 1510506"
+        },
+        {
+          "mission": "1510701",
+          "quest": "Mysidia Underground - Entrance",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "300005800",
+              "count": 1
+            },
+            {
+              "kind": 20,
+              "id": "300005900",
+              "count": 1
+            },
+            {
+              "kind": 20,
+              "id": "300006000",
+              "count": 1
+            },
+            {
+              "kind": 30,
+              "id": "0",
+              "count": 9758000
+            }
+          ],
+          "material_origin": "1510506",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:457, existing awakening materials from 1510506"
+        },
+        {
+          "mission": "1610505",
+          "quest": "Swamp of No Return - Bird of Wonder",
+          "tier_index": -1,
+          "gifts": [
+            "100037707"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:551, existing gift from 1910805"
+        },
+        {
+          "mission": "1710605",
+          "quest": "Lake Ryusei - Course for Revenge",
+          "tier_index": -1,
+          "gifts": [
+            "206000113"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:645, existing gift from 1910805"
+        },
+        {
+          "mission": "1910802",
+          "quest": "The Abyss - Full Speed Advance",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "300006400",
+              "count": 1
+            },
+            {
+              "kind": 30,
+              "id": "0",
+              "count": 13000000
+            }
+          ],
+          "material_origin": "1910805",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:744, existing awakening materials from 1910805"
+        },
+        {
+          "mission": "1910803",
+          "quest": "The Abyss - Beyond the Darkness",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "293000200",
+              "count": 4
+            },
+            {
+              "kind": 20,
+              "id": "300006100",
+              "count": 1
+            },
+            {
+              "kind": 20,
+              "id": "300006200",
+              "count": 1
+            },
+            {
+              "kind": 20,
+              "id": "300006300",
+              "count": 1
+            }
+          ],
+          "material_origin": "1910805",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:745, existing awakening materials from 1910805"
+        },
+        {
+          "mission": "1910804",
+          "quest": "The Abyss - Resolve and Resolution",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "250027100",
+              "count": 25
+            },
+            {
+              "kind": 20,
+              "id": "250027200",
+              "count": 25
+            },
+            {
+              "kind": 20,
+              "id": "250027300",
+              "count": 25
+            },
+            {
+              "kind": 20,
+              "id": "250027400",
+              "count": 25
+            }
+          ],
+          "material_origin": "1910805",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:746, existing awakening materials from 1910805"
+        },
+        {
+          "mission": "1910805",
+          "quest": "The Abyss - Chaotic Darkness",
+          "tier_index": 6
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Paladia",
+      "milestones": [
+        {
+          "mission": "11110102",
+          "quest": "Aldore Tower - Middle Levels",
+          "tier_index": -1,
+          "gifts": [
+            "201000505"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10064, existing gift from 11110205"
+        },
+        {
+          "mission": "11110104",
+          "quest": "Aldore Tower - Top Floor",
+          "tier_index": -1,
+          "gifts": [
+            "215003207"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10066, existing gift from 11110205"
+        },
+        {
+          "mission": "11110201",
+          "quest": "Aldore Tower Zenith - Restricted Area",
+          "tier_index": -1,
+          "gifts": [
+            "339000205"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10067, existing gift from 11110205"
+        },
+        {
+          "mission": "11110203",
+          "quest": "Aldore Tower Zenith - Bodyguard Siege",
+          "tier_index": -1,
+          "gifts": [
+            "212001705"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10069, existing gift from 11110205"
+        },
+        {
+          "mission": "11110205",
+          "quest": "Aldore Tower Zenith - Hyoh of the Delta Star",
+          "tier_index": 7
+        },
+        {
+          "mission": "11130204",
+          "quest": "Transfer Space - Wisdom-Eating Fiend",
+          "tier_index": -1,
+          "gifts": [
+            "253002107"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10111, existing gift from 11810702"
+        },
+        {
+          "mission": "11210702",
+          "quest": "Industrial Complex - Sleepless Factory",
+          "tier_index": -1,
+          "gifts": [
+            "207001305"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10195, existing gift from 11311505"
+        },
+        {
+          "mission": "11211304",
+          "quest": "Medos Long-term Prison - Escape",
+          "tier_index": -1,
+          "gifts": [
+            "207003307"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10224, existing gift from 11311505"
+        },
+        {
+          "mission": "11310202",
+          "quest": "Tiram Forest - Bountiful Nature",
+          "tier_index": -1,
+          "gifts": [
+            "207003007"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10256, existing gift from 11311505"
+        },
+        {
+          "mission": "11310804",
+          "quest": "Petra, Walkway Home - Master of Illusion",
+          "tier_index": -1,
+          "gifts": [
+            "207001805"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10285, existing gift from 11311505"
+        },
+        {
+          "mission": "11311504",
+          "quest": "Energy Transfer Station - Beast Sealed Away",
+          "tier_index": -1,
+          "gifts": [
+            "212002907"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10312, existing gift from 11410104"
+        },
+        {
+          "mission": "11311505",
+          "quest": "Energy Transfer Station - Nazuu of the Kappa Star",
+          "tier_index": 8
+        },
+        {
+          "mission": "11410101",
+          "quest": "Crystallis Cave - Underground Elevator",
+          "tier_index": -1,
+          "gifts": [
+            "212002807"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10318, existing gift from 11410104"
+        },
+        {
+          "mission": "11410102",
+          "quest": "Crystallis Cave - Mid Level",
+          "tier_index": -1,
+          "gifts": [
+            "254002707"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10319, existing gift from 11410104"
+        },
+        {
+          "mission": "11410103",
+          "quest": "Crystallis Cave - Lower Level",
+          "tier_index": -1,
+          "gifts": [
+            "254002105"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10320, existing gift from 11410104"
+        },
+        {
+          "mission": "11410104",
+          "quest": "Crystallis Cave - The Angered Bird",
+          "tier_index": 9
+        },
+        {
+          "mission": "11421406",
+          "quest": "Hideaway Lanzatto - Yego of the Gamma Star",
+          "tier_index": -1,
+          "gifts": [
+            "100032907"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10381, existing gift from 11610605"
+        },
+        {
+          "mission": "11510502",
+          "quest": "Camp Danacos - The Guards",
+          "tier_index": -1,
+          "gifts": [
+            "100027805"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10449, existing gift from 11610605"
+        },
+        {
+          "mission": "11511803",
+          "quest": "Fortress Outlook - Better Wisdom",
+          "tier_index": -1,
+          "gifts": [
+            "100031405"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10509, existing gift from 11610605"
+        },
+        {
+          "mission": "11520202",
+          "quest": "Colosseum First Floor - Beastly Uprising",
+          "tier_index": -1,
+          "gifts": [
+            "256000101"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10574, existing gift from 11610605"
+        },
+        {
+          "mission": "11610605",
+          "quest": "Magistellus Military Facility - Dreaming of Dreams",
+          "tier_index": 10,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "250026500",
+              "count": 50
+            }
+          ],
+          "material_origin": "11610605"
+        },
+        {
+          "mission": "11620101",
+          "quest": "Lightshade Valley - Chasing Rain",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "250026600",
+              "count": 50
+            },
+            {
+              "kind": 20,
+              "id": "250026700",
+              "count": 50
+            },
+            {
+              "kind": 30,
+              "id": "0",
+              "count": 750000
+            }
+          ],
+          "material_origin": "11610605",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10635, existing awakening materials from 11610605"
+        },
+        {
+          "mission": "11621302",
+          "quest": "Lezal Mountain Base - To the Stronghold",
+          "tier_index": -1,
+          "gifts": [
+            "100040707"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10685, existing gift from 11810702"
+        },
+        {
+          "mission": "11711202",
+          "quest": "Grand Falls - A Change of Scenery",
+          "tier_index": -1,
+          "gifts": [
+            "343000107"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10738, existing gift from 11810702"
+        },
+        {
+          "mission": "11712304",
+          "quest": "River of Fire - Shadow of a Colossus",
+          "tier_index": -1,
+          "gifts": [
+            "339000907"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10791, existing gift from 11810702"
+        },
+        {
+          "mission": "11810601",
+          "quest": "The Invincible - Deck",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 30,
+              "id": "0",
+              "count": 1000000
+            }
+          ],
+          "material_origin": "11810702",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10818, existing awakening materials from 11810702"
+        },
+        {
+          "mission": "11810701",
+          "quest": "The Enterprise - Deck",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "250027100",
+              "count": 50
+            },
+            {
+              "kind": 20,
+              "id": "250027200",
+              "count": 50
+            },
+            {
+              "kind": 20,
+              "id": "250027300",
+              "count": 50
+            },
+            {
+              "kind": 20,
+              "id": "250027400",
+              "count": 50
+            }
+          ],
+          "material_origin": "11810702",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10819, existing awakening materials from 11810702"
+        },
+        {
+          "mission": "11810702",
+          "quest": "Starting on a New Journey",
+          "alternate_missions": [
+            "11810703"
+          ],
+          "tier_index": 11
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Farplane",
+      "milestones": [
+        {
+          "mission": "12110202",
+          "quest": "Silent Village Corte - The Horde of Vicious Monsters",
+          "tier_index": -1,
+          "gifts": [
+            "214000605"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10857, existing gift from 12110705"
+        },
+        {
+          "mission": "12110304",
+          "quest": "Forest Near Corte - A Small, Ferocious Beast",
+          "tier_index": -1,
+          "gifts": [
+            "214000504"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10863, existing gift from 12110705"
+        },
+        {
+          "mission": "12110502",
+          "quest": "Wohlstok Highroad - The Way to Restore Feelings",
+          "tier_index": -1,
+          "gifts": [
+            "214000404"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10869, existing gift from 12110705"
+        },
+        {
+          "mission": "12110604",
+          "quest": "Grand Theater - Bruce's Plan",
+          "tier_index": -1,
+          "gifts": [
+            "214000105"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10875, existing gift from 12110705"
+        },
+        {
+          "mission": "12110705",
+          "quest": "Kareca Cave - Hollow Dragon",
+          "tier_index": 12
+        },
+        {
+          "mission": "12101203",
+          "quest": "Tomas River - Companions",
+          "tier_index": -1,
+          "gifts": [
+            "214000304"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10840, existing gift from 12211405"
+        },
+        {
+          "mission": "12200203",
+          "quest": "Illumia - A Reluctant Fight",
+          "tier_index": -1,
+          "gifts": [
+            "214000203"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10888, existing gift from 12211405"
+        },
+        {
+          "mission": "12200605",
+          "quest": "Stone Wall Plains - Insects with a Taste for Meat",
+          "tier_index": -1,
+          "gifts": [
+            "258000305"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10906, existing gift from 12211405"
+        },
+        {
+          "mission": "12211101",
+          "quest": "Table Rock Valley - Daisy's Doubt",
+          "tier_index": -1,
+          "gifts": [
+            "250000205"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10924, existing gift from 12211405"
+        },
+        {
+          "mission": "12211405",
+          "quest": "Hidden Escape Route - Illumia's Hollow Dragon",
+          "tier_index": 13
+        },
+        {
+          "mission": "12310603",
+          "quest": "Eggshell Carriageway - Tidy Trees",
+          "tier_index": -1,
+          "gifts": [
+            "401007505"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10967, existing gift from 12411505"
+        },
+        {
+          "mission": "12311205",
+          "quest": "Amethyst Lake - The Hateful Horned Beast",
+          "tier_index": -1,
+          "gifts": [
+            "401007305"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:10994, existing gift from 12411505"
+        },
+        {
+          "mission": "12410401",
+          "quest": "The East Wing - A Music Room in Shadow",
+          "tier_index": -1,
+          "gifts": [
+            "401006305"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11016, existing gift from 12411505"
+        },
+        {
+          "mission": "12411002",
+          "quest": "The West Wing - Monster Rampage",
+          "tier_index": -1,
+          "gifts": [
+            "401014707"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11041, existing gift from 12411505"
+        },
+        {
+          "mission": "12411505",
+          "quest": "The Concert Hall - Powered Up Monsters",
+          "tier_index": 14
+        },
+        {
+          "mission": "12510101",
+          "quest": "East Side District Block F4 - Roca on the Run",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "250026500",
+              "count": 75
+            },
+            {
+              "kind": 20,
+              "id": "250026600",
+              "count": 75
+            },
+            {
+              "kind": 20,
+              "id": "250026700",
+              "count": 75
+            },
+            {
+              "kind": 30,
+              "id": "0",
+              "count": 1500000
+            }
+          ],
+          "material_origin": "12411505",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11067, existing awakening materials from 12411505"
+        },
+        {
+          "mission": "12510403",
+          "quest": "East Side District Block C1 - An Unending Onslaught",
+          "tier_index": -1,
+          "gifts": [
+            "208002807"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11081, existing gift from 12611406"
+        },
+        {
+          "mission": "12511502",
+          "quest": "North Side District Block A3 - Building Split in Two",
+          "tier_index": -1,
+          "gifts": [
+            "203001805"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11126, existing gift from 12611406"
+        },
+        {
+          "mission": "12610201",
+          "quest": "The Hill Over the Lighthouse - Bringing Sexy Back",
+          "tier_index": -1,
+          "gifts": [
+            "302000505"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11155, existing gift from 12611406"
+        },
+        {
+          "mission": "12610803",
+          "quest": "Wardsflame - Sanctuary of Fire",
+          "tier_index": -1,
+          "gifts": [
+            "213001907"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11184, existing gift from 12611406"
+        },
+        {
+          "mission": "12611406",
+          "quest": "Daybreak Prairie - The Day of Oblivion Has Come",
+          "tier_index": 15
+        },
+        {
+          "mission": "12711301",
+          "quest": "The Final Path - The Crumbling Cave",
+          "tier_index": -1,
+          "gifts": [
+            "401002504"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11266, existing gift from 13110701"
+        },
+        {
+          "mission": "12810403",
+          "quest": "Wohlstok - A Gentle Pet",
+          "tier_index": -1,
+          "gifts": [
+            "401002304"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11318, existing gift from 13110701"
+        },
+        {
+          "mission": "12910201",
+          "quest": "The Lightspring (Level 1) - Hope Ignited",
+          "tier_index": -1,
+          "gifts": [
+            "401000104"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11370, existing gift from 13110701"
+        },
+        {
+          "mission": "13010201",
+          "quest": "The All-Encompassing Light (II) - Just Like Diverti",
+          "tier_index": -1,
+          "gifts": [
+            "100022705"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11422, existing gift from 13110701"
+        },
+        {
+          "mission": "13110604",
+          "quest": "Paladia - VS Neilikka & Rhus",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "250027300",
+              "count": 75
+            },
+            {
+              "kind": 20,
+              "id": "250027400",
+              "count": 75
+            },
+            {
+              "kind": 30,
+              "id": "0",
+              "count": 2000000
+            }
+          ],
+          "material_origin": "13110701",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11474, existing awakening materials from 13110701"
+        },
+        {
+          "mission": "13110701",
+          "quest": "Lapis (Grandshelt) - I'll Save You This Time!",
+          "tier_index": 16,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "250027100",
+              "count": 75
+            },
+            {
+              "kind": 20,
+              "id": "250027200",
+              "count": 75
+            }
+          ],
+          "material_origin": "13110701"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Levonia",
+      "milestones": [
+        {
+          "mission": "14011601",
+          "quest": "Monsters along the Highway",
+          "tier_index": -1,
+          "gifts": [
+            "344000407"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11514, existing gift from 14019301"
+        },
+        {
+          "mission": "14013201",
+          "quest": "Breaching the Defenses",
+          "tier_index": -1,
+          "gifts": [
+            "304000503"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11550, existing gift from 14019301"
+        },
+        {
+          "mission": "14014702",
+          "quest": "A Flight in Search of Hope 2",
+          "tier_index": -1,
+          "gifts": [
+            "306001303"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11586, existing gift from 14019301"
+        },
+        {
+          "mission": "14016202",
+          "quest": "Rage and Despair 2",
+          "tier_index": -1,
+          "gifts": [
+            "306001005"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11622, existing gift from 14019301"
+        },
+        {
+          "mission": "14017901",
+          "quest": "Disaster Descends 1",
+          "tier_index": -1,
+          "gifts": [
+            "306000603"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11658, existing gift from 14019301"
+        },
+        {
+          "mission": "14019301",
+          "quest": "A True Hero",
+          "provenance": "approved_offline_adaptation (2026-12-05). Rain & Lasswell: content/free_event_units.json, existing one-time gift.",
+          "tier_index": 17
+        },
+        {
+          "mission": "14020203",
+          "quest": "Clash for the Control Console 3",
+          "tier_index": -1,
+          "gifts": [
+            "341000105"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11713, existing gift from 14024203"
+        },
+        {
+          "mission": "14021101",
+          "quest": "Chasing Yshe 1",
+          "tier_index": -1,
+          "gifts": [
+            "331000603"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11732, existing gift from 14024203"
+        },
+        {
+          "mission": "14021802",
+          "quest": "The King's True Face 2",
+          "tier_index": -1,
+          "gifts": [
+            "319000104"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11750, existing gift from 14024203"
+        },
+        {
+          "mission": "14022702",
+          "quest": "An Unfamiliar Realm 2",
+          "tier_index": -1,
+          "gifts": [
+            "401003605"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11769, existing gift from 14024203"
+        },
+        {
+          "mission": "14023602",
+          "quest": "Highness and Retainer 2",
+          "tier_index": -1,
+          "gifts": [
+            "310000304"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11787, existing gift from 14024203"
+        },
+        {
+          "mission": "14024203",
+          "quest": "Sacrifice 3",
+          "tier_index": 18,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "250026500",
+              "count": 100
+            },
+            {
+              "kind": 20,
+              "id": "250026600",
+              "count": 100
+            }
+          ],
+          "material_origin": "14024203"
+        },
+        {
+          "mission": "14024301",
+          "quest": "On Blades Borne 1",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "250026700",
+              "count": 100
+            },
+            {
+              "kind": 30,
+              "id": "0",
+              "count": 2250000
+            }
+          ],
+          "material_origin": "14024203",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11807, existing awakening materials from 14024203"
+        },
+        {
+          "mission": "14024303",
+          "quest": "On Blades Borne 3",
+          "tier_index": -1,
+          "gifts": [
+            "100009704"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11809, existing gift from 14024703"
+        },
+        {
+          "mission": "14024402",
+          "quest": "Beyond the Legend 2",
+          "tier_index": -1,
+          "gifts": [
+            "100009604"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11812, existing gift from 14024703"
+        },
+        {
+          "mission": "14024502",
+          "quest": "Flight by Night 2",
+          "tier_index": -1,
+          "gifts": [
+            "100009204"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11815, existing gift from 14024703"
+        },
+        {
+          "mission": "14024601",
+          "quest": "Rain-Soaked Recollection 1",
+          "tier_index": -1,
+          "gifts": [
+            "100009504"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11817, existing gift from 14024703"
+        },
+        {
+          "mission": "14024603",
+          "quest": "The Swordsman Unyielding",
+          "tier_index": -1,
+          "gifts": [
+            "100009304"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11819, existing gift from 14024703"
+        },
+        {
+          "mission": "14024703",
+          "quest": "Pursuers from Unilucion 3",
+          "tier_index": 19
+        },
+        {
+          "mission": "14025502",
+          "quest": "The Captive Captain 2",
+          "tier_index": -1,
+          "gifts": [
+            "205002107"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11845, existing gift from 14029801"
+        },
+        {
+          "mission": "14026401",
+          "quest": "What He Gave Up 1",
+          "tier_index": -1,
+          "gifts": [
+            "209002305"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11869, existing gift from 14029801"
+        },
+        {
+          "mission": "14027301",
+          "quest": "A Meaningful Existence 1",
+          "tier_index": -1,
+          "gifts": [
+            "209001705"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11892, existing gift from 14029801"
+        },
+        {
+          "mission": "14028103",
+          "quest": "A Team of Escapees 3",
+          "tier_index": -1,
+          "gifts": [
+            "210000505"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11916, existing gift from 14029801"
+        },
+        {
+          "mission": "14028903",
+          "quest": "A Strong Heart 3",
+          "tier_index": -1,
+          "gifts": [
+            "257000104"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11939, existing gift from 14029801"
+        },
+        {
+          "mission": "14029801",
+          "quest": "Villainy Concealed",
+          "tier_index": 20
+        },
+        {
+          "mission": "14030702",
+          "quest": "Searching for Omega 2",
+          "tier_index": -1,
+          "gifts": [
+            "100026103"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:11988, existing gift from 14034402"
+        },
+        {
+          "mission": "14031602",
+          "quest": "Rhus's Omnibus 2",
+          "tier_index": -1,
+          "gifts": [
+            "100023903"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:12012, existing gift from 14034402"
+        },
+        {
+          "mission": "14032402",
+          "quest": "Seeking the Next Fina 2",
+          "tier_index": -1,
+          "gifts": [
+            "401004303"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:12038, existing gift from 14034402"
+        },
+        {
+          "mission": "14032904",
+          "quest": "The Automaton's Sacrifice 4",
+          "tier_index": -1,
+          "gifts": [
+            "100016605"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:18291, existing gift from 14034402"
+        },
+        {
+          "mission": "14033603",
+          "quest": "Pursuit Across the Scorched Land 3",
+          "tier_index": -1,
+          "gifts": [
+            "100012104"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:18315, existing gift from 14034402"
+        },
+        {
+          "mission": "14034402",
+          "quest": "Destruction Incarnate",
+          "tier_index": 21
+        },
+        {
+          "mission": "14034502",
+          "quest": "Eliminating the Remaining Omega Spawn 2",
+          "tier_index": -1,
+          "gifts": [
+            "216000207"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:18342, existing gift from 14034904"
+        },
+        {
+          "mission": "14034504",
+          "quest": "Eliminating the Remaining Omega Spawn 4",
+          "tier_index": -1,
+          "gifts": [
+            "100043507"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:18344, existing gift from 14034904"
+        },
+        {
+          "mission": "14034803",
+          "quest": "The Road to the Retreat 3",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 30,
+              "id": "0",
+              "count": 3000000
+            }
+          ],
+          "material_origin": "14034904",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:18355, existing awakening materials from 14034904"
+        },
+        {
+          "mission": "14034804",
+          "quest": "The Road to the Retreat 4",
+          "tier_index": -1,
+          "materials": [
+            {
+              "kind": 20,
+              "id": "250027100",
+              "count": 100
+            },
+            {
+              "kind": 20,
+              "id": "250027200",
+              "count": 100
+            },
+            {
+              "kind": 20,
+              "id": "250027300",
+              "count": 100
+            },
+            {
+              "kind": 20,
+              "id": "250027400",
+              "count": 100
+            }
+          ],
+          "material_origin": "14034904",
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:18356, existing awakening materials from 14034904"
+        },
+        {
+          "mission": "14034901",
+          "quest": "Searching for the Mural Left Behind 1",
+          "tier_index": -1,
+          "gifts": [
+            "100042107"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:18357, existing gift from 14034904"
+        },
+        {
+          "mission": "14034902",
+          "quest": "Searching for the Mural Left Behind 2",
+          "tier_index": -1,
+          "gifts": [
+            "100041607"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:18358, existing gift from 14034904"
+        },
+        {
+          "mission": "14034903",
+          "quest": "Searching for the Mural Left Behind 3",
+          "tier_index": 22,
+          "gifts": [
+            "100026205"
+          ],
+          "source": "approved_offline_adaptation (2026-12-05), data/mst_decoded/F_MISSION_MST.ndjson:18359, existing gift from 14034904"
+        },
+        {
+          "mission": "14034904",
+          "quest": "Searching for the Mural Left Behind 4",
+          "tier_index": -1,
+          "gifts": [
+            "810005107"
+          ]
+        }
+      ]
+    }
+  ],
+  "portrait_sources": {
+    "100000102": "data/client/files/common_lang/sd/unit/Ver8_unit1_common_tutorial.cpk/unit_icon_100000102.png",
+    "100000202": "data/client/files/common_lang/sd/unit/Ver8_unit1_common_tutorial.cpk/unit_icon_100000202.png",
+    "100000302": "data/client/files/common_lang/sd/unit/Ver24_unit1_common.cpk/unit_icon_100000302.png",
+    "100000403": "data/overlay/common_lang/sd/unit/Ver39_unit2_common.cpk/unit_icon_100000403.png",
+    "100000503": "data/overlay/common_lang/sd/unit/Ver39_unit2_common.cpk/unit_icon_100000503.png",
+    "100000603": "data/client/files/common_lang/sd/unit/Ver37_unit3_common.cpk/unit_icon_100000603.png",
+    "100000703": "data/client/files/common_lang/sd/unit/Ver37_unit3_common.cpk/unit_icon_100000703.png",
+    "100008804": "data/client/files/common_lang/sd/unit/Ver37_unit3_common.cpk/unit_icon_100008804.png",
+    "100009204": "data/overlay/common_lang/sd/unit/Ver48_unit5_common.cpk/unit_icon_100009204.png",
+    "100009304": "data/overlay/common_lang/sd/unit/Ver48_unit5_common.cpk/unit_icon_100009304.png",
+    "100009405": "data/overlay/common_lang/sd/unit/Ver48_unit5_common.cpk/unit_icon_100009405.png",
+    "100009504": "data/overlay/common_lang/sd/unit/Ver48_unit5_common.cpk/unit_icon_100009504.png",
+    "100009604": "data/overlay/common_lang/sd/unit/Ver48_unit5_common.cpk/unit_icon_100009604.png",
+    "100009704": "data/overlay/common_lang/sd/unit/Ver48_unit5_common.cpk/unit_icon_100009704.png",
+    "100012104": "data/overlay/common_lang/sd/unit/Ver48_unit5_common.cpk/unit_icon_100012104.png",
+    "100015005": "data/overlay/common_lang/sd/unit/Ver20_unit6_common.cpk/unit_icon_100015005.png",
+    "100016605": "data/overlay/common_lang/sd/unit/Ver16_unit7_common.cpk/unit_icon_100016605.png",
+    "100021304": "data/overlay/common_lang/sd/unit/Ver4_unit9_common.cpk/unit_icon_100021304.png",
+    "100022705": "data/client/files/common_lang/sd/unit/Ver5_unit10_common.cpk/unit_icon_100022705.png",
+    "100023903": "data/overlay/common_lang/sd/unit/Ver2_unit11_common.cpk/unit_icon_100023903.png",
+    "100025705": "data/overlay/common_lang/sd/unit/Ver2_unit11_common.cpk/unit_icon_100025705.png",
+    "100026103": "data/overlay/common_lang/sd/unit/Ver3_unit12_common.cpk/unit_icon_100026103.png",
+    "100026205": "data/client/files/common_lang/sd/unit/Ver2_unit17_common.cpk/unit_icon_100026205.png",
+    "100027805": "data/overlay/common_lang/sd/unit/Ver12_unit13_common.cpk/unit_icon_100027805.png",
+    "100031405": "data/client/files/common_lang/sd/unit/Ver2_unit17_common.cpk/unit_icon_100031405.png",
+    "100032907": "data/client/files/common_lang/sd/unit/Ver3_unit19_common.cpk/unit_icon_100032907.png",
+    "100037407": "data/overlay/common_lang/sd/unit/Ver5_unit23_common.cpk/unit_icon_100037407.png",
+    "100037707": "data/overlay/common_lang/sd/unit/Ver5_unit23_common.cpk/unit_icon_100037707.png",
+    "100040707": "data/overlay/common_lang/sd/unit/Ver4_unit24_common.cpk/unit_icon_100040707.png",
+    "100041607": "data/client/files/common_lang/sd/unit/Ver1_unit25_common.cpk/unit_icon_100041607.png",
+    "100042107": "data/client/files/common_lang/sd/unit/Ver1_unit25_common.cpk/unit_icon_100042107.png",
+    "100043507": "data/client/files/common_lang/sd/unit/Ver2_unit27_common.cpk/unit_icon_100043507.png",
+    "201000505": "data/client/files/common_lang/sd/unit/Ver5_unit10_common.cpk/unit_icon_201000505.png",
+    "202002205": "data/client/files/common_lang/sd/unit/Ver2_unit18_common.cpk/unit_icon_202002205.png",
+    "203001805": "data/overlay/common_lang/sd/unit/Ver2_unit11_common.cpk/unit_icon_203001805.png",
+    "204002405": "data/overlay/common_lang/sd/unit/Ver2_unit11_common.cpk/unit_icon_204002405.png",
+    "205002107": "data/overlay/common_lang/sd/unit/Ver4_unit24_common.cpk/unit_icon_205002107.png",
+    "206000113": "data/client/files/common_lang/sd/unit/Ver24_unit1_common.cpk/unit_icon_206000113.png",
+    "206000905": "data/client/files/common_lang/sd/unit/Ver3_unit19_common.cpk/unit_icon_206000905.png",
+    "207001305": "data/client/files/common_lang/sd/unit/Ver2_unit16_common.cpk/unit_icon_207001305.png",
+    "207001805": "data/overlay/common_lang/sd/unit/Ver12_unit13_common.cpk/unit_icon_207001805.png",
+    "207003007": "data/overlay/common_lang/sd/unit/Ver4_unit24_common.cpk/unit_icon_207003007.png",
+    "207003307": "data/overlay/common_lang/sd/unit/Ver4_unit24_common.cpk/unit_icon_207003307.png",
+    "208000305": "data/client/files/common_lang/sd/unit/Ver12_unit14_common.cpk/unit_icon_208000305.png",
+    "208002807": "data/overlay/common_lang/sd/unit/Ver4_unit24_common.cpk/unit_icon_208002807.png",
+    "209001705": "data/overlay/common_lang/sd/unit/Ver3_unit12_common.cpk/unit_icon_209001705.png",
+    "209002305": "data/overlay/common_lang/sd/unit/Ver4_unit15_common.cpk/unit_icon_209002305.png",
+    "210000505": "data/overlay/common_lang/sd/unit/Ver3_unit12_common.cpk/unit_icon_210000505.png",
+    "212001705": "data/overlay/common_lang/sd/unit/Ver4_unit15_common.cpk/unit_icon_212001705.png",
+    "212002807": "data/overlay/common_lang/sd/unit/Ver1_unit28_common.cpk/unit_icon_212002807.png",
+    "212002907": "data/overlay/common_lang/sd/unit/Ver1_unit28_common.cpk/unit_icon_212002907.png",
+    "213001907": "data/overlay/common_lang/sd/unit/Ver2_unit26_common.cpk/unit_icon_213001907.png",
+    "214000105": "data/client/files/common_lang/sd/unit/Ver37_unit3_common.cpk/unit_icon_214000105.png",
+    "214000203": "data/client/files/common_lang/sd/unit/Ver37_unit3_common.cpk/unit_icon_214000203.png",
+    "214000304": "data/client/files/common_lang/sd/unit/Ver37_unit3_common.cpk/unit_icon_214000304.png",
+    "214000404": "data/overlay/common_lang/sd/unit/Ver48_unit5_common.cpk/unit_icon_214000404.png",
+    "214000504": "data/overlay/common_lang/sd/unit/Ver48_unit5_common.cpk/unit_icon_214000504.png",
+    "214000605": "data/overlay/common_lang/sd/unit/Ver3_unit12_common.cpk/unit_icon_214000605.png",
+    "215002605": "data/overlay/common_lang/sd/unit/Ver2_unit11_common.cpk/unit_icon_215002605.png",
+    "215003207": "data/overlay/common_lang/sd/unit/Ver2_unit26_common.cpk/unit_icon_215003207.png",
+    "216000207": "data/overlay/common_lang/sd/unit/Ver1_unit28_common.cpk/unit_icon_216000207.png",
+    "250000205": "data/client/files/common_lang/sd/unit/Ver12_unit14_common.cpk/unit_icon_250000205.png",
+    "251000105": "data/client/files/common_lang/sd/unit/Ver12_unit14_common.cpk/unit_icon_251000105.png",
+    "253002107": "data/overlay/common_lang/sd/unit/Ver2_unit26_common.cpk/unit_icon_253002107.png",
+    "254002105": "data/client/files/common_lang/sd/unit/Ver12_unit14_common.cpk/unit_icon_254002105.png",
+    "254002707": "data/client/files/common_lang/sd/unit/Ver1_unit25_common.cpk/unit_icon_254002707.png",
+    "256000101": "data/overlay/common_lang/sd/unit/Ver12_unit8_common.cpk/unit_icon_256000101.png",
+    "257000104": "data/overlay/common_lang/sd/unit/Ver4_unit9_common.cpk/unit_icon_257000104.png",
+    "258000305": "data/client/files/common_lang/sd/unit/Ver5_unit20_common.cpk/unit_icon_258000305.png",
+    "302000505": "data/client/files/common_lang/sd/unit/Ver37_unit3_common.cpk/unit_icon_302000505.png",
+    "304000503": "data/overlay/common_lang/sd/unit/Ver16_unit7_common.cpk/unit_icon_304000503.png",
+    "306000603": "data/client/files/common_lang/sd/unit/Ver37_unit3_common.cpk/unit_icon_306000603.png",
+    "306001005": "data/overlay/common_lang/sd/unit/Ver20_unit6_common.cpk/unit_icon_306001005.png",
+    "306001303": "data/overlay/common_lang/sd/unit/Ver20_unit6_common.cpk/unit_icon_306001303.png",
+    "310000304": "data/overlay/common_lang/sd/unit/Ver48_unit5_common.cpk/unit_icon_310000304.png",
+    "319000104": "data/overlay/common_lang/sd/unit/Ver20_unit6_common.cpk/unit_icon_319000104.png",
+    "331000603": "data/overlay/common_lang/sd/unit/Ver12_unit8_common.cpk/unit_icon_331000603.png",
+    "339000205": "data/overlay/common_lang/sd/unit/Ver4_unit15_common.cpk/unit_icon_339000205.png",
+    "339000907": "data/client/files/common_lang/sd/unit/Ver2_unit27_common.cpk/unit_icon_339000907.png",
+    "341000105": "data/client/files/common_lang/sd/unit/Ver2_unit18_common.cpk/unit_icon_341000105.png",
+    "343000107": "data/overlay/common_lang/sd/unit/Ver5_unit23_common.cpk/unit_icon_343000107.png",
+    "344000407": "data/overlay/common_lang/sd/unit/Ver5_unit23_common.cpk/unit_icon_344000407.png",
+    "401000104": "data/client/files/common_lang/sd/unit/Ver44_unit2_sg_common.cpk/unit_icon_401000104.png",
+    "401000604": "data/client/files/common_lang/sd/unit/Ver4_unit1_sg_common.cpk/unit_icon_401000604.png",
+    "401000704": "data/client/files/common_lang/sd/unit/Ver4_unit1_sg_common.cpk/unit_icon_401000704.png",
+    "401000804": "data/client/files/common_lang/sd/unit/Ver4_unit1_sg_common.cpk/unit_icon_401000804.png",
+    "401000904": "data/client/files/common_lang/sd/unit/Ver4_unit1_sg_common.cpk/unit_icon_401000904.png",
+    "401001004": "data/client/files/common_lang/sd/unit/Ver4_unit1_sg_common.cpk/unit_icon_401001004.png",
+    "401002304": "data/client/files/common_lang/sd/unit/Ver4_unit1_sg_common.cpk/unit_icon_401002304.png",
+    "401002504": "data/client/files/common_lang/sd/unit/Ver4_unit1_sg_common.cpk/unit_icon_401002504.png",
+    "401003605": "data/client/files/common_lang/sd/unit/Ver4_unit1_sg_common.cpk/unit_icon_401003605.png",
+    "401004303": "data/client/files/common_lang/sd/unit/Ver4_unit1_sg_common.cpk/unit_icon_401004303.png",
+    "401006305": "data/client/files/common_lang/sd/unit/Ver44_unit2_sg_common.cpk/unit_icon_401006305.png",
+    "401007305": "data/client/files/common_lang/sd/unit/Ver44_unit2_sg_common.cpk/unit_icon_401007305.png",
+    "401007505": "data/client/files/common_lang/sd/unit/Ver44_unit2_sg_common.cpk/unit_icon_401007505.png",
+    "401014707": "data/client/files/common_lang/sd/unit/Ver51_unit3_sg_common.cpk/unit_icon_401014707.png",
+    "810005107": "data/overlay/common_lang/sd/unit/Ver20_unit6_common.cpk/unit_icon_810005107.png"
+  }
+}

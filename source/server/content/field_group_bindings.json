@@ -2314,6 +2314,35 @@
     ]
   },
   "missions": {
+    "21010104": [
+      "210104000",
+      "210104001",
+      "210104002",
+      "210104003",
+      "210104004",
+      "210104005",
+      "210104006",
+      "210104007",
+      "210104008",
+      "210104009",
+      "210104010",
+      "210104011"
+    ],
+    "21010202": [
+      "210104020"
+    ],
+    "21010205": [
+      "210105020"
+    ],
+    "15999901": [
+      "159999011"
+    ],
+    "15999902": [
+      "159999021"
+    ],
+    "15999903": [
+      "159999031"
+    ],
     "2210103": [
       "211120404",
       "211130303",
@@ -2753,7 +2782,8 @@
       "192080142",
       "192080143",
       "192080144",
-      "302003022"
+      "302003022",
+      "192080148"
     ],
     "1920501": [
       "192080101",
@@ -2765,7 +2795,8 @@
       "192080142",
       "192080143",
       "192080144",
-      "302003022"
+      "302003022",
+      "192080147"
     ],
     "1920701": [
       "192080101",
@@ -2777,7 +2808,8 @@
       "192080142",
       "192080143",
       "192080144",
-      "302003022"
+      "302003022",
+      "192080150"
     ],
     "1920601": [
       "192080101",
@@ -2789,7 +2821,8 @@
       "192080142",
       "192080143",
       "192080144",
-      "302003022"
+      "302003022",
+      "192080145"
     ],
     "1920201": [
       "192080101",
@@ -2801,7 +2834,8 @@
       "192080142",
       "192080143",
       "192080144",
-      "302003022"
+      "302003022",
+      "192080149"
     ],
     "1920401": [
       "192080101",
@@ -2813,7 +2847,8 @@
       "192080142",
       "192080143",
       "192080144",
-      "302003022"
+      "302003022",
+      "192080146"
     ],
     "1920101": [
       "192080101",
@@ -4806,5 +4841,459 @@
       }
     ]
   },
-  "typed_scenario_note": "Exact opcode0x47 scenario IDs from each declared original event package own typed member, resolved through the mandatory original MissionStart response scenario-group list. Only groups with complete preserved actor/parts/skill dependencies are projected. Cumulative foreign members, arbitrary integer scans and random allocation guesses are excluded. Page conditions still determine whether a scripted fight is reached."
+  "typed_scenario_note": "Exact opcode0x47 scenario IDs from each declared original event package own typed member, resolved through the mandatory original MissionStart response scenario-group list. Only groups with complete preserved actor/parts/skill dependencies are projected. Cumulative foreign members, arbitrary integer scans and random allocation guesses are excluded. Page conditions still determine whether a scripted fight is reached.",
+  "encounter_fields": {
+    "1110105": [
+      "10",
+      "20"
+    ],
+    "1120606": [
+      "10",
+      "20"
+    ],
+    "1120906": [
+      "10",
+      "20"
+    ],
+    "1121106": [
+      "10",
+      "20"
+    ],
+    "1121206": [
+      "10",
+      "20"
+    ],
+    "1135106": [
+      "10",
+      "20"
+    ],
+    "1135306": [
+      "10",
+      "20"
+    ],
+    "1135606": [
+      "10",
+      "20"
+    ],
+    "1135807": [
+      "10",
+      "20"
+    ],
+    "1210106": [
+      "10",
+      "20"
+    ],
+    "1210406": [
+      "10",
+      "20"
+    ],
+    "1210606": [
+      "10",
+      "20"
+    ],
+    "1220206": [
+      "10",
+      "20"
+    ],
+    "1220306": [
+      "10",
+      "20"
+    ],
+    "1220607": [
+      "10",
+      "20"
+    ],
+    "1310506": [
+      "10",
+      "20"
+    ],
+    "1310606": [
+      "10",
+      "20"
+    ],
+    "1310806": [
+      "10",
+      "20"
+    ],
+    "1320506": [
+      "10",
+      "20"
+    ],
+    "1320906": [
+      "10",
+      "20"
+    ],
+    "1410105": [
+      "10",
+      "20"
+    ],
+    "1410306": [
+      "10",
+      "20"
+    ],
+    "1410605": [
+      "10",
+      "20"
+    ],
+    "1410807": [
+      "10",
+      "20"
+    ],
+    "1420307": [
+      "10",
+      "20"
+    ],
+    "1420607": [
+      "10",
+      "20"
+    ],
+    "1510205": [
+      "10",
+      "20"
+    ],
+    "1510507": [
+      "10",
+      "20"
+    ],
+    "1510705": [
+      "10",
+      "20"
+    ],
+    "1510906": [
+      "10",
+      "20"
+    ],
+    "1610405": [
+      "10",
+      "20"
+    ],
+    "1610806": [
+      "10",
+      "20"
+    ],
+    "1620606": [
+      "10",
+      "20"
+    ],
+    "1620806": [
+      "10",
+      "20"
+    ],
+    "1710306": [
+      "10",
+      "20"
+    ],
+    "1710806": [
+      "10",
+      "20"
+    ],
+    "1810305": [
+      "10",
+      "20"
+    ],
+    "1810606": [
+      "10",
+      "20"
+    ],
+    "1910305": [
+      "10",
+      "20"
+    ],
+    "1910606": [
+      "10",
+      "20"
+    ],
+    "11120405": [
+      "10",
+      "20"
+    ],
+    "11130505": [
+      "10",
+      "20"
+    ],
+    "11210105": [
+      "10",
+      "20"
+    ],
+    "11211006": [
+      "10",
+      "20"
+    ],
+    "11211706": [
+      "10",
+      "20"
+    ],
+    "11310505": [
+      "10",
+      "20"
+    ],
+    "11311506": [
+      "10",
+      "20"
+    ],
+    "11420806": [
+      "10",
+      "20"
+    ],
+    "11421506": [
+      "10",
+      "20"
+    ],
+    "11421605": [
+      "10",
+      "20"
+    ],
+    "11510606": [
+      "10",
+      "20"
+    ],
+    "11511406": [
+      "10",
+      "20"
+    ],
+    "11512405": [
+      "10",
+      "20"
+    ],
+    "11520705": [
+      "10",
+      "20"
+    ],
+    "11610405": [
+      "10",
+      "20"
+    ],
+    "11712305": [
+      "10",
+      "20"
+    ]
+  },
+  "encounter_field_sources": {
+    "1110105": [
+      "native/common_lang/sd/map/11/Ver36_111010100.cpk#map.bin",
+      "native/common_lang/sd/event/floor/Ver22_11101010402.cpk#11101010402_event.bin"
+    ],
+    "1120606": [
+      "native/common_lang/sd/map/12/Ver38_112010600.cpk#map.bin",
+      "native/common_lang/sd/event/floor/Ver31_11201060601.cpk#11201060601_event.bin"
+    ],
+    "1120906": [
+      "native/common_lang/sd/map/12/Ver30_112010900.cpk#map.bin",
+      "native/common_lang/sd/event/floor/Ver30_11201090601.cpk#11201090601_event.bin"
+    ],
+    "1121106": [
+      "native/common_lang/sd/map/12/Ver31_112011100.cpk#map.bin",
+      "native/common_lang/sd/event/floor/Ver32_11201110601.cpk#11201110601_event.bin",
+      "native/common_lang/sd/event/floor/Ver32_11201110602.cpk#11201110602_event.bin",
+      "native/common_lang/sd/event/floor/Ver32_11201110601.cpk#11201110601_event.bin"
+    ],
+    "1121206": [
+      "native/common_lang/sd/map/12/Ver24_112011200.cpk#map.bin",
+      "native/common_lang/sd/event/floor/Ver28_11201120601.cpk#11201120601_event.bin"
+    ],
+    "1135106": [
+      "native/common_lang/sd/map/13/Ver26_113010100.cpk#map.bin",
+      "native/common_lang/sd/event/floor/Ver29_11301010601.cpk#11301010601_event.bin"
+    ],
+    "1135306": [
+      "native/common_lang/sd/map/13/Ver32_113010300.cpk#map.bin",
+      "native/common_lang/sd/event/floor/Ver29_11301030601.cpk#11301030601_event.bin"
+    ],
+    "1135606": [
+      "native/common_lang/sd/map/13/Ver27_113010500.cpk#map.bin",
+      "native/common_lang/sd/event/floor/Ver29_11301050601.cpk#11301050601_event.bin"
+    ],
+    "1135807": [
+      "native/common_lang/sd/map/13/Ver40_113010700.cpk#map.bin",
+      "native/common_lang/sd/event/floor/Ver35_11301070701.cpk#11301070701_event.bin"
+    ],
+    "1210106": [
+      "native/common_lang/sd/map/21/Ver32_121010100.cpk#map.bin",
+      "native/common_lang/sd/event/floor2/Ver31_12101010601.cpk#12101010601_event.bin"
+    ],
+    "1210406": [
+      "native/common_lang/sd/map/21/Ver38_121010300.cpk#map.bin",
+      "native/common_lang/sd/event/floor2/Ver29_12101030601.cpk#12101030601_event.bin"
+    ],
+    "1210606": [
+      "native/common_lang/sd/map/21/Ver24_121010500.cpk#map.bin",
+      "native/common_lang/sd/event/floor2/Ver18_12101050601.cpk#12101050601_event.bin"
+    ],
+    "1220206": [
+      "native/common_lang/sd/map/22/Ver24_122010200.cpk#map.bin",
+      "native/common_lang/sd/event/floor2/Ver27_12201020601.cpk#12201020601_event.bin"
+    ],
+    "1220306": [
+      "native/common_lang/sd/map/22/Ver23_122010300.cpk#map.bin",
+      "native/common_lang/sd/event/floor2/Ver16_12201030601.cpk#12201030601_event.bin"
+    ],
+    "1220607": [
+      "native/common_lang/sd/map/22/Ver31_122010600.cpk#map.bin",
+      "native/common_lang/sd/event/floor2/Ver27_12201060701.cpk#12201060701_event.bin"
+    ],
+    "1310506": [
+      "native/common_lang/sd/map/31/Ver31_131010400.cpk#map.bin",
+      "native/common_lang/sd/event/floor2/Ver17_13101040601.cpk#13101040601_event.bin"
+    ],
+    "1310606": [
+      "native/common_lang/sd/map/31/Ver19_131010700.cpk#map.bin",
+      "native/common_lang/sd/event/floor2/Ver17_13101070601.cpk#13101070601_event.bin"
+    ],
+    "1310806": [
+      "native/common_lang/sd/map/31/Ver29_131010900.cpk#map.bin",
+      "native/common_lang/sd/event/floor2/Ver25_13101090601.cpk#13101090601_event.bin"
+    ],
+    "1320506": [
+      "native/common_lang/sd/map/32/Ver20_132010500.cpk#map.bin",
+      "native/common_lang/sd/event/floor2/Ver20_13201050501.cpk#13201050501_event.bin"
+    ],
+    "1320906": [
+      "native/common_lang/sd/map/32/Ver21_132010900.cpk#map.bin",
+      "native/common_lang/sd/event/floor2/Ver20_13201090601.cpk#13201090601_event.bin"
+    ],
+    "1410105": [
+      "native/common_lang/sd/map/41/Ver29_141010100.cpk#map.bin",
+      "native/common_lang/sd/event/floor2/Ver17_14101010501.cpk#14101010501_event.bin"
+    ],
+    "1410306": [
+      "native/common_lang/sd/map/41/Ver19_141010300.cpk#map.bin",
+      "native/common_lang/sd/event/floor2/Ver17_14101030601.cpk#14101030601_event.bin"
+    ],
+    "1410605": [
+      "native/common_lang/sd/map/41/Ver24_141010600.cpk#map.bin",
+      "native/common_lang/sd/event/floor2/Ver17_14101060501.cpk#14101060501_event.bin"
+    ],
+    "1410807": [
+      "native/common_lang/sd/map/41/Ver20_141010800.cpk#map.bin",
+      "native/common_lang/sd/event/floor2/Ver18_14101080701.cpk#14101080701_event.bin"
+    ],
+    "1420307": [
+      "native/common_lang/sd/map/42/Ver17_142010300.cpk#map.bin",
+      "native/common_lang/sd/event/floor2/Ver19_14201030701.cpk#14201030701_event.bin"
+    ],
+    "1420607": [
+      "native/common_lang/sd/map/42/Ver17_142010600.cpk#map.bin",
+      "native/common_lang/sd/event/floor2/Ver18_14201060601.cpk#14201060601_event.bin"
+    ],
+    "1510205": [
+      "native/common_lang/sd/map/51/Ver24_151010200.cpk#map.bin",
+      "native/common_lang/sd/event/floor2/Ver31_15101020501.cpk#15101020501_event.bin"
+    ],
+    "1510507": [
+      "native/common_lang/sd/map/51/Ver37_151010500.cpk#map.bin",
+      "native/common_lang/sd/event/floor2/Ver31_15101050701.cpk#15101050701_event.bin"
+    ],
+    "1510705": [
+      "native/common_lang/sd/map/52/Ver18_152010200.cpk#map.bin",
+      "native/common_lang/sd/event/floor2/Ver31_15201020501.cpk#15201020501_event.bin"
+    ],
+    "1510906": [
+      "native/common_lang/sd/map/52/Ver24_152010400.cpk#map.bin",
+      "native/common_lang/sd/event/floor2/Ver30_15201040701.cpk#15201040701_event.bin"
+    ],
+    "1610405": [
+      "native/common_lang/sd/map/61/Ver21_161010400.cpk#map.bin",
+      "native/common_lang/sd/event/floor2/Ver30_16101040501.cpk#16101040501_event.bin"
+    ],
+    "1610806": [
+      "native/common_lang/sd/map/61/Ver27_161010800.cpk#map.bin",
+      "native/common_lang/sd/event/floor2/Ver28_16101080601.cpk#16101080601_event.bin"
+    ],
+    "1620606": [
+      "native/common_lang/sd/map/62/Ver24_162010600.cpk#map.bin",
+      "native/common_lang/sd/event/floor2/Ver28_16201060501.cpk#16201060501_event.bin"
+    ],
+    "1620806": [
+      "native/common_lang/sd/map/62/Ver19_162010200.cpk#map.bin",
+      "native/common_lang/sd/event/floor2/Ver29_16201020701.cpk#16201020701_event.bin"
+    ],
+    "1710306": [
+      "native/common_lang/sd/map/71/Ver33_171010300.cpk#map.bin",
+      "native/common_lang/sd/event/floor2/Ver27_17101030501.cpk#17101030501_event.bin"
+    ],
+    "1710806": [
+      "native/common_lang/sd/map/71/Ver21_171010800.cpk#map.bin",
+      "native/common_lang/sd/event/floor2/Ver20_17101080701.cpk#17101080701_event.bin"
+    ],
+    "1810305": [
+      "native/common_lang/sd/map/81/Ver30_181010300.cpk#map.bin",
+      "native/common_lang/sd/event/floor2/Ver39_18101030501.cpk#18101030501_event.bin"
+    ],
+    "1810606": [
+      "native/common_lang/sd/map/81/Ver25_181010600.cpk#map.bin",
+      "native/common_lang/sd/event/floor2/Ver25_18101060701.cpk#18101060701_event.bin"
+    ],
+    "1910305": [
+      "native/common_lang/sd/map/91/Ver20_182010300.cpk#map.bin",
+      "native/common_lang/sd/event/floor2/Ver19_18201030501.cpk#18201030501_event.bin"
+    ],
+    "1910606": [
+      "native/common_lang/sd/map/91/Ver17_182010600.cpk#map.bin",
+      "native/common_lang/sd/event/floor2/Ver23_18201060601.cpk#18201060601_event.bin"
+    ],
+    "11120405": [
+      "native/common_lang/sd/map2/09/Ver17_550810400.cpk#map.bin",
+      "native/common_lang/sd/event2/floor09/Ver16_55081040101.cpk#55081040101_event.bin"
+    ],
+    "11130505": [
+      "native/common_lang/sd/map2/09/Ver11_550811200.cpk#map.bin",
+      "native/common_lang/sd/event2/floor09/Ver15_55081120101.cpk#55081120101_event.bin"
+    ],
+    "11210105": [
+      "native/common_lang/sd/map2/02/Ver25_550210100.cpk#map.bin",
+      "native/common_lang/sd/event2/floor02/Ver19_55021010101.cpk#55021010101_event.bin"
+    ],
+    "11211006": [
+      "native/common_lang/sd/map2/02/Ver28_550210400.cpk#map.bin",
+      "native/common_lang/sd/event2/floor02/Ver19_55021040101.cpk#55021040101_event.bin"
+    ],
+    "11211706": [
+      "native/common_lang/sd/map2/02/Ver25_550210900.cpk#map.bin",
+      "native/common_lang/sd/event2/floor02/Ver20_55021090101.cpk#55021090101_event.bin"
+    ],
+    "11310505": [
+      "native/common_lang/sd/map2/03/Ver24_550310300.cpk#map.bin",
+      "native/common_lang/sd/event2/floor03/Ver15_55031030101.cpk#55031030101_event.bin"
+    ],
+    "11311506": [
+      "native/common_lang/sd/map2/03/Ver23_550310800.cpk#map.bin",
+      "native/common_lang/sd/event2/floor03/Ver16_55031080101.cpk#55031080101_event.bin"
+    ],
+    "11420806": [
+      "native/common_lang/sd/map2/04/Ver18_550410600.cpk#map.bin",
+      "native/common_lang/sd/event2/floor04/Ver21_55041060101.cpk#55041060101_event.bin"
+    ],
+    "11421506": [
+      "native/common_lang/sd/map2/04/Ver23_550411100.cpk#map.bin",
+      "native/common_lang/sd/event2/floor04/Ver22_55041100101.cpk#55041100101_event.bin"
+    ],
+    "11421605": [
+      "native/common_lang/sd/map2/04/Ver21_550411200.cpk#map.bin",
+      "native/common_lang/sd/event2/floor04/Ver21_55041120101.cpk#55041120101_event.bin"
+    ],
+    "11510606": [
+      "native/common_lang/sd/map2/05/Ver28_550510500.cpk#map.bin",
+      "native/common_lang/sd/event2/floor05/Ver17_55051050101.cpk#55051050101_event.bin"
+    ],
+    "11511406": [
+      "native/common_lang/sd/map2/05/Ver17_550511300.cpk#map.bin",
+      "native/common_lang/sd/event2/floor05/Ver17_55051130101.cpk#55051130101_event.bin"
+    ],
+    "11512405": [
+      "native/common_lang/sd/map2/05/Ver16_550512500.cpk#map.bin",
+      "native/common_lang/sd/event2/floor05/Ver16_55051250101.cpk#55051250101_event.bin"
+    ],
+    "11520705": [
+      "native/common_lang/sd/map2/05/Ver16_550513000.cpk#map.bin",
+      "native/common_lang/sd/event2/floor05/Ver19_55051300101.cpk#55051300101_event.bin"
+    ],
+    "11610405": [
+      "native/common_lang/sd/map2/06/Ver22_550610300.cpk#map.bin",
+      "native/common_lang/sd/event2/floor06/Ver6_55061030101.cpk#55061030101_event.bin"
+    ],
+    "11712305": [
+      "native/common_lang/sd/map2/08/Ver16_550712200.cpk#map.bin",
+      "native/common_lang/sd/event2/floor08/Ver18_55071220101.cpk#55071220101_event.bin"
+    ]
+  }
 }

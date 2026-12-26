@@ -49701,7 +49701,8 @@
  ],
  "art": {
   "banner": "summon_list_624f8e4d451f5137.png",
-  "detail_banner": "generalpu_bn_gacha1_FFBEDAAngAlliedStepup.png",
+  "detail_banner": "summon_list_624f8e4d451f5137.png",
+  "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_624f8e4d451f5137.png (existing wide art for this summon, r54)",
   "anime_file": "gacha_animation",
   "anime_name": "gacha_moogle_rare/anime",
   "img_btn": "gacha_btn_n"

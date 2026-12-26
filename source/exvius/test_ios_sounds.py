@@ -427,6 +427,43 @@ class SoundPreparation(unittest.TestCase):
         self.assertIn('No summon artwork', json.loads(result.stdout)['error'])
         self.assertEqual(self.tree(), before)
 
+    def test_given_sound_resource_missing_checksum_rows_when_prepared_and_coordinated_then_synthesize(self):
+        self.rows['F_RESOURCE_CHECKSUM_MST'] = [
+            {'9ZCEWn0z': '999', 'JwbkKrjA': '0', 'mYtcPkQQ': '0'},
+        ]
+        self.rows['F_RESOURCE_MAP_CHECKSUM_MST'] = [
+            {'Nnb20keZ': '999', 'JwbkKrjA': '0', 'mYtcPkQQ': '0'},
+        ]
+        self.write_tables()
+        result = sounds.prepare(self.config)
+        self.assertTrue(result['prepared_now'])
+        snapshot = sounds.load(self.config)
+        self.assertEqual(snapshot.manifest['sources']['resources']['F_RESOURCE:12']['ios_size'], 0)
+        self.assertEqual(snapshot.manifest['sources']['resources']['F_RESOURCE:12']['android_size'], 0)
+        self.assertEqual(snapshot.manifest['sources']['resources']['F_RESOURCE_MAP:12']['ios_size'], 0)
+        self.assertEqual(snapshot.manifest['sources']['resources']['F_RESOURCE_MAP:12']['android_size'], 0)
+        self.assertTrue(sounds.verify(self.config)['ok'])
+
+        from ios_server import native_sounds, native_tables as rules, preparation as prep
+        from ios_server.table_codec import master_rows
+        # Coordinate with native_sounds.prepare on synthetic in-memory master tables.
+        outputs = {}
+        for tname in ('F_RESOURCE_MST', 'F_RESOURCE_VERSION_MST_LOCALIZE', 'F_RESOURCE_CHECKSUM_MST',
+                      'F_RESOURCE_MAP_MST', 'F_RESOURCE_MAP_VERSION_MST_LOCALIZE', 'F_RESOURCE_MAP_CHECKSUM_MST'):
+            table = rules.BY_NAME[tname]
+            outputs[tname] = harness.master(table.key, self.rows[tname], mode=table.cipher)
+        sources = {t.name: (1, outputs[t.name]) for t in inputs.TABLES}
+        collected = native_sounds.collect(self.config, sources)
+        binding, changes = native_sounds.prepare(collected, 1, outputs)
+        self.assertGreaterEqual(changes['F_RESOURCE_CHECKSUM_MST'], 1)
+        self.assertGreaterEqual(changes['F_RESOURCE_MAP_CHECKSUM_MST'], 1)
+        # Strict verify=True passes without synthesis.
+        native_sounds._project(collected.snapshot, binding['banks'], outputs, verify=True)
+        chk_ids = {r['9ZCEWn0z']: r for _, r, _ in master_rows(outputs['F_RESOURCE_CHECKSUM_MST'], rules.BY_NAME['F_RESOURCE_CHECKSUM_MST'].key)}
+        mchk_ids = {r['Nnb20keZ']: r for _, r, _ in master_rows(outputs['F_RESOURCE_MAP_CHECKSUM_MST'], rules.BY_NAME['F_RESOURCE_MAP_CHECKSUM_MST'].key)}
+        self.assertEqual(chk_ids['12']['JwbkKrjA'], str(len(self.bank)))
+        self.assertEqual(mchk_ids['12']['JwbkKrjA'], str(len(self.bank)))
+
 
 if __name__ == '__main__':
     unittest.main()

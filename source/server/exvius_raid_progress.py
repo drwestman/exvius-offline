@@ -5,6 +5,7 @@ Shared HP budgets and target solo clears are authored local pacing choices.
 import copy
 import json
 import os
+import random
 import threading
 from pathlib import Path
 
@@ -376,6 +377,42 @@ def personal_raid_menu(spec, request):
     return out
 
 
+def _present_opening():
+    path = Path(__file__).with_name('raid_archive.json')
+    return json.loads(path.read_text(encoding='utf8')).get('present_opening', {})
+
+
+def _deliver_clear_drops(player, event, mission_id, rng=None):
+    """Roll weighted clear_drops and auto-open Presents to the player's Mailbox."""
+    drops = event.get('clear_drops', {}).get(str(mission_id))
+    if not drops:
+        return []
+    chooser = random if rng is None else rng
+    chosen = chooser.choices(drops, weights=[int(d['weight']) for d in drops], k=1)[0]
+    present_id = str(chosen['id'])
+    present = _present_opening().get(present_id)
+    if not present or not present.get('outcomes'):
+        raise ValueError('raid present definition missing: ' + present_id)
+    outcomes = present['outcomes']
+    weights = [int(o['weight']) for o in outcomes]
+    opened = []
+    for _ in range(int(chosen['count'])):
+        outcome = chooser.choices(outcomes, weights=weights, k=1)[0]
+        rewards = outcome['rewards']
+        if any(not player._can_credit(row) for row in rewards):
+            raise ValueError('raid present reward cannot be projected: ' + outcome['label'])
+        attachments = [(row['kind'], row['id'], row['count']) for row in rewards]
+        mail = player.deliver_mail(
+            event['name'] + ': ' + present['name'],
+            attachments,
+            message=outcome['label'],
+        )
+        if mail is None:
+            raise ValueError('raid present mail could not be delivered: ' + present['name'])
+        opened.append({'present_id': present_id, 'present': present['name'], 'label': outcome['label']})
+    return opened
+
+
 def apply_personal_raid_result(player, spec, mission_id, plaintext):
     """Credit native reported damage once per accepted attempt, and mail crossed milestones.
 
@@ -449,8 +486,12 @@ def apply_personal_raid_result(player, spec, mission_id, plaintext):
                     if mail is None:
                         raise ValueError('raid milestone mail could not be delivered')
                     saved['mailed_milestones'].append(threshold)
+                opened_presents = (_deliver_clear_drops(player, event, mission_id)
+                                   if attempt.get('cleared') is True else [])
                 receipt = {'damage': damage, 'base_points': base, 'bonus_points': bonus,
                            'bonus_percent': rate, 'coins': coins}
+                if opened_presents:
+                    receipt['clear_drops'] = opened_presents
                 saved['receipts'][receipt_id] = receipt
                 player.dirty = True
             except Exception:

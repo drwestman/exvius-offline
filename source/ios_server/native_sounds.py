@@ -6,7 +6,7 @@ import re
 
 from ios_server import native_tables as rules, sound_inputs, sound_snapshots, version_policy
 from ios_server.runtime import private_path
-from ios_server.table_codec import master_rows, patch_master
+from ios_server.table_codec import append_master, build_checksum_row, master_rows, patch_master
 from ios_server.verified_blob import VerifiedBlob, VerifiedBlobSource, open_regular, verify_and_rewind
 
 PIPELINE = 1
@@ -122,6 +122,17 @@ def _project(snapshot, banks, outputs, *, verify=False):
                     raise ValueError('Unbound sound resource: ' + table.name)
                 return row
             raw, count = patch_master(outputs[table.name], table.key, update, mode=table.cipher)
+            missing = set(wanted) - seen
+            if missing and suffix == '_CHECKSUM_MST' and not verify:
+                existing_rows = [row for _, row, _ in master_rows(raw, table.key, mode=table.cipher)]
+                template = existing_rows[0]
+                additions = [
+                    build_checksum_row(template, id_column, identity, {field: wanted[identity][value]})
+                    for identity in sorted(missing)
+                ]
+                raw = append_master(raw, table.key, additions, mode=table.cipher)
+                seen.update(missing)
+                count += len(additions)
             if seen != set(wanted):
                 raise ValueError('Missing prepared sound resource rows: ' + table.name)
             if not verify:

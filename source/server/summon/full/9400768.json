@@ -1,0 +1,98 @@
+{
+  "id": "9400768",
+  "detail_id": "94007681",
+  "type": "normal",
+  "name": "Plot Waiting in the Snowfield Guaranteed NV Ticket Summon",
+  "name_override": true,
+  "exe_type": "primary",
+  "draws": 1,
+  "region": "jp",
+  "release": "2025-10-01",
+  "season": "season5",
+  "tab": "free",
+  "schedule": {
+    "disp_order": 400768,
+    "banner_type": 0,
+    "window": {
+      "from": "2025-10-01 00:00:00",
+      "to": "2099-12-31 23:59:59"
+    }
+  },
+  "cost": {
+    "kind": "item",
+    "amount": 1,
+    "item_id": 106234180,
+    "is_coin": false
+  },
+  "img_btn_primary": "gacha_btn_r_ticket",
+  "pool_authored": true,
+  "pool": [
+    {
+      "unit_id": "810005207",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "206003407",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "253001907",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "202002507",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "254002407",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "202002307",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "202002407",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "202001907",
+      "rarity": 7,
+      "rate": 0.125
+    }
+  ],
+  "preview_units": [],
+  "source": "Japan content/Season 5/summon-preparation.json#/prepared_offers/327",
+  "sources": [
+    "Japan content/Season 5/summon-preparation.json#/prepared_offers/327",
+    "Japan content/Season 5/summon-preparation.json#/pools/pool-7f430fa4d296be8d7bfb0266",
+    "Japan content/Season 5/dependency-preparation.json#/typed_registry/jp:F_ITEM_MST:106234180",
+    "/rows/2/discovered_offers/171",
+    "blog:3562"
+  ],
+  "rate_notice": {
+    "ordinary": "The odds follow the saved distribution for this ticket option."
+  },
+  "provenance": "Verified JP 8-unit roster from Japan content/Season 5/web-sources/summons/blog-summon-records-1.json (blog:3550, blog:3562; https://otakuhatanosii.com/ffbe-376/, https://otakuhatanosii.com/ffbe-378/) cross-confirmed against permanent_shops.json NV Fragment Exchange. Equal 12.5% per unit.",
+  "art_presentation": {
+    "presentation": "original_localized_rerun_art",
+    "source": "Japan content\\Season 5\\localization\\banner-images\\summon\\gacha_20250131_reprintevent_NVticket_top.png"
+  },
+  "archive_ordering_basis": "Saved occurrence month used for Archive ordering. Historical currency expiry remains in source metadata.",
+  "_list_permanent": false,
+  "_list_only": true,
+  "art": {
+    "banner": "gacha_20250131_reprintevent_NVticket_top.png",
+    "detail_banner": "gacha_20250131_reprintevent_NVticket_top.png",
+    "anime_file": "gacha_animation",
+    "anime_name": "gacha_moogle_rare/anime",
+    "img_btn": "gacha_btn_r_ticket"
+  }
+}

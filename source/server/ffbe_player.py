@@ -1394,6 +1394,9 @@ def _quest_index() -> dict:
         try:
             with open(os.path.join(TEXT_DIR, name), encoding='utf-8') as source:
                 for line in source:
+                    line = line.strip()
+                    if not line:
+                        continue
                     text = json.loads(line)
                     if text.get('v') and '_NAME_' in text.get('key', ''):
                         titles[text['key']] = text['v'][0]
@@ -1544,7 +1547,8 @@ def score_quest_action(code, amount=1, param=None, *, best=False):
 def _exploration_missions():
     try:
         with open(os.path.join(TEXT_DIR, 'F_TEXT_MISSION.ndjson'), encoding='utf-8') as source:
-            return {row['key'].rsplit('_', 1)[-1] for row in map(json.loads, source)
+            return {row['key'].rsplit('_', 1)[-1] for line in source if line.strip()
+                    for row in (json.loads(line),)
                     if row.get('v') and str(row['v'][0]).lower().endswith(' - exploration')}
     except OSError:
         return set()

@@ -23,6 +23,7 @@ SCHEMAS = {
     'F_UNIT_EXPLAIN_MST': ('3HriTp6B', ()),
     'F_UNIT_SUB_CATEGORY_MST': ('SVT5aU9n', ()),
     'F_CHALLENGE_MST': ('V36ygRYs', ('qo3PECw6',)),
+    'F_SP_CHALLENGE_MST': ('V36ygRYs', ('zF6QIY2r',)),
     'F_DUNGEON_MST': ('U9iHsau3', ('Esxe71j3', 'uv60hgDW')),
     # Original GL46 (8110 bytes) and GL265 (61802 bytes) reproduce exactly.
     'F_QUEST_SUB_MST': ('7Svg2kdT', ('Z34jU7ue',)),
@@ -40,6 +41,7 @@ SCHEMAS = {
     'F_GACHA_STORE_MST': ('X1IuZnj2', ()),
     'F_RB_SS_MST': ('6Z9DxQFf', ()),
     'F_TICKET_MST': ('zJ1A6HXm', ('zF6QIY2r',)),
+    'F_BUTTON_REDIRECT_MST': ('U9iHsau3', ()),
 }
 # These use row ordinals or additional typed groups rather than only field IDs.
 # Store parseKey 0x1ca52cc, RB reward 0x1d19d1c, recipe 0x1c420f4.

@@ -376,6 +376,42 @@ finally:engine.close()
         self.assertTrue(preparation.verify_data(new_config)['ok'])
         self.assertTrue(old.directory.is_dir())
 
+    def test_given_delta_pack_with_game_assets_apk_when_installed_then_skip_and_account_bytes(self):
+        apk_bytes = b'android-only-apk-payload'
+        delta = {**self.patch, 'static/client/game-assets.apk': apk_bytes}
+        self.update([('base', self.base), ('content-r44', delta)])
+        result = self.fetch()
+        self.assertTrue(result['installed_now'])
+        installed = content.load(self.config.data_root, verify=True)
+        self.assertFalse((installed.directory / 'static/client/game-assets.apk').exists())
+        self.assertNotIn('static/client/game-assets.apk', installed.record['files'])
+        self.assertEqual((installed.directory / 'native/en/shared.dat').read_bytes(), b'override')
+        delta_row = next(p for p in installed.manifest.packs if p.id == 'content-r44')
+        layer_dir, layer_doc, _ = pack_layers.load(self.config.data_root, delta_row, verify=True)
+        self.assertEqual(layer_doc['skipped_bytes'], len(apk_bytes))
+        self.assertFalse((layer_dir / 'static/client/game-assets.apk').exists())
+        self.assertEqual(
+            sum(row['size'] for row in layer_doc['files'].values()) + layer_doc['skipped_bytes'],
+            delta_row.unpacked_size,
+        )
+        # Legacy layer without skipped entries omits skipped_bytes and continues to verify.
+        base_row = next(p for p in installed.manifest.packs if p.id == 'base')
+        _, base_doc, _ = pack_layers.load(self.config.data_root, base_row, verify=True)
+        self.assertNotIn('skipped_bytes', base_doc)
+
+    def test_given_duplicate_skipped_game_assets_apk_when_inspected_then_reject(self):
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
+            for payload in (b'a', b'b'):
+                entry = zipfile.ZipInfo('static/client/game-assets.apk', date_time=(2000, 1, 1, 0, 0, 0))
+                entry.external_attr = 0o100644 << 16
+                archive.writestr(entry, payload)
+        raw = buf.getvalue()
+        pack = policy.Pack('dup', 'https://example.test/dup.zip', len(raw), 2, policy.digest(raw))
+        with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+            with self.assertRaisesRegex(ValueError, 'Duplicate'):
+                pack_layers.members(archive, pack)
+
 
 class HttpDownload(unittest.TestCase):
     def test_given_real_http_range_response_when_resuming_then_fetch_exact_wire_bytes(self):

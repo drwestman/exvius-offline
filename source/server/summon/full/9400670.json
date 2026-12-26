@@ -1,0 +1,426 @@
+{
+  "id": "9400670",
+  "detail_id": "94006701",
+  "region": "jp",
+  "season": "season5",
+  "type": "normal",
+  "name": "Magical Circle Guru Guru Collaboration Event Celebration Earth Bracelet Coin Summon 2025/1",
+  "name_override": true,
+  "release": "2025-01-20",
+  "tab": "free",
+  "exe_type": "primary",
+  "draws": 5,
+  "art": {
+    "anime_file": "gacha_animation",
+    "anime_name": "gacha_moogle_rare/anime",
+    "img_btn": "gacha_btn_n"
+  },
+  "preview_units": [],
+  "schedule": {
+    "disp_order": 400670,
+    "banner_type": 0,
+    "window": {
+      "from": "2025-01-20 00:00:00",
+      "to": "2099-12-31 23:59:59"
+    }
+  },
+  "cost": {
+    "kind": "item",
+    "amount": 5,
+    "item_id": 882000083,
+    "is_coin": true
+  },
+  "img_btn_primary": "gacha_btn_r_ticket",
+  "pool_authored": true,
+  "pool": [
+    {
+      "unit_id": "100031007",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "100032607",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "100040807",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "100041207",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "100043007",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "100043107",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "201000607",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "202001907",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "203004207",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "204003207",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "205001807",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "206002507",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "207002007",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "207003107",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "208002507",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "209002807",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "209003407",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "210002407",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "211001507",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "211001707",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "212002607",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "213001407",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "215002907",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "215003107",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "216000107",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "253001807",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "254002307",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "258000207",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "401009907",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "401014807",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "401016407",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "810000307",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "810000407",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "810000707",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "810001007",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "810001707",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "810002107",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "810002207",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "810002407",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "810002807",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "810002907",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "810003507",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "810003607",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "810003807",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "810003907",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "810004107",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "810004307",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "810004707",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "810005007",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "891000000",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "891000002",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "891000012",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "891000016",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "891000024",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "891000036",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "891000042",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "891000048",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "891000054",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "891000056",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "891000060",
+      "rarity": 7,
+      "rate": 0.01639344
+    },
+    {
+      "unit_id": "891000068",
+      "rarity": 7,
+      "rate": 0.01639344
+    }
+  ],
+  "source": "Japan content/Season 5/summon-preparation.json#/prepared_offers/183",
+  "sources": [
+    "/rows/2/discovered_offers/230",
+    "/rows/2/discovered_offers/48",
+    "/rows/27/discovered_offers/8",
+    "blog:2085",
+    "native:F_ITEM_EXPLAIN_MST:line:1266",
+    "native:F_ITEM_MST:line:1266",
+    "official:5381"
+  ],
+  "historical_preparation_key": "coin.guruguru.2025-01",
+  "historical_offer_family": "coin",
+  "provenance": "Verified JP 'Selected World Saviors (世界を救いし者たち)' NV pool from F_UNIT_MST category 40000031; source: blog-summon-records-4.json (blog:2085; https://otakuhatanosii.com/ffbe-183/) & jp.finalfantasy.com_news_5381.html.",
+  "_list_only": true,
+  "_list_permanent": false,
+  "purchase_limit": 1,
+  "bonus_rewards": [
+    {
+      "kind": 21,
+      "id": 880000179,
+      "count": 1,
+      "display_name": "Earth Bracelet"
+    },
+    {
+      "kind": 20,
+      "id": 235037700,
+      "count": 2,
+      "display_name": "Master's Crown"
+    },
+    {
+      "kind": 20,
+      "id": 900000001,
+      "count": 10,
+      "display_name": "Omniprism"
+    },
+    {
+      "kind": 20,
+      "id": 293000200,
+      "count": 10,
+      "display_name": "Ascension Pearl"
+    },
+    {
+      "kind": 20,
+      "id": 293000100,
+      "count": 10,
+      "display_name": "Transcension Pearl"
+    },
+    {
+      "kind": 23,
+      "id": 110,
+      "count": 50,
+      "display_name": "NRG Restore 50"
+    },
+    {
+      "kind": 20,
+      "id": 500000001,
+      "count": 10,
+      "display_name": "Striking Ruby Key"
+    },
+    {
+      "kind": 20,
+      "id": 500000002,
+      "count": 10,
+      "display_name": "Striking Topaz Key"
+    },
+    {
+      "kind": 20,
+      "id": 500000004,
+      "count": 10,
+      "display_name": "Striking Sapphire Key"
+    },
+    {
+      "kind": 20,
+      "id": 500000003,
+      "count": 10,
+      "display_name": "Striking Emerald Key"
+    },
+    {
+      "kind": 20,
+      "id": 500000005,
+      "count": 10,
+      "display_name": "Purple Flash Key"
+    }
+  ]
+}

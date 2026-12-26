@@ -65,6 +65,8 @@ def periods(row):
         return ()
     if area in recorded:
         return recorded[area]
+    if row.get('release') and row.get('ends'):
+        return (_period(row['release'], row['ends']),)
     # Retain the existing 14-day fallback for release-only catalogue entries.
     return tuple((first, first + timedelta(days=13)) for first in
                  (date.fromisoformat(raw) for raw in row.get('runs') or [row.get('release')] if raw))

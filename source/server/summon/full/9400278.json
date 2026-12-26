@@ -1,0 +1,93 @@
+{
+  "id": "9400278",
+  "detail_id": "94002781",
+  "region": "jp",
+  "season": "season5",
+  "type": "normal",
+  "name": "9th Anniversary Celebration! Cactuar Family's Visit NV Guaranteed Ticket Summon",
+  "name_override": true,
+  "release": "2024-10-31",
+  "tab": "free",
+  "exe_type": "primary",
+  "draws": 1,
+  "art": {
+    "anime_file": "gacha_animation",
+    "anime_name": "gacha_moogle_rare/anime",
+    "img_btn": "gacha_btn_n"
+  },
+  "preview_units": [],
+  "schedule": {
+    "disp_order": 400278,
+    "banner_type": 0,
+    "window": {
+      "from": "2024-10-31 00:00:00",
+      "to": "2099-12-31 23:59:59"
+    }
+  },
+  "cost": {
+    "kind": "item",
+    "amount": 1,
+    "item_id": 882000024,
+    "is_coin": false
+  },
+  "img_btn_primary": "gacha_btn_r_ticket",
+  "pool_authored": true,
+  "pool": [
+    {
+      "unit_id": "216000107",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "892000040",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "892000018",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "208002507",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "207002807",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "201000607",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "100038607",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "100038107",
+      "rarity": 7,
+      "rate": 0.125
+    }
+  ],
+  "source": "Japan content/Season 5/summon-preparation.json#/prepared_offers/269",
+  "sources": [
+    "/rows/4/discovered_offers/5",
+    "/rows/4/discovered_offers/6",
+    "/rows/4/discovered_offers/7",
+    "official:5269"
+  ],
+  "historical_preparation_key": "ticket.event.cactuar-family.nv",
+  "historical_offer_family": "event-ticket",
+  "provenance": "Saved JP item and original summon terms, with the exact prepared runtime pool, typed identity and approved odds fill where weights were unpublished.",
+  "_list_only": true,
+  "_list_permanent": false,
+  "guarantee": {
+    "rarity": 7,
+    "count": 1
+  }
+}

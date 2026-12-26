@@ -1,0 +1,566 @@
+{
+  "id": "9400274",
+  "detail_id": "94002741",
+  "region": "jp",
+  "type": "normal",
+  "name": "Year-End Special Daily Free NV Guaranteed Summon",
+  "name_override": true,
+  "release": "2024-12-28",
+  "tab": "free",
+  "exe_type": "primary",
+  "draws": 1,
+  "art": {
+    "banner": "ffbe-s5-41320-year-end-nv-daily-free-english.png",
+    "detail_banner": "ffbe-s5-41320-year-end-nv-daily-free-english.png",
+    "anime_file": "gacha_animation",
+    "anime_name": "gacha_moogle_rare/anime",
+    "img_btn": "gacha_btn_n"
+  },
+  "preview_units": [],
+  "schedule": {
+    "disp_order": 400274,
+    "banner_type": 0,
+    "window": {
+      "from": "2024-12-28 00:00:00",
+      "to": "2099-12-31 23:59:59"
+    }
+  },
+  "cost": {
+    "kind": "free"
+  },
+  "daily_limit": 1,
+  "season": "season5",
+  "historical_window": {
+    "from_jst": "2024-12-28 00:00:00",
+    "to_jst": "2024-12-31 23:59:00"
+  },
+  "pool_authored": true,
+  "img_btn_primary": "gacha_btns_gold_free_1",
+  "source": "Japan content/Season 5/recovery/summons.json#/rows/21/recovered_facts/0",
+  "sources": [
+    "/rows/20/discovered_offers/5",
+    "/rows/20/discovered_offers/6",
+    "/rows/21/recovered_facts/0",
+    "/rows/23/discovered_offers/5",
+    "/rows/23/discovered_offers/6",
+    "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_BANNER_MST.ndjson#fSxqkF10=41320",
+    "official:5364"
+  ],
+  "provenance": "Original Japanese Year-End Special offers one free guaranteed NV per day. The existing approved Exvius daily pool supplies the unpublished NV weights.",
+  "rate_notice": "One guaranteed NV from the existing non-featured daily pool.",
+  "pool": [
+    {
+      "unit_id": "100031007",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100031507",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100031607",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100031707",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100031907",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100032207",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100032607",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100032707",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100032807",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100033007",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100033107",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100033207",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100033407",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100033907",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100034107",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100034307",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100034407",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100034707",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100035107",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100035307",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100035507",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100035807",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100035907",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100037107",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100037207",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100037307",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100037507",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100037607",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100037807",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100037907",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100038007",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100038107",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100038207",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100038307",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100038407",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100038507",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100038607",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100038807",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100038907",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100039007",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100039307",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100039407",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100039507",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100039607",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100039807",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100039907",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100040007",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100040107",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "100040207",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "201000607",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "201000707",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "202001907",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "202002307",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "202002407",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "203004207",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "203004407",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "204002907",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "204003007",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "204003107",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "204003207",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "204003307",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "205001407",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "205001607",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "205001707",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "206002507",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "206002607",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "206002807",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "206002907",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "206003207",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "206003307",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "207001507",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "207002007",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "207002207",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "207002307",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "207002407",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "208002107",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "208002207",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "208002307",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "209002807",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "209002907",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "209003107",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "209003207",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "210002107",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "210002207",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "210002307",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "210002407",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "210002507",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "210002707",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "212002207",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "212002407",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "212002507",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "212002607",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "215002407",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "215002907",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "215003007",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "249000407",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "249000507",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "249000607",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "254002207",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "258000107",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    },
+    {
+      "unit_id": "258000207",
+      "rarity": 7,
+      "rate": 0.009900990099009901
+    }
+  ],
+  "historical_original_server_id": "41320",
+  "historical_offer_family": "daily-free-nv-single",
+  "art_presentation": {
+    "approval": "Existing English summon artwork from the approved Season 5 batch.",
+    "source": "Japan content/Season 5/localization/banner-images/summon/bnr_20241227_rotation_free_NV.png",
+    "sha256": "80afd012387954da42090bbcb5694ddd549dd6a3b0996034bedee534d26de28b"
+  },
+  "historical_preparation_key": "free.year-end-free"
+}

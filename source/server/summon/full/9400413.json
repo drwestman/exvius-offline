@@ -1,0 +1,370 @@
+{
+  "id": "9400413",
+  "detail_id": "94004131",
+  "type": "normal",
+  "name": "The Saviors Category NV Guaranteed Ticket Summon (April 2025)",
+  "name_override": true,
+  "exe_type": "primary",
+  "draws": 1,
+  "region": "jp",
+  "release": "2025-03-31",
+  "season": "season5",
+  "tab": "free",
+  "schedule": {
+    "disp_order": 400413,
+    "banner_type": 0,
+    "window": {
+      "from": "2025-03-31 00:00:00",
+      "to": "2099-12-31 23:59:59"
+    }
+  },
+  "art": {
+    "banner": "2cac0c125a8b1286ec21c373fdc5a8dd.png",
+    "detail_banner": "2cac0c125a8b1286ec21c373fdc5a8dd_01.png",
+    "detail_extra": [],
+    "anime_file": "gacha_animation",
+    "anime_name": "gacha_moogle_rare/anime",
+    "img_btn": "gacha_btn_n"
+  },
+  "cost": {
+    "kind": "item",
+    "amount": 1,
+    "item_id": 882000139,
+    "is_coin": false
+  },
+  "img_btn_primary": "gacha_btn_r_ticket",
+  "pool_authored": true,
+  "pool": [
+    {
+      "unit_id": "100031007",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "100032607",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "100040807",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "100041207",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "100043007",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "100043107",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "201000607",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "202001907",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "203004207",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "204003207",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "205001807",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "206002507",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "207002007",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "207003107",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "208002507",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "209002807",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "209003407",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "210002407",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "211001507",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "211001707",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "212002607",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "213001407",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "215002907",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "215003107",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "216000107",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "253001807",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "254002307",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "258000207",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "401009907",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "401014807",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "401016407",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "891000000",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "891000002",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "810000407",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "810000307",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "810003507",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "810003607",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "810003807",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "810003907",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "810004307",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "810004707",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "810005007",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "891000012",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "891000016",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "810002407",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "810004107",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "891000024",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "810001707",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "810001007",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "810002907",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "891000036",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "891000042",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "891000048",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "891000054",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "891000056",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "891000060",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "810002807",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "891000068",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "810000707",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "810002207",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    },
+    {
+      "unit_id": "810002107",
+      "rarity": 7,
+      "rate": 0.01639344262295082
+    }
+  ],
+  "guarantee": {
+    "rarity": 7
+  },
+  "preview_units": [],
+  "source": "Japan content/Season 5/summon-preparation.json#/prepared_offers/213",
+  "sources": [
+    "Japan content/Season 5/summon-preparation.json#/prepared_offers/213",
+    "Japan content/Season 5/summon-preparation.json#/pools/pool-996470772dc4a3e5f36b41f0",
+    "Japan content/Season 5/dependency-preparation.json#/typed_registry/jp:F_ITEM_MST:106237230",
+    "/rows/2/discovered_offers/92",
+    "native:F_ITEM_EXPLAIN_MST:line:1322",
+    "native:F_ITEM_MST:line:1322",
+    "Japan content/Season 5/prepared-rewards/exchanges.json#/shops/34/products/2",
+    "Japan content/Season 5/recovery/summons.json#/rows/45/recovered_facts/5"
+  ],
+  "rate_notice": {
+    "ordinary": "One guaranteed Neo Vision unit from the The Saviors category."
+  },
+  "provenance": "Saved JP category-ticket identity, one-ticket price and one guaranteed NV. The original per-unit odds were not recovered. Preserve the checked Season 5 prepared weights and typed acquisition identities.",
+  "art_presentation": {
+    "presentation": "established_generic_curated_nv_ticket_art",
+    "reference": "source/server/summon/full/9400259.json"
+  },
+  "archive_ordering_basis": "Related saved source campaign date for Archive ordering. The exact ticket opening time is unconfirmed.",
+  "_list_permanent": false,
+  "_list_only": true
+}
