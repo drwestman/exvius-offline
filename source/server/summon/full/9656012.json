@@ -1,0 +1,1924 @@
+{
+  "id": 9656012,
+  "name": "The Rampaging Elites of the Empire Box Summon",
+  "name_override": true,
+  "region": "JP",
+  "season": "season5",
+  "tab": "free",
+  "type": "box",
+  "detail_id": 96560121,
+  "cost": {
+    "kind": "item",
+    "item_id": 882000253,
+    "amount": 400,
+    "is_coin": true
+  },
+  "draws": 1,
+  "exe_type": "primary",
+  "box_base_id": 981580,
+  "boxes": [
+    [
+      {
+        "reward": {
+          "kind": 20,
+          "id": 882000185,
+          "count": 5
+        },
+        "copies": 1,
+        "featured": true,
+        "label": "The Rampaging Elites of the Empire Event Summon Ticket"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 882000305,
+          "count": 50
+        },
+        "copies": 1,
+        "featured": true,
+        "label": "Lightning - Defiers of Fate Fragment"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 250024800,
+          "count": 50
+        },
+        "copies": 1,
+        "featured": true,
+        "label": "Sword Saint Orlandeau Fragment"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 905000104,
+          "count": 1
+        },
+        "copies": 7,
+        "featured": false,
+        "label": "King Burst Pot"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 900000301,
+          "count": 1
+        },
+        "copies": 4,
+        "featured": false,
+        "label": "King Tough Pot"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 900001301,
+          "count": 1
+        },
+        "copies": 4,
+        "featured": false,
+        "label": "King Magi Pot"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 900002301,
+          "count": 1
+        },
+        "copies": 4,
+        "featured": false,
+        "label": "King Power Pot"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 900003301,
+          "count": 1
+        },
+        "copies": 4,
+        "featured": false,
+        "label": "King Shield Pot"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 900004301,
+          "count": 1
+        },
+        "copies": 4,
+        "featured": false,
+        "label": "King Smart Pot"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 900005301,
+          "count": 1
+        },
+        "copies": 4,
+        "featured": false,
+        "label": "King Soul Pot"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271000100,
+          "count": 1
+        },
+        "copies": 20,
+        "featured": false,
+        "label": "Red Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271000400,
+          "count": 1
+        },
+        "copies": 20,
+        "featured": false,
+        "label": "Yellow Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271000700,
+          "count": 1
+        },
+        "copies": 20,
+        "featured": false,
+        "label": "Blue Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271001000,
+          "count": 1
+        },
+        "copies": 20,
+        "featured": false,
+        "label": "Green Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271001300,
+          "count": 1
+        },
+        "copies": 20,
+        "featured": false,
+        "label": "White Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271001600,
+          "count": 1
+        },
+        "copies": 20,
+        "featured": false,
+        "label": "Violet Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271000200,
+          "count": 1
+        },
+        "copies": 7,
+        "featured": false,
+        "label": "Vermilion Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271000500,
+          "count": 1
+        },
+        "copies": 7,
+        "featured": false,
+        "label": "Saffron Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271000800,
+          "count": 1
+        },
+        "copies": 7,
+        "featured": false,
+        "label": "Cerulean Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271001100,
+          "count": 1
+        },
+        "copies": 7,
+        "featured": false,
+        "label": "Viridian Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271001400,
+          "count": 1
+        },
+        "copies": 6,
+        "featured": false,
+        "label": "Ivory Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271001700,
+          "count": 1
+        },
+        "copies": 6,
+        "featured": false,
+        "label": "Lavender Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 290050500,
+          "count": 1
+        },
+        "copies": 14,
+        "featured": false,
+        "label": "Divine Crystal"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 290060100,
+          "count": 1
+        },
+        "copies": 14,
+        "featured": false,
+        "label": "Rainbow Bloom"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 290060300,
+          "count": 1
+        },
+        "copies": 14,
+        "featured": false,
+        "label": "Prismatic Horn"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 290060000,
+          "count": 1
+        },
+        "copies": 14,
+        "featured": false,
+        "label": "Fairies' Writ"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 290060200,
+          "count": 1
+        },
+        "copies": 14,
+        "featured": false,
+        "label": "Calamity Gem"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 290060400,
+          "count": 1
+        },
+        "copies": 14,
+        "featured": false,
+        "label": "Calamity Writ"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 290050400,
+          "count": 1
+        },
+        "copies": 22,
+        "featured": false,
+        "label": "Holy Crystal"
+      }
+    ],
+    [
+      {
+        "reward": {
+          "kind": 20,
+          "id": 882000185,
+          "count": 5
+        },
+        "copies": 1,
+        "featured": true,
+        "label": "The Rampaging Elites of the Empire Event Summon Ticket"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 882000186,
+          "count": 1
+        },
+        "copies": 1,
+        "featured": true,
+        "label": "The Rampaging Elites of the Empire NV Guaranteed Summon Ticket"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 882000305,
+          "count": 50
+        },
+        "copies": 1,
+        "featured": true,
+        "label": "Lightning - Defiers of Fate Fragment"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 250024800,
+          "count": 50
+        },
+        "copies": 1,
+        "featured": true,
+        "label": "Sword Saint Orlandeau Fragment"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 904000104,
+          "count": 1,
+          "affinity_points": [
+            "50",
+            ""
+          ],
+          "display_name": "Trust Moogle (All 5%)"
+        },
+        "copies": 2,
+        "featured": false,
+        "label": "Trust Moogle (All 5%)"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 905000104,
+          "count": 1
+        },
+        "copies": 10,
+        "featured": false,
+        "label": "King Burst Pot"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 900000301,
+          "count": 1
+        },
+        "copies": 6,
+        "featured": false,
+        "label": "King Tough Pot"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 900001301,
+          "count": 1
+        },
+        "copies": 6,
+        "featured": false,
+        "label": "King Magi Pot"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 900002301,
+          "count": 1
+        },
+        "copies": 6,
+        "featured": false,
+        "label": "King Power Pot"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 900003301,
+          "count": 1
+        },
+        "copies": 6,
+        "featured": false,
+        "label": "King Shield Pot"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 900004301,
+          "count": 1
+        },
+        "copies": 6,
+        "featured": false,
+        "label": "King Smart Pot"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 900005301,
+          "count": 1
+        },
+        "copies": 6,
+        "featured": false,
+        "label": "King Soul Pot"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271000100,
+          "count": 1
+        },
+        "copies": 19,
+        "featured": false,
+        "label": "Red Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271000400,
+          "count": 1
+        },
+        "copies": 19,
+        "featured": false,
+        "label": "Yellow Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271000700,
+          "count": 1
+        },
+        "copies": 19,
+        "featured": false,
+        "label": "Blue Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271001000,
+          "count": 1
+        },
+        "copies": 19,
+        "featured": false,
+        "label": "Green Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271001300,
+          "count": 1
+        },
+        "copies": 19,
+        "featured": false,
+        "label": "White Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271001600,
+          "count": 1
+        },
+        "copies": 19,
+        "featured": false,
+        "label": "Violet Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271000200,
+          "count": 1
+        },
+        "copies": 6,
+        "featured": false,
+        "label": "Vermilion Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271000500,
+          "count": 1
+        },
+        "copies": 6,
+        "featured": false,
+        "label": "Saffron Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271000800,
+          "count": 1
+        },
+        "copies": 5,
+        "featured": false,
+        "label": "Cerulean Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271001100,
+          "count": 1
+        },
+        "copies": 5,
+        "featured": false,
+        "label": "Viridian Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271001400,
+          "count": 1
+        },
+        "copies": 5,
+        "featured": false,
+        "label": "Ivory Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271001700,
+          "count": 1
+        },
+        "copies": 5,
+        "featured": false,
+        "label": "Lavender Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 290050500,
+          "count": 1
+        },
+        "copies": 12,
+        "featured": false,
+        "label": "Divine Crystal"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 290060100,
+          "count": 1
+        },
+        "copies": 13,
+        "featured": false,
+        "label": "Rainbow Bloom"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 290060300,
+          "count": 1
+        },
+        "copies": 13,
+        "featured": false,
+        "label": "Prismatic Horn"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 290060000,
+          "count": 1
+        },
+        "copies": 13,
+        "featured": false,
+        "label": "Fairies' Writ"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 290060200,
+          "count": 1
+        },
+        "copies": 13,
+        "featured": false,
+        "label": "Calamity Gem"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 290060400,
+          "count": 1
+        },
+        "copies": 13,
+        "featured": false,
+        "label": "Calamity Writ"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 290050400,
+          "count": 1
+        },
+        "copies": 25,
+        "featured": false,
+        "label": "Holy Crystal"
+      }
+    ],
+    [
+      {
+        "reward": {
+          "kind": 20,
+          "id": 882000185,
+          "count": 10
+        },
+        "copies": 1,
+        "featured": true,
+        "label": "The Rampaging Elites of the Empire Event Summon Ticket"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 882000186,
+          "count": 1
+        },
+        "copies": 1,
+        "featured": true,
+        "label": "The Rampaging Elites of the Empire NV Guaranteed Summon Ticket"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 882000187,
+          "count": 1
+        },
+        "copies": 1,
+        "featured": true,
+        "label": "The Rampaging Elites of the Empire NV Fragment Exchange Ticket"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 250033500,
+          "count": 50
+        },
+        "copies": 1,
+        "featured": true,
+        "label": "Cidolfus Telamon Fragment"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 882000282,
+          "count": 50
+        },
+        "copies": 1,
+        "featured": true,
+        "label": "Esper's Hidden Power Terra Fragment"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 250032500,
+          "count": 50
+        },
+        "copies": 1,
+        "featured": true,
+        "label": "Rebel Hero's Fragment Firion"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 904000104,
+          "count": 1,
+          "affinity_points": [
+            "50",
+            ""
+          ],
+          "display_name": "Trust Moogle (All 5%)"
+        },
+        "copies": 4,
+        "featured": false,
+        "label": "Trust Moogle (All 5%)"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 905000104,
+          "count": 1
+        },
+        "copies": 16,
+        "featured": false,
+        "label": "King Burst Pot"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 900000301,
+          "count": 1
+        },
+        "copies": 10,
+        "featured": false,
+        "label": "King Tough Pot"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 900001301,
+          "count": 1
+        },
+        "copies": 10,
+        "featured": false,
+        "label": "King Magi Pot"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 900002301,
+          "count": 1
+        },
+        "copies": 10,
+        "featured": false,
+        "label": "King Power Pot"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 900003301,
+          "count": 1
+        },
+        "copies": 10,
+        "featured": false,
+        "label": "King Shield Pot"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 900004301,
+          "count": 1
+        },
+        "copies": 10,
+        "featured": false,
+        "label": "King Smart Pot"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 900005301,
+          "count": 1
+        },
+        "copies": 10,
+        "featured": false,
+        "label": "King Soul Pot"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271000100,
+          "count": 1
+        },
+        "copies": 36,
+        "featured": false,
+        "label": "Red Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271000400,
+          "count": 1
+        },
+        "copies": 36,
+        "featured": false,
+        "label": "Yellow Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271000700,
+          "count": 1
+        },
+        "copies": 36,
+        "featured": false,
+        "label": "Blue Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271001000,
+          "count": 1
+        },
+        "copies": 36,
+        "featured": false,
+        "label": "Green Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271001300,
+          "count": 1
+        },
+        "copies": 35,
+        "featured": false,
+        "label": "White Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271001600,
+          "count": 1
+        },
+        "copies": 35,
+        "featured": false,
+        "label": "Violet Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271000200,
+          "count": 1
+        },
+        "copies": 15,
+        "featured": false,
+        "label": "Vermilion Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271000500,
+          "count": 1
+        },
+        "copies": 15,
+        "featured": false,
+        "label": "Saffron Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271000800,
+          "count": 1
+        },
+        "copies": 15,
+        "featured": false,
+        "label": "Cerulean Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271001100,
+          "count": 1
+        },
+        "copies": 15,
+        "featured": false,
+        "label": "Viridian Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271001400,
+          "count": 1
+        },
+        "copies": 15,
+        "featured": false,
+        "label": "Ivory Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271001700,
+          "count": 1
+        },
+        "copies": 15,
+        "featured": false,
+        "label": "Lavender Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271000300,
+          "count": 1
+        },
+        "copies": 2,
+        "featured": false,
+        "label": "Ruby Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271000600,
+          "count": 1
+        },
+        "copies": 2,
+        "featured": false,
+        "label": "Amber Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271000900,
+          "count": 1
+        },
+        "copies": 2,
+        "featured": false,
+        "label": "Sapphire Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271001200,
+          "count": 1
+        },
+        "copies": 2,
+        "featured": false,
+        "label": "Emerald Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271001500,
+          "count": 1
+        },
+        "copies": 2,
+        "featured": false,
+        "label": "Pearl Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271001800,
+          "count": 1
+        },
+        "copies": 2,
+        "featured": false,
+        "label": "Amethyst Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 290050500,
+          "count": 1
+        },
+        "copies": 12,
+        "featured": false,
+        "label": "Divine Crystal"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 290060100,
+          "count": 1
+        },
+        "copies": 13,
+        "featured": false,
+        "label": "Rainbow Bloom"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 290060300,
+          "count": 1
+        },
+        "copies": 13,
+        "featured": false,
+        "label": "Prismatic Horn"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 290060000,
+          "count": 1
+        },
+        "copies": 13,
+        "featured": false,
+        "label": "Fairies' Writ"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 290060200,
+          "count": 1
+        },
+        "copies": 13,
+        "featured": false,
+        "label": "Calamity Gem"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 290060400,
+          "count": 1
+        },
+        "copies": 13,
+        "featured": false,
+        "label": "Calamity Writ"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 290050400,
+          "count": 1
+        },
+        "copies": 21,
+        "featured": false,
+        "label": "Holy Crystal"
+      }
+    ],
+    [
+      {
+        "reward": {
+          "kind": 20,
+          "id": 882000185,
+          "count": 10
+        },
+        "copies": 1,
+        "featured": true,
+        "label": "The Rampaging Elites of the Empire Event Summon Ticket"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 882000186,
+          "count": 2
+        },
+        "copies": 1,
+        "featured": true,
+        "label": "The Rampaging Elites of the Empire NV Guaranteed Summon Ticket"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 882000187,
+          "count": 1
+        },
+        "copies": 1,
+        "featured": true,
+        "label": "The Rampaging Elites of the Empire NV Fragment Exchange Ticket"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 882000282,
+          "count": 50
+        },
+        "copies": 1,
+        "featured": true,
+        "label": "Esper's Hidden Power Terra Fragment"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 250033000,
+          "count": 50
+        },
+        "copies": 1,
+        "featured": true,
+        "label": "Tifa Fragment"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 882000319,
+          "count": 50
+        },
+        "copies": 1,
+        "featured": true,
+        "label": "Inherited Sorceress Power Rinoa Fragment"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 882000308,
+          "count": 50
+        },
+        "copies": 1,
+        "featured": true,
+        "label": "Brave Dragoon Fang Fragment"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 904000104,
+          "count": 1,
+          "affinity_points": [
+            "50",
+            ""
+          ],
+          "display_name": "Trust Moogle (All 5%)"
+        },
+        "copies": 5,
+        "featured": false,
+        "label": "Trust Moogle (All 5%)"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 900000301,
+          "count": 1
+        },
+        "copies": 10,
+        "featured": false,
+        "label": "King Tough Pot"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 900001301,
+          "count": 1
+        },
+        "copies": 10,
+        "featured": false,
+        "label": "King Magi Pot"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 900002301,
+          "count": 1
+        },
+        "copies": 10,
+        "featured": false,
+        "label": "King Power Pot"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 900003301,
+          "count": 1
+        },
+        "copies": 10,
+        "featured": false,
+        "label": "King Shield Pot"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 900004301,
+          "count": 1
+        },
+        "copies": 10,
+        "featured": false,
+        "label": "King Smart Pot"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 900005301,
+          "count": 1
+        },
+        "copies": 10,
+        "featured": false,
+        "label": "King Soul Pot"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 905000104,
+          "count": 1
+        },
+        "copies": 10,
+        "featured": false,
+        "label": "King Burst Pot"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 900010501,
+          "count": 1
+        },
+        "copies": 8,
+        "featured": false,
+        "label": "Gil Snapper Tower"
+      },
+      {
+        "reward": {
+          "kind": 10,
+          "id": 900020401,
+          "count": 1
+        },
+        "copies": 10,
+        "featured": false,
+        "label": "King Metal Minituar"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271000100,
+          "count": 1
+        },
+        "copies": 29,
+        "featured": false,
+        "label": "Red Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271000400,
+          "count": 1
+        },
+        "copies": 29,
+        "featured": false,
+        "label": "Yellow Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271000700,
+          "count": 1
+        },
+        "copies": 29,
+        "featured": false,
+        "label": "Blue Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271001000,
+          "count": 1
+        },
+        "copies": 29,
+        "featured": false,
+        "label": "Green Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271001300,
+          "count": 1
+        },
+        "copies": 29,
+        "featured": false,
+        "label": "White Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271001600,
+          "count": 1
+        },
+        "copies": 28,
+        "featured": false,
+        "label": "Violet Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271000200,
+          "count": 1
+        },
+        "copies": 15,
+        "featured": false,
+        "label": "Vermilion Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271000500,
+          "count": 1
+        },
+        "copies": 15,
+        "featured": false,
+        "label": "Saffron Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271000800,
+          "count": 1
+        },
+        "copies": 15,
+        "featured": false,
+        "label": "Cerulean Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271001100,
+          "count": 1
+        },
+        "copies": 15,
+        "featured": false,
+        "label": "Viridian Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271001400,
+          "count": 1
+        },
+        "copies": 15,
+        "featured": false,
+        "label": "Ivory Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271001700,
+          "count": 1
+        },
+        "copies": 15,
+        "featured": false,
+        "label": "Lavender Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271000300,
+          "count": 1
+        },
+        "copies": 3,
+        "featured": false,
+        "label": "Ruby Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271000600,
+          "count": 1
+        },
+        "copies": 3,
+        "featured": false,
+        "label": "Amber Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271000900,
+          "count": 1
+        },
+        "copies": 3,
+        "featured": false,
+        "label": "Sapphire Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271001200,
+          "count": 1
+        },
+        "copies": 3,
+        "featured": false,
+        "label": "Emerald Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271001500,
+          "count": 1
+        },
+        "copies": 3,
+        "featured": false,
+        "label": "Pearl Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 271001800,
+          "count": 1
+        },
+        "copies": 3,
+        "featured": false,
+        "label": "Amethyst Forticite"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 290050500,
+          "count": 1
+        },
+        "copies": 16,
+        "featured": false,
+        "label": "Divine Crystal"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 290060100,
+          "count": 1
+        },
+        "copies": 16,
+        "featured": false,
+        "label": "Rainbow Bloom"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 290060300,
+          "count": 1
+        },
+        "copies": 16,
+        "featured": false,
+        "label": "Prismatic Horn"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 290060000,
+          "count": 1
+        },
+        "copies": 16,
+        "featured": false,
+        "label": "Fairies' Writ"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 290060200,
+          "count": 1
+        },
+        "copies": 16,
+        "featured": false,
+        "label": "Calamity Gem"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 290060400,
+          "count": 1
+        },
+        "copies": 16,
+        "featured": false,
+        "label": "Calamity Writ"
+      },
+      {
+        "reward": {
+          "kind": 20,
+          "id": 290050400,
+          "count": 1
+        },
+        "copies": 23,
+        "featured": false,
+        "label": "Holy Crystal"
+      }
+    ]
+  ],
+  "reward_pool": [
+    {
+      "kind": 10,
+      "id": 900020401,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 10,
+      "id": 904000101,
+      "count": 1,
+      "affinity_points": [
+        "10",
+        ""
+      ],
+      "display_name": "Trust Moogle (All 1%)",
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 10,
+      "id": 904000104,
+      "count": 1,
+      "affinity_points": [
+        "50",
+        ""
+      ],
+      "display_name": "Trust Moogle (All 5%)",
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 10,
+      "id": 904000105,
+      "count": 1,
+      "affinity_points": [
+        "100",
+        ""
+      ],
+      "display_name": "Trust Moogle (All 10%)",
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 10,
+      "id": 900010501,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 271000100,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 271000400,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 271000700,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 271001000,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 271001300,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 271001600,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 271000200,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 271000500,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 271000800,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 271001100,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 271001400,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 271001700,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 271000300,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 271000600,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 271000900,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 271001200,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 271001500,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 271001800,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270000100,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270000600,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270001100,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270002600,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270003100,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270003600,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270004100,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270004600,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270000200,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270000700,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270001200,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270002700,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270003200,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270003700,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270004200,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270004700,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270000300,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270000800,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270001300,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270002800,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270003300,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270003800,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270004300,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270004800,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270000400,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270000900,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270001400,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270002900,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270003400,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270003900,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270004400,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270004900,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270000500,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270001000,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270001500,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270003000,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270003500,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270004000,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270004500,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 20,
+      "id": 270005000,
+      "count": 1,
+      "rate": 0.015806111696522657
+    },
+    {
+      "kind": 23,
+      "id": 50,
+      "count": 1,
+      "rate": 0.0021074815595363543
+    },
+    {
+      "kind": 20,
+      "id": 900000001,
+      "count": 1,
+      "rate": 0.0021074815595363543
+    }
+  ],
+  "release": "2025-05-31",
+  "activation_ready": false,
+  "activation_dependency": "Vortex, exact saved English first-run art, and both original ticket consumers must be exposed together.",
+  "provenance": [
+    "Japan content/Season 5/recovery/rewards.json#/dungeons/49/contracts/box_summon",
+    "Japan content/Season 5/recovery/rewards.json#/local_records/master~1F_ITEM_MST:1698",
+    "source/server/summon/full/9400152.json",
+    "source/server/raid_summon_offers.json#/currencies/106323500/box",
+    "source/server/event_art.json#/native_events/4760"
+  ],
+  "reconstruction": {
+    "status": "Saved exact occurrence members and quantities. Existing-type native cost and generic stock retain their own approved provenance.",
+    "field_origins": {
+      "membership_and_printed_quantities": {
+        "classification": "recovered_occurrence",
+        "source_refs": [
+          "Japan content/Season 5/recovery/rewards.json#/dungeons/49/contracts/box_summon/third_pass_public_mechanics"
+        ]
+      },
+      "cost": {
+        "classification": "authored_current_type_pattern",
+        "historical": false,
+        "source_refs": [
+          "source/server/raid_summon_offers.json#/currencies/106323500/box"
+        ],
+        "method": "matching current box type; replace currency with this occurrence's own item"
+      },
+      "finite_box_sizes": {
+        "classification": "authored_current_type_pattern",
+        "historical": false,
+        "source_refs": [
+          "source/server/summon/full/9400152.json#/boxes"
+        ],
+        "method": "matching current type stock totals"
+      },
+      "unprinted_generic_stock": {
+        "classification": "authored_current_type_pattern",
+        "historical": false,
+        "source_refs": [
+          "source/server/summon/full/9400152.json"
+        ],
+        "method": "semantic generic filter only; do not inherit donor headline rewards"
+      },
+      "reset": {
+        "classification": "current_native_consumer",
+        "source_refs": [
+          "custom-engine/src/edits/op_summon.cpp:549-559",
+          "custom-engine/src/edits/ds_gacha.cpp:598-637"
+        ]
+      }
+    }
+  },
+  "art": {
+    "anime_file": "gacha_animation",
+    "anime_name": "gacha_moogle_rare/anime",
+    "img_btn": "gacha_btn_n",
+    "banner": "spd_20250530_bn_list_FFBE_01.png",
+    "detail_banner": "spd_20250530_bn_list_FFBE_01.png"
+  },
+  "img_btn_primary": "gacha_btns_gold_1",
+  "preview_units": [],
+  "pool_authored": true,
+  "source": "Japan content/Season 5/prepared-rewards/boxes.json#/products/12/contract"
+}

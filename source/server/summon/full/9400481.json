@@ -1,0 +1,502 @@
+{
+  "id": "9400481",
+  "detail_id": "94004811",
+  "type": "normal",
+  "name": "FFBE 9.5th Anniversary ALL NV+-Awakenable Unit Guaranteed 10 Summon Ticket Summon",
+  "name_override": true,
+  "exe_type": "primary",
+  "draws": 10,
+  "region": "jp",
+  "release": "2025-05-01",
+  "season": "season5",
+  "tab": "free",
+  "schedule": {
+    "disp_order": 400481,
+    "banner_type": 0,
+    "window": {
+      "from": "2025-05-01 00:00:00",
+      "to": "2099-12-31 23:59:59"
+    }
+  },
+  "cost": {
+    "kind": "item",
+    "amount": 1,
+    "item_id": 882000162,
+    "is_coin": false
+  },
+  "img_btn_primary": "gacha_btn_r_ticket",
+  "pool_authored": true,
+  "pool": [
+    {
+      "unit_id": "100031507",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "100035907",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "100037807",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "100038607",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "100040107",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "100040307",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "100040607",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "100041207",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "100041907",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "100043107",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "100043607",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "100043807",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "201000607",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "203004507",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "206003307",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "207002307",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "207002407",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "207002607",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "207002807",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "208002507",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "209003207",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "210002907",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "211001607",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "213001407",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "216000107",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "253001807",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "253001907",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "253002007",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "254002307",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "401014507",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "891000000",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "891000002",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "891000004",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "891000006",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "891000008",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810000107",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810000207",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810000407",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810000307",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810000507",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810003507",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810003607",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810003807",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810003707",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810003907",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810004007",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810004307",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810004407",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810004707",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810004607",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810004907",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810005007",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810004507",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810004807",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "891000012",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "891000016",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810002407",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810002507",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810002307",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810004107",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "891000024",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "891000030",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "891000034",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810002007",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810001707",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810001907",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810001807",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810001007",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810000907",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810001107",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810002907",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810003007",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810003207",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "891000036",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "891000042",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "891000048",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "891000054",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "891000056",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "891000060",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "891000064",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810002807",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810002707",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "891000068",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810003307",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810000707",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810000607",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810001507",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810001607",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810002207",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    },
+    {
+      "unit_id": "810002107",
+      "rarity": 7,
+      "rate": 0.01111111111111111
+    }
+  ],
+  "preview_units": [],
+  "source": "Japan content/Season 5/summon-preparation.json#/prepared_offers/227",
+  "sources": [
+    "Japan content/Season 5/summon-preparation.json#/prepared_offers/227",
+    "Japan content/Season 5/summon-preparation.json#/pools/pool-e7629d5dd6f403344e068f24",
+    "Japan content/Season 5/dependency-preparation.json#/typed_registry/jp:F_ITEM_MST:106237460",
+    "/rows/2/discovered_offers/112",
+    "native:F_ITEM_EXPLAIN_MST:line:1345",
+    "native:F_ITEM_MST:line:1345"
+  ],
+  "rate_notice": {
+    "ordinary": "The odds follow the saved distribution for this ticket option."
+  },
+  "provenance": "Saved JP ticket currency identity, exact draw count, prices, guaranteed slots and the checked Season 5 prepared weights. Original unpublished residual rates remain identified in the source contract.",
+  "art_presentation": {
+    "presentation": "pending_runtime_visual_binding"
+  },
+  "archive_ordering_basis": "Related saved campaign month used for Archive ordering. The original ticket opening day remains unconfirmed.",
+  "_list_permanent": false,
+  "_list_only": true,
+  "purchase_limit": 1
+}

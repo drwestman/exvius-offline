@@ -338,6 +338,19 @@ with patch.object(event_archive, 'document', return_value={'events': [row]}):
 ''', str(static))
         self.assertEqual(result.returncode, 0, result.stdout[-2000:] + result.stderr)
 
+    def test_given_explicit_ends_date_when_evaluating_annual_window_then_honor_full_span(self):
+        row = event(6998, '2026-12-10', ends='2026-12-31', group='special')
+        for day, expected in ((9, False), (10, True), (26, True), (31, True)):
+            with self.subTest(day=day):
+                selected = event_harness.ReplayEventBehavior().select(
+                    [row], datetime(2026, 12, day, 12, tzinfo=NY), data=campaign(datetime(2026, 12, day, 12, tzinfo=NY))
+                )
+                self.assertEqual(bool(selected.events), expected)
+        after = event_harness.ReplayEventBehavior().select(
+            [row], datetime(2027, 1, 1, 0, tzinfo=NY), data=campaign(datetime(2027, 1, 1, 0, tzinfo=NY))
+        )
+        self.assertFalse(after.events)
+
 
 if __name__ == '__main__':
     unittest.main()

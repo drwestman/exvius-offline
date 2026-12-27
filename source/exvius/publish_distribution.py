@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 REPO = 'Elvlin/exvius-offline'
@@ -99,6 +100,22 @@ local.properties
 
 
 def publish(version, upload, allow_public=False):
+    sys.path.insert(0, str(ROOT / 'tools/release'))
+    from check_change_proof import require_release, file_hash
+    manifest = ROOT / 'data/latest.json'
+    revision = json.loads(manifest.read_bytes())['revision']
+    stage = ROOT / 'build/release/main' / f'r{revision}'
+    proof = require_release(stage / 'data/latest.json', 'main')
+    if file_hash(manifest) != proof.digest or proof.app['version'] != version:
+        raise ValueError('Main version or manifest differs from change proof')
+    for name in ('app.json', f'notes-v{version}.md', proof.apk.name):
+        if file_hash(ROOT / 'release' / name) != file_hash(stage / 'release' / name):
+            raise ValueError('Main release file differs from change proof: ' + name)
+    if upload:
+        for asset in [*proof.added, proof.app]:
+            local = ROOT / 'source/build/distribution/assets' / asset['url'].split('/')[-1]
+            if file_hash(local) != asset['sha256'] or f'/v{version}/' not in asset['url']:
+                raise ValueError('Main upload differs from change proof: ' + local.name)
     metadata = json.loads(run('gh', 'repo', 'view', REPO, '--json', 'isPrivate,url', capture=True))
     if not metadata['isPrivate'] and not allow_public:
         raise ValueError('Public publication requires the explicit --allow-public option.')

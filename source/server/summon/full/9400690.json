@@ -1,0 +1,95 @@
+{
+  "id": "9400690",
+  "detail_id": "94006901",
+  "region": "jp",
+  "season": "season5",
+  "type": "normal",
+  "name": "A Tale for the Ages NV Guaranteed Ticket Summon",
+  "name_override": true,
+  "release": "2025-03-19",
+  "tab": "free",
+  "exe_type": "primary",
+  "draws": 1,
+  "art": {
+    "anime_file": "gacha_animation",
+    "anime_name": "gacha_moogle_rare/anime",
+    "img_btn": "gacha_btn_n"
+  },
+  "preview_units": [],
+  "schedule": {
+    "disp_order": 400690,
+    "banner_type": 0,
+    "window": {
+      "from": "2025-03-19 00:00:00",
+      "to": "2099-12-31 23:59:59"
+    }
+  },
+  "cost": {
+    "kind": "item",
+    "amount": 1,
+    "item_id": 882000128,
+    "is_coin": false
+  },
+  "img_btn_primary": "gacha_btn_r_ticket",
+  "pool_authored": true,
+  "pool": [
+    {
+      "unit_id": "892000034",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "892000028",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "100044407",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "339000807",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "339000707",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "339000607",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "339000507",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "891000070",
+      "rarity": 7,
+      "rate": 0.125
+    }
+  ],
+  "source": "Japan content/Season 5/summon-preparation.json#/prepared_offers/283",
+  "sources": [
+    "/rows/43/discovered_offers/4",
+    "/rows/43/discovered_offers/5",
+    "/rows/43/discovered_offers/6",
+    "/rows/43/discovered_offers/7",
+    "/rows/43/discovered_offers/8",
+    "official:5466"
+  ],
+  "historical_preparation_key": "ticket.event.stories-passed-down.nv",
+  "historical_offer_family": "event-ticket",
+  "provenance": "Verified JP 8-unit roster from Japan content/Season 5/web-sources/summons/blog-summon-records-3.json (blog:2444, blog:2446; https://otakuhatanosii.com/ffbe-227/) cross-confirmed against permanent_shops.json NV Fragment Exchange. Equal 12.5% per unit.",
+  "_list_only": true,
+  "_list_permanent": false,
+  "guarantee": {
+    "rarity": 7,
+    "count": 1
+  }
+}

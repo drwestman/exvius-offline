@@ -23,6 +23,37 @@ public final class SaveSlots {
 
     private SaveSlots() {}
 
+    public static String raidMatchId() { return RaidRanking.beginMatch(); }
+    public static String raidRunLabel() { return RaidRanking.runLabel(context); }
+    public static boolean raidSubmitRun() { return RaidRanking.submitRun(context); }
+    public static boolean raidSubmitted(String id) { return RaidRanking.submitted(context,id); }
+    public static String raidGift(String user) { return RaidRanking.pendingGift(context,user); }
+    public static String raidClaimState() { return RaidRanking.claimState(); }
+    public static boolean raidClaimReward() { return RaidRanking.claim(context); }
+    public static boolean raidRefresh() { return RaidRanking.requestRefresh(context); }
+    public static String raidRefreshResult() { return RaidRanking.takeRefresh(); }
+    public static String raidDeviceMetadata() throws Exception { return Diagnostics.metadata(context); }
+    public static String raidBattleReplay(String battle) throws IOException {
+        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+        try (java.util.zip.GZIPOutputStream gzip = new java.util.zip.GZIPOutputStream(buffer)) {
+            gzip.write(battle.getBytes(StandardCharsets.UTF_8));
+        }
+        byte[] data = buffer.toByteArray();
+        Log.i("RaidRanking","Battle JSON bytes=" + battle.getBytes(StandardCharsets.UTF_8).length
+                + " gzip=" + data.length + " encoded=" + 4*((data.length+2)/3));
+        // One private file per profile survives acknowledgement of the ranking receipt.
+        try {
+            atomic(new File(campaign(context,active()).getParentFile(),"last-fused-battle.json.gz"), data);
+        } catch (IOException e) {
+            Log.w("RaidRanking","Cannot retain local battle log",e);
+        }
+        return android.util.Base64.encodeToString(data,android.util.Base64.NO_WRAP);
+    }
+    public static String raidBoard(String user) { return RaidRanking.board(context, user); }
+    public static boolean raidUpload(String matches) { return RaidRanking.submit(context, matches); }
+    public static boolean raidAcknowledged(String match) { return RaidRanking.acknowledged(context, match); }
+    public static boolean raidFinished(String match) { return RaidRanking.finished(context, match); }
+
     public static boolean isRestartProcess() {
         try (FileInputStream in = new FileInputStream("/proc/self/cmdline")) {
             byte[] name = new byte[256]; int size = in.read(name);

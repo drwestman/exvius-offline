@@ -1,0 +1,85 @@
+{
+  "id": "9400425",
+  "detail_id": "94004251",
+  "type": "normal",
+  "name": "FFBE Season 5 Category NV Guaranteed Ticket Summon (August 2025)",
+  "name_override": true,
+  "exe_type": "primary",
+  "draws": 1,
+  "region": "jp",
+  "release": "2025-08-01",
+  "season": "season5",
+  "tab": "free",
+  "schedule": {
+    "disp_order": 400425,
+    "banner_type": 0,
+    "window": {
+      "from": "2025-08-01 00:00:00",
+      "to": "2099-12-31 23:59:59"
+    }
+  },
+  "art": {
+    "banner": "gacha_20250731_NVticket_FFBE5th.png",
+    "detail_banner": "gacha_20250731_NVticket_FFBE5th_top.png",
+    "detail_extra": [],
+    "anime_file": "gacha_animation",
+    "anime_name": "gacha_moogle_rare/anime",
+    "img_btn": "gacha_btn_n"
+  },
+  "cost": {
+    "kind": "item",
+    "amount": 1,
+    "item_id": 882000226,
+    "is_coin": false
+  },
+  "img_btn_primary": "gacha_btn_r_ticket",
+  "pool_authored": true,
+  "pool": [
+    {
+      "unit_id": "810003807",
+      "rarity": 7,
+      "rate": 0.25
+    },
+    {
+      "unit_id": "810003707",
+      "rarity": 7,
+      "rate": 0.25
+    },
+    {
+      "unit_id": "810003507",
+      "rarity": 7,
+      "rate": 0.25
+    },
+    {
+      "unit_id": "810003607",
+      "rarity": 7,
+      "rate": 0.25
+    }
+  ],
+  "guarantee": {
+    "rarity": 7
+  },
+  "preview_units": [],
+  "source": "Japan content/Season 5/summon-preparation.json#/prepared_offers/262",
+  "sources": [
+    "Japan content/Season 5/summon-preparation.json#/prepared_offers/262",
+    "Japan content/Season 5/summon-preparation.json#/pools/pool-526cf57a4d75d191f22b69f3",
+    "Japan content/Season 5/dependency-preparation.json#/typed_registry/jp:F_ITEM_MST:106238110",
+    "/rows/2/discovered_offers/161",
+    "/rows/2/discovered_offers/182",
+    "blog:3166",
+    "native:F_ITEM_EXPLAIN_MST:line:1409",
+    "native:F_ITEM_MST:line:1409"
+  ],
+  "rate_notice": {
+    "ordinary": "One guaranteed Neo Vision unit from the FFBE Season 5 category."
+  },
+  "provenance": "Saved JP category-ticket identity, one-ticket price and one guaranteed NV. The original per-unit odds were not recovered. Preserve the checked Season 5 prepared weights and typed acquisition identities.",
+  "art_presentation": {
+    "presentation": "established_generic_curated_nv_ticket_art",
+    "reference": "source/server/summon/full/9400259.json"
+  },
+  "archive_ordering_basis": "First day of the month printed in the ticket caption is an Archive sort key. The original opening day is unconfirmed.",
+  "_list_permanent": false,
+  "_list_only": true
+}

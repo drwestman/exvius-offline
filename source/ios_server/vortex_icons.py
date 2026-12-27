@@ -129,7 +129,7 @@ def collect_from_resources(
                     continue
                 stream, size, rel_path = opened
                 try:
-                    header, _, _, entries = cpk.inspect_stream(stream, size)
+                    header, _, _, entries = cpk.inspect_stream(stream, size, allow_indexed=True)
                     matches, seen_keys = [], set()
                     for entry in entries:
                         key = entry['FileName'].upper()
@@ -153,7 +153,7 @@ def collect_from_resources(
             raw, record = read(cpk_rel)
             if raw is None:
                 continue
-            header, _, _, entries = cpk.inspect(raw)
+            header, _, _, entries = cpk.inspect(raw, allow_indexed=True)
             for entry in entries:
                 key = entry['FileName'].upper()
                 if key not in remaining:

@@ -19,7 +19,7 @@ DOCUMENTS = ('event_art.json', 'event_archive.json', 'event_history.json', 'raid
 PACK = 'spdungeon1.cpk'
 RESOURCE_ID = '6108101'
 MANIFEST_SCHEMA_VERSION = 6
-PIPELINE = 4  # Publish a higher version of the pre-trial native menu inventory.
+PIPELINE = 5  # Emit masked CPK header flag, TotalFiles, and Sorted=1 on rebuilt packs.
 # Revision 3 passed host checks but failed physical iPhone acceptance (missing
 # Home icons and an exit at GateEntryScene). Keep its collector testable without
 # shipping its extra world-icon entries until native compatibility is resolved.
@@ -167,8 +167,6 @@ def _scan(config, sources, *, keep_payloads: bool):
 
     if keep_payloads:
         raw, pack_record = read(pack_path(version), True)
-        if len(raw) != expected_size:
-            raise ValueError('Vortex source size disagrees with resource checksum table')
         _, _, _, entries = cpk.inspect(raw)
     else:
         raw = b''
@@ -177,11 +175,9 @@ def _scan(config, sources, *, keep_payloads: bool):
             raise ValueError('Missing Vortex source: ' + pack_path(version))
         stream, pack_size, rel_path = opened_pack
         try:
-            if pack_size != expected_size:
-                raise ValueError('Vortex source size disagrees with resource checksum table')
-            pack_sha256 = _hash_stream(stream, expected_size)
-            stream.seek(0)
             _, _, _, entries = cpk.inspect_stream(stream, pack_size)
+            stream.seek(0)
+            pack_sha256 = _hash_stream(stream, pack_size)
             pack_record = {'path': rel_path, 'sha256': pack_sha256}
         finally:
             stream.close()
@@ -211,35 +207,33 @@ def _scan(config, sources, *, keep_payloads: bool):
         del doc
     if any(not isinstance(name, str) or not re.fullmatch(r'[A-Za-z0-9_.-]+\.(?:png|jpe?g)', name) for name in names):
         raise ValueError('Invalid Vortex artwork filename')
-    images, records, missing, missing_raid = {}, {}, [], []
+    images, records, missing, missing_required = {}, {}, [], []
     for name in sorted(names):
         content, record = read('en/sd/area/' + name)
         if content is None:
             if name.upper() not in present:
-                if name in raid_bgs:
-                    missing_raid.append(name)
-                elif name in added:
+                if name in added and name not in raid_bgs:
                     missing.append(name)
                 else:
-                    raise ValueError('Missing required Vortex image: ' + name)
+                    missing_required.append(name)
             continue
         _image(name, content)
         found_upper.add(name.upper())
         if keep_payloads:
             images[name] = content
         records[name] = record
-    if missing_raid:
+    if missing_required:
         from ios_server import vortex_icons
-        raid_images, raid_records, raid_cov = vortex_icons.collect_from_resources(
-            sources, missing_raid, found_upper, read, _image,
+        fallback_images, fallback_records, fallback_cov = vortex_icons.collect_from_resources(
+            sources, missing_required, found_upper, read, _image,
             directories=('area',), keep_images=keep_payloads, open_cpk=open_cpk,
         )
-        if raid_cov['missing']:
-            raise ValueError('Missing required Vortex image: ' + raid_cov['missing'][0])
+        if fallback_cov['missing']:
+            raise ValueError('Missing required Vortex image: ' + fallback_cov['missing'][0])
         if keep_payloads:
-            images.update(raid_images)
-        records.update(raid_records)
-        found_upper.update(name.upper() for name in raid_records)
+            images.update(fallback_images)
+        records.update(fallback_records)
+        found_upper.update(name.upper() for name in fallback_records)
     coverage = {'named': len(names), 'available': len(names) - len(missing), 'missing_added': missing}
     if INNER_ICONS_ENABLED:
         from ios_server import vortex_icons
@@ -426,6 +420,8 @@ def load(config, directory, manifest, outputs) -> Delivery:
         if seen != expected_size or sha256.hexdigest() != entry['sha256'] or md5.hexdigest() != entry['md5']:
             raise ValueError('Invalid Vortex pack identity/checksum')
         stream.seek(0)
-        header, _, _, entries = cpk.inspect_stream(stream, expected_size)
+        header, _, _, entries = cpk.inspect_stream(
+            stream, expected_size, allow_legacy_header=(source['pipeline'] < 5)
+        )
     _validate_cpk_and_tables(outputs, entry, expected_size, header, entries)
     return Delivery.from_manifest(config.root, directory, manifest['packs'])

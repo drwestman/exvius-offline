@@ -696,6 +696,14 @@
    "mail_id": "9800257000104",
    "acquisition": "Promotional Gift (WOFF Maxima Collaboration All-Player Gift, 2018-11-06)",
    "source": "https://www.4gamer.net/games/282/G028200/20181107003/"
+  },
+  {
+   "unit": "810005107",
+   "root": "810005107",
+   "name": "Rain & Lasswell",
+   "mail_id": "9800810005107",
+   "acquisition": "Free Present (2025-09-16)",
+   "source": "Japan content/Season 5/web-sources/dependencies/companion-unit-index.json#/response/parse/wikitext (JP unit 100047707)"
   }
  ]
 }

@@ -138,6 +138,65 @@
     "acquisition": "300 Lapis on first clear",
     "source": "https://exvius.fandom.com/wiki/35_Million_Downloads_Raffle"
    }
+  },
+  {
+   "mission": "11150402",
+   "reward": "60:1000000258:1",
+   "evidence": {
+    "acquisition": "Espers' Favor recipe for clearing the 35 NRG Diabolos's Test in Chamber of Supercite",
+    "source": "https://exvius.fandom.com/wiki/Chamber_of_Supercite#Diabolos%27s_Test",
+    "original_master": "data/mst_decoded/F_RECIPE_BOOK_MST.ndjson and data/text_decoded/F_TEXT_RECIPE_EXPLAIN_LONG.ndjson"
+   }
+  },
+  {
+   "mission": "7430102",
+   "alternate_missions": [
+    "7430106"
+   ],
+   "reward": "60:1000000014:1",
+   "evidence": {
+    "source": "data/mst_decoded/F_CHALLENGE_MST.ndjson:74301020,74301060",
+    "acquisition": "Clear the Dangerous Woman Tour Lobby objective for the Microphone recipe"
+   }
+  },
+  {
+   "mission": "7430103",
+   "reward": "60:1000000015:1",
+   "evidence": {
+    "source": "data/mst_decoded/F_CHALLENGE_MST.ndjson:74301030",
+    "acquisition": "Clear the Dangerous Woman Tour Waiting Room objective for the Evening Glove recipe"
+   }
+  },
+  {
+   "mission": "7430104",
+   "reward": "60:1000000017:1",
+   "evidence": {
+    "source": "data/mst_decoded/F_CHALLENGE_MST.ndjson:74301040",
+    "acquisition": "Clear the Dangerous Woman Tour Main Hall objective for the Stylish Black Dress recipe"
+   }
+  },
+  {
+   "mission": "7430107",
+   "reward": "60:1000000016:1",
+   "evidence": {
+    "source": "data/mst_decoded/F_CHALLENGE_MST.ndjson:74301070",
+    "acquisition": "Clear the Dangerous Woman Tour reprint Waiting Room objective for the Bunny Mask recipe"
+   }
+  },
+  {
+   "mission": "1110103",
+   "reward": "60:903000010:1",
+   "evidence": {
+    "recipe": "903000010",
+    "table": "F_RECIPE_MST",
+    "field": "VC9F3eJn",
+    "original_acquisition": "チュートリアル",
+    "acquisition": "Bronze Knife crafting tutorial recipe granted upon reaching Town of Mitra after Earth Shrine - Exit",
+    "source": "https://exvius.fandom.com/wiki/Bronze_Knife",
+    "original_master": "data/mst_decoded/F_RECIPE_MST.ndjson and data/mst_decoded/F_RECIPE_BOOK_MST.ndjson"
+   },
+   "town": "1101",
+   "later_mission": "1110201"
   }
  ]
 }

@@ -121,6 +121,678 @@
       "item_id": "882000438",
       "limit": 10,
       "provenance": "Exvius one-ticket, one-draw category NV offer. Existing category banner 9200024 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400242": {
+      "kind": "item",
+      "item_id": "882000047",
+      "limit": 10,
+      "provenance": "Existing Exvius one-ticket, one-draw native quantity flow. Nearby 9400219/9400220 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400243": {
+      "kind": "item",
+      "item_id": "882000048",
+      "limit": 10,
+      "provenance": "Existing Exvius one-ticket, one-draw native quantity flow. Nearby 9400219/9400220 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400240": {
+      "kind": "item",
+      "item_id": "882000033",
+      "limit": 10,
+      "provenance": "Existing Exvius one-ticket, one-draw native quantity flow. Nearby 9400219/9400220 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400241": {
+      "kind": "item",
+      "item_id": "882000034",
+      "limit": 10,
+      "provenance": "Existing Exvius one-ticket, one-draw native quantity flow. Nearby 9400219/9400220 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400699": {
+      "kind": "item",
+      "item_id": "882000219",
+      "limit": 10,
+      "provenance": "Same one-ticket, one-draw batch flow as reserved event offers 9400240–43, with Exvius GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400700": {
+      "kind": "item",
+      "item_id": "882000220",
+      "limit": 10,
+      "provenance": "Same one-ticket, one-draw batch flow as reserved event offers 9400240–43, with Exvius GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400402": {
+      "kind": "item",
+      "item_id": "882000064",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400401": {
+      "kind": "item",
+      "item_id": "882000063",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400403": {
+      "kind": "item",
+      "item_id": "882000068",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400405": {
+      "kind": "item",
+      "item_id": "882000079",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400407": {
+      "kind": "item",
+      "item_id": "882000093",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400406": {
+      "kind": "item",
+      "item_id": "882000092",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400408": {
+      "kind": "item",
+      "item_id": "882000100",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400410": {
+      "kind": "item",
+      "item_id": "882000116",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400411": {
+      "kind": "item",
+      "item_id": "882000123",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400412": {
+      "kind": "item",
+      "item_id": "882000126",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400414": {
+      "kind": "item",
+      "item_id": "882000140",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400413": {
+      "kind": "item",
+      "item_id": "882000139",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400415": {
+      "kind": "item",
+      "item_id": "882000149",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400416": {
+      "kind": "item",
+      "item_id": "882000152",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400417": {
+      "kind": "item",
+      "item_id": "882000164",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400418": {
+      "kind": "item",
+      "item_id": "882000171",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400419": {
+      "kind": "item",
+      "item_id": "882000184",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400420": {
+      "kind": "item",
+      "item_id": "882000191",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400421": {
+      "kind": "item",
+      "item_id": "882000199",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400422": {
+      "kind": "item",
+      "item_id": "882000208",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400424": {
+      "kind": "item",
+      "item_id": "882000218",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400423": {
+      "kind": "item",
+      "item_id": "882000217",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400400": {
+      "kind": "item",
+      "item_id": "882000056",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400404": {
+      "kind": "item",
+      "item_id": "882000077",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400409": {
+      "kind": "item",
+      "item_id": "882000103",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400425": {
+      "kind": "item",
+      "item_id": "882000226",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400426": {
+      "kind": "item",
+      "item_id": "882000016",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400427": {
+      "kind": "item",
+      "item_id": "882000040",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400428": {
+      "kind": "item",
+      "item_id": "882000043",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400429": {
+      "kind": "item",
+      "item_id": "882000060",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400430": {
+      "kind": "item",
+      "item_id": "882000066",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400431": {
+      "kind": "item",
+      "item_id": "882000087",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400432": {
+      "kind": "item",
+      "item_id": "882000090",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400433": {
+      "kind": "item",
+      "item_id": "882000111",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400434": {
+      "kind": "item",
+      "item_id": "882000114",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400435": {
+      "kind": "item",
+      "item_id": "882000134",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400436": {
+      "kind": "item",
+      "item_id": "882000137",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400437": {
+      "kind": "item",
+      "item_id": "882000158",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400438": {
+      "kind": "item",
+      "item_id": "882000161",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400439": {
+      "kind": "item",
+      "item_id": "882000179",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400440": {
+      "kind": "item",
+      "item_id": "882000182",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400441": {
+      "kind": "item",
+      "item_id": "882000196",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400442": {
+      "kind": "item",
+      "item_id": "882000205",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400443": {
+      "kind": "item",
+      "item_id": "882000213",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400444": {
+      "kind": "item",
+      "item_id": "882000224",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400445": {
+      "kind": "item",
+      "item_id": "882000231",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400446": {
+      "kind": "item",
+      "item_id": "882000019",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400447": {
+      "kind": "item",
+      "item_id": "882000008",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400448": {
+      "kind": "item",
+      "item_id": "882000018",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400279": {
+      "kind": "item",
+      "item_id": "882000013",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400449": {
+      "kind": "item",
+      "item_id": "882000014",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400450": {
+      "kind": "item",
+      "item_id": "882000015",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400451": {
+      "kind": "item",
+      "item_id": "882000037",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400452": {
+      "kind": "item",
+      "item_id": "882000038",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400453": {
+      "kind": "item",
+      "item_id": "882000039",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400454": {
+      "kind": "item",
+      "item_id": "882000042",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400455": {
+      "kind": "item",
+      "item_id": "882000057",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400456": {
+      "kind": "item",
+      "item_id": "882000058",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400457": {
+      "kind": "item",
+      "item_id": "882000059",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400458": {
+      "kind": "item",
+      "item_id": "882000065",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400459": {
+      "kind": "item",
+      "item_id": "882000084",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400460": {
+      "kind": "item",
+      "item_id": "882000085",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400461": {
+      "kind": "item",
+      "item_id": "882000086",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400462": {
+      "kind": "item",
+      "item_id": "882000089",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400464": {
+      "kind": "item",
+      "item_id": "882000108",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400465": {
+      "kind": "item",
+      "item_id": "882000109",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400466": {
+      "kind": "item",
+      "item_id": "882000110",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400467": {
+      "kind": "item",
+      "item_id": "882000113",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400469": {
+      "kind": "item",
+      "item_id": "882000131",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400470": {
+      "kind": "item",
+      "item_id": "882000132",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400471": {
+      "kind": "item",
+      "item_id": "882000133",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400472": {
+      "kind": "item",
+      "item_id": "882000136",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400477": {
+      "kind": "item",
+      "item_id": "882000155",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400478": {
+      "kind": "item",
+      "item_id": "882000156",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400479": {
+      "kind": "item",
+      "item_id": "882000157",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400480": {
+      "kind": "item",
+      "item_id": "882000160",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400482": {
+      "kind": "item",
+      "item_id": "882000176",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400483": {
+      "kind": "item",
+      "item_id": "882000177",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400484": {
+      "kind": "item",
+      "item_id": "882000178",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400485": {
+      "kind": "item",
+      "item_id": "882000181",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400486": {
+      "kind": "item",
+      "item_id": "882000193",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400487": {
+      "kind": "item",
+      "item_id": "882000194",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400488": {
+      "kind": "item",
+      "item_id": "882000195",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400489": {
+      "kind": "item",
+      "item_id": "882000204",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400490": {
+      "kind": "item",
+      "item_id": "882000210",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400491": {
+      "kind": "item",
+      "item_id": "882000211",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400492": {
+      "kind": "item",
+      "item_id": "882000212",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400494": {
+      "kind": "item",
+      "item_id": "882000223",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400495": {
+      "kind": "item",
+      "item_id": "882000228",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400496": {
+      "kind": "item",
+      "item_id": "882000229",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400497": {
+      "kind": "item",
+      "item_id": "882000230",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400501": {
+      "kind": "item",
+      "item_id": "882000005",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400502": {
+      "kind": "item",
+      "item_id": "882000006",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400503": {
+      "kind": "item",
+      "item_id": "882000007",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400504": {
+      "kind": "item",
+      "item_id": "882000017",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400280": {
+      "kind": "item",
+      "item_id": "882000003",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400765": {
+      "kind": "item",
+      "item_id": "882000001",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400766": {
+      "kind": "item",
+      "item_id": "882000002",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400767": {
+      "kind": "item",
+      "item_id": "106234170",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400768": {
+      "kind": "item",
+      "item_id": "106234180",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400769": {
+      "kind": "item",
+      "item_id": "106231960",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400770": {
+      "kind": "item",
+      "item_id": "106233410",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400771": {
+      "kind": "item",
+      "item_id": "106233390",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400772": {
+      "kind": "item",
+      "item_id": "106233400",
+      "limit": 10,
+      "provenance": "Existing dated category-ticket quantity flow, summon 9400259 and F_DEFINE_MST GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400697": {
+      "kind": "item",
+      "item_id": "882000200",
+      "limit": 10,
+      "provenance": "Same one-ticket, one-draw batch flow as reserved event offers 9400240–43, with Exvius GACHA_EX_TICKET_USE_LIMIT."
+    },
+    "9400698": {
+      "kind": "item",
+      "item_id": "882000201",
+      "limit": 10,
+      "provenance": "Same one-ticket, one-draw batch flow as reserved event offers 9400240–43, with Exvius GACHA_EX_TICKET_USE_LIMIT."
     }
   }
 }

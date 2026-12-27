@@ -284,6 +284,24 @@ def append_master(raw, key, additions, *, mode='cbc', row_decoder=None):
     return ('\n'.join(lines) + '\n').encode('ascii')
 
 
+def build_checksum_row(template, id_column, identity, updates):
+    """Clone a checksum table row schema with zeroed numeric fields and updates applied."""
+    row = {}
+    for key, value in template.items():
+        if key == 'source':
+            continue
+        if isinstance(value, str) and value.isascii() and value.isdigit():
+            row[key] = '0'
+        elif value == '':
+            row[key] = ''
+        else:
+            row[key] = '0'
+    row[id_column] = str(identity)
+    for key, value in updates.items():
+        row[key] = str(value)
+    return row
+
+
 def _ecb_raw(k16, data, encrypt=False):
     cipher = Cipher(algorithms.AES(k16), modes.ECB())
     op = cipher.encryptor() if encrypt else cipher.decryptor()

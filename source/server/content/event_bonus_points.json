@@ -1,15 +1,194 @@
 {
   "reward_ladders": {
+    "990004510": {
+      "name": "Plot Waiting in the Snowfield",
+      "source": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_SEASON_EVENT_REWARD_MST.ndjson:1414-1467 (original JP event 20205; mapped to Exvius event 990004510)"
+    },
+    "20104": {
+      "name": "Start of a Long Journey",
+      "source": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_SEASON_EVENT_REWARD_MST.ndjson:1292-1325"
+    },
+    "21512": {
+      "name": "Flames of Vengeance",
+      "source": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_SEASON_EVENT_REWARD_MST.ndjson:3804-3857",
+      "reward_item_source": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_ITEM_MST.ndjson:1139 (JP 106235360 mapped to Exvius 882000440); Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Originals/item2.cpk member 1576"
+    },
+    "21026": {
+      "name": "The Adventures of the Hero and the Guru Guru User",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/26/contracts/milestones"
+    },
+    "21027": {
+      "name": "Collapse and Overcoming",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/32/contracts/milestones"
+    },
     "11030": {
       "name": "Land Swarming with Omega Spawn",
       "ordinary_unit_bonus_percent": 30,
-      "ex_unit_groups": ["100045007", "100045027", "100044807", "100044827", "100044907", "100044927", "100045107", "100045127", "401016707", "401016727"],
-      "ex_point_bonus_percent": [0, 10, 15, 20],
+      "ex_unit_groups": [
+        "100045007",
+        "100045027",
+        "100044807",
+        "100044827",
+        "100044907",
+        "100044927",
+        "100045107",
+        "100045127",
+        "401016707",
+        "401016727"
+      ],
+      "ex_point_bonus_percent": [
+        0,
+        10,
+        15,
+        20
+      ],
       "source": "data/mst_decoded/F_SEASON_EVENT_REWARD_MST.ndjson, event 11030; data/mst_decoded/F_UNIT_MST.ndjson; https://exvius.fandom.com/wiki/Land_Swarming_with_Omega_Spawn?action=raw",
       "provenance": "approved_offline_adaptation 2026-11-27; ordinary 30% bonus applied to EP in Exvius"
+    },
+    "30808": {
+      "name": "Journey of the Alm and the Soul Guard",
+      "source": "Japan content/Season 5/reward-preparation.json#/milestone_routes/1"
+    },
+    "21015": {
+      "name": "Battle of the Gardens",
+      "source": "Japan content/Season 5/reward-preparation.json#/milestone_routes/2"
+    },
+    "21016": {
+      "name": "The True Hollow Keepers",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/51/contracts/milestones"
+    },
+    "21017": {
+      "name": "The Elite Caledfwlch Unit",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/52/contracts/milestones"
+    },
+    "21018": {
+      "name": "Searching for the Black Materia",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/23/contracts/milestones"
+    },
+    "21019": {
+      "name": "The Reawakened Giant of Babil",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/29/contracts/milestones"
+    },
+    "21020": {
+      "name": "Tracing the Planet's Memories",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/35/contracts/milestones"
+    },
+    "21021": {
+      "name": "A Tale for the Ages",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/39/contracts/milestones"
+    },
+    "21022": {
+      "name": "The Encroaching Army of Chaos",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/42/contracts/milestones"
+    },
+    "21023": {
+      "name": "Conspiracy Afoot in the Empire",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/45/contracts/milestones"
+    },
+    "21024": {
+      "name": "Clash on the Big Bridge",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/47/contracts/milestones"
+    },
+    "21025": {
+      "name": "The Rampaging Elites of the Empire",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/49/contracts/milestones"
+    },
+    "21028": {
+      "name": "Cactuar Family's Visit",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/14/contracts/milestones"
     }
   },
   "missions": {
+    "45100101": {
+      "event": "990004510",
+      "target": "451001",
+      "points": 100,
+      "source": "https://altema.jp/ffbe/setugennimatuinbou#024"
+    },
+    "45100102": {
+      "event": "990004510",
+      "target": "451001",
+      "points": 300,
+      "source": "https://altema.jp/ffbe/setugennimatuinbou#024"
+    },
+    "45100103": {
+      "event": "990004510",
+      "target": "451001",
+      "points": 600,
+      "source": "https://altema.jp/ffbe/setugennimatuinbou#024"
+    },
+    "45100104": {
+      "event": "990004510",
+      "target": "451001",
+      "points": 800,
+      "source": "https://altema.jp/ffbe/setugennimatuinbou#024"
+    },
+    "45100105": {
+      "event": "990004510",
+      "target": "451001",
+      "points": 1000,
+      "source": "https://altema.jp/ffbe/setugennimatuinbou#024"
+    },
+    "46800101": {
+      "event": "21026",
+      "points": 100,
+      "target": "468001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/26/contracts/event_points"
+    },
+    "46800102": {
+      "event": "21026",
+      "points": 300,
+      "target": "468001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/26/contracts/event_points"
+    },
+    "46800103": {
+      "event": "21026",
+      "points": 600,
+      "target": "468001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/26/contracts/event_points"
+    },
+    "46800104": {
+      "event": "21026",
+      "points": 800,
+      "target": "468001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/26/contracts/event_points"
+    },
+    "46800105": {
+      "event": "21026",
+      "points": 1000,
+      "target": "468001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/26/contracts/event_points"
+    },
+    "47000101": {
+      "event": "21027",
+      "points": 100,
+      "target": "470001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/32/contracts/event_points"
+    },
+    "47000102": {
+      "event": "21027",
+      "points": 300,
+      "target": "470001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/32/contracts/event_points"
+    },
+    "47000103": {
+      "event": "21027",
+      "points": 600,
+      "target": "470001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/32/contracts/event_points"
+    },
+    "47000104": {
+      "event": "21027",
+      "points": 800,
+      "target": "470001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/32/contracts/event_points"
+    },
+    "47000105": {
+      "event": "21027",
+      "points": 1000,
+      "target": "470001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/32/contracts/event_points"
+    },
     "45400101": {
       "event": "11030",
       "target": "454001",
@@ -55,65 +234,65 @@
       "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations#Celestial_Nova"
     },
     "10600101": {
-     "event": "990001060",
-     "target": "106001",
-     "points": 300,
-     "source": "https://exvius.fandom.com/wiki/Winged_Wisdom"
+      "event": "990001060",
+      "target": "106001",
+      "points": 300,
+      "source": "https://exvius.fandom.com/wiki/Winged_Wisdom"
     },
     "10600102": {
-     "event": "990001060",
-     "target": "106001",
-     "points": 350,
-     "source": "https://exvius.fandom.com/wiki/Winged_Wisdom"
+      "event": "990001060",
+      "target": "106001",
+      "points": 350,
+      "source": "https://exvius.fandom.com/wiki/Winged_Wisdom"
     },
     "10600103": {
-     "event": "990001060",
-     "target": "106001",
-     "points": 475,
-     "source": "https://exvius.fandom.com/wiki/Winged_Wisdom"
+      "event": "990001060",
+      "target": "106001",
+      "points": 475,
+      "source": "https://exvius.fandom.com/wiki/Winged_Wisdom"
     },
     "10600104": {
-     "event": "990001060",
-     "target": "106001",
-     "points": 550,
-     "source": "https://exvius.fandom.com/wiki/Winged_Wisdom"
+      "event": "990001060",
+      "target": "106001",
+      "points": 550,
+      "source": "https://exvius.fandom.com/wiki/Winged_Wisdom"
     },
     "10600105": {
-     "event": "990001060",
-     "target": "106001",
-     "points": 600,
-     "source": "https://exvius.fandom.com/wiki/Winged_Wisdom"
+      "event": "990001060",
+      "target": "106001",
+      "points": 600,
+      "source": "https://exvius.fandom.com/wiki/Winged_Wisdom"
     },
     "10600106": {
-     "event": "990001060",
-     "target": "106001",
-     "points": 700,
-     "source": "https://exvius.fandom.com/wiki/Winged_Wisdom"
+      "event": "990001060",
+      "target": "106001",
+      "points": 700,
+      "source": "https://exvius.fandom.com/wiki/Winged_Wisdom"
     },
     "10600107": {
-     "event": "990001060",
-     "target": "106001",
-     "points": 800,
-     "source": "https://exvius.fandom.com/wiki/Winged_Wisdom"
+      "event": "990001060",
+      "target": "106001",
+      "points": 800,
+      "source": "https://exvius.fandom.com/wiki/Winged_Wisdom"
     },
     "10600108": {
-     "event": "990001060",
-     "target": "106001",
-     "points": 950,
-     "source": "https://exvius.fandom.com/wiki/Winged_Wisdom"
+      "event": "990001060",
+      "target": "106001",
+      "points": 950,
+      "source": "https://exvius.fandom.com/wiki/Winged_Wisdom"
     },
     "10600109": {
-     "event": "990001060",
-     "target": "106001",
-     "points": 1200,
-     "source": "https://exvius.fandom.com/wiki/Winged_Wisdom"
+      "event": "990001060",
+      "target": "106001",
+      "points": 1200,
+      "source": "https://exvius.fandom.com/wiki/Winged_Wisdom"
     },
     "10610101": {
-     "event": "990001060",
-     "target": "106001",
-     "points": 3500,
-     "once_daily": true,
-     "source": "https://exvius.fandom.com/wiki/Winged_Terror"
+      "event": "990001060",
+      "target": "106001",
+      "points": 3500,
+      "once_daily": true,
+      "source": "https://exvius.fandom.com/wiki/Winged_Terror"
     },
     "40000101": {
       "event": "990004000",
@@ -1801,6 +1980,757 @@
       "points": 1000,
       "source": "https://web.archive.org/web/20240808223021id_/https://exvius.fandom.com/wiki/Path_of_Vengeance",
       "source_sha256": "5242dc0fa226b8d4d2464b9f0ca095477e5e962f3a3f9362cc5cae040521922b"
+    },
+    "119690201": {
+      "event": "990001055",
+      "target": "1196902",
+      "points": 300,
+      "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations",
+      "source_sha256": "966ab9924a221978688479ebdc5d80a37f18151ea9a08785469e3a1a6886e3a7",
+      "original_mission": "10550101"
+    },
+    "119690202": {
+      "event": "990001055",
+      "target": "1196902",
+      "points": 350,
+      "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations",
+      "source_sha256": "966ab9924a221978688479ebdc5d80a37f18151ea9a08785469e3a1a6886e3a7",
+      "original_mission": "10550102"
+    },
+    "119690203": {
+      "event": "990001055",
+      "target": "1196902",
+      "points": 475,
+      "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations",
+      "source_sha256": "966ab9924a221978688479ebdc5d80a37f18151ea9a08785469e3a1a6886e3a7",
+      "original_mission": "10550103"
+    },
+    "119690204": {
+      "event": "990001055",
+      "target": "1196902",
+      "points": 550,
+      "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations",
+      "source_sha256": "966ab9924a221978688479ebdc5d80a37f18151ea9a08785469e3a1a6886e3a7",
+      "original_mission": "10550104"
+    },
+    "119690205": {
+      "event": "990001055",
+      "target": "1196902",
+      "points": 600,
+      "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations",
+      "source_sha256": "966ab9924a221978688479ebdc5d80a37f18151ea9a08785469e3a1a6886e3a7",
+      "original_mission": "10550105"
+    },
+    "119690206": {
+      "event": "990001055",
+      "target": "1196902",
+      "points": 700,
+      "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations",
+      "source_sha256": "966ab9924a221978688479ebdc5d80a37f18151ea9a08785469e3a1a6886e3a7",
+      "original_mission": "10550106"
+    },
+    "119690207": {
+      "event": "990001055",
+      "target": "1196902",
+      "points": 800,
+      "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations",
+      "source_sha256": "966ab9924a221978688479ebdc5d80a37f18151ea9a08785469e3a1a6886e3a7",
+      "original_mission": "10550107"
+    },
+    "119690208": {
+      "event": "990001055",
+      "target": "1196902",
+      "points": 950,
+      "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations",
+      "source_sha256": "966ab9924a221978688479ebdc5d80a37f18151ea9a08785469e3a1a6886e3a7",
+      "original_mission": "10550108"
+    },
+    "119690209": {
+      "event": "990001055",
+      "target": "1196902",
+      "points": 1200,
+      "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations",
+      "source_sha256": "966ab9924a221978688479ebdc5d80a37f18151ea9a08785469e3a1a6886e3a7",
+      "original_mission": "10550109"
+    },
+    "119690301": {
+      "event": "990001055",
+      "target": "1196902",
+      "points": 3500,
+      "once_daily": true,
+      "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations",
+      "original_mission": "10590101"
+    },
+    "119690401": {
+      "event": "990001062",
+      "target": "1196904",
+      "points": 300,
+      "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations",
+      "source_sha256": "ca89bb2931265f43fe370f3bbb4a121ed6e834960aabbc51d4ebed58377c0aa4",
+      "original_mission": "10620101"
+    },
+    "119690402": {
+      "event": "990001062",
+      "target": "1196904",
+      "points": 350,
+      "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations",
+      "source_sha256": "ca89bb2931265f43fe370f3bbb4a121ed6e834960aabbc51d4ebed58377c0aa4",
+      "original_mission": "10620102"
+    },
+    "119690403": {
+      "event": "990001062",
+      "target": "1196904",
+      "points": 475,
+      "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations",
+      "source_sha256": "ca89bb2931265f43fe370f3bbb4a121ed6e834960aabbc51d4ebed58377c0aa4",
+      "original_mission": "10620103"
+    },
+    "119690404": {
+      "event": "990001062",
+      "target": "1196904",
+      "points": 550,
+      "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations",
+      "source_sha256": "ca89bb2931265f43fe370f3bbb4a121ed6e834960aabbc51d4ebed58377c0aa4",
+      "original_mission": "10620104"
+    },
+    "119690405": {
+      "event": "990001062",
+      "target": "1196904",
+      "points": 600,
+      "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations",
+      "source_sha256": "ca89bb2931265f43fe370f3bbb4a121ed6e834960aabbc51d4ebed58377c0aa4",
+      "original_mission": "10620105"
+    },
+    "119690406": {
+      "event": "990001062",
+      "target": "1196904",
+      "points": 700,
+      "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations",
+      "source_sha256": "ca89bb2931265f43fe370f3bbb4a121ed6e834960aabbc51d4ebed58377c0aa4",
+      "original_mission": "10620106"
+    },
+    "119690407": {
+      "event": "990001062",
+      "target": "1196904",
+      "points": 800,
+      "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations",
+      "source_sha256": "ca89bb2931265f43fe370f3bbb4a121ed6e834960aabbc51d4ebed58377c0aa4",
+      "original_mission": "10620107"
+    },
+    "119690408": {
+      "event": "990001062",
+      "target": "1196904",
+      "points": 950,
+      "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations",
+      "source_sha256": "ca89bb2931265f43fe370f3bbb4a121ed6e834960aabbc51d4ebed58377c0aa4",
+      "original_mission": "10620108"
+    },
+    "119690409": {
+      "event": "990001062",
+      "target": "1196904",
+      "points": 1200,
+      "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations",
+      "source_sha256": "ca89bb2931265f43fe370f3bbb4a121ed6e834960aabbc51d4ebed58377c0aa4",
+      "original_mission": "10620109"
+    },
+    "119690501": {
+      "event": "990001062",
+      "target": "1196904",
+      "points": 3500,
+      "once_daily": true,
+      "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations",
+      "original_mission": "10630101"
+    },
+    "119690601": {
+      "event": "990001060",
+      "target": "1196906",
+      "points": 300,
+      "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations",
+      "original_mission": "10600101"
+    },
+    "119690602": {
+      "event": "990001060",
+      "target": "1196906",
+      "points": 350,
+      "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations",
+      "original_mission": "10600102"
+    },
+    "119690603": {
+      "event": "990001060",
+      "target": "1196906",
+      "points": 475,
+      "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations",
+      "original_mission": "10600103"
+    },
+    "119690604": {
+      "event": "990001060",
+      "target": "1196906",
+      "points": 550,
+      "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations",
+      "original_mission": "10600104"
+    },
+    "119690605": {
+      "event": "990001060",
+      "target": "1196906",
+      "points": 600,
+      "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations",
+      "original_mission": "10600105"
+    },
+    "119690606": {
+      "event": "990001060",
+      "target": "1196906",
+      "points": 700,
+      "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations",
+      "original_mission": "10600106"
+    },
+    "119690607": {
+      "event": "990001060",
+      "target": "1196906",
+      "points": 800,
+      "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations",
+      "original_mission": "10600107"
+    },
+    "119690608": {
+      "event": "990001060",
+      "target": "1196906",
+      "points": 950,
+      "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations",
+      "original_mission": "10600108"
+    },
+    "119690609": {
+      "event": "990001060",
+      "target": "1196906",
+      "points": 1200,
+      "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations",
+      "original_mission": "10600109"
+    },
+    "119690701": {
+      "event": "990001060",
+      "target": "1196906",
+      "points": 3500,
+      "once_daily": true,
+      "source": "https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations",
+      "original_mission": "10610101"
+    },
+    "46500101": {
+      "event": "30808",
+      "target": "465001",
+      "points": 100,
+      "source": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_MISSION_MST.ndjson:14945"
+    },
+    "46500102": {
+      "event": "30808",
+      "target": "465001",
+      "points": 300,
+      "source": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_MISSION_MST.ndjson:14946"
+    },
+    "46500103": {
+      "event": "30808",
+      "target": "465001",
+      "points": 600,
+      "source": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_MISSION_MST.ndjson:14947"
+    },
+    "46500104": {
+      "event": "30808",
+      "target": "465001",
+      "points": 800,
+      "source": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_MISSION_MST.ndjson:14948"
+    },
+    "46500105": {
+      "event": "30808",
+      "target": "465001",
+      "points": 1000,
+      "source": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_MISSION_MST.ndjson:14949"
+    },
+    "46600101": {
+      "event": "21015",
+      "target": "466001",
+      "points": 100,
+      "source": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_MISSION_MST.ndjson:14960"
+    },
+    "46600102": {
+      "event": "21015",
+      "target": "466001",
+      "points": 300,
+      "source": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_MISSION_MST.ndjson:14961"
+    },
+    "46600103": {
+      "event": "21015",
+      "target": "466001",
+      "points": 600,
+      "source": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_MISSION_MST.ndjson:14962"
+    },
+    "46600104": {
+      "event": "21015",
+      "target": "466001",
+      "points": 800,
+      "source": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_MISSION_MST.ndjson:14963"
+    },
+    "46600105": {
+      "event": "21015",
+      "target": "466001",
+      "points": 1000,
+      "source": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_MISSION_MST.ndjson:14964"
+    },
+    "47700101": {
+      "event": "21016",
+      "points": 100,
+      "target": "477001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/51/contracts/event_points"
+    },
+    "47700102": {
+      "event": "21016",
+      "points": 300,
+      "target": "477001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/51/contracts/event_points"
+    },
+    "47700103": {
+      "event": "21016",
+      "points": 600,
+      "target": "477001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/51/contracts/event_points"
+    },
+    "47700104": {
+      "event": "21016",
+      "points": 800,
+      "target": "477001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/51/contracts/event_points"
+    },
+    "47700105": {
+      "event": "21016",
+      "points": 1000,
+      "target": "477001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/51/contracts/event_points"
+    },
+    "47800101": {
+      "event": "21017",
+      "points": 100,
+      "target": "478001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/52/contracts/event_points"
+    },
+    "47800102": {
+      "event": "21017",
+      "points": 300,
+      "target": "478001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/52/contracts/event_points"
+    },
+    "47800103": {
+      "event": "21017",
+      "points": 600,
+      "target": "478001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/52/contracts/event_points"
+    },
+    "47800104": {
+      "event": "21017",
+      "points": 800,
+      "target": "478001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/52/contracts/event_points"
+    },
+    "47800105": {
+      "event": "21017",
+      "points": 1000,
+      "target": "478001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/52/contracts/event_points"
+    },
+    "46700101": {
+      "event": "21018",
+      "points": 100,
+      "target": "467001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/23/contracts/event_points"
+    },
+    "46700102": {
+      "event": "21018",
+      "points": 300,
+      "target": "467001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/23/contracts/event_points"
+    },
+    "46700103": {
+      "event": "21018",
+      "points": 600,
+      "target": "467001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/23/contracts/event_points"
+    },
+    "46700104": {
+      "event": "21018",
+      "points": 800,
+      "target": "467001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/23/contracts/event_points"
+    },
+    "46700105": {
+      "event": "21018",
+      "points": 1000,
+      "target": "467001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/23/contracts/event_points"
+    },
+    "46900101": {
+      "event": "21019",
+      "points": 100,
+      "target": "469001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/29/contracts/event_points"
+    },
+    "46900102": {
+      "event": "21019",
+      "points": 300,
+      "target": "469001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/29/contracts/event_points"
+    },
+    "46900103": {
+      "event": "21019",
+      "points": 600,
+      "target": "469001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/29/contracts/event_points"
+    },
+    "46900104": {
+      "event": "21019",
+      "points": 800,
+      "target": "469001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/29/contracts/event_points"
+    },
+    "46900105": {
+      "event": "21019",
+      "points": 1000,
+      "target": "469001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/29/contracts/event_points"
+    },
+    "47100101": {
+      "event": "21020",
+      "points": 100,
+      "target": "471001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/35/contracts/event_points"
+    },
+    "47100102": {
+      "event": "21020",
+      "points": 300,
+      "target": "471001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/35/contracts/event_points"
+    },
+    "47100103": {
+      "event": "21020",
+      "points": 600,
+      "target": "471001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/35/contracts/event_points"
+    },
+    "47100104": {
+      "event": "21020",
+      "points": 800,
+      "target": "471001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/35/contracts/event_points"
+    },
+    "47100105": {
+      "event": "21020",
+      "points": 1000,
+      "target": "471001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/35/contracts/event_points"
+    },
+    "47200101": {
+      "event": "21021",
+      "points": 100,
+      "target": "472001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/39/contracts/event_points"
+    },
+    "47200102": {
+      "event": "21021",
+      "points": 300,
+      "target": "472001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/39/contracts/event_points"
+    },
+    "47200103": {
+      "event": "21021",
+      "points": 600,
+      "target": "472001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/39/contracts/event_points"
+    },
+    "47200104": {
+      "event": "21021",
+      "points": 800,
+      "target": "472001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/39/contracts/event_points"
+    },
+    "47200105": {
+      "event": "21021",
+      "points": 1000,
+      "target": "472001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/39/contracts/event_points"
+    },
+    "47300101": {
+      "event": "21022",
+      "points": 100,
+      "target": "473001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/42/contracts/event_points"
+    },
+    "47300102": {
+      "event": "21022",
+      "points": 300,
+      "target": "473001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/42/contracts/event_points"
+    },
+    "47300103": {
+      "event": "21022",
+      "points": 600,
+      "target": "473001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/42/contracts/event_points"
+    },
+    "47300104": {
+      "event": "21022",
+      "points": 800,
+      "target": "473001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/42/contracts/event_points"
+    },
+    "47300105": {
+      "event": "21022",
+      "points": 1000,
+      "target": "473001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/42/contracts/event_points"
+    },
+    "47400101": {
+      "event": "21023",
+      "points": 100,
+      "target": "474001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/45/contracts/event_points"
+    },
+    "47400102": {
+      "event": "21023",
+      "points": 300,
+      "target": "474001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/45/contracts/event_points"
+    },
+    "47400103": {
+      "event": "21023",
+      "points": 600,
+      "target": "474001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/45/contracts/event_points"
+    },
+    "47400104": {
+      "event": "21023",
+      "points": 800,
+      "target": "474001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/45/contracts/event_points"
+    },
+    "47400105": {
+      "event": "21023",
+      "points": 1000,
+      "target": "474001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/45/contracts/event_points"
+    },
+    "47500101": {
+      "event": "21024",
+      "points": 100,
+      "target": "475001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/47/contracts/event_points"
+    },
+    "47500102": {
+      "event": "21024",
+      "points": 300,
+      "target": "475001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/47/contracts/event_points"
+    },
+    "47500103": {
+      "event": "21024",
+      "points": 600,
+      "target": "475001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/47/contracts/event_points"
+    },
+    "47500104": {
+      "event": "21024",
+      "points": 800,
+      "target": "475001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/47/contracts/event_points"
+    },
+    "47500105": {
+      "event": "21024",
+      "points": 1000,
+      "target": "475001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/47/contracts/event_points"
+    },
+    "47600101": {
+      "event": "21025",
+      "points": 100,
+      "target": "476001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/49/contracts/event_points"
+    },
+    "47600102": {
+      "event": "21025",
+      "points": 300,
+      "target": "476001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/49/contracts/event_points"
+    },
+    "47600103": {
+      "event": "21025",
+      "points": 600,
+      "target": "476001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/49/contracts/event_points"
+    },
+    "47600104": {
+      "event": "21025",
+      "points": 800,
+      "target": "476001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/49/contracts/event_points"
+    },
+    "47600105": {
+      "event": "21025",
+      "points": 1000,
+      "target": "476001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/49/contracts/event_points"
+    },
+    "46400101": {
+      "event": "21028",
+      "points": 100,
+      "target": "464001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/14/contracts/event_points"
+    },
+    "46400102": {
+      "event": "21028",
+      "points": 300,
+      "target": "464001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/14/contracts/event_points"
+    },
+    "46400103": {
+      "event": "21028",
+      "points": 600,
+      "target": "464001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/14/contracts/event_points"
+    },
+    "46400104": {
+      "event": "21028",
+      "points": 800,
+      "target": "464001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/14/contracts/event_points"
+    },
+    "46400105": {
+      "event": "21028",
+      "points": 1000,
+      "target": "464001",
+      "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/14/contracts/event_points"
+    },
+    "47900101": {
+      "event": "20104",
+      "target": "479001",
+      "points": 100,
+      "source": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_MISSION_MST.ndjson:15101",
+      "provenance": {
+        "kind": "approved_offline_adaptation",
+        "approval": "Japan content/Season 5/event-scoring-bonus-preparation.json#/approval",
+        "comparator": "source/server/content/event_bonus_points.json#/missions/63000101",
+        "comparator_evidence": "https://web.archive.org/web/20240310005455id_/https://exvius.fandom.com/wiki/On_the_Hunt_for_Treasure",
+        "basis": "Published EP pattern for matching series-event difficulty, energy, and waves; original per-clear EP unavailable."
+      }
+    },
+    "47900102": {
+      "event": "20104",
+      "target": "479001",
+      "points": 300,
+      "source": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_MISSION_MST.ndjson:15102",
+      "provenance": {
+        "kind": "approved_offline_adaptation",
+        "approval": "Japan content/Season 5/event-scoring-bonus-preparation.json#/approval",
+        "comparator": "source/server/content/event_bonus_points.json#/missions/63000102",
+        "comparator_evidence": "https://web.archive.org/web/20240310005455id_/https://exvius.fandom.com/wiki/On_the_Hunt_for_Treasure",
+        "basis": "Published EP pattern for matching series-event difficulty, energy, and waves; original per-clear EP unavailable."
+      }
+    },
+    "47900103": {
+      "event": "20104",
+      "target": "479001",
+      "points": 600,
+      "source": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_MISSION_MST.ndjson:15103",
+      "provenance": {
+        "kind": "approved_offline_adaptation",
+        "approval": "Japan content/Season 5/event-scoring-bonus-preparation.json#/approval",
+        "comparator": "source/server/content/event_bonus_points.json#/missions/63000103",
+        "comparator_evidence": "https://web.archive.org/web/20240310005455id_/https://exvius.fandom.com/wiki/On_the_Hunt_for_Treasure",
+        "basis": "Published EP pattern for matching series-event difficulty, energy, and waves; original per-clear EP unavailable."
+      }
+    },
+    "47900104": {
+      "event": "20104",
+      "target": "479001",
+      "points": 800,
+      "source": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_MISSION_MST.ndjson:15104",
+      "provenance": {
+        "kind": "approved_offline_adaptation",
+        "approval": "Japan content/Season 5/event-scoring-bonus-preparation.json#/approval",
+        "comparator": "source/server/content/event_bonus_points.json#/missions/63000104",
+        "comparator_evidence": "https://web.archive.org/web/20240310005455id_/https://exvius.fandom.com/wiki/On_the_Hunt_for_Treasure",
+        "basis": "Published EP pattern for matching series-event difficulty, energy, and waves; original per-clear EP unavailable."
+      }
+    },
+    "47900105": {
+      "event": "20104",
+      "target": "479001",
+      "points": 1000,
+      "source": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_MISSION_MST.ndjson:15105",
+      "provenance": {
+        "kind": "approved_offline_adaptation",
+        "approval": "Japan content/Season 5/event-scoring-bonus-preparation.json#/approval",
+        "comparator": "source/server/content/event_bonus_points.json#/missions/63000105",
+        "comparator_evidence": "https://web.archive.org/web/20240310005455id_/https://exvius.fandom.com/wiki/On_the_Hunt_for_Treasure",
+        "basis": "Published EP pattern for matching series-event difficulty, energy, and waves; original per-clear EP unavailable."
+      }
+    },
+    "48010101": {
+      "event": "21512",
+      "target": "480101",
+      "points": 100,
+      "source": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_MISSION_MST.ndjson:15116",
+      "provenance": {
+        "kind": "approved_offline_adaptation",
+        "approval": "Japan content/Season 5/event-scoring-bonus-preparation.json#/approval",
+        "comparator": "source/server/content/event_bonus_points.json#/missions/46600101",
+        "comparator_evidence": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_MISSION_MST.ndjson:14960",
+        "basis": "Published EP pattern for matching series-event difficulty, energy, and waves; original per-clear EP unavailable."
+      }
+    },
+    "48010102": {
+      "event": "21512",
+      "target": "480101",
+      "points": 300,
+      "source": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_MISSION_MST.ndjson:15117",
+      "provenance": {
+        "kind": "approved_offline_adaptation",
+        "approval": "Japan content/Season 5/event-scoring-bonus-preparation.json#/approval",
+        "comparator": "source/server/content/event_bonus_points.json#/missions/46600102",
+        "comparator_evidence": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_MISSION_MST.ndjson:14961",
+        "basis": "Published EP pattern for matching series-event difficulty, energy, and waves; original per-clear EP unavailable."
+      }
+    },
+    "48010103": {
+      "event": "21512",
+      "target": "480101",
+      "points": 600,
+      "source": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_MISSION_MST.ndjson:15118",
+      "provenance": {
+        "kind": "approved_offline_adaptation",
+        "approval": "Japan content/Season 5/event-scoring-bonus-preparation.json#/approval",
+        "comparator": "source/server/content/event_bonus_points.json#/missions/46600103",
+        "comparator_evidence": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_MISSION_MST.ndjson:14962",
+        "basis": "Published EP pattern for matching series-event difficulty, energy, and waves; original per-clear EP unavailable."
+      }
+    },
+    "48010104": {
+      "event": "21512",
+      "target": "480101",
+      "points": 800,
+      "source": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_MISSION_MST.ndjson:15119",
+      "provenance": {
+        "kind": "approved_offline_adaptation",
+        "approval": "Japan content/Season 5/event-scoring-bonus-preparation.json#/approval",
+        "comparator": "source/server/content/event_bonus_points.json#/missions/46600104",
+        "comparator_evidence": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_MISSION_MST.ndjson:14963",
+        "basis": "Published EP pattern for matching series-event difficulty, energy, and waves; original per-clear EP unavailable."
+      }
+    },
+    "48010105": {
+      "event": "21512",
+      "target": "480101",
+      "points": 1000,
+      "source": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_MISSION_MST.ndjson:15120",
+      "provenance": {
+        "kind": "approved_offline_adaptation",
+        "approval": "Japan content/Season 5/event-scoring-bonus-preparation.json#/approval",
+        "comparator": "source/server/content/event_bonus_points.json#/missions/46600105",
+        "comparator_evidence": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_MISSION_MST.ndjson:14964",
+        "basis": "Published EP pattern for matching series-event difficulty, energy, and waves; original per-clear EP unavailable."
+      }
     }
-  ,"119690201":{"event":"990001055","target":"1196902","points":300,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"966ab9924a221978688479ebdc5d80a37f18151ea9a08785469e3a1a6886e3a7","original_mission":"10550101"},"119690202":{"event":"990001055","target":"1196902","points":350,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"966ab9924a221978688479ebdc5d80a37f18151ea9a08785469e3a1a6886e3a7","original_mission":"10550102"},"119690203":{"event":"990001055","target":"1196902","points":475,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"966ab9924a221978688479ebdc5d80a37f18151ea9a08785469e3a1a6886e3a7","original_mission":"10550103"},"119690204":{"event":"990001055","target":"1196902","points":550,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"966ab9924a221978688479ebdc5d80a37f18151ea9a08785469e3a1a6886e3a7","original_mission":"10550104"},"119690205":{"event":"990001055","target":"1196902","points":600,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"966ab9924a221978688479ebdc5d80a37f18151ea9a08785469e3a1a6886e3a7","original_mission":"10550105"},"119690206":{"event":"990001055","target":"1196902","points":700,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"966ab9924a221978688479ebdc5d80a37f18151ea9a08785469e3a1a6886e3a7","original_mission":"10550106"},"119690207":{"event":"990001055","target":"1196902","points":800,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"966ab9924a221978688479ebdc5d80a37f18151ea9a08785469e3a1a6886e3a7","original_mission":"10550107"},"119690208":{"event":"990001055","target":"1196902","points":950,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"966ab9924a221978688479ebdc5d80a37f18151ea9a08785469e3a1a6886e3a7","original_mission":"10550108"},"119690209":{"event":"990001055","target":"1196902","points":1200,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"966ab9924a221978688479ebdc5d80a37f18151ea9a08785469e3a1a6886e3a7","original_mission":"10550109"},"119690301":{"event":"990001055","target":"1196902","points":3500,"once_daily":true,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","original_mission":"10590101"},"119690401":{"event":"990001062","target":"1196904","points":300,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"ca89bb2931265f43fe370f3bbb4a121ed6e834960aabbc51d4ebed58377c0aa4","original_mission":"10620101"},"119690402":{"event":"990001062","target":"1196904","points":350,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"ca89bb2931265f43fe370f3bbb4a121ed6e834960aabbc51d4ebed58377c0aa4","original_mission":"10620102"},"119690403":{"event":"990001062","target":"1196904","points":475,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"ca89bb2931265f43fe370f3bbb4a121ed6e834960aabbc51d4ebed58377c0aa4","original_mission":"10620103"},"119690404":{"event":"990001062","target":"1196904","points":550,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"ca89bb2931265f43fe370f3bbb4a121ed6e834960aabbc51d4ebed58377c0aa4","original_mission":"10620104"},"119690405":{"event":"990001062","target":"1196904","points":600,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"ca89bb2931265f43fe370f3bbb4a121ed6e834960aabbc51d4ebed58377c0aa4","original_mission":"10620105"},"119690406":{"event":"990001062","target":"1196904","points":700,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"ca89bb2931265f43fe370f3bbb4a121ed6e834960aabbc51d4ebed58377c0aa4","original_mission":"10620106"},"119690407":{"event":"990001062","target":"1196904","points":800,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"ca89bb2931265f43fe370f3bbb4a121ed6e834960aabbc51d4ebed58377c0aa4","original_mission":"10620107"},"119690408":{"event":"990001062","target":"1196904","points":950,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"ca89bb2931265f43fe370f3bbb4a121ed6e834960aabbc51d4ebed58377c0aa4","original_mission":"10620108"},"119690409":{"event":"990001062","target":"1196904","points":1200,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","source_sha256":"ca89bb2931265f43fe370f3bbb4a121ed6e834960aabbc51d4ebed58377c0aa4","original_mission":"10620109"},"119690501":{"event":"990001062","target":"1196904","points":3500,"once_daily":true,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","original_mission":"10630101"},"119690601":{"event":"990001060","target":"1196906","points":300,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","original_mission":"10600101"},"119690602":{"event":"990001060","target":"1196906","points":350,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","original_mission":"10600102"},"119690603":{"event":"990001060","target":"1196906","points":475,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","original_mission":"10600103"},"119690604":{"event":"990001060","target":"1196906","points":550,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","original_mission":"10600104"},"119690605":{"event":"990001060","target":"1196906","points":600,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","original_mission":"10600105"},"119690606":{"event":"990001060","target":"1196906","points":700,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","original_mission":"10600106"},"119690607":{"event":"990001060","target":"1196906","points":800,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","original_mission":"10600107"},"119690608":{"event":"990001060","target":"1196906","points":950,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","original_mission":"10600108"},"119690609":{"event":"990001060","target":"1196906","points":1200,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","original_mission":"10600109"},"119690701":{"event":"990001060","target":"1196906","points":3500,"once_daily":true,"source":"https://exvius.fandom.com/wiki/Return_of_the_Cruelest_Creations","original_mission":"10610101"}}
+  }
 }

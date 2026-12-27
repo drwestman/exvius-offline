@@ -32,6 +32,21 @@ def approved_unit_baseline():
 
 def unit_evidence(documents):
     mst, name_rows = approved_unit_baseline()
+    gifts = load(ROOT / 'source/server/content/free_event_units.json')['units']
+    added_gifts = {str(row['unit']) for row in gifts} - mst.keys()
+    if added_gifts:
+        # The mailbox list is the explicit allowlist for Standard Summon+.
+        # Resolve later approved gifts without broadening the historic retail baseline.
+        current_units = ROOT / 'data/mst_decoded/F_UNIT_MST.ndjson'
+        current_names = ROOT / 'data/text_decoded/F_TEXT_UNITS_NAME.ndjson'
+        extra_units = {row['3HriTp6B']: row for row in map(json.loads, current_units.read_bytes().splitlines())
+                       if row['3HriTp6B'] in added_gifts and str(row.get('I3SKJ4q0')) != '1'}
+        extra_names = [row for row in map(json.loads, current_names.read_bytes().splitlines())
+                       if row['key'].rsplit('_', 1)[-1] in extra_units and row['v'][0].strip()]
+        if set(extra_units) != added_gifts or {row['key'].rsplit('_', 1)[-1] for row in extra_names} != added_gifts:
+            raise ValueError('Standard Summon+ gift is missing an active master or unit name')
+        mst = dict(mst, **extra_units)
+        name_rows = name_rows + extra_names
     shift_owners = {uid: str(mst.get(str(row['JPW8Vs40']), {}).get('woghJa61', row['JPW8Vs40']))
                     for uid, row in mst.items() if str(row.get('I3SKJ4q0')) == '1'
                     and row.get('JPW8Vs40') not in (None, '', '0', uid)}
@@ -104,10 +119,17 @@ def allowed_limited(banner, evidence):
     expansion = banner.get('mailbox_unit_pool')
     if str(banner['id']) == '1' and banner.get('name') == 'Standard Summon+' and expansion:
         gifts = json.loads((ROOT / 'source/server/content/free_event_units.json').read_text('utf-8'))['units']
-        expected = {str(row['unit']) for row in gifts}
+        moved = set(expansion.get('promo_summon_units', []))
+        promotional_gifts = {str(row['unit']) for row in gifts
+                             if row['acquisition'].startswith('Promotional Gift')}
+        if not moved <= promotional_gifts:
+            raise ValueError('Standard Summon+ excludes an unverified promotional gift')
+        expected = {str(row['unit']) for row in gifts} - moved
         if expansion.get('source') != 'content/free_event_units.json' or set(expansion.get('units', [])) != expected:
             raise ValueError('Standard Summon+ mailbox roster differs from the verified gifts')
         allowed.update(str(evidence['mst'][uid]['woghJa61']) for uid in expected)
+    if banner.get('campaign_identity') == 'offline:promo-units':
+        allowed.update(banner['promo_unit_sources'])
     if banner.get('source') == 'translated-jp':
         from jp_summon_pools import FIRST, SECOND, historical_units
         filename = SECOND if str(banner['id']) in ('9200102', '9200105', '9200109', '9200110', '9200111') else FIRST

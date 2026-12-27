@@ -759,6 +759,22 @@
         }
       }
     },
+    "106324000": {
+      "box": {
+        "source_url": "https://altema.jp/ffbe/setugennimatuinbou",
+        "source_revision": 382888,
+        "single_cost": 400,
+        "batch_limit": 50,
+        "standard_cost": 400,
+        "standard_batch_limit": 500,
+        "reconstruction": {
+          "status": "reconstructed",
+          "approval": "approved_offline_adaptation 2026-12-06",
+          "sibling": "9400152",
+          "field": "raid_summon_offers.json/currencies/106323500/box"
+        }
+      }
+    },
     "106323900": {
       "box": {
         "source_url": "https://exvius.fandom.com/wiki/The_Power_of_Destruction",
@@ -1139,6 +1155,462 @@
         "standard_cost": 100,
         "standard_batch_limit": 500,
         "provenance": "matched-existing-box-summon-batch-convention"
+      }
+    },
+    "882000236": {
+      "box": {
+        "single_cost": 400,
+        "batch_limit": 50,
+        "standard_cost": 400,
+        "standard_batch_limit": 500,
+        "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/16/contracts/box_summon",
+        "reconstruction": {
+          "classification": "authored_current_type_pattern",
+          "historical": false,
+          "source_refs": [
+            "source/server/raid_summon_offers.json#/currencies/106323500/box"
+          ],
+          "method": "current type quantity selector"
+        }
+      }
+    },
+    "882000237": {
+      "box": {
+        "single_cost": 400,
+        "batch_limit": 50,
+        "standard_cost": 400,
+        "standard_batch_limit": 500,
+        "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/20/contracts/box_summon",
+        "reconstruction": {
+          "classification": "authored_current_type_pattern",
+          "historical": false,
+          "source_refs": [
+            "source/server/raid_summon_offers.json#/currencies/106323500/box"
+          ],
+          "method": "current type quantity selector"
+        }
+      }
+    },
+    "882000257": {
+      "box": {
+        "single_cost": 400,
+        "batch_limit": 50,
+        "standard_cost": 400,
+        "standard_batch_limit": 500,
+        "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/52/contracts/box_summon",
+        "reconstruction": {
+          "classification": "authored_current_type_pattern",
+          "historical": false,
+          "source_refs": [
+            "source/server/raid_summon_offers.json#/currencies/106323500/box"
+          ],
+          "method": "current type quantity selector"
+        }
+      }
+    },
+    "882000234": {
+      "box": {
+        "single_cost": 400,
+        "batch_limit": 50,
+        "standard_cost": 400,
+        "standard_batch_limit": 500,
+        "source": "Japan content/Season 5/prepared-rewards/boxes.json#/products/0/contract",
+        "reconstruction": {
+          "classification": "authored_current_type_pattern",
+          "historical": false,
+          "source_refs": [
+            "source/server/raid_summon_offers.json#/currencies/106323500/box"
+          ],
+          "method": "Same approved native Box quantity selector."
+        }
+      }
+    },
+    "882000240": {
+      "box": {
+        "single_cost": 400,
+        "batch_limit": 50,
+        "standard_cost": 400,
+        "standard_batch_limit": 500,
+        "source": "Japan content/Season 5/prepared-rewards/boxes.json#/products/3/contract",
+        "reconstruction": {
+          "classification": "authored_current_type_pattern",
+          "historical": false,
+          "source_refs": [
+            "source/server/raid_summon_offers.json#/currencies/106323500/box"
+          ],
+          "method": "Same approved native Box quantity selector."
+        }
+      }
+    },
+    "882000243": {
+      "box": {
+        "single_cost": 400,
+        "batch_limit": 50,
+        "standard_cost": 400,
+        "standard_batch_limit": 500,
+        "source": "Japan content/Season 5/prepared-rewards/boxes.json#/products/5/contract",
+        "reconstruction": {
+          "classification": "authored_current_type_pattern",
+          "historical": false,
+          "source_refs": [
+            "source/server/raid_summon_offers.json#/currencies/106323500/box"
+          ],
+          "method": "Same approved native Box quantity selector."
+        }
+      }
+    },
+    "882000246": {
+      "box": {
+        "single_cost": 400,
+        "batch_limit": 50,
+        "standard_cost": 400,
+        "standard_batch_limit": 500,
+        "source": "Japan content/Season 5/prepared-rewards/boxes.json#/products/7/contract",
+        "reconstruction": {
+          "classification": "authored_current_type_pattern",
+          "historical": false,
+          "source_refs": [
+            "source/server/raid_summon_offers.json#/currencies/106323500/box"
+          ],
+          "method": "Same approved native Box quantity selector."
+        }
+      }
+    },
+    "882000248": {
+      "box": {
+        "single_cost": 400,
+        "batch_limit": 50,
+        "standard_cost": 400,
+        "standard_batch_limit": 500,
+        "source": "Japan content/Season 5/prepared-rewards/boxes.json#/products/8/contract",
+        "reconstruction": {
+          "classification": "authored_current_type_pattern",
+          "historical": false,
+          "source_refs": [
+            "source/server/raid_summon_offers.json#/currencies/106323500/box"
+          ],
+          "method": "Same approved native Box quantity selector."
+        }
+      }
+    },
+    "882000249": {
+      "box": {
+        "single_cost": 400,
+        "batch_limit": 50,
+        "standard_cost": 400,
+        "standard_batch_limit": 500,
+        "source": "Japan content/Season 5/prepared-rewards/boxes.json#/products/9/contract",
+        "reconstruction": {
+          "classification": "authored_current_type_pattern",
+          "historical": false,
+          "source_refs": [
+            "source/server/raid_summon_offers.json#/currencies/106323500/box"
+          ],
+          "method": "Same approved native Box quantity selector."
+        }
+      }
+    },
+    "882000251": {
+      "box": {
+        "single_cost": 400,
+        "batch_limit": 50,
+        "standard_cost": 400,
+        "standard_batch_limit": 500,
+        "source": "Japan content/Season 5/prepared-rewards/boxes.json#/products/10/contract",
+        "reconstruction": {
+          "classification": "authored_current_type_pattern",
+          "historical": false,
+          "source_refs": [
+            "source/server/raid_summon_offers.json#/currencies/106323500/box"
+          ],
+          "method": "Same approved native Box quantity selector."
+        }
+      }
+    },
+    "882000252": {
+      "box": {
+        "single_cost": 400,
+        "batch_limit": 50,
+        "standard_cost": 400,
+        "standard_batch_limit": 500,
+        "source": "Japan content/Season 5/prepared-rewards/boxes.json#/products/11/contract",
+        "reconstruction": {
+          "classification": "authored_current_type_pattern",
+          "historical": false,
+          "source_refs": [
+            "source/server/raid_summon_offers.json#/currencies/106323500/box"
+          ],
+          "method": "Same approved native Box quantity selector."
+        }
+      }
+    },
+    "882000253": {
+      "box": {
+        "single_cost": 400,
+        "batch_limit": 50,
+        "standard_cost": 400,
+        "standard_batch_limit": 500,
+        "source": "Japan content/Season 5/prepared-rewards/boxes.json#/products/12/contract",
+        "reconstruction": {
+          "classification": "authored_current_type_pattern",
+          "historical": false,
+          "source_refs": [
+            "source/server/raid_summon_offers.json#/currencies/106323500/box"
+          ],
+          "method": "Same approved native Box quantity selector."
+        }
+      }
+    },
+    "882000242": {
+      "box": {
+        "single_cost": 400,
+        "batch_limit": 50,
+        "standard_cost": 400,
+        "standard_batch_limit": 500,
+        "source": "Japan content/Season 5/prepared-rewards/boxes.json#/products/4/contract",
+        "reconstruction": {
+          "classification": "authored_current_type_pattern",
+          "historical": false,
+          "source_refs": [
+            "source/server/raid_summon_offers.json#/currencies/106323500/box"
+          ],
+          "method": "Same approved native Box quantity selector."
+        }
+      }
+    },
+    "882000245": {
+      "box": {
+        "single_cost": 400,
+        "batch_limit": 50,
+        "standard_cost": 400,
+        "standard_batch_limit": 500,
+        "source": "Japan content/Season 5/prepared-rewards/boxes.json#/products/6/contract",
+        "reconstruction": {
+          "classification": "authored_current_type_pattern",
+          "historical": false,
+          "source_refs": [
+            "source/server/raid_summon_offers.json#/currencies/106323500/box"
+          ],
+          "method": "Same approved native Box quantity selector."
+        }
+      }
+    },
+    "882000235": {
+      "box": {
+        "single_cost": 400,
+        "batch_limit": 50,
+        "standard_cost": 400,
+        "standard_batch_limit": 500,
+        "source": "Japan content/Season 5/prepared-rewards/boxes.json#/products/15/contract",
+        "reconstruction": {
+          "classification": "authored_current_type_pattern",
+          "historical": false,
+          "source_refs": [
+            "source/server/raid_summon_offers.json#/currencies/106322400/box"
+          ],
+          "method": "current type quantity selector"
+        }
+      }
+    },
+    "882000238": {
+      "box": {
+        "single_cost": 400,
+        "batch_limit": 50,
+        "standard_cost": 400,
+        "standard_batch_limit": 500,
+        "source": "Japan content/Season 5/prepared-rewards/boxes.json#/products/16/contract",
+        "reconstruction": {
+          "classification": "authored_current_type_pattern",
+          "historical": false,
+          "source_refs": [
+            "source/server/raid_summon_offers.json#/currencies/106322400/box"
+          ],
+          "method": "current type quantity selector"
+        }
+      }
+    },
+    "882000239": {
+      "box": {
+        "single_cost": 400,
+        "batch_limit": 50,
+        "standard_cost": 400,
+        "standard_batch_limit": 500,
+        "source": "Japan content/Season 5/prepared-rewards/boxes.json#/products/17/contract",
+        "reconstruction": {
+          "classification": "authored_current_type_pattern",
+          "historical": false,
+          "source_refs": [
+            "source/server/raid_summon_offers.json#/currencies/106322400/box"
+          ],
+          "method": "current type quantity selector"
+        }
+      }
+    },
+    "882000241": {
+      "box": {
+        "single_cost": 400,
+        "batch_limit": 50,
+        "standard_cost": 400,
+        "standard_batch_limit": 500,
+        "source": "Japan content/Season 5/prepared-rewards/boxes.json#/products/18/contract",
+        "reconstruction": {
+          "classification": "authored_current_type_pattern",
+          "historical": false,
+          "source_refs": [
+            "source/server/raid_summon_offers.json#/currencies/106322400/box"
+          ],
+          "method": "current type quantity selector"
+        }
+      }
+    },
+    "882000244": {
+      "box": {
+        "single_cost": 400,
+        "batch_limit": 50,
+        "standard_cost": 400,
+        "standard_batch_limit": 500,
+        "source": "Japan content/Season 5/prepared-rewards/boxes.json#/products/19/contract",
+        "reconstruction": {
+          "classification": "authored_current_type_pattern",
+          "historical": false,
+          "source_refs": [
+            "source/server/raid_summon_offers.json#/currencies/106322400/box"
+          ],
+          "method": "current type quantity selector"
+        }
+      }
+    },
+    "882000247": {
+      "box": {
+        "single_cost": 400,
+        "batch_limit": 50,
+        "standard_cost": 400,
+        "standard_batch_limit": 500,
+        "source": "Japan content/Season 5/prepared-rewards/boxes.json#/products/20/contract",
+        "reconstruction": {
+          "classification": "authored_current_type_pattern",
+          "historical": false,
+          "source_refs": [
+            "source/server/raid_summon_offers.json#/currencies/106322400/box"
+          ],
+          "method": "current type quantity selector"
+        }
+      }
+    },
+    "882000250": {
+      "box": {
+        "single_cost": 400,
+        "batch_limit": 50,
+        "standard_cost": 400,
+        "standard_batch_limit": 500,
+        "source": "Japan content/Season 5/prepared-rewards/boxes.json#/products/21/contract",
+        "reconstruction": {
+          "classification": "authored_current_type_pattern",
+          "historical": false,
+          "source_refs": [
+            "source/server/raid_summon_offers.json#/currencies/106322400/box"
+          ],
+          "method": "current type quantity selector"
+        }
+      }
+    },
+    "882000254": {
+      "box": {
+        "single_cost": 400,
+        "batch_limit": 50,
+        "standard_cost": 400,
+        "standard_batch_limit": 500,
+        "source": "Japan content/Season 5/prepared-rewards/boxes.json#/products/22/contract",
+        "reconstruction": {
+          "classification": "authored_current_type_pattern",
+          "historical": false,
+          "source_refs": [
+            "source/server/raid_summon_offers.json#/currencies/106322400/box"
+          ],
+          "method": "current type quantity selector"
+        }
+      }
+    },
+    "882000256": {
+      "box": {
+        "single_cost": 400,
+        "batch_limit": 50,
+        "standard_cost": 400,
+        "standard_batch_limit": 500,
+        "source": "Japan content/Season 5/prepared-rewards/boxes.json#/products/23/contract",
+        "reconstruction": {
+          "classification": "authored_current_type_pattern",
+          "historical": false,
+          "source_refs": [
+            "source/server/raid_summon_offers.json#/currencies/106322400/box"
+          ],
+          "method": "current type quantity selector"
+        }
+      }
+    },
+    "882000255": {
+      "box": {
+        "single_cost": 400,
+        "batch_limit": 50,
+        "standard_cost": 400,
+        "standard_batch_limit": 500,
+        "source": "Japan content/Season 5/recovery/rewards.json#/dungeons/51/contracts/box_summon",
+        "reconstruction": {
+          "classification": "authored_current_type_pattern",
+          "historical": false,
+          "source_refs": [
+            "source/server/raid_summon_offers.json#/currencies/106323500/box"
+          ],
+          "method": "current type quantity selector"
+        }
+      }
+    },
+    "882000441": {
+      "name": "Odin Raid Coin (FFXIII)",
+      "box": {
+        "single_cost": 400,
+        "standard_cost": 400,
+        "batch_limit": 50,
+        "standard_batch_limit": 500,
+        "source": "https://altema.jp/ffbe/soujinnoken",
+        "reconstruction": {
+          "classification": "approved_offline_adaptation (2026-11-30)",
+          "source_refs": [
+            "Japan content/Season 5/tools/prepare_reward_boxes.py"
+          ]
+        }
+      }
+    },
+    "106323800": {
+      "name": "Judge Bergan Coin",
+      "box": {
+        "single_cost": 400,
+        "standard_cost": 400,
+        "batch_limit": 50,
+        "standard_batch_limit": 500,
+        "source": "https://altema.jp/ffbe/shinntosyuugeki",
+        "reconstruction": {
+          "classification": "approved_offline_adaptation (2026-11-30)",
+          "source_refs": [
+            "Japan content/Season 5/tools/prepare_reward_boxes.py"
+          ]
+        }
+      }
+    },
+    "106325400": {
+      "name": "Flames of Vengeance Certificate",
+      "box": {
+        "single_cost": 400,
+        "standard_cost": 400,
+        "batch_limit": 50,
+        "standard_batch_limit": 500,
+        "source": "https://altema.jp/ffbe/hukusyunohono",
+        "reconstruction": {
+          "classification": "approved_offline_adaptation (2026-11-30)",
+          "source_refs": [
+            "Japan content/Season 5/tools/prepare_reward_boxes.py"
+          ]
+        }
       }
     }
   },

@@ -222,7 +222,12 @@ class ReplaySummonBehavior(unittest.TestCase):
             for moment in (NOW, christmas, finished):
                 state = campaign(moment)
                 if updated:
-                    state['ios_revival']['update'] = {'enabled': True, 'late_banners': True, 'full_runs': True}
+                    import revival_update
+                    state['ios_revival_update'] = {
+                        'version': 1,
+                        'revision': revival_update.REVISION,
+                        'settings': {**revival_update.DEFAULTS, 'late_banners': True, 'full_runs': True},
+                    }
                 before = copy.deepcopy(state)
                 summons._catalogue_identity_cache = None
                 sparse = summons.plan(state, moment)
@@ -727,6 +732,31 @@ with patch('revival_summons.clock', return_value=NOW + timedelta(weeks=163)):
     assert bought.get('4owH1uT2') and player.item_count(20, 882000430) == 0
     assert any(str(u['master_id']) == '891000056' for u in player.data['roster'])
 ''')
+
+
+class PromoUnitsSummonDayOne(unittest.TestCase):
+    def test_given_promo_units_summon_when_evaluated_on_day_one_then_only_duran_and_angela_bypass_cutoff(self):
+        authored = json.loads((SOURCE / 'server' / 'gacha_authored.json').read_text(encoding='utf-8'))
+        promo = next(b for b in authored['banners'] if str(b['id']) == '9700001')
+        banner_copy = dict(promo, _replay_pool={'cutoff': '2016-12-16', 'featured': set()})
+        dates = summons.unit_dates()
+        allowed = [str(r['unit_id']) for r in promo['pool'] if summons.unit_allowed(banner_copy, r['unit_id'])]
+        gated = [str(r['unit_id']) for r in promo['pool'] if not summons.unit_allowed(banner_copy, r['unit_id'])]
+        self.assertEqual(set(allowed), {'312000505', '312000605'})
+        self.assertEqual(len(gated), 10)
+        for uid in ('312000505', '312000605'):
+            self.assertIsNone(dates.get(uid))
+        for uid in gated:
+            self.assertIsNotNone(dates.get(uid))
+            self.assertGreater(dates[uid], '2016-12-16')
+
+    def test_given_updated_catalogue_when_loading_then_keep_both_late_9700001_and_promo_units_summon(self):
+        base_by_id = {str(b['id']): b for b in summons.catalogue(updated=False)}
+        upd_by_id = {str(b['id']): b for b in summons.catalogue(updated=True)}
+        self.assertEqual(base_by_id['9700001'].get('campaign_identity'), 'offline:promo-units')
+        self.assertEqual(upd_by_id['9700001'].get('campaign_identity'), 'late:2022-12-15:9700001')
+        self.assertEqual(upd_by_id['9700999'].get('campaign_identity'), 'offline:promo-units')
+        self.assertEqual(upd_by_id['9700999'].get('detail_id'), '97009991')
 
 
 if __name__ == '__main__':

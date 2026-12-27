@@ -4683,6 +4683,18 @@
    "unit_name": "Blade Breaker Esther",
    "source": "https://exvius.fandom.com/wiki/A_Breather_for_Esther",
    "revision": 402283
+  },
+  "891000074": {
+   "vision_card": "883000078",
+   "card_name": "Dramatic Costume Change (JP)",
+   "unit_name": "White Dragon Ling (JP)",
+   "source": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_NV_EX_CLASS_UP_MST.ndjson:1908"
+  },
+  "891000075": {
+   "vision_card": "883000078",
+   "card_name": "Dramatic Costume Change (JP)",
+   "unit_name": "White Dragon Ling (JP)",
+   "source": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_NV_EX_CLASS_UP_MST.ndjson:1908"
   }
  }
 }

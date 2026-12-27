@@ -7,6 +7,96 @@
   "raw": "APK_emulator_work/login_calendar_community/ (gitignored)",
   "corrections": "2026-09-22 gil rows: the shipped schedules encode gil as `30:<amount>:<amount>` (F_LOGIN_BONUS_MST day 5 = `5#0@30:10000000:10000000`), so `id` was set to the amount for the 6 gil cells."
  },
+ "rotation": {
+  "source": "approved_offline_adaptation 2026-12-04, docs/plans/daily sign in plan.md; https://exvius.fandom.com/wiki/Daily_Login_Reward; Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_LOGIN_BONUS_MST.ndjson:481",
+  "shared_days": {
+   "1": [50, 1, 100],
+   "2": [23, 110003, 50],
+   "3": [50, 1, 200],
+   "5": [10, 902000405, 1],
+   "6": [20, 106211340, 5],
+   "7": [50, 1, 400],
+   "8": [50, 1, 200],
+   "9": [20, 106213510, 5],
+   "10": [50, 1, 200],
+   "12": [50, 1, 300],
+   "13": [10, 905000104, 5],
+   "15": [50, 1, 100],
+   "16": [20, 106211340, 5],
+   "17": [50, 1, 200],
+   "19": [10, 902000405, 1],
+   "20": [20, 106211340, 5],
+   "21": [50, 1, 400],
+   "22": [50, 1, 200],
+   "23": [20, 293000100, 1],
+   "24": [50, 1, 200],
+   "26": [50, 1, 300],
+   "27": [23, 110180, 1]
+  },
+  "monthly_days": {
+   "01": {"4": [23, 110003, 100], "11": [20, 293000200, 1], "14": [20, 293000100, 1], "18": [20, 106213510, 5], "25": [23, 110003, 100], "28": [20, 1209001473, 1]},
+   "02": {"4": [20, 106211340, 10], "11": [10, 902000405, 1], "14": [20, 106211340, 20], "18": [23, 110003, 100], "25": [20, 293000100, 1], "28": [20, 106211340, 50]},
+   "03": {"4": [20, 107002700, 10], "11": [20, 107002800, 10], "14": [20, 106210200, 10], "18": [20, 107002900, 10], "25": [20, 107003100, 10], "28": [20, 106210200, 100]},
+   "04": {"4": [20, 271000300, 20], "11": [20, 271000900, 20], "14": [20, 235037300, 1], "18": [20, 271000600, 20], "25": [20, 271001200, 20], "28": [20, 235037700, 1]},
+   "05": {"4": [10, 902000405, 1], "11": [20, 106213510, 5], "14": [20, 235037300, 1], "18": [23, 110003, 100], "25": [20, 106211340, 10], "28": [20, 240000100, 1]},
+   "06": {"4": [23, 110003, 200], "11": [20, 293000100, 1], "14": [20, 235037700, 1], "18": [20, 106213510, 5], "25": [20, 106211340, 20], "28": [20, 1209001473, 1]},
+   "07": {"4": [23, 110003, 100], "11": [20, 293000200, 1], "14": [20, 106213510, 5], "18": [20, 293000100, 1], "25": [20, 106213510, 5], "28": [20, 106213510, 10]},
+   "08": {"4": [20, 107003200, 10], "11": [20, 107003300, 10], "14": [20, 106210200, 10], "18": [20, 107003000, 10], "25": [20, 107003400, 10], "28": [20, 106210200, 100]},
+   "09": {"4": [10, 902000405, 2], "11": [10, 905000104, 5], "14": [20, 293000100, 1], "18": [23, 110003, 100], "25": [20, 106211340, 10], "28": [20, 235037700, 1]},
+   "10": {"4": [23, 110003, 100], "11": [20, 293000200, 1], "14": [20, 235037300, 1], "18": [20, 106213510, 5], "25": [20, 106211340, 10], "28": [20, 1209001473, 1]},
+   "11": {"4": [20, 271001500, 20], "11": [20, 271001800, 20], "14": [20, 235037300, 1], "18": [20, 271000600, 20], "25": [20, 271000300, 20], "28": [20, 240000100, 1]},
+   "12": {"4": [23, 110003, 200], "11": [20, 293000100, 1], "14": [20, 235037300, 1], "18": [20, 106213510, 5], "25": [20, 106211340, 50], "28": [20, 1209001473, 1]}
+  },
+  "holidays": {
+   "new_year": {
+    "date": "01-01",
+    "title": "Happy New Year!",
+    "message": "Celebrate with two 8th Anniversary select tickets.",
+    "gifts": [[20, 1209002102, 1], [20, 1209002104, 1]],
+    "medal_store": "7000751",
+    "permanent_currency": "1209002104",
+    "source": "approved_offline_adaptation 2026-12-04, docs/plans/daily sign in plan.md; data/mst_decoded/F_MEDAL_EXCHANGE_MST.ndjson:17446; source/server/content/permanent_shops.json:3849"
+   },
+   "valentine": {
+    "date": "02-14",
+    "title": "Happy Valentine's Day!",
+    "message": "Fina sent chocolates to share with your party.",
+    "gifts": [[20, 101003300, 5]],
+    "source": "approved_offline_adaptation 2026-12-04, docs/plans/daily sign in plan.md; data/text_decoded/F_TEXT_ITEM_EXPLAIN_SHORT.ndjson:365"
+   },
+   "easter": {
+    "dates": {"2027": "03-28", "2028": "04-16", "2029": "04-01", "2030": "04-21", "2031": "04-13", "2032": "03-28", "2033": "04-17", "2034": "04-09", "2035": "03-25", "2036": "04-13"},
+    "title": "Happy Easter!",
+    "message": "Use these Metal Eggs in The Egg Seekers summon.",
+    "gifts": [[20, 1209000815, 100]],
+    "summon": "800320",
+    "source": "approved_offline_adaptation 2026-12-04, docs/plans/daily sign in plan.md; https://www.census.gov/data/software/x13as/genhol/easter-dates.html; source/server/summon/full/800320.json"
+   },
+   "halloween": {
+    "date": "10-31",
+    "title": "Happy Halloween!",
+    "message": "Bring this Candy Corn to the Night of the Pumpkin exchange.",
+    "gifts": [[20, 1106300101, 500]],
+    "medal_store": "6900102",
+    "source": "approved_offline_adaptation 2026-12-04, docs/plans/daily sign in plan.md; data/mst_decoded/F_MEDAL_EXCHANGE_MST.ndjson:18026"
+   },
+   "thanksgiving": {
+    "fourth_thursday_in_november": true,
+    "title": "Happy Thanksgiving!",
+    "message": "Rain cooked some turkey for your party.",
+    "gifts": [[20, 101099900, 10]],
+    "source": "approved_offline_adaptation 2026-12-04, docs/plans/daily sign in plan.md; source/server/raid_archive.json:85488"
+   },
+   "christmas": {
+    "date": "12-25",
+    "title": "Merry Christmas!",
+    "message": "Use these Giant Cookie Crumbs in the Get Ready to Crumble! Raid Summon.",
+    "gifts": [[20, 1209001748, 400]],
+    "summon": "9609920",
+    "source": "approved_offline_adaptation 2026-12-04, docs/plans/daily sign in plan.md; source/server/summon/full/9609920.json"
+   }
+  }
+ },
  "months": {
   "2022-Jan": {
    "banner": "DailyLoginReward-Jan22.png",

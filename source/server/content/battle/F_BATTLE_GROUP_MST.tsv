@@ -1,4 +1,4 @@
-#{"table":"F_BATTLE_GROUP_MST","source":"F_BATTLE_GROUP_MST.ndjson","oracle":"jp_battle_oracle/decoded","sha256":"8adefd27779a6e122bac8a76cd89ab7e91e7fd37cede6f79da19a9b839d88aa9","token":"Z23dpayU","version":null,"rows":59476,"fields":["2fY1IomW","xqartN26","MxLFKZ13","Z0EN6jSh","3t7pZM5V","WJdBp9f0","m9BvFk2X"],"absent":[],"escape":"json-notab","built_by":"harness/build_battle_index.py"}
+#{"table":"F_BATTLE_GROUP_MST","source":"F_BATTLE_GROUP_MST.ndjson","oracle":"jp_battle_oracle/decoded","sha256":"8adefd27779a6e122bac8a76cd89ab7e91e7fd37cede6f79da19a9b839d88aa9","token":"Z23dpayU","version":null,"rows":59480,"fields":["2fY1IomW","xqartN26","MxLFKZ13","Z0EN6jSh","3t7pZM5V","WJdBp9f0","m9BvFk2X"],"absent":[],"escape":"json-notab","built_by":"harness/build_battle_index.py"}
 9999	325981000	151,260	1	0	1	1
 99999	401301000	133,206	1	0	1	1
 700403	308121002	143,426	1	1	1	1
@@ -59475,3 +59475,7 @@
 900011149	900010843	158,290	1	1	1	1
 900011065	900010678	158,290	1	1	1	1
 900011140	900010827	158,290	1	1	1	1
+760300001	201010003	154,387	1	1	1	1
+760600101	760600001	118,215	1	2	1	1
+760600102	760600002	155,397	1	2	1	1
+760600103	760600003	148,299	1	2	1	1

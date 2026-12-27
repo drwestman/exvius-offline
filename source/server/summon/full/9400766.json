@@ -1,0 +1,96 @@
+{
+  "id": "9400766",
+  "detail_id": "94007661",
+  "type": "normal",
+  "name": "Rerun: Flames of Vengeance NV Guaranteed Ticket Summon",
+  "name_override": true,
+  "exe_type": "primary",
+  "draws": 1,
+  "region": "jp",
+  "release": "2025-10-01",
+  "season": "season5",
+  "tab": "free",
+  "schedule": {
+    "disp_order": 400766,
+    "banner_type": 0,
+    "window": {
+      "from": "2025-10-01 00:00:00",
+      "to": "2099-12-31 23:59:59"
+    }
+  },
+  "art": {
+    "anime_file": "gacha_animation",
+    "anime_name": "gacha_moogle_rare/anime",
+    "img_btn": "gacha_btn_n",
+    "detail_banner": "gacha_20250916_reprintevent_NVticket.png"
+  },
+  "cost": {
+    "kind": "item",
+    "amount": 1,
+    "item_id": 882000002,
+    "is_coin": false
+  },
+  "img_btn_primary": "gacha_btn_r_ticket",
+  "pool_authored": true,
+  "pool": [
+    {
+      "unit_id": "212002907",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "215003107",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "215003207",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "215003307",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "100037907",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "100037807",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "100038607",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "100038007",
+      "rarity": 7,
+      "rate": 0.125
+    }
+  ],
+  "preview_units": [],
+  "source": "Japan content/Season 5/summon-preparation.json#/prepared_offers/325",
+  "sources": [
+    "Japan content/Season 5/summon-preparation.json#/prepared_offers/325",
+    "Japan content/Season 5/summon-preparation.json#/pools/pool-7f430fa4d296be8d7bfb0266",
+    "Japan content/Season 5/dependency-preparation.json#/typed_registry/jp:F_ITEM_MST:106235350",
+    "/rows/2/discovered_offers/170",
+    "blog:3566"
+  ],
+  "rate_notice": {
+    "ordinary": "The odds follow the saved distribution for this ticket option."
+  },
+  "provenance": "Verified JP 8-unit roster from Japan content/Season 5/web-sources/summons/blog-summon-records-1.json (blog:3566; Rerun: Flames of Vengeance NV Guaranteed Ticket). Equal 12.5% per unit.",
+  "art_presentation": {
+    "presentation": "pending_runtime_visual_binding"
+  },
+  "archive_ordering_basis": "Saved occurrence month used for Archive ordering. Historical currency expiry remains in source metadata.",
+  "_list_permanent": false,
+  "_list_only": true
+}

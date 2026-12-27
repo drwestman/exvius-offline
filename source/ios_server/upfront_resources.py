@@ -7,7 +7,7 @@ import re
 from typing import Protocol
 
 from ios_server import cpk_foreground_policy, native_tables as rules, version_policy
-from ios_server.table_codec import master_rows, patch_master
+from ios_server.table_codec import append_master, build_checksum_row, master_rows, patch_master
 from ios_server.upfront_store import BLOB_PATTERN, unversioned_path
 
 HASH_WORKERS = 4
@@ -153,7 +153,8 @@ def _collect_inputs(config, sources, exclude_resources, cpk_policy):
             if path is None:
                 missing.append(key)
                 continue
-            advertised = checksums.get(identity, {}).get(size_field)
+            checksum_row = checksums.get(identity)
+            advertised = '0' if checksum_row is None else checksum_row.get(size_field)
             if not isinstance(advertised, str) or not advertised.isascii() or not advertised.isdigit():
                 raise ValueError('Missing upfront iOS resource size: ' + key)
             inputs.append(CpkInput(
@@ -309,6 +310,21 @@ def project(records, outputs, *, bumped=None, verify=False):
             return row
 
         raw, count = patch_master(outputs[table_name], table.key, update, mode=table.cipher)
+        missing = set(records['files']) - seen
+        if missing and not is_version and not verify:
+            by_identity = {}
+            for key in sorted(missing):
+                identity, size_field = key.split(':', 1)
+                by_identity.setdefault(identity, {})[size_field] = str(records['files'][key]['size'])
+                seen.add(key)
+            existing_rows = [row for _, row, _ in master_rows(raw, table.key, mode=table.cipher)]
+            template = existing_rows[0]
+            additions = [
+                build_checksum_row(template, '9ZCEWn0z', identity, updates)
+                for identity, updates in sorted(by_identity.items())
+            ]
+            raw = append_master(raw, table.key, additions, mode=table.cipher)
+            count += len(additions)
         if seen != set(records['files']):
             raise ValueError('Upfront resource is missing from the resource table: ' + table_name)
         if not verify:

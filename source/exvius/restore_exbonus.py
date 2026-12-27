@@ -49,6 +49,32 @@ PREFIXES = {
     '討滅の力・虫&死霊': 'Extermination: Insects and Undead', '魔力供給場展開': 'Deploy Magic Supply Field'}
 
 
+def bind_exvius_series(bonus, pieces, acquire, units, ex_steps):
+    # Memorial family keys differ from the playable Exvius imports. The
+    # shifted Careena learn row has its own key, unlike the bonus pool.
+    families = {'208002907': '810001007', '352000107': '810000707',
+                '352000207': '810000607', '352000217': '810000617'}
+    changes = []
+    for original, local in families.items():
+        form = units[local]
+        assert original not in units and form['woghJa61'] == local
+        for rows in (bonus, pieces, acquire):
+            assert not any(row['woghJa61'] == local for row in rows)
+        costs = {step['KCk8u0am'].split(',')[0].split(':')[1] for step in ex_steps
+                 if step['JPW8Vs40'] == form['JPW8Vs40'] and step['KCk8u0am'].startswith('20:')}
+        assert len(costs) == 1, (local, costs)
+        for rows in (bonus, pieces, acquire):
+            for row in rows:
+                if row['woghJa61'] == original:
+                    row['woghJa61'] = local
+                    if rows is pieces:
+                        row['tL6G9egd'] = next(iter(costs))
+        changes.append({'memorial_series': original, 'exvius_series': local,
+                        'exvius_piece': next(iter(costs))})
+    return {'series_bindings': changes,
+            'source': 'Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_UNIT_MST.ndjson, data/mst_decoded/F_UNIT_MST.ndjson and F_NV_EX_CLASS_UP_MST.ndjson'}
+
+
 def main():
     manifest = client_manifest(ROOT / 'repository snapshots/FFBE-Global-v9.0.0-original.apk')
     by_table = {r['table']: (token, r['key']) for token, r in manifest.items()}
@@ -72,6 +98,7 @@ def main():
     pieces = recovered('F_UNIT_SERIES_NV_PIECE_MST')
     units = original('F_UNIT_MST', '3HriTp6B')
     ex_steps = list(original('F_NV_EX_CLASS_UP_MST', 'JPW8Vs40').values())
+    provenance.append(bind_exvius_series(bonus, pieces, acquire, units, ex_steps))
     adjustments = []
     for piece in pieces:
         master = units.get(piece['woghJa61'])

@@ -1,0 +1,108 @@
+{
+  "id": "9400686",
+  "detail_id": "94006861",
+  "region": "jp",
+  "season": "season5",
+  "type": "normal",
+  "name": "Collapse and Overcoming NV Guaranteed Ticket Summon",
+  "name_override": true,
+  "release": "2025-02-18",
+  "tab": "free",
+  "exe_type": "primary",
+  "draws": 1,
+  "art": {
+    "anime_file": "gacha_animation",
+    "anime_name": "gacha_moogle_rare/anime",
+    "img_btn": "gacha_btn_n"
+  },
+  "preview_units": [],
+  "schedule": {
+    "disp_order": 400686,
+    "banner_type": 0,
+    "window": {
+      "from": "2025-02-18 00:00:00",
+      "to": "2099-12-31 23:59:59"
+    }
+  },
+  "cost": {
+    "kind": "item",
+    "amount": 1,
+    "item_id": 882000105,
+    "is_coin": false
+  },
+  "img_btn_primary": "gacha_btn_r_ticket",
+  "pool_authored": true,
+  "pool": [
+    {
+      "unit_id": "891000036",
+      "rarity": 7,
+      "rate": 0.1111111111111111
+    },
+    {
+      "unit_id": "100044807",
+      "rarity": 7,
+      "rate": 0.1111111111111111
+    },
+    {
+      "unit_id": "100045007",
+      "rarity": 7,
+      "rate": 0.1111111111111111
+    },
+    {
+      "unit_id": "100045107",
+      "rarity": 7,
+      "rate": 0.1111111111111111
+    },
+    {
+      "unit_id": "331001307",
+      "rarity": 7,
+      "rate": 0.1111111111111111
+    },
+    {
+      "unit_id": "331001407",
+      "rarity": 7,
+      "rate": 0.1111111111111111
+    },
+    {
+      "unit_id": "331001007",
+      "rarity": 7,
+      "rate": 0.1111111111111111
+    },
+    {
+      "unit_id": "331001107",
+      "rarity": 7,
+      "rate": 0.1111111111111111
+    },
+    {
+      "unit_id": "210002407",
+      "rarity": 7,
+      "rate": 0.1111111111111111
+    }
+  ],
+  "source": "Japan content/Season 5/summon-preparation.json#/prepared_offers/279",
+  "sources": [
+    "/rows/33/discovered_offers/4",
+    "/rows/33/discovered_offers/5",
+    "/rows/33/discovered_offers/6",
+    "/rows/33/discovered_offers/8",
+    "/rows/33/discovered_offers/9",
+    "/rows/36/recovered_facts/0",
+    "/rows/36/recovered_facts/1",
+    "/rows/36/recovered_facts/2",
+    "/rows/36/recovered_facts/3",
+    "/rows/36/recovered_facts/4",
+    "blog:2287",
+    "native:F_ITEM_EXPLAIN_MST:line:1288",
+    "native:F_ITEM_MST:line:1288",
+    "official:5416"
+  ],
+  "historical_preparation_key": "ticket.event.collapse-and-overcoming.nv",
+  "historical_offer_family": "event-ticket",
+  "provenance": "Saved JP item and original summon terms, with the exact prepared runtime pool, typed identity and approved odds fill where weights were unpublished.",
+  "_list_only": true,
+  "_list_permanent": false,
+  "guarantee": {
+    "rarity": 7,
+    "count": 1
+  }
+}

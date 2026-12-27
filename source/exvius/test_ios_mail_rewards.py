@@ -368,11 +368,13 @@ from player_state import PlayerState
 from ffbe_player import serve_mail
 from revival_mail_commands import synchronize_for_reply
 from pathlib import Path
+from unittest.mock import patch
 player = PlayerState.load('', slot='legacy-mail')
 state.State.player = player
 mail = player.deliver_mail('Legacy fixture', [(23, 50, 10), (23, 70, 1)])
 before = copy.deepcopy(player.data)
-listed = serve_mail({}, 'KQHpi0D7', '{}')
+with patch.object(PlayerState, 'deliver_free_event_units', return_value=False):
+    listed = serve_mail({}, 'KQHpi0D7', '{}')
 assert listed['qja26wHb'][0]['7iJpH5zZ'] == '23:50:10,23:70:1'
 assert player.data == before
 assert synchronize_for_reply({}, '75fYdNxq', state.State, sys.argv[3]) == {}

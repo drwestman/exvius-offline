@@ -428,3 +428,124 @@ friends:
       vision_card: "210000901" # Never Forget Them
       equipment: [311009500, 0, 1100000832, 1100000836, 409088700, 1100000834]
       abilities: [504232703, 504244686, 504244844, 1500000206]
+  # Patreon paid supporters verified 2026-11-30: https://www.patreon.com/members
+  - display_name: "Bernard"
+    friend_id: 900000133
+    rank: 200
+    unit:
+      master_id: 810000127 # Akstar -Ultimate Summon- (NV+)
+      level: 120
+      lb_level: 1
+      esper: 10 # Odin
+      esper_rarity: 3
+      esper_level: 60
+      vision_card: "883000004" # Guiding the Youth
+      equipment: [880000033, 0, 1100000726, 880000112, 1100000837, 1100000834]
+      abilities: [1500000276, 1500000275, 504245399, 504237541]
+  - display_name: "ChaoNovaG"
+    friend_id: 900000134
+    rank: 200
+    unit:
+      master_id: 810000427 # Ultimate Power Rain (NV+)
+      level: 120
+      lb_level: 1
+      esper: 2 # Ifrit
+      esper_rarity: 3
+      esper_level: 60
+      vision_card: "100009601" # 7.5th Anniversary Popularity Poll!
+      equipment: [880000053, 0, 1100000726, 1100000836, 880000171, 1100000834]
+      abilities: [504244686, 504244844, 1500000206, 504232703]
+  # Ko-fi one-time donors verified 2026-11-30: https://ko-fi.com/manage/supporters
+  - display_name: "Dio"
+    friend_id: 900000135
+    rank: 200
+    unit:
+      master_id: 810004227 # Neo Exdeath (FFV), NV+
+      level: 120
+      lb_level: 1
+      esper: 17 # Anima
+      esper_rarity: 3
+      esper_level: 60
+      vision_card: "883000023" # Dearest Allies... and Enemies
+      equipment: [310013600, 0, 1100000726, 1100000768, 1100000837, 1100000834]
+      abilities: [881000149, 504244686, 504244844, 1500000206]
+  - display_name: "Archwitch Fina"
+    friend_id: 900000136
+    rank: 200
+    unit:
+      master_id: 810003727 # Fate Defying Dark Fina (NV+)
+      level: 120
+      lb_level: 1
+      esper: 5 # Diabolos
+      esper_rarity: 3
+      esper_level: 60
+      vision_card: "100009201" # Deliverance from Despair
+      equipment: [310011400, 0, 880000083, 1100000836, 1100000837, 1100000834]
+      abilities: [881000144, 504244686, 504244844, 1500000206]
+  # Patreon paid supporter verified 2026-12-10: https://www.patreon.com/members
+  - display_name: "Rollan Paul Tiburcio"
+    friend_id: 900000137
+    rank: 200
+    unit:
+      master_id: 401016627 # Imperial Shield Wilhelm (NV+)
+      level: 120
+      lb_level: 1
+      esper: 6 # Golem
+      esper_rarity: 3
+      esper_level: 60
+      vision_card: "401011401" # General Indomitable
+      equipment: [1100000627, 402003900, 1100000832, 1100000831, 1100000837, 1100000834]
+      abilities: [1500000188, 504232937, 1500000111, 1500000069]
+  # Ko-fi monthly supporter and one-time donors verified 2026-12-10: https://ko-fi.com/manage/supporters
+  - display_name: "Aleka Yuki"
+    friend_id: 900000138
+    rank: 200
+    unit:
+      master_id: 891000062 # Girl with Healing Powers Rena (NV+)
+      level: 120
+      lb_level: 1
+      esper: 4 # Carbuncle
+      esper_rarity: 3
+      esper_level: 60
+      vision_card: "883000066" # Rescue Rena!
+      equipment: [1100000702, 0, 1100000574, 880000142, 880000165, 1100000834]
+      abilities: [504208740, 504100180, 504232937, 1500000069]
+  - display_name: "Kajael"
+    friend_id: 900000139
+    rank: 200
+    unit:
+      master_id: 253001927 # Sword Saint Orlandeau (NV+)
+      level: 120
+      lb_level: 1
+      esper: 7 # Ramuh
+      esper_rarity: 3
+      esper_level: 60
+      vision_card: "253000201" # Attack of the Thunder God
+      equipment: [302024300, 0, 1100000835, 1100000768, 1100000837, 1100000834]
+      abilities: [504244765, 1500000276, 1500000275, 504245399]
+  - display_name: "MannyM"
+    friend_id: 900000140
+    rank: 200
+    unit:
+      master_id: 891000025 # Esper's Hidden Power Terra (NV+)
+      level: 120
+      lb_level: 1
+      esper: 15 # Bahamut
+      esper_rarity: 3
+      esper_level: 60
+      vision_card: "883000038" # The Warring Triad Statues
+      equipment: [310013600, 0, 880000081, 1100000836, 409088700, 1100000834]
+      abilities: [881000074, 504232703, 504244686, 504244844]
+  - display_name: "sinzero311"
+    friend_id: 900000141
+    rank: 200
+    unit:
+      master_id: 891000032 # Secret Destiny Shinobi Yuffie (NV+)
+      level: 120
+      lb_level: 1
+      esper: 10 # Odin
+      esper_rarity: 3
+      esper_level: 60
+      vision_card: "207001401" # Bougenhagen's Observatory
+      equipment: [880000279, 0, 1100000832, 1100000833, 1100000837, 1100000834]
+      abilities: [881000069, 1500000276, 1500000275, 504241340]

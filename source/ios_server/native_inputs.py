@@ -37,6 +37,7 @@ _BANNER_LABEL_KEYS = frozenset((
     'selection',
     'steps',
     'draws',
+    'campaign_identity',
 ))
 _PRUNED = {'__pruned__': None}
 
@@ -86,6 +87,7 @@ class SlimBannerLabelLoader:
     """Load the six banner fields read by native_text.plan() without populating revival_summons.catalogue."""
 
     root: Path | None = None
+    updated: bool = False
 
     def load(self) -> tuple[dict, ...]:
         base = (revival_summons.HERE if self.root is None else self.root).resolve()
@@ -119,6 +121,20 @@ class SlimBannerLabelLoader:
         for banner in read_banners('gacha_standard.json'):
             if banner.get('serve', True):
                 by_id.setdefault(str(banner['id']), banner)
+        if self.updated:
+            from revival_history import apply as apply_history, late_banners
+            late = late_banners()
+            late_ids = {str(b['id']) for b in late}
+            # Mirror revival_summons.catalogue(updated=True): keep Promo Units Summon
+            # distinct from checksum-pinned late_banners.json 9700001.
+            promo = by_id.get('9700001')
+            if promo is not None and promo.get('campaign_identity') == 'offline:promo-units' and '9700001' in late_ids:
+                remap_id = '9700999'
+                if remap_id in by_id or remap_id in late_ids:
+                    raise ValueError('Remapped Promo Units Summon ID collides: ' + remap_id)
+                by_id[remap_id] = dict(promo, id=remap_id)
+            by_id.update((str(b['id']), b) for b in late)
+            apply_history(by_id)
         return tuple(_summarize_banner(row) for row in by_id.values())
 
 
@@ -175,7 +191,6 @@ def _collect_inputs(
 ) -> InspectedInputs:
     retain = frozenset(retain_tables)
     reader = table_codec if payload_reader is None else payload_reader
-    loader = SlimBannerLabelLoader() if banner_loader is None else banner_loader
     env = config.engine_environment()
     roots = list(dict.fromkeys(Path(env[key]) for key in ('CDN_OVERLAY', 'CDN_ROOT')))
     retained_sources, records = {}, {}
@@ -306,6 +321,11 @@ def _collect_inputs(
         {key.rsplit('_', 1)[-1]: value for key, value in shipped['F_TEXT_ITEM_NAME'].items()},
         lambda raw: parse(raw, lambda _: None), permanent_shops=documents['content/permanent_shops.json']['shops'],
         tickets=tickets, event_shops=documents['content/event_shops.json']['shops'])
+    loader = (
+        SlimBannerLabelLoader(updated=bool(update and update.get('late_banners')))
+        if banner_loader is None
+        else banner_loader
+    )
     labels, coverage = plan(shipped, documents, loader.load(), products, text_rows())
     data = _saved(config) or {}
     saved = revival_economy.settings(data)

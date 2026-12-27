@@ -268,6 +268,30 @@ class NativeLabelPolicy(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'escapes'):
                 native_inputs.SlimBannerLabelLoader(root=root).load()
 
+    def test_given_updated_profile_when_slim_banner_loader_runs_then_remap_promo_units_and_match_catalogue(self):
+        import revival_summons
+        from ios_server import native_inputs
+
+        revival_summons.catalogue.cache_clear()
+        self.addCleanup(revival_summons.catalogue.cache_clear)
+
+        slim_updated = native_inputs.SlimBannerLabelLoader(updated=True).load()
+        full_updated = revival_summons.catalogue(updated=True)
+        shipped = {name: {} for name in labels.TEXT_SPECS}
+        doc = {name: json.loads((native_inputs.HERE / name).read_bytes()) for name in native_inputs.DOCUMENTS}
+        slim_out, slim_cov = labels.plan(shipped, doc, slim_updated, [], {})
+        full_out, full_cov = labels.plan(shipped, doc, full_updated, [], {})
+
+        self.assertEqual(slim_out['F_TEXT_GACHA']['MST_GACHA_NAME_9700999'], ('Promo Units Summon', True))
+        self.assertEqual(
+            slim_out['F_TEXT_GACHA']['MST_GACHA_NAME_9700001'],
+            ("Cloud Strife, Avalanche's Barret Featured Summon", True),
+        )
+        self.assertIn('MST_GACHA_EXPLAIN_LONG_9700999', slim_out['F_TEXT_GACHA'])
+        self.assertIn('MST_GACHA_EXPLAIN_SHORT_9700999', slim_out['F_TEXT_GACHA'])
+        self.assertEqual(slim_out, full_out)
+        self.assertEqual(slim_cov, full_cov)
+
 
 class NativeLabelPreparation(unittest.TestCase):
     setUp=harness.NativePreparation.setUp

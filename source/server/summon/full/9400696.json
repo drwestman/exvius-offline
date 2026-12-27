@@ -1,0 +1,93 @@
+{
+  "id": "9400696",
+  "detail_id": "94006961",
+  "region": "jp",
+  "season": "season5",
+  "type": "normal",
+  "name": "The Rampaging Elites of the Empire NV Guaranteed Ticket Summon",
+  "name_override": true,
+  "release": "2025-05-31",
+  "tab": "free",
+  "exe_type": "primary",
+  "draws": 1,
+  "art": {
+    "anime_file": "gacha_animation",
+    "anime_name": "gacha_moogle_rare/anime",
+    "img_btn": "gacha_btn_n"
+  },
+  "preview_units": [],
+  "schedule": {
+    "disp_order": 400696,
+    "banner_type": 0,
+    "window": {
+      "from": "2025-05-31 00:00:00",
+      "to": "2099-12-31 23:59:59"
+    }
+  },
+  "cost": {
+    "kind": "item",
+    "amount": 1,
+    "item_id": 882000186,
+    "is_coin": false
+  },
+  "img_btn_primary": "gacha_btn_r_ticket",
+  "pool_authored": true,
+  "pool": [
+    {
+      "unit_id": "810001107",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "892000024",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "891000034",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "216000307",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "891000024",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "891000012",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "213001407",
+      "rarity": 7,
+      "rate": 0.125
+    },
+    {
+      "unit_id": "253001907",
+      "rarity": 7,
+      "rate": 0.125
+    }
+  ],
+  "source": "Japan content/Season 5/summon-preparation.json#/prepared_offers/289",
+  "sources": [
+    "/rows/61/discovered_offers/4",
+    "/rows/61/discovered_offers/5",
+    "/rows/61/discovered_offers/6",
+    "official:5558"
+  ],
+  "historical_preparation_key": "ticket.event.imperial-elites.nv",
+  "historical_offer_family": "event-ticket",
+  "provenance": "Verified JP 8-unit roster from Japan content/Season 5/web-sources/summons/blog-summon-records-2.json (blog:3000, blog:3003; https://otakuhatanosii.com/ffbe-299/) cross-confirmed against permanent_shops.json NV Fragment Exchange. Equal 12.5% per unit.",
+  "_list_only": true,
+  "_list_permanent": false,
+  "guarantee": {
+    "rarity": 7,
+    "count": 1
+  }
+}

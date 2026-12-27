@@ -170,8 +170,10 @@ def build():
         91014065: '<name_npc=100002800><br>Have you found the ring Elle left behind?<keywait>',
         91014066: '<name_npc=100002800><br>This is Elle\'s ring. Thank you for bringing it to me.<keywait>'}
     pickup = conditions(ring_accept=1, ring_step1=0, ring_done=0)
-    shrine['maps'][1] = [event(31020, 0, [1276, 1392], [page(pickup,
-        completion(1014006, 101400601, 91014063, 91014064, before=[switch('ring_found')]))])]
+    ring_page = page(pickup, completion(1014006, 101400601, 91014063, 91014064,
+                                        before=[switch('ring_found')]))
+    ring_page['pickup_image'] = 10000
+    shrine['maps'][1] = [event(31020, 0, [1276, 1392], [ring_page])]
     shrine['dialogue'] = {91014063: 'Search the Water Shrine for the ring Elle left behind.<keywait>',
         91014064: 'You found Elle\'s ring. Take it to Arsha in Olderion.<keywait>'}
     manager_terms = [[10190400, 1]] + conditions(filter_done=0)
@@ -203,8 +205,9 @@ def build():
             'localized_text': {'F_TEXT_QUEST': {'MST_QUEST_NAME_1014006':
                 localized('F_TEXT_QUEST_SUB_NAME', 'MST_QUESTSUB_NAME_101400601')}},
             'provenance': {'objectives': 'Exact retained English F_TEXT_QUEST_SUB_NAME/STORY/DETAIL records.',
+                'pickup_image': 'data/client/files/common_lang/sd/event/sub12/Ver29_112010611.cpk, room 55 event 200002, Water of Life. Native ground pickup image and animation in version 1014 layout.',
                 'roles': 'Original F_NPC_MST and English F_TEXT_NPC_NAME.',
-                'scripts': 'Original GL op38/74/75, NPC plus interaction plus marker arrangement from 131010411 and 131010414.',
+                'scripts': 'Original GL op38/74/75, NPC, markers and success/end label offsets from data/client/files/common_lang/sd/event/sub31/Ver20_131010411.cpk and Ver18_131010414.cpk.',
                 'rewards': '1000 gil per chain is authored, not recovered retail reward. Original quest 1003009 supplies the 30:0:1000:100:1 contract.',
                 'placement': 'Nichol uses the vacated early Arsha floor position after flags 10077600 and 10063003. Arsha uses her original poststory position. Manager/worker use original generic NPC positions with identical models. Ring uses the Water Shrine header entry tile (22,24), map 1.',
                 'navigation': 'Town goals use adjacent native 58px-grid tiles with original collision byte 0: Arsha (13,18) above foot (13,19); worker (2,10) below foot (2,9); manager (9,19) below foot (9,18). Ring mission navigation stays empty because its world-area destination was not recovered.',
@@ -217,11 +220,28 @@ def encode_page(value, kind):
     # Original131010411 NPC image parameters, with post1034 extra byte absent.
     image = (b'\1' + struct.pack('>i', value['npc']) + bytes.fromhex('0000000001041400020100')
              if value.get('npc') is not None else b'\0')
+    if 'pickup_image' in value:
+        # Same page as the interaction so completion hides both together.
+        image = struct.pack('>Bh', 1, value['pickup_image']) + bytes.fromhex('0000036601040a00020100')
     flags = bytes.fromhex('01000000' if kind == 1 else '01070000' if kind == 0 else '00000000')
     cond = bytes([len(value['conditions'])]) + b''.join(struct.pack('>iB', *c) for c in value['conditions'])
-    script = b''.join(struct.pack('>Bh', c['op'], len(bytes.fromhex(c['payload_hex']))) + bytes.fromhex(c['payload_hex'])
-                      for c in value['commands'])
-    return image + flags + cond + b'\0' + struct.pack('>i', len(script)) + script
+    commands = value['commands']
+    entries = [struct.pack('>Bh', c['op'], len(bytes.fromhex(c['payload_hex']))) + bytes.fromhex(c['payload_hex'])
+               for c in commands]
+    script = b''.join(entries)
+    labels = b'\0'
+    ops = [c['op'] for c in commands]
+    if 38 in ops or 4 in ops:
+        # GL 131010411: op38 jumps to label 0 on success, op4 to label 1
+        # after the reminder. The map reader expects byte offsets from script start.
+        branch = ops.index(38)
+        if (ops[branch:branch + 10] != [38, 1, 8, 1, 4, 1, 8, 1, 75, 1]
+                or ops.count(38) != 1 or ops.count(4) != 1
+                or commands[branch + 4]['payload_hex'] != '0001'):
+            raise ValueError('Unexpected quest completion branch')
+        success = sum(map(len, entries[:branch + 6]))
+        labels = struct.pack('>BHH', 2, success, len(script))
+    return image + flags + cond + labels + struct.pack('>i', len(script)) + script
 
 
 def encode_events(maps, start_position=(0, 0, 0)):

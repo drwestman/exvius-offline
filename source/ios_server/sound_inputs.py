@@ -103,8 +103,11 @@ def collect(config):
             if not isinstance(family, str) or not family.startswith('sound/'):
                 continue
             version = versions.get(identity, {}).get('OzT5lSz3')
-            checksum = checksums.get(identity, {})
-            ios_size, android_size = checksum.get('JwbkKrjA'), checksum.get('mYtcPkQQ')
+            checksum = checksums.get(identity)
+            if checksum is None:
+                ios_size, android_size = '0', '0'
+            else:
+                ios_size, android_size = checksum.get('JwbkKrjA'), checksum.get('mYtcPkQQ')
             name = row.get('pJ56sAEo')
             target = f'common_lang/{family}/ios/Ver{version}_{name}'
             if (not positive(version) or not nonnegative(ios_size) or not nonnegative(android_size)

@@ -6939,7 +6939,8 @@
  "ticket_group_id": 10020,
  "art": {
   "banner": "summon_list_7de0d32fcc040f45.png",
-  "detail_banner": "generalpu_bn_gacha1_FFBEGWPBerylAlliedStepup.png",
+  "detail_banner": "summon_list_7de0d32fcc040f45.png",
+  "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_7de0d32fcc040f45.png (existing wide art for this summon, r54)",
   "anime_file": "gacha_animation",
   "anime_name": "gacha_moogle_rare/anime",
   "img_btn": "gacha_btn_n"

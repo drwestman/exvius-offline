@@ -140,7 +140,8 @@ def encode_table(name, columns, rows):
     return b'@UTF' + struct.pack('>I', len(result)) + result
 
 
-def _inspect(read_at: ChunkReader, total_len: int):
+def _inspect(read_at: ChunkReader, total_len: int, *, allow_indexed: bool = False,
+             allow_legacy_header: bool = False):
     """Validate the supported flat banner pack via a bounded chunk reader."""
     try:
         def chunk(offset, tag):
@@ -149,21 +150,31 @@ def _inspect(read_at: ChunkReader, total_len: int):
             head = read_at(offset, 16)
             if len(head) != 16 or head[:4] != tag:
                 raise ValueError('Invalid CPK chunk')
+            flag = struct.unpack_from('<I', head, 4)[0]
             size = struct.unpack_from('<Q', head, 8)[0]
             if offset + 16 + size > total_len:
                 raise ValueError('Truncated CPK chunk')
             payload = read_at(offset + 16, size)
             if len(payload) != size:
                 raise ValueError('Truncated CPK chunk')
+            if not allow_legacy_header and (flag not in (0, 0xff) or (flag == 0xff) != (payload[:4] == b'@UTF')):
+                raise ValueError('Invalid CPK chunk mask flag')
             return 16 + size, table(payload)
         header_len, (name, columns, headers) = chunk(0, b'CPK ')
         if name != 'CpkHeader' or len(headers) != 1:
             raise ValueError('Invalid CPK header table')
         header = headers[0]
         toc, start, size = (header[key] for key in ('TocOffset', 'ContentOffset', 'ContentSize'))
-        if (header.get('Align') != 8 or any(header.get(key) for key in
-                ('EtocOffset', 'ItocOffset', 'GtocOffset', 'HtocOffset', 'HgtocOffset', 'EnableTocCrc', 'EnableFileCrc', 'CrcMode'))
-                or start + size < total_len or not 0 <= start + size - total_len <= 8
+        disallowed_sections = ('HtocOffset', 'HgtocOffset', 'EnableTocCrc', 'EnableFileCrc', 'CrcMode')
+        if not allow_indexed:
+            disallowed_sections = ('EtocOffset', 'ItocOffset', 'GtocOffset', *disallowed_sections)
+        bounds_ok = (start + size <= total_len + 8) if allow_indexed else (
+            start + size >= total_len and 0 <= start + size - total_len <= 8
+        )
+        align = header.get('Align')
+        align_ok = (type(align) is int and align >= 8 and align & (align - 1) == 0) if allow_indexed else (align == 8)
+        if (not align_ok or any(header.get(key) for key in disallowed_sections)
+                or not bounds_ok
                 or header.get('FileSize', 0) not in (0, total_len)
                 or header.get('TotalDataSize', 0) not in (0, size)):
             raise ValueError('Unsupported CPK layout or size')
@@ -172,7 +183,9 @@ def _inspect(read_at: ChunkReader, total_len: int):
         toc_end = toc + toc_len
         if name != 'CpkTocInfo' or header['Files'] != len(entries) or not header_end <= toc < toc_end <= start:
             raise ValueError('Invalid CPK TOC layout')
-        if header['TocSize'] != toc_end - toc:
+        if not allow_legacy_header and header.get('TotalFiles', 0) not in (0, header['Files']):
+            raise ValueError('Invalid CPK TotalFiles count')
+        if not toc_end - toc <= header['TocSize'] <= start - toc:
             raise ValueError('Invalid CPK TOC size')
         expected = {'DirName', 'FileName', 'FileSize', 'ExtractSize', 'FileOffset', 'ID', 'UserString'}
         if {column[0] for column in toc_columns} != expected:
@@ -192,16 +205,17 @@ def _inspect(read_at: ChunkReader, total_len: int):
         raise ValueError(f'Invalid banner CPK: {exc}') from exc
 
 
-def inspect(raw):
+def inspect(raw, *, allow_indexed: bool = False, allow_legacy_header: bool = False):
     """Validate the supported flat banner pack without extracting or writing it."""
     try:
         total_len = len(raw)
     except TypeError as exc:
         raise ValueError(f'Invalid banner CPK: {exc}') from exc
-    return _inspect(lambda offset, length: raw[offset:offset + length], total_len)
+    return _inspect(lambda offset, length: raw[offset:offset + length], total_len,
+                    allow_indexed=allow_indexed, allow_legacy_header=allow_legacy_header)
 
 
-def inspect_stream(stream, size: int):
+def inspect_stream(stream, size: int, *, allow_indexed: bool = False, allow_legacy_header: bool = False):
     """Validate a flat banner pack from a seekable binary stream without reading payloads."""
     if type(size) is not int or size < 0:
         raise ValueError('Invalid banner CPK: Invalid CPK size')
@@ -220,7 +234,7 @@ def inspect_stream(stream, size: int):
             remaining -= len(block)
         return chunks[0] if len(chunks) == 1 else b''.join(chunks)
 
-    return _inspect(read_at, size)
+    return _inspect(read_at, size, allow_indexed=allow_indexed, allow_legacy_header=allow_legacy_header)
 
 
 def rebuild(raw, additions):
@@ -255,10 +269,19 @@ def rebuild(raw, additions):
                   TocSize=16 + len(toc), Files=len(entries), FileSize=start + len(content),
                   EnabledPackedSize=2 * sum(row['ExtractSize'] for row in entries),
                   EnabledDataSize=sum(row['FileSize'] + row['ExtractSize'] for row in entries))
-    columns = [(name, 0x50 if name in ('FileSize', 'TotalDataSize') else storage, kind, constant)
+    if 'TotalFiles' in header:
+        header['TotalFiles'] = len(entries)
+    if 'Sorted' in header:
+        header['Sorted'] = 1
+    columns = [(name,
+                0x50 if (name in ('FileSize', 'TotalDataSize')
+                         or (name == 'TotalFiles' and storage == 0x30 and constant != 0)
+                         or (name == 'Sorted' and storage == 0x30 and constant != 1))
+                else storage,
+                kind, constant)
                for name, storage, kind, constant in columns]
     built_header = encode_table('CpkHeader', columns, [header])
-    result = bytearray(b'CPK ' + raw[4:8] + struct.pack('<Q', len(built_header)) + mask(built_header))
+    result = bytearray(b'CPK ' + struct.pack('<IQ', 0, len(built_header)) + mask(built_header))
     padding = header['TocOffset'] - len(result)
     if padding < 0:
         raise ValueError('CPK header exceeds its reserved space')

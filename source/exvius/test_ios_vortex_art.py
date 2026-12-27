@@ -200,6 +200,113 @@ class BannerCpk(unittest.TestCase):
             with self.subTest(case=label), self.assertRaisesRegex(ValueError, 'Invalid banner CPK'):
                 cpk.inspect_stream(io.BytesIO(data), size)
 
+    def test_given_sector_padded_toc_size_and_indexed_companion_when_inspected_then_accept(self):
+        raw = bytearray(fixture_pack())
+        head_sz = struct.unpack_from('<Q', raw, 8)[0]
+        _, hcols, hrows = cpk.table(bytes(raw[16:16 + head_sz]))
+        h = dict(hrows[0])
+        h['TocSize'] = h['ContentOffset'] - h['TocOffset']  # sector-aligned padded TOC size
+        new_hdr = cpk.encode_table('CpkHeader', hcols, [h])
+        padded = b'CPK ' + struct.pack('<IQ', 0, len(new_hdr)) + cpk.mask(new_hdr) + bytes(raw[16 + head_sz:])
+        header, _, _, entries = cpk.inspect(padded)
+        self.assertEqual(header['TocSize'], header['ContentOffset'] - header['TocOffset'])
+        self.assertTrue(entries)
+        # Indexed CPK stays rejected for rebuild/inspect(), accepted only with allow_indexed=True.
+        indexed = fixture_pack(indexed=64) + b'\0' * 16
+        with self.assertRaisesRegex(ValueError, 'Invalid banner CPK'):
+            cpk.inspect(indexed)
+        header_idx, _, _, _ = cpk.inspect(indexed, allow_indexed=True)
+        self.assertEqual(header_idx['ItocOffset'], 64)
+
+    def _unmasked_source_pack(self, *, total_files_storage=0x50, sorted_storage=0x50):
+        blobs = [('z.png', png(1), len(png(1))), ('a.png', png(2), len(png(2)))]
+        columns = [('DirName', 0x30, 10, ''), ('FileName', 0x50, 10, 0),
+                   ('FileSize', 0x50, 4, 0), ('ExtractSize', 0x50, 4, 0),
+                   ('FileOffset', 0x50, 6, 0), ('ID', 0x50, 4, 0), ('UserString', 0x30, 10, '<NULL>')]
+        content, rows = bytearray(), []
+        for index, (name, blob, extract) in enumerate(blobs):
+            content.extend(b'\0' * (-len(content) % 8))
+            rows.append({'FileName': name, 'FileSize': len(blob), 'ExtractSize': extract,
+                         'FileOffset': 2048 + len(content), 'ID': index})
+            content.extend(blob)
+        toc = cpk.encode_table('CpkTocInfo', columns, rows)
+        values = {'FileSize': 4096 + len(content), 'TotalDataSize': len(content),
+                  'ContentOffset': 4096, 'ContentSize': len(content),
+                  'TocOffset': 2048, 'TocSize': len(toc) + 16, 'Files': len(rows),
+                  'TotalFiles': len(rows), 'Sorted': 0, 'Align': 8,
+                  'EnabledPackedSize': 0, 'EnabledDataSize': 0}
+        hcols = [
+            (name,
+             total_files_storage if name == 'TotalFiles' else sorted_storage if name == 'Sorted' else 0x50,
+             6 if name not in ('Files', 'TotalFiles', 'Sorted', 'Align') else (4 if name in ('Files', 'TotalFiles') else 2),
+             values[name] if ((name == 'TotalFiles' and total_files_storage == 0x30)
+                              or (name == 'Sorted' and sorted_storage == 0x30)) else 0)
+            for name in values
+        ]
+        header = cpk.encode_table('CpkHeader', hcols, [values])
+        out = b'CPK ' + struct.pack('<IQ', 0xff, len(header)) + header
+        out += b'\0' * (2048 - len(out)) + b'TOC ' + struct.pack('<IQ', 0xff, len(toc)) + toc
+        return out + b'\0' * (4096 - len(out)) + content
+
+    def test_given_unmasked_source_with_total_files_and_unsorted_toc_when_rebuilt_then_emit_masked_consistent_header(self):
+        for label, tf_storage, sorted_storage in (
+            ('per-row', 0x50, 0x50),
+            ('constant', 0x30, 0x30),
+        ):
+            with self.subTest(storage=label):
+                source = self._unmasked_source_pack(total_files_storage=tf_storage, sorted_storage=sorted_storage)
+                cpk.inspect(source)
+                rebuilt, added = cpk.rebuild(source, {'m.png': png(3)})
+                self.assertEqual(added, ['m.png'])
+                hdr, _, _, entries = cpk.inspect(rebuilt)
+                self.assertEqual(cpk.inspect_stream(io.BytesIO(rebuilt), len(rebuilt))[0], hdr)
+                self.assertEqual(struct.unpack_from('<I', rebuilt, 4)[0], 0)
+                self.assertEqual(rebuilt[16:20], cpk.mask(b'@UTF'))
+                toc_at = hdr['TocOffset']
+                self.assertEqual(struct.unpack_from('<I', rebuilt, toc_at + 4)[0], 0)
+                self.assertEqual(rebuilt[toc_at + 16:toc_at + 20], cpk.mask(b'@UTF'))
+                self.assertEqual(hdr['Files'], 3)
+                self.assertEqual(hdr['TotalFiles'], 3)
+                self.assertEqual(hdr['Sorted'], 1)
+                self.assertEqual([row['FileName'].upper() for row in entries], ['A.PNG', 'M.PNG', 'Z.PNG'])
+
+    def test_given_flag_mask_contradiction_or_stale_total_files_when_inspected_then_reject(self):
+        masked = fixture_pack()
+        unmasked = self._unmasked_source_pack()
+        toc_at = cpk.inspect(masked)[0]['TocOffset']
+
+        def patch_flag(data, offset, flag):
+            buf = bytearray(data)
+            struct.pack_into('<I', buf, offset + 4, flag)
+            return bytes(buf)
+
+        # Build a CPK with stale TotalFiles != Files (using otherwise valid masked chunk flags).
+        head_sz = struct.unpack_from('<Q', unmasked, 8)[0]
+        _, hcols, hrows = cpk.table(unmasked[16:16 + head_sz])
+        stale = dict(hrows[0], TotalFiles=hrows[0]['Files'] + 1)
+        stale_hdr = cpk.encode_table('CpkHeader', hcols, [stale])
+        stale_total_files = (
+            b'CPK ' + struct.pack('<IQ', 0xff, len(stale_hdr)) + stale_hdr
+            + unmasked[16 + head_sz:]
+        )
+
+        cases = [
+            ('cpk-flag-0xff-on-masked', patch_flag(masked, 0, 0xff)),
+            ('toc-flag-0xff-on-masked', patch_flag(masked, toc_at, 0xff)),
+            ('cpk-flag-0-on-unmasked', patch_flag(unmasked, 0, 0)),
+            ('toc-flag-0-on-unmasked', patch_flag(unmasked, toc_at, 0)),
+            ('cpk-unsupported-flag', patch_flag(masked, 0, 1)),
+            ('toc-unsupported-flag', patch_flag(unmasked, toc_at, 2)),
+            ('stale-total-files', stale_total_files),
+        ]
+        for label, data in cases:
+            with self.subTest(case=label):
+                with self.assertRaisesRegex(ValueError, 'Invalid banner CPK'):
+                    cpk.inspect(data)
+                with self.assertRaisesRegex(ValueError, 'Invalid banner CPK'):
+                    cpk.inspect_stream(io.BytesIO(data), len(data))
+
+
 
 class VortexPreparation(unittest.TestCase):
     setUp = harness.NativePreparation.setUp
@@ -483,7 +590,7 @@ class VortexPreparation(unittest.TestCase):
     def test_given_source_size_mismatch_when_preparing_then_refuse_before_publication(self):
         self.artwork(); prep.prepare_data(self.config); before = self.pointer().read_bytes()
         path = self.native/art.pack_path(461); path.write_bytes(path.read_bytes()+b'extra')
-        with self.assertRaisesRegex(ValueError, 'size disagrees'): prep.prepare_data(self.config, vortex_art=True)
+        with self.assertRaisesRegex(ValueError, 'Invalid banner CPK|size'): prep.prepare_data(self.config, vortex_art=True)
         self.assertEqual(self.pointer().read_bytes(), before)
 
     def test_given_source_symlink_escape_or_invalid_image_when_preparing_then_refuse_without_fallback(self):
@@ -755,7 +862,7 @@ finally:engine.close()
         orig_hash = vortex_icons._hash_stream
         orig_inspect_stream = cpk.inspect_stream
         with patch.object(vortex_icons, '_hash_stream', side_effect=lambda s, sz: hashed_sizes.append(sz) or orig_hash(s, sz)), \
-             patch.object(cpk, 'inspect_stream', side_effect=lambda s, sz: inspected_sizes.append(sz) or orig_inspect_stream(s, sz)):
+             patch.object(cpk, 'inspect_stream', side_effect=lambda s, sz, **kw: inspected_sizes.append(sz) or orig_inspect_stream(s, sz, **kw)):
             inv = art.inspect(self.config, sources)
         self.assertIn(raid_bg, inv.provenance['images'])
         self.assertIn(alpha_cpk.stat().st_size, inspected_sizes)
@@ -935,6 +1042,106 @@ finally:engine.close()
         self.assertEqual(len(opened.files), 364)
         self.assertIsNotNone(opened.packs)
         self.assertNotIn(opened.manifest['packs'][art.PACK]['path'], opened.files)
+
+    def test_given_drifted_spdungeon1_size_and_companion_area_cpk_when_prepared_then_embed_all_banners(self):
+        self.artwork()
+        # Simulate upstream content-r44 / content-r49: stale MLOSu5E0 on spdungeon1.cpk
+        chk_rows = [row for _, row, _ in master_rows(self.source(art.CHECKSUM).read_bytes(), art.CHECKSUM.key)]
+        for row in chk_rows:
+            if row.get('9ZCEWn0z') == art.RESOURCE_ID:
+                row['MLOSu5E0'] = '123'
+        self.source(art.CHECKSUM).write_bytes(harness.master(art.CHECKSUM.key, chk_rows))
+
+        # Add a required event banner stored uncompressed inside companion Ver1_spdungeon9.cpk.
+        companion_img = png(9)
+        companion_cpk, _ = cpk.rebuild(fixture_pack(), {'companion_event.png': companion_img})
+        (self.area / 'Ver1_spdungeon9.cpk').write_bytes(companion_cpk)
+        ev_doc = json.loads((self.docs / 'event_archive.json').read_text())
+        ev_doc['events'].append({'filename': 'companion_event.png'})
+        (self.docs / 'event_archive.json').write_text(json.dumps(ev_doc))
+        ea_doc = json.loads((self.docs / 'event_art.json').read_text())
+        ea_doc['dungeons']['2'] = {'filename': 'companion_event.png'}
+        (self.docs / 'event_art.json').write_text(json.dumps(ea_doc))
+        entries = {
+            art.RESOURCE.name: {'9ZCEWn0z': '108109', '81fTkEDP': '', 'pJ56sAEo': 'spdungeon9.cpk', '3LHdc6Qa': 'area'},
+            art.VERSIONS.name: {'9ZCEWn0z': '108109', 'OzT5lSz3': '0', '86SWOBTb': '1'},
+        }
+        for table in (art.RESOURCE, art.VERSIONS):
+            rows = [row for _, row, _ in master_rows(self.source(table).read_bytes(), table.key)]
+            self.source(table).write_bytes(harness.master(table.key, rows + [entries[table.name]]))
+
+        # Checksum row is missing for spdungeon9.cpk too; prepare_data with upfront should synthesize it.
+        report = prep.prepare_data(self.config, vortex_art=True)
+        self.assertTrue(report['ok'])
+        snap = prep.load_prepared(self.config)
+        pack_entry = snap.manifest['packs'][art.PACK]
+        self.assertIn('companion_event.png', pack_entry['added'])
+        packed = dict((n, b) for n, _, _, b in payloads(snap.lookup(pack_entry['path'])))
+        self.assertEqual(packed['companion_event.png'], companion_img)
+        chk_after = {
+            r.get('9ZCEWn0z'): r for _, r, _ in master_rows(
+                snap.lookup(snap.manifest['tables'][art.CHECKSUM.name]['path']), art.CHECKSUM.key
+            )
+            if r.get('9ZCEWn0z')
+        }
+        self.assertEqual(chk_after[art.RESOURCE_ID]['MLOSu5E0'], str(pack_entry['size']))
+        self.assertEqual(chk_after['108109']['MLOSu5E0'], str(len(companion_cpk)))
+        self.assertTrue(prep.verify_data(self.config)['ok'])
+
+    def test_given_pipeline_4_snapshot_with_legacy_cpk_header_when_upgraded_then_preserve_unchanged_versions(self):
+        import revival_economy
+        self.artwork()
+        state = {}
+        revival_economy.initialize(state)
+        self.config.state_file.parent.mkdir(parents=True, exist_ok=True)
+        self.config.state_file.write_text(json.dumps(state), encoding='utf-8')
+
+        # Build a pipeline-4 snapshot first, then rewrite its published spdungeon1.cpk
+        # with the legacy 0xff flag on a masked header to simulate an existing gen-23 install.
+        with patch.object(art, 'PIPELINE', 4):
+            prep.prepare_data(self.config, vortex_art=True)
+        legacy = prep.load_prepared(self.config)
+        pack_entry = legacy.manifest['packs'][art.PACK]
+        pack_file = legacy.directory / pack_entry['path']
+        raw = bytearray(pack_file.read_bytes())
+        struct.pack_into('<I', raw, 4, 0xff)  # Legacy mismatched flag on masked @UTF header.
+        legacy_raw = bytes(raw)
+        pack_file.write_bytes(legacy_raw)
+        sha = hashlib.sha256(legacy_raw).hexdigest()
+        md5 = hashlib.md5(legacy_raw).hexdigest()
+
+        def downgrade(doc):
+            doc['packs'][art.PACK]['sha256'] = sha
+            doc['packs'][art.PACK]['md5'] = md5
+
+        self.edit_manifest(legacy, downgrade)
+
+        # Strict inspection rejects the legacy pack directly.
+        with self.assertRaisesRegex(ValueError, 'Invalid banner CPK'):
+            cpk.inspect(legacy_raw)
+
+        # verify_data and open_prepared reject the pipeline-4 snapshot as stale.
+        with InstanceLock(self.config.root):
+            report = prep.verify_data(self.config)
+            self.assertFalse(report['ok'])
+            with self.assertRaisesRegex(ValueError, 'stale'):
+                prep.open_prepared(self.config)
+
+        # prepare_data reads the pipeline-4 snapshot via legacy tolerance and upgrades cleanly.
+        upgraded_report = prep.prepare_data(self.config, vortex_art=True)
+        self.assertTrue(upgraded_report['ok'])
+        self.assertTrue(upgraded_report['prepared_now'])
+        upgraded = prep.load_prepared(self.config)
+        self.assertEqual(upgraded.manifest['sources']['art']['pipeline'], 5)
+        self.assertGreater(upgraded.manifest['packs'][art.PACK]['version'], pack_entry['version'])
+        repaired_raw = upgraded.lookup(upgraded.manifest['packs'][art.PACK]['path'])
+        cpk.inspect(repaired_raw)
+        self.assertEqual(struct.unpack_from('<I', repaired_raw, 4)[0], 0)
+        # Unchanged tables retain their carried-forward versions.
+        for name, entry in legacy.manifest['tables'].items():
+            if name not in (art.VERSIONS.name, art.CHECKSUM.name):
+                self.assertEqual(upgraded.manifest['tables'][name]['version'], entry['version'])
+        self.assertTrue(prep.verify_data(self.config)['ok'])
 
 
 if __name__ == '__main__': unittest.main()

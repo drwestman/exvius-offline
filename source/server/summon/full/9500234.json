@@ -35283,7 +35283,8 @@
  ],
  "art": {
   "banner": "summon_list_596f778fa07e9f03.png",
-  "detail_banner": "generalpu_bn_gacha1_FFBEZyrusAlliedNVPremiumStepup.png",
+  "detail_banner": "summon_list_596f778fa07e9f03.png",
+  "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_596f778fa07e9f03.png (existing wide art for this summon, r54)",
   "anime_file": "gacha_animation",
   "anime_name": "gacha_moogle_rare/anime",
   "img_btn": "gacha_btn_n"
