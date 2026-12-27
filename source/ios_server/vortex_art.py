@@ -19,7 +19,7 @@ DOCUMENTS = ('event_art.json', 'event_archive.json', 'event_history.json', 'raid
 PACK = 'spdungeon1.cpk'
 RESOURCE_ID = '6108101'
 MANIFEST_SCHEMA_VERSION = 6
-PIPELINE = 4  # Publish a higher version of the pre-trial native menu inventory.
+PIPELINE = 5  # Emit masked CPK header flag, TotalFiles, and Sorted=1 on rebuilt packs.
 # Revision 3 passed host checks but failed physical iPhone acceptance (missing
 # Home icons and an exit at GateEntryScene). Keep its collector testable without
 # shipping its extra world-icon entries until native compatibility is resolved.
@@ -420,6 +420,8 @@ def load(config, directory, manifest, outputs) -> Delivery:
         if seen != expected_size or sha256.hexdigest() != entry['sha256'] or md5.hexdigest() != entry['md5']:
             raise ValueError('Invalid Vortex pack identity/checksum')
         stream.seek(0)
-        header, _, _, entries = cpk.inspect_stream(stream, expected_size)
+        header, _, _, entries = cpk.inspect_stream(
+            stream, expected_size, allow_legacy_header=(source['pipeline'] < 5)
+        )
     _validate_cpk_and_tables(outputs, entry, expected_size, header, entries)
     return Delivery.from_manifest(config.root, directory, manifest['packs'])
