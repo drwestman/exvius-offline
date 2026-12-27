@@ -116,9 +116,9 @@ def collect(config, *, pipeline: int | None = None):
         raise ValueError(f'Invalid summon artwork metadata: {exc}') from exc
 
 
-def inspect(config, *, pipeline: int | None = None):
+def inspect(config, *, pipeline: int | None = None, snapshot_sources=None):
     try:
-        return banner_inputs.inspect(config, pipeline=pipeline)
+        return banner_inputs.inspect(config, pipeline=pipeline, snapshot_sources=snapshot_sources)
     except (KeyError, TypeError, AttributeError) as exc:
         raise ValueError(f'Invalid summon artwork metadata: {exc}') from exc
 
@@ -162,7 +162,7 @@ def _validate_sources(doc):
         raise ValueError('invalid source inventory')
 
 
-def _load_image(root, directory, key, entry, source_images, verified):
+def _load_image(root, directory, key, entry, source_images, verified, *, dimensions_only=False):
     """Validate one recorded output entry and return its verified ImageArtifact metadata."""
     name, mode = entry['source'], entry['mode']
     original = source_images[name]
@@ -198,13 +198,14 @@ def _load_image(root, directory, key, entry, source_images, verified):
         image = stream.read(artifact.size + 1)
     if len(image) != artifact.size or digest(image) != artifact.sha256:
         raise ValueError('image checksum or dimensions disagree')
-    if banner_fit.inspect(image) != (artifact.width, artifact.height):
+    inspector = banner_fit.inspect_dimensions if dimensions_only else banner_fit.inspect
+    if inspector(image) != (artifact.width, artifact.height):
         raise ValueError('image checksum or dimensions disagree')
     return artifact
 
 
-def load(config):
-    """Load recorded facts only; a missing snapshot is distinct from a corrupt one."""
+def _open_snapshot_header(config):
+    """Verify pointer, manifest, and source inventory without reading PNG blobs."""
     pointer = private_path(config.root, POINTER)
     if not pointer.exists():
         if pointer.is_symlink():
@@ -213,23 +214,52 @@ def load(config):
     try:
         directory, doc = _read_manifest(config.root, pointer)
         _validate_sources(doc)
-        files = {}
-        for key, entry in doc['images'].items():
-            artifact = _load_image(config.root, directory, key, entry, doc['sources']['images'], files)
-            files[artifact.path] = artifact
-        return Banners(config.root, directory, doc, files)
+        return directory, doc
     except (OSError, KeyError, TypeError, AttributeError, ValueError) as exc:
         raise ValueError(f'Invalid summon artwork snapshot: {exc}') from exc
 
 
+def _load_images(root, directory, doc, *, validated_sources=None):
+    """Validate and bind all recorded output images for an opened snapshot header."""
+    try:
+        dimensions_only = validated_sources is not None and doc['sources'] == validated_sources.sources
+        files = {}
+        for key, entry in doc['images'].items():
+            artifact = _load_image(
+                root,
+                directory,
+                key,
+                entry,
+                doc['sources']['images'],
+                files,
+                dimensions_only=dimensions_only,
+            )
+            files[artifact.path] = artifact
+        return Banners(root, directory, doc, files)
+    except (OSError, KeyError, TypeError, AttributeError, ValueError) as exc:
+        raise ValueError(f'Invalid summon artwork snapshot: {exc}') from exc
+
+
+def load(config):
+    """Load recorded facts only; a missing snapshot is distinct from a corrupt one."""
+    header = _open_snapshot_header(config)
+    if header is None:
+        return None
+    directory, doc = header
+    return _load_images(config.root, directory, doc)
+
+
 def current(config):
-    snapshot = load(config)
-    if snapshot is not None:
-        inputs = inspect(config)
-        if (snapshot.manifest['fingerprint'] != inputs.fingerprint or snapshot.manifest['sources'] != inputs.sources
-                or snapshot.manifest['source_root'] != str(config.data)):
-            raise ValueError('Summon artwork is stale. Run prepare-banners.')
-    return snapshot
+    header = _open_snapshot_header(config)
+    if header is None:
+        return None
+    directory, doc = header
+    snapshot_sources = doc['sources']['images'] if doc['source_root'] == str(config.data) else None
+    inputs = inspect(config, snapshot_sources=snapshot_sources)
+    if (doc['fingerprint'] != inputs.fingerprint or doc['sources'] != inputs.sources
+            or doc['source_root'] != str(config.data)):
+        raise ValueError('Summon artwork is stale. Run prepare-banners.')
+    return _load_images(config.root, directory, doc, validated_sources=inputs)
 
 
 def verify(config):

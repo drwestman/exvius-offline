@@ -1106,68 +1106,84 @@ class TargetedReplyProjectionEventTests(unittest.TestCase):
         self.assertIs(win_t['unrelated_1000'], spec['unrelated_1000'])
 
     def test_player_projections_and_publish_reward_schedules_isolation_and_concurrency(self):
-        import tempfile
-        from ios_server.config import Configuration
-        from ios_server.engine import Engine
-        import reply_projection as rp
+        import subprocess
+        import textwrap
 
-        with tempfile.TemporaryDirectory(prefix='test-player-proj-') as tmp:
-            root = Path(tmp) / 'rt'
-            cfg = Configuration(root=root, data=SOURCE / 'out/browser-data', slot='proj')
-            eng = Engine(cfg, prepared=False)
-            try:
-                eng.initialize_campaign()
-                server = eng.server
-                import ffbe_player
+        script = textwrap.dedent('''
+import copy, json, sys, tempfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
-                # 1. _publish_reward_schedules under both empty and non-empty reward_ids
-                base_sched = {
-                    '0xkoNP8U': [{'uv60hgDW': '100', 'fSxqkF10': '9001', 'VjJQ51uG': '2024-01-01 00:00:00',
-                                  'm8ivD4NX': '2024-01-08 00:00:00'}],
-                    'jBL5XNf6': [{'fSxqkF10': '9001', 'VjJQ51uG': 'old', 'm8ivD4NX': 'old'},
-                                 {'fSxqkF10': '8888', 'VjJQ51uG': 'keep', 'm8ivD4NX': 'keep'}],
-                    'unrelated_1000': [{'idx': str(i)} for i in range(1000)],
-                }
-                snap_sched = copy.deepcopy(base_sched)
-                for raids in ({}, {'100': {'reward_banner_id': '9001'}}):
-                    out_t = ffbe_player._publish_reward_schedules(base_sched, raids)
-                    out_o = ffbe_player._publish_reward_schedules(base_sched, raids, cloner=rp.DeepCopyGroupCloner())
-                    self.assertEqual(base_sched, snap_sched)
-                    self.assertIsNot(out_t['jBL5XNf6'], base_sched['jBL5XNf6'])
-                    self.assertIs(out_t['unrelated_1000'], base_sched['unrelated_1000'])
-                    self.assertEqual(json.dumps(out_t, sort_keys=True), json.dumps(out_o, sort_keys=True))
+source = Path(sys.argv[1])
+sys.path[:0] = [str(source), str(source / 'server')]
 
-                # 2. serve_diamonds, serve_favourite_info, serve_switches parity & concurrent immutability
-                if not server.State.player.favourite_ids():
-                    server.State.player.data['roster'][0]['favourite'] = True
+from ios_server.config import Configuration
+from ios_server.engine import Engine
+import reply_projection as rp
 
-                replies_snap = copy.deepcopy(server.State.replies)
-                for key in ('lEHBdOEf', '75fYdNxq', 'X07iYtp5', '6H1R9WID'):
-                    tmpl = server.State.replies[key]
-                    for fn in (
-                        lambda s, c=None: ffbe_player.serve_diamonds(s, cloner=c),
-                        lambda s, c=None, k=key: ffbe_player.serve_favourite_info(s, k, cloner=c),
-                        lambda s, c=None, k=key: ffbe_player.serve_switches(s, k, cloner=c),
-                    ):
-                        t_out = fn(tmpl, None)
-                        o_out = fn(tmpl, rp.DeepCopyGroupCloner())
-                        self.assertEqual(json.dumps(t_out, sort_keys=True), json.dumps(o_out, sort_keys=True))
+with tempfile.TemporaryDirectory(prefix='test-player-proj-') as tmp:
+    root = Path(tmp) / 'rt'
+    cfg = Configuration(root=root, data=source / 'out/browser-data', slot='proj')
+    eng = Engine(cfg, prepared=False)
+    try:
+        eng.initialize_campaign()
+        server = eng.server
+        import ffbe_player
 
-                def run_concurrent(_idx):
-                    for key in ('lEHBdOEf', '75fYdNxq', 'X07iYtp5', '6H1R9WID'):
-                        s = server.State.replies[key]
-                        s = ffbe_player.serve_diamonds(s)
-                        s = ffbe_player.serve_favourite_info(s, key)
-                        s = ffbe_player.serve_switches(s, key)
-                        s = ffbe_player._publish_reward_schedules(s, {})
-                    return True
+        # 1. _publish_reward_schedules under both empty and non-empty reward_ids
+        base_sched = {
+            '0xkoNP8U': [{'uv60hgDW': '100', 'fSxqkF10': '9001', 'VjJQ51uG': '2024-01-01 00:00:00',
+                          'm8ivD4NX': '2024-01-08 00:00:00'}],
+            'jBL5XNf6': [{'fSxqkF10': '9001', 'VjJQ51uG': 'old', 'm8ivD4NX': 'old'},
+                         {'fSxqkF10': '8888', 'VjJQ51uG': 'keep', 'm8ivD4NX': 'keep'}],
+            'unrelated_1000': [{'idx': str(i)} for i in range(1000)],
+        }
+        snap_sched = copy.deepcopy(base_sched)
+        for raids in ({}, {'100': {'reward_banner_id': '9001'}}):
+            out_t = ffbe_player._publish_reward_schedules(base_sched, raids)
+            out_o = ffbe_player._publish_reward_schedules(base_sched, raids, cloner=rp.DeepCopyGroupCloner())
+            assert base_sched == snap_sched
+            assert out_t['jBL5XNf6'] is not base_sched['jBL5XNf6']
+            assert out_t['unrelated_1000'] is base_sched['unrelated_1000']
+            assert json.dumps(out_t, sort_keys=True) == json.dumps(out_o, sort_keys=True)
 
-                with ThreadPoolExecutor(max_workers=4) as pool:
-                    self.assertTrue(all(pool.map(run_concurrent, range(16))))
+        # 2. serve_diamonds, serve_favourite_info, serve_switches parity & concurrent immutability
+        if not server.State.player.favourite_ids():
+            server.State.player.data['roster'][0]['favourite'] = True
 
-                self.assertEqual(server.State.replies, replies_snap)
-            finally:
-                eng.close()
+        replies_snap = copy.deepcopy(server.State.replies)
+        for key in ('lEHBdOEf', '75fYdNxq', 'X07iYtp5', '6H1R9WID'):
+            tmpl = server.State.replies[key]
+            for fn in (
+                lambda s, c=None: ffbe_player.serve_diamonds(s, cloner=c),
+                lambda s, c=None, k=key: ffbe_player.serve_favourite_info(s, k, cloner=c),
+                lambda s, c=None, k=key: ffbe_player.serve_switches(s, k, cloner=c),
+            ):
+                t_out = fn(tmpl, None)
+                o_out = fn(tmpl, rp.DeepCopyGroupCloner())
+                assert json.dumps(t_out, sort_keys=True) == json.dumps(o_out, sort_keys=True)
+
+        def run_concurrent(_idx):
+            for key in ('lEHBdOEf', '75fYdNxq', 'X07iYtp5', '6H1R9WID'):
+                s = server.State.replies[key]
+                s = ffbe_player.serve_diamonds(s)
+                s = ffbe_player.serve_favourite_info(s, key)
+                s = ffbe_player.serve_switches(s, key)
+                s = ffbe_player._publish_reward_schedules(s, {})
+            return True
+
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            assert all(pool.map(run_concurrent, range(16)))
+
+        assert server.State.replies == replies_snap
+    finally:
+        eng.close()
+''')
+        completed = subprocess.run(
+            [sys.executable, '-B', '-c', script, str(SOURCE)],
+            capture_output=True, text=True, timeout=60,
+        )
+        self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
 
     def test_end_to_end_pipeline_oracle_parity_and_read_only_warm_audit(self):
         import subprocess

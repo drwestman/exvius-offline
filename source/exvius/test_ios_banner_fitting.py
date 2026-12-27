@@ -713,6 +713,82 @@ assert not {'capture_server','player_state','data_paths'}&set(sys.modules)
         with patch.object(inputs, 'HERE', self.documents), self.assertRaisesRegex(ValueError, 'escapes'):
             inputs.inspect(self.config)
 
+    def test_given_current_snapshot_when_validated_then_use_dimension_inspection_only_for_unchanged_inputs(self):
+        self.artwork()
+        snapshots.prepare(self.config)
+        full_calls = 0
+        dim_calls = 0
+        real_inspect = fit.inspect
+        real_dims = fit.inspect_dimensions
+
+        def counted_inspect(raw):
+            nonlocal full_calls
+            full_calls += 1
+            return real_inspect(raw)
+
+        def counted_dims(raw):
+            nonlocal dim_calls
+            dim_calls += 1
+            return real_dims(raw)
+
+        # current() validates unchanged sources and fitted outputs via inspect_dimensions() only.
+        with patch.object(fit, 'inspect', side_effect=counted_inspect), \
+                patch.object(fit, 'inspect_dimensions', side_effect=counted_dims):
+            bound = snapshots.current(self.config)
+        self.assertEqual(full_calls, 0)
+        self.assertGreater(dim_calls, 0)
+        self.assertEqual(len(bound.files), 4)
+
+        # Standalone load() and inspect() keep full pixel decoding.
+        full_calls = dim_calls = 0
+        with patch.object(fit, 'inspect', side_effect=counted_inspect), \
+                patch.object(fit, 'inspect_dimensions', side_effect=counted_dims):
+            loaded = snapshots.load(self.config)
+        self.assertEqual(dim_calls, 0)
+        self.assertEqual(full_calls, len(loaded.files))
+
+        full_calls = dim_calls = 0
+        with patch.object(fit, 'inspect', side_effect=counted_inspect), \
+                patch.object(fit, 'inspect_dimensions', side_effect=counted_dims):
+            inputs.inspect(self.config)
+        self.assertEqual(dim_calls, 0)
+        self.assertEqual(full_calls, 2)
+
+        # Tampered output fails closed on checksum before Pillow runs on it.
+        relative = next(iter(bound.files))
+        target = bound.directory / relative
+        original_out = target.read_bytes()
+        tampered = b'X' + original_out[1:]
+        try:
+            target.write_bytes(tampered)
+            seen_dims = []
+            def track_dims(raw):
+                seen_dims.append(raw)
+                return real_dims(raw)
+            with patch.object(fit, 'inspect', side_effect=AssertionError('decoded tampered output')), \
+                    patch.object(fit, 'inspect_dimensions', side_effect=track_dims):
+                with self.assertRaisesRegex(ValueError, 'checksum'):
+                    snapshots.current(self.config)
+            self.assertEqual(len(seen_dims), 2)
+            self.assertNotIn(tampered, seen_dims)
+        finally:
+            target.write_bytes(original_out)
+
+        # Changed source invokes full inspect() on the changed PNG and fails stale before output loading.
+        source_path = self.art / 'short.png'
+        original_src = source_path.read_bytes()
+        try:
+            source_path.write_bytes(png((640, 160), (9, 8, 7, 255)))
+            full_calls = dim_calls = 0
+            with patch.object(fit, 'inspect', side_effect=counted_inspect), \
+                    patch.object(fit, 'inspect_dimensions', side_effect=counted_dims):
+                with self.assertRaisesRegex(ValueError, 'stale'):
+                    snapshots.current(self.config)
+            self.assertEqual(full_calls, 1)
+            self.assertEqual(dim_calls, 1)
+        finally:
+            source_path.write_bytes(original_src)
+
 
 class PreparedBannerEngine(unittest.TestCase):
     setUp = native_harness.NativePreparation.setUp

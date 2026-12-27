@@ -121,7 +121,18 @@ def _fallback_index(data_root, env, wanted):
     return index
 
 
-def _collect_images(data_root, env, wanted, index, *, keep_images=True):
+def _source_matches_snapshot(snapshot_sources, name: str, relative_path: str, sha256: str) -> bool:
+    if not isinstance(snapshot_sources, dict):
+        return False
+    expected = snapshot_sources.get(name)
+    return (
+        isinstance(expected, dict)
+        and expected.get('path') == relative_path
+        and expected.get('sha256') == sha256
+    )
+
+
+def _collect_images(data_root, env, wanted, index, *, keep_images=True, snapshot_sources=None):
     """Select exact or fallback PNGs inside data_root and verify/release each buffer."""
     # Exact native URLs win before the canonical extracted/community basename fallback.
     exact = [Path(env[key]) for key in ('CDN_OVERLAY', 'CDN_ROOT')]
@@ -139,22 +150,28 @@ def _collect_images(data_root, env, wanted, index, *, keep_images=True):
             missing.append(name)
             continue
         raw = selected.read_bytes()
-        size = banner_fit.inspect(raw)
-        records[name] = {'path': str(selected.relative_to(data_root)), 'sha256': hashlib.sha256(raw).hexdigest(),
-                         'width': size[0], 'height': size[1]}
+        sha = hashlib.sha256(raw).hexdigest()
+        rel_path = str(selected.relative_to(data_root))
+        if _source_matches_snapshot(snapshot_sources, name, rel_path, sha):
+            size = banner_fit.inspect_dimensions(raw)
+        else:
+            size = banner_fit.inspect(raw)
+        records[name] = {'path': rel_path, 'sha256': sha, 'width': size[0], 'height': size[1]}
         if keep_images:
             images[name] = raw
     return images, records, missing
 
 
-def _build_inventory(config, *, pipeline: int | None = None, keep_images: bool = True):
+def _build_inventory(config, *, pipeline: int | None = None, keep_images: bool = True, snapshot_sources=None):
     active_pipeline = banner_fit.DEFAULT_RENDERER.pipeline if pipeline is None else pipeline
     if type(active_pipeline) is not int or active_pipeline < 1:
         raise ValueError('Invalid summon renderer pipeline')
     env = config.engine_environment()
     hashes, wanted, count = _load_sources()
     index = _fallback_index(config.data, env, wanted)
-    images, records, missing = _collect_images(config.data, env, wanted, index, keep_images=keep_images)
+    images, records, missing = _collect_images(
+        config.data, env, wanted, index, keep_images=keep_images, snapshot_sources=snapshot_sources
+    )
     sources = {'documents': hashes, 'images': records, 'missing': missing, 'requested': wanted,
                'banners': count, 'pipeline': active_pipeline, 'pillow': version('Pillow')}
     fingerprint = hashlib.sha256(json.dumps(sources, sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
@@ -166,6 +183,6 @@ def collect(config, *, pipeline: int | None = None) -> Inputs:
     return _build_inventory(config, pipeline=pipeline, keep_images=True)
 
 
-def inspect(config, *, pipeline: int | None = None) -> SourceInventory:
+def inspect(config, *, pipeline: int | None = None, snapshot_sources=None) -> SourceInventory:
     """Inspect source freshness facts without retaining gacha subtrees or PNG bodies."""
-    return _build_inventory(config, pipeline=pipeline, keep_images=False)
+    return _build_inventory(config, pipeline=pipeline, keep_images=False, snapshot_sources=snapshot_sources)

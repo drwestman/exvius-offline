@@ -1056,6 +1056,24 @@ def serve_login_bonus(spec, reply_id):
     _note(f"login bonus: {month} ({why}) day {reached}/28, {len(rows)} rows + banner {LOGIN_BANNER}"
           + ("" if len(rows) == 28 else f" -- {28 - len(rows)} day(s) have no resolvable reward"))
     return spec
+def _mail_list_response(spec, plaintext):
+    """Build the read-only paginated MailListRequest (`KQHpi0D7`) reply."""
+    out = dict(spec) if isinstance(spec, dict) else {}
+    page = 1
+    for row in _request_obj(plaintext).get("t8TPs6o2") or []:
+        if isinstance(row, dict) and "uk5ZRa6E" in row:
+            try:
+                page = max(1, int(row["uk5ZRa6E"]))
+            except (TypeError, ValueError):
+                page = 1
+    # MailTopScene appends each one-based page to its native list.
+    # Its page size is 100 in getPageMailListRequest/checkConnectResult.
+    start = (page - 1) * 100
+    out["qja26wHb"] = State.player.mail_rows()[start:start + 100]
+    out["t8TPs6o2"] = State.player.mail_counters()
+    return out
+
+
 def serve_mail(spec, reply_id, plaintext):
     from engine_profile import current_profile
     if State.player is not None and current_profile().replay is not None:
@@ -1066,6 +1084,8 @@ def serve_mail(spec, reply_id, plaintext):
             out = dict(spec) if isinstance(spec, dict) else {}
             out['t8TPs6o2'] = State.player.mail_counters()
             return out
+        if reply_id == 'KQHpi0D7':
+            return _mail_list_response(spec, plaintext)
     return _serve_mail(spec, reply_id, plaintext)
 
 
@@ -1083,20 +1103,7 @@ def _serve_mail(spec, reply_id, plaintext):
         return spec
     if reply_id == "KQHpi0D7":
         State.player.deliver_free_event_units()
-        out = dict(spec) if isinstance(spec, dict) else {}
-        page = 1
-        for row in _request_obj(plaintext).get("t8TPs6o2") or []:
-            if isinstance(row, dict) and "uk5ZRa6E" in row:
-                try:
-                    page = max(1, int(row["uk5ZRa6E"]))
-                except (TypeError, ValueError):
-                    page = 1
-        # MailTopScene appends each one-based page to its native list.
-        # Its page size is 100 in getPageMailListRequest/checkConnectResult.
-        start = (page - 1) * 100
-        out["qja26wHb"] = State.player.mail_rows()[start:start + 100]
-        out["t8TPs6o2"] = State.player.mail_counters()
-        return out
+        return _mail_list_response(spec, plaintext)
     if reply_id == "XK7efER9":
         row = {}
         for group in _request_obj(plaintext).get("rStH7od8") or []:
