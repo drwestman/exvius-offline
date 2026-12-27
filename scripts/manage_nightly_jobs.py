@@ -565,6 +565,40 @@ def _disable_job(
     return ApplyResult(label=job.label, action="disabled", ok=True)
 
 
+def kickstart_job(
+    job: NightlyJob,
+    domain: str | None = None,
+    run_cmd: Callable[..., subprocess.CompletedProcess] = subprocess.run,
+) -> ApplyResult:
+    """Trigger an immediate launchctl kickstart for a loaded, enabled job (without -k)."""
+    if not (job.installed and job.loaded and not job.disabled):
+        return ApplyResult(
+            label=job.label,
+            action="refused",
+            ok=False,
+            detail=f"Cannot kickstart {job.label} ({job.status_badge}): enable and save first.",
+        )
+
+    if domain is None:
+        domain = get_domain()
+
+    proc = run_cmd(
+        ["launchctl", "kickstart", f"{domain}/{job.label}"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc.returncode != 0:
+        return ApplyResult(
+            label=job.label,
+            action="error",
+            ok=False,
+            detail=f"launchctl kickstart failed: {_cmd_error(proc, 'kickstart failed')}",
+        )
+
+    return ApplyResult(label=job.label, action="kickstarted", ok=True)
+
+
 def apply_changes(
     jobs: list[NightlyJob],
     domain: str | None = None,
@@ -678,7 +712,12 @@ def _safe_addstr(stdscr: curses.window, y: int, x: int, text: str, attr: int = 0
         pass
 
 
-def _run_tui(stdscr: curses.window, jobs: list[NightlyJob], warnings: list[str]) -> bool:
+def _run_tui(
+    stdscr: curses.window,
+    jobs: list[NightlyJob],
+    warnings: list[str],
+    kickstart_fn: Callable[[NightlyJob], ApplyResult] = kickstart_job,
+) -> bool:
     """Render the interactive TUI and return True if the user chose Save, False for Cancel."""
     try:
         curses.curs_set(0)
@@ -699,6 +738,7 @@ def _run_tui(stdscr: curses.window, jobs: list[NightlyJob], warnings: list[str])
     editing_time = False
     time_digits = ""
     edit_error = ""
+    confirming_kickstart = False
 
     while True:
         stdscr.erase()
@@ -794,12 +834,28 @@ def _run_tui(stdscr: curses.window, jobs: list[NightlyJob], warnings: list[str])
                     stdscr.move(help_y, cursor_x)
                 except curses.error:
                     pass
+        elif confirming_kickstart:
+            focused_job = jobs[job_idx]
+            _safe_addstr(
+                stdscr,
+                help_y,
+                1,
+                f"Kickstart {focused_job.label} now? [y/N]",
+                curses.A_BOLD,
+            )
+            _safe_addstr(
+                stdscr,
+                max_y - 2,
+                1,
+                "y: confirm kickstart   any other key: cancel",
+                curses.A_DIM,
+            )
         else:
             _safe_addstr(
                 stdscr,
                 help_y,
                 1,
-                "Space/Enter: toggle   t/e: edit time   Up/Down: move   Tab: Save/Cancel   s: Save   q/Esc: Cancel",
+                "Space/Enter: toggle   t/e: edit time   r: kickstart   Up/Down: move   Tab: Save/Cancel   s: Save   q/Esc: Cancel",
                 curses.A_DIM,
             )
 
@@ -847,12 +903,37 @@ def _run_tui(stdscr: curses.window, jobs: list[NightlyJob], warnings: list[str])
                 edit_error = ""
             continue
 
+        if confirming_kickstart:
+            confirming_kickstart = False
+            focused_job = jobs[job_idx]
+            if ch in (ord("y"), ord("Y")):
+                res = kickstart_fn(focused_job)
+                if res.ok:
+                    status_msg = f"Kickstarted {res.label}."
+                elif res.action == "error":
+                    status_msg = f"Kickstart failed for {res.label}: {res.detail}"
+                else:
+                    status_msg = res.detail
+            else:
+                status_msg = f"Kickstart cancelled for {focused_job.label}."
+            continue
+
         status_msg = ""
         if ch in (ord("q"), ord("Q"), 27):  # q or Esc
             return False
         if ch in (ord("s"), ord("S")):
             return True
-        if ch in (ord("t"), ord("T"), ord("e"), ord("E")):
+        if ch in (ord("r"), ord("R")):
+            if focus_area == "jobs":
+                focused_job = jobs[job_idx]
+                if not (focused_job.installed and focused_job.loaded and not focused_job.disabled):
+                    status_msg = (
+                        f"Cannot kickstart {focused_job.label} ({focused_job.status_badge}): "
+                        "enable and save first."
+                    )
+                else:
+                    confirming_kickstart = True
+        elif ch in (ord("t"), ord("T"), ord("e"), ord("E")):
             if focus_area == "jobs":
                 focused_job = jobs[job_idx]
                 if not focused_job.editable_schedule:

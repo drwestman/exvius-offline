@@ -10,10 +10,14 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from unittest import mock
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from scripts.manage_nightly_jobs import (
+    ApplyResult,
     NightlyJob,
+    _run_tui,
     append_time_digit,
     apply_changes,
     backspace_time_digits,
@@ -22,6 +26,7 @@ from scripts.manage_nightly_jobs import (
     format_schedule,
     format_summary,
     format_time_digits,
+    kickstart_job,
     parse_disabled_map,
     parse_time_digits,
     resort_jobs_preserving_focus,
@@ -622,6 +627,220 @@ class TimeInputTests(unittest.TestCase):
             new_idx = resort_jobs_preserving_focus(jobs, j3.label)
             self.assertEqual(new_idx, 0)
             self.assertEqual([j.label for j in jobs], ["com.example.three", "com.example.one", "com.example.two"])
+
+
+class KickstartJobTests(unittest.TestCase):
+    def _make_job(
+        self,
+        label: str = "com.example.nightly",
+        *,
+        installed: bool = True,
+        disabled: bool = False,
+        loaded: bool = True,
+        status_badge: str = "loaded",
+    ) -> NightlyJob:
+        return NightlyJob(
+            label=label,
+            source_plist=Path(f"/tmp/{label}.plist"),
+            installed_plist=Path(f"/tmp/installed-{label}.plist"),
+            schedule="02:00 America/New_York",
+            installed=installed,
+            disabled=disabled,
+            loaded=loaded,
+            initial=installed and loaded and not disabled,
+            desired=installed and loaded and not disabled,
+            status_badge=status_badge,
+            initial_time=(2, 0),
+            desired_time=(2, 0),
+            editable_schedule=True,
+        )
+
+    def test_kickstart_loaded_job_invokes_launchctl_without_k(self) -> None:
+        job = self._make_job()
+        calls: list[list[str]] = []
+
+        def fake_run(cmd, **_kwargs):
+            calls.append(cmd)
+            return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+
+        res = kickstart_job(job, domain="gui/501", run_cmd=fake_run)
+        self.assertTrue(res.ok)
+        self.assertEqual(res.label, job.label)
+        self.assertEqual(res.action, "kickstarted")
+        self.assertEqual(calls, [["launchctl", "kickstart", "gui/501/com.example.nightly"]])
+
+    def test_kickstart_refuses_non_ready_jobs(self) -> None:
+        cases = [
+            ("not installed", False, False, False),
+            ("disabled", True, True, False),
+            ("unloaded", True, False, False),
+            ("disabled, loaded", True, True, True),
+        ]
+        for badge, installed, disabled, loaded in cases:
+            with self.subTest(badge=badge):
+                job = self._make_job(
+                    installed=installed,
+                    disabled=disabled,
+                    loaded=loaded,
+                    status_badge=badge,
+                )
+                calls: list[list[str]] = []
+
+                def fake_run(cmd, **_kwargs):
+                    calls.append(cmd)
+                    return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+
+                res = kickstart_job(job, domain="gui/501", run_cmd=fake_run)
+                self.assertFalse(res.ok)
+                self.assertIn("enable and save first", res.detail)
+                self.assertIn(badge, res.detail)
+                self.assertEqual(calls, [])
+
+    def test_kickstart_propagates_launchctl_error(self) -> None:
+        job = self._make_job()
+
+        def fake_run(cmd, **_kwargs):
+            return subprocess.CompletedProcess(cmd, 113, stdout="", stderr="Could not find service")
+
+        res = kickstart_job(job, domain="gui/501", run_cmd=fake_run)
+        self.assertFalse(res.ok)
+        self.assertEqual(res.action, "error")
+        self.assertIn("launchctl kickstart failed", res.detail)
+        self.assertIn("Could not find service", res.detail)
+
+
+class _FakeWindow:
+    def __init__(self, keys: list[int], max_y: int = 24, max_x: int = 120) -> None:
+        self._keys = list(keys)
+        self._max_y = max_y
+        self._max_x = max_x
+        self.rendered_frames: list[list[str]] = []
+        self._current_frame: list[str] = []
+
+    def keypad(self, _flag: bool) -> None:
+        pass
+
+    def erase(self) -> None:
+        self._current_frame = []
+
+    def getmaxyx(self) -> tuple[int, int]:
+        return (self._max_y, self._max_x)
+
+    def addnstr(self, _y: int, _x: int, text: str, n: int, _attr: int = 0) -> None:
+        self._current_frame.append(text[:n])
+
+    def move(self, _y: int, _x: int) -> None:
+        pass
+
+    def refresh(self) -> None:
+        self.rendered_frames.append(list(self._current_frame))
+
+    def getch(self) -> int:
+        if not self._keys:
+            return ord("q")
+        return self._keys.pop(0)
+
+
+class TuiKickstartTests(unittest.TestCase):
+    def _make_job(
+        self,
+        label: str = "com.example.nightly",
+        *,
+        installed: bool = True,
+        disabled: bool = False,
+        loaded: bool = True,
+        status_badge: str = "loaded",
+    ) -> NightlyJob:
+        return NightlyJob(
+            label=label,
+            source_plist=Path(f"/tmp/{label}.plist"),
+            installed_plist=Path(f"/tmp/installed-{label}.plist"),
+            schedule="02:00 America/New_York",
+            installed=installed,
+            disabled=disabled,
+            loaded=loaded,
+            initial=installed and loaded and not disabled,
+            desired=installed and loaded and not disabled,
+            status_badge=status_badge,
+            initial_time=(2, 0),
+            desired_time=(2, 0),
+            editable_schedule=True,
+        )
+
+    def _run_fake_tui(self, keys: list[int], jobs: list[NightlyJob], kickstart_fn):
+        win = _FakeWindow(keys)
+        with (
+            mock.patch("scripts.manage_nightly_jobs.curses.curs_set"),
+            mock.patch("scripts.manage_nightly_jobs.curses.has_colors", return_value=False),
+        ):
+            should_save = _run_tui(win, jobs, [], kickstart_fn=kickstart_fn)
+        return should_save, win
+
+    def test_confirm_kickstart_invokes_callback_and_preserves_unsaved_edits(self) -> None:
+        job = self._make_job()
+        calls: list[str] = []
+
+        def fake_kickstart(target: NightlyJob) -> ApplyResult:
+            calls.append(target.label)
+            return ApplyResult(label=target.label, action="kickstarted", ok=True)
+
+        # Toggle job (dirty), press r, confirm with y, then quit with q
+        should_save, win = self._run_fake_tui([ord(" "), ord("r"), ord("y"), ord("q")], [job], fake_kickstart)
+        self.assertFalse(should_save)
+        self.assertEqual(calls, ["com.example.nightly"])
+        self.assertTrue(job.is_dirty)
+        self.assertFalse(job.desired)
+        prompt_text = "\n".join(win.rendered_frames[2])
+        self.assertIn("Kickstart com.example.nightly now? [y/N]", prompt_text)
+        post_text = "\n".join(win.rendered_frames[3])
+        self.assertIn("Kickstarted com.example.nightly.", post_text)
+        self.assertIn("r: kickstart", post_text)
+
+    def test_decline_kickstart_cancels_without_calling_callback(self) -> None:
+        for cancel_key in (ord("n"), ord("\n"), 27):
+            with self.subTest(cancel_key=cancel_key):
+                job = self._make_job()
+                calls: list[str] = []
+
+                def fake_kickstart(target: NightlyJob) -> ApplyResult:
+                    calls.append(target.label)
+                    return ApplyResult(label=target.label, action="kickstarted", ok=True)
+
+                should_save, win = self._run_fake_tui([ord("r"), cancel_key, ord("q")], [job], fake_kickstart)
+                self.assertFalse(should_save)
+                self.assertEqual(calls, [])
+                post_text = "\n".join(win.rendered_frames[2])
+                self.assertIn("Kickstart cancelled for com.example.nightly.", post_text)
+
+    def test_refuses_non_ready_job_without_prompt_or_callback(self) -> None:
+        job = self._make_job(installed=True, disabled=True, loaded=False, status_badge="disabled")
+        calls: list[str] = []
+
+        def fake_kickstart(target: NightlyJob) -> ApplyResult:
+            calls.append(target.label)
+            return ApplyResult(label=target.label, action="kickstarted", ok=True)
+
+        should_save, win = self._run_fake_tui([ord("r"), ord("y"), ord("q")], [job], fake_kickstart)
+        self.assertFalse(should_save)
+        self.assertEqual(calls, [])
+        notice_text = "\n".join(win.rendered_frames[1])
+        self.assertIn("Cannot kickstart com.example.nightly (disabled): enable and save first.", notice_text)
+
+    def test_surfaces_kickstart_failure_in_status_line(self) -> None:
+        job = self._make_job()
+
+        def fake_kickstart(target: NightlyJob) -> ApplyResult:
+            return ApplyResult(
+                label=target.label,
+                action="error",
+                ok=False,
+                detail="launchctl kickstart failed: service not found",
+            )
+
+        should_save, win = self._run_fake_tui([ord("r"), ord("Y"), ord("q")], [job], fake_kickstart)
+        self.assertFalse(should_save)
+        post_text = "\n".join(win.rendered_frames[2])
+        self.assertIn("Kickstart failed for com.example.nightly: launchctl kickstart failed: service not found", post_text)
 
 
 if __name__ == "__main__":
