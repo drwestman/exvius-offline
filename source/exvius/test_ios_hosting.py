@@ -425,8 +425,9 @@ finally:engine.close()
             (static / relative).mkdir(parents=True, exist_ok=True)
         engine_fixture.IosServerBehavior.write_masters(self, static / 'mst_decoded')
         done = self.child('''
-import sys
+import os, sys
 from pathlib import Path
+os.environ['EXVIUS_FREE_EVENT_UNITS'] = '0'
 sys.path[:0]=sys.argv[1:3]
 from ios_server.config import Configuration
 from ios_server.engine import Engine

@@ -1,11 +1,15 @@
 """BDD for iOS weekly/replay delivery and native inbox command persistence."""
 import copy
 from datetime import date, datetime, timedelta, timezone
+from json import dumps as json_dumps
 import os
+from pathlib import Path
+import tempfile
 import unittest
 from unittest.mock import patch
 
 import test_ios_summons as harness
+import revival_free_event_units as free_units
 import revival_mail_rewards as rewards
 
 NOW = harness.NOW
@@ -112,6 +116,106 @@ class MailRewardPolicyBehavior(unittest.TestCase):
         data['mailbox'] = before['mailbox']
         with self.assertRaisesRegex(ValueError, 'delivery ledger'):
             rewards.plan(data, NOW)
+
+    def test_given_free_event_unit_settings_when_initialized_then_default_enabled_and_accept_v1_omitted_key(self):
+        data = self.data()
+        self.assertTrue(data['ios_mail_rewards']['settings']['free_event_units'])
+        self.assertTrue(free_units.is_enabled(data))
+        disabled = harness.campaign()
+        rewards.initialize(disabled, environ={'EXVIUS_FREE_EVENT_UNITS': '0'})
+        self.assertFalse(disabled['ios_mail_rewards']['settings']['free_event_units'])
+        self.assertFalse(free_units.is_enabled(disabled))
+        self.assertEqual(free_units.plan(disabled), ())
+        legacy_v1 = self.data()
+        legacy_v1['ios_mail_rewards']['settings'].pop('free_event_units')
+        before = copy.deepcopy(legacy_v1)
+        with patch.dict(os.environ, {'EXVIUS_FREE_EVENT_UNITS': '0'}):
+            self.assertIsNotNone(rewards.read_state(legacy_v1))
+            self.assertTrue(free_units.is_enabled(legacy_v1))
+            self.assertEqual(len(free_units.plan(legacy_v1)), len(free_units.catalogue()))
+        self.assertEqual(legacy_v1, before)
+        bad = self.data()
+        bad['ios_mail_rewards']['settings']['free_event_units'] = 'yes'
+        with self.assertRaisesRegex(ValueError, 'Invalid iOS mail'):
+            rewards.read_state(bad)
+
+    def test_given_free_event_unit_catalogue_when_validated_then_require_canonical_string_ids_and_uniqueness(self):
+        shipped = free_units.catalogue()
+        self.assertEqual(len(shipped), 88)
+        self.assertIsInstance(shipped[0], free_units.FreeEventUnitEntry)
+        row = {'unit': '100000102', 'root': '100000102', 'name': 'Unit A', 'mail_id': '9800100000102'}
+        bad_docs = (
+            '[]',
+            '{"units":[]}',
+            '{"units":["bad"]}',
+            json_dumps({'units': [dict(row, mail_id=9800100000102)]}),
+            json_dumps({'units': [dict(row, mail_id='09800100000102')]}),
+            json_dumps({'units': [dict(row, unit='0100000102')]}),
+            json_dumps({'units': [dict(row, root='0')]}),
+            json_dumps({'units': [dict(row, name='')]}),
+            json_dumps({'units': [row, dict(row, mail_id='9800100000103')]}),
+            json_dumps({'units': [row, dict(row, unit='100000202', root='100000202')]}),
+        )
+        with tempfile.TemporaryDirectory() as folder:
+            for idx, text in enumerate(bad_docs):
+                path = Path(folder) / f'bad_{idx}.json'
+                path.write_text(text, encoding='utf-8')
+                with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'free event unit metadata'):
+                    free_units.catalogue(path=path)
+
+    def test_given_free_event_unit_receipts_when_malformed_or_present_then_validate_even_if_uninitialized(self):
+        for bad in ([], {'': True}, {'0123': True}, {'0': True}, {'100000102': 1}):
+            uninit = harness.campaign()
+            uninit['exvius_free_event_units'] = bad
+            before = copy.deepcopy(uninit)
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, 'free event unit receipts'):
+                free_units.plan(uninit)
+            self.assertEqual(uninit, before)
+        data = self.data()
+        entries = (
+            free_units.FreeEventUnitEntry('100000102', '100000102', 'A', '9800100000102'),
+            free_units.FreeEventUnitEntry('100000202', '100000202', 'B', '9800100000202'),
+        )
+        data['exvius_free_event_units'] = {'100000102': True}
+        before = copy.deepcopy(data)
+        self.assertEqual([e.root for e in free_units.plan(data, entries=entries)], ['100000202'])
+        self.assertEqual(data, before)
+
+    def test_given_injected_free_event_channel_when_staged_then_validate_without_globals_or_io(self):
+        from revival_mail_commands import FreeEventUnitChannel
+        entry = free_units.FreeEventUnitEntry('100000102', '100000102', 'Rain', '9800100000102')
+        class _FakeCandidate:
+            def __init__(self):
+                self.data = {}
+                self.delivered = []
+                self.dirty = False
+            def _can_credit(self, row):
+                return row == {'kind': 10, 'id': 100000102, 'count': 1}
+            def deliver_mail(self, title, items, **kwargs):
+                rec = {'title': title, 'items': items, **kwargs}
+                self.delivered.append(rec)
+                return rec
+        channel = FreeEventUnitChannel(
+            catalogue_loader=lambda: (entry,),
+            unit_lookup=lambda uid: {'woghJa61': uid, 'I3SKJ4q0': '0'},
+            item_serializer=lambda items: '10:100000102:1',
+        )
+        candidate = _FakeCandidate()
+        occupied = set()
+        channel.stage(candidate, (entry,), occupied, NOW)
+        self.assertEqual(len(candidate.delivered), 1)
+        self.assertEqual(candidate.delivered[0]['mail_id'], '9800100000102')
+        self.assertEqual(candidate.delivered[0]['send_date'], NOW.strftime('%Y-%m-%d %H:%M:%S'))
+        self.assertNotIn('ios_reward_key', candidate.delivered[0])
+        self.assertTrue(candidate.data['exvius_free_event_units']['100000102'])
+        self.assertIn('9800100000102', occupied)
+        # Empty grants skip master lookup entirely even if lookup raises.
+        guarded = FreeEventUnitChannel(
+            catalogue_loader=lambda: (_ for _ in ()).throw(AssertionError('should not load')),
+            unit_lookup=lambda uid: (_ for _ in ()).throw(AssertionError('should not lookup')),
+            item_serializer=lambda items: '',
+        )
+        guarded.stage(candidate, (), occupied, NOW)
 
 
 class MailRewardIntegration(unittest.TestCase):
@@ -345,6 +449,216 @@ except ValueError:
 else:
     raise AssertionError('corrupt ledger accepted')
 assert config.state_file.read_bytes() == saved
+''')
+
+    def _run_free_event_engine(self, body, *, include_units=True, env=None):
+        static, _ = self.prepared_data()
+        masters = static / 'mst_decoded'
+        self.write_masters(masters)
+        if include_units:
+            with (masters / 'F_UNIT_MST.ndjson').open('a', encoding='utf-8') as fh:
+                for entry in free_units.catalogue():
+                    fh.write('\n' + json_dumps({
+                        '3HriTp6B': entry.unit,
+                        'woghJa61': entry.root,
+                        'I3SKJ4q0': '0',
+                        '5Y5mJ6vN': entry.name,
+                        '23F6M4kG': '5',
+                        '84y6d5K9': '5',
+                        'S8hW9vT2': '100',
+                    }))
+        script = '''
+import sys, copy, json
+from pathlib import Path
+from datetime import datetime, timedelta, timezone
+from unittest.mock import patch
+sys.path[:0] = sys.argv[1:3]
+sys.path.insert(0, str(Path(sys.argv[1]) / 'exvius'))
+from ios_server.config import Configuration
+from ios_server.engine import Engine
+from local_game import LocalGame
+import ffbe_crypto as crypto
+import revival_mail_rewards as rewards
+import revival_free_event_units as free_units
+from test_ios_summons import NOW
+config = Configuration(Path(sys.argv[3]), Path(sys.argv[4]))
+engine = Engine(config)
+server = engine.initialize()
+endpoints = json.loads((Path(sys.argv[2]) / 'endpoints.json').read_text())['by_class']
+def request(name, payload=None, *, allow_empty=False):
+    endpoint = endpoints[name]
+    key = crypto.key16(endpoint['encode_key'])
+    envelope = {'TEAYk6R1': {'z5hB3P01': endpoint['request_id'], 'ytHoz4E2': '1', '9K0Pzcpd': '1167'},
+                't7n6cVWf': {'qrVcDe48': crypto.cbc_encrypt(key, json.dumps(payload or {}).encode(), double_pad=True)}}
+    response = LocalGame.request(engine, 'POST', endpoint['url'], json.dumps(envelope))
+    assert response.status == 200, (response.status, response.body)
+    encoded = json.loads(response.body)['t7n6cVWf']['qrVcDe48']
+    if not encoded:
+        assert allow_empty, response.body
+        return None
+    raw = crypto.cbc_decrypt(key, encoded)
+    if raw and 1 <= raw[-1] <= 16 and raw[-raw[-1]:] == bytes([raw[-1]]) * raw[-1]:
+        raw = raw[:-raw[-1]]
+    return json.loads(raw)
+try:
+    with patch('revival_campaign.datetime') as dt, patch('revival_mail_rewards.clock', return_value=NOW), patch('revival_daily.clock', return_value=NOW):
+        dt.now.return_value = NOW
+        request('InitializeRequest')
+    player = server.State.player
+''' + '\n'.join('    ' + line for line in body.splitlines()) + '''
+finally:
+    engine.close()
+'''
+        result = self.child(script, str(self.config.root), str(self.config.data), env=env)
+        self.assertEqual(result.returncode, 0, result.stdout[-7000:] + result.stderr)
+
+    def test_given_free_event_units_when_synced_then_deliver_once_and_allow_subsequent_weekly_sync(self):
+        self._run_free_event_engine('''
+from player_state import PlayerState
+from ios_server.queries import status, doctor, rotation
+entries = free_units.catalogue()
+receipts = player.data['exvius_free_event_units']
+assert len(receipts) == len(entries)
+assert all(receipts[e.root] is True for e in entries)
+fe_mails = [m for m in player.mailbox if m['mail_id'] in {e.mail_id for e in entries}]
+assert len(fe_mails) == len(entries)
+assert all('ios_reward_key' not in m for m in fe_mails)
+assert all(m['send_date'] == NOW.strftime('%Y-%m-%d %H:%M:%S') for m in fe_mails)
+# MailListRequest pagination and diagnostics stay strictly read-only.
+before, saved = copy.deepcopy(player.data), config.state_file.read_bytes()
+page1 = request('MailListRequest', {'t8TPs6o2': [{'uk5ZRa6E': '1'}]})
+assert len(page1['qja26wHb']) == len(player.mailbox)
+assert player.data == before and config.state_file.read_bytes() == saved
+assert not status(config).get('error')
+assert doctor(config)['free_event_unit_count'] == len(entries)
+rotation(config, now=NOW)
+assert config.state_file.read_bytes() == saved
+# Unclaimed delivered free-event mails must NOT block subsequent weekly/replay sync.
+with patch.object(rewards, 'clock', return_value=NOW + timedelta(weeks=1)):
+    request('RoutineHomeUpdateRequest')
+assert len([m for m in player.mailbox if m['title'] == 'Weekly Summon Gift']) == 2
+# Claim, delete, reload, and re-sync: unit is credited once and never reissued.
+sample = entries[0]
+before_roster = len(player.data['roster'])
+request('MailReceiptRequest', {'rStH7od8': [{'gSEN0jb7': '1', 'Qe02W7rX': sample.mail_id + ':2'}]})
+assert len(player.data['roster']) == before_roster + 1
+request('MailReceiptRequest', {'rStH7od8': [{'gSEN0jb7': '3'}]})
+assert sample.mail_id not in {m['mail_id'] for m in player.mailbox}
+player.data = PlayerState.load(str(config.state_file)).data
+with patch.object(rewards, 'clock', return_value=NOW + timedelta(weeks=2)):
+    request('RoutineHomeUpdateRequest')
+assert sample.mail_id not in {m['mail_id'] for m in player.mailbox}
+assert len(player.data['roster']) == before_roster + 1
+''')
+
+    def test_given_existing_v1_save_without_setting_when_synced_then_deliver_without_mutating_ledger_settings(self):
+        self._run_free_event_engine('''
+player.data['ios_mail_rewards']['settings'].pop('free_event_units')
+player.data.pop('exvius_free_event_units', None)
+fe_ids = {e.mail_id for e in free_units.catalogue()}
+player.data['mailbox'] = [m for m in player.mailbox if m['mail_id'] not in fe_ids]
+prior_issued = copy.deepcopy(player.data['ios_mail_rewards']['issued'])
+player.dirty = True
+player.save(str(config.state_file))
+with patch.object(rewards, 'clock', return_value=NOW):
+    request('RoutineHomeUpdateRequest')
+assert 'free_event_units' not in player.data['ios_mail_rewards']['settings']
+assert player.data['ios_mail_rewards']['issued'] == prior_issued
+assert len(player.data['exvius_free_event_units']) == len(fe_ids)
+''')
+
+    def test_given_invalid_unit_collision_or_save_failure_when_syncing_then_rollback_atomically(self):
+        self._run_free_event_engine('''
+from revival_mail_commands import FreeEventUnitChannel, RewardMailChannel, synchronize
+fe_ids = {e.mail_id for e in free_units.catalogue()}
+player.data['mailbox'] = [m for m in player.mailbox if m['mail_id'] not in fe_ids]
+player.data.pop('exvius_free_event_units', None)
+player.dirty = True
+player.save(str(config.state_file))
+entry = free_units.catalogue()[0]
+before, saved = copy.deepcopy(player.data), config.state_file.read_bytes()
+for bad_master in (None, {'woghJa61': entry.root, 'I3SKJ4q0': '1'}, {'woghJa61': '999999', 'I3SKJ4q0': '0'}):
+    ch = FreeEventUnitChannel(catalogue_loader=lambda: (entry,), unit_lookup=lambda _u, m=bad_master: m)
+    try:
+        synchronize(server.State, config.state_file, now=NOW + timedelta(weeks=1), channels=(RewardMailChannel(), ch))
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('invalid free event unit accepted')
+    assert player.data == before and config.state_file.read_bytes() == saved
+# Save failure rolls back both reward and free-event channels.
+with patch.object(type(player), 'save', return_value=False):
+    try:
+        synchronize(server.State, config.state_file, now=NOW + timedelta(weeks=1))
+    except OSError:
+        pass
+    else:
+        raise AssertionError('save failure hidden')
+assert player.data == before and config.state_file.read_bytes() == saved
+# Undelivered mail_id colliding with an existing inbox entry fails and rolls back.
+player.deliver_mail('Blocker', [], mail_id=entry.mail_id)
+player.dirty = True
+player.save(str(config.state_file))
+before_col, saved_col = copy.deepcopy(player.data), config.state_file.read_bytes()
+try:
+    synchronize(server.State, config.state_file, now=NOW + timedelta(weeks=1))
+except ValueError:
+    pass
+else:
+    raise AssertionError('colliding mail_id accepted')
+assert player.data == before_col and config.state_file.read_bytes() == saved_col
+''')
+
+    def test_given_disabled_or_non_live_campaign_when_syncing_then_grant_no_free_event_units(self):
+        self._run_free_event_engine('''
+from revival_mail_commands import synchronize
+assert not player.data['ios_mail_rewards']['settings']['free_event_units']
+assert 'exvius_free_event_units' not in player.data
+before, saved = copy.deepcopy(player.data), config.state_file.read_bytes()
+for mode in ('frozen', 'ephemeral'):
+    player.mode = mode
+    assert not synchronize(server.State, config.state_file, now=NOW + timedelta(weeks=1))
+    assert player.data == before and config.state_file.read_bytes() == saved
+player.mode = 'live'
+''', include_units=False, env={'EXVIUS_FREE_EVENT_UNITS': '0'})
+
+    def test_given_corrupt_free_event_receipts_or_catalogue_when_diagnosed_then_report_read_only(self):
+        self._run_free_event_engine('''
+from ios_server.queries import status, doctor, rotation
+# Corrupt receipts on initialized save.
+player.data['exvius_free_event_units'] = {'0123': True}
+player.dirty = True
+player.save(str(config.state_file))
+saved = config.state_file.read_bytes()
+assert 'error' in status(config)
+assert not doctor(config)['ok']
+try:
+    rotation(config, now=NOW)
+except ValueError:
+    pass
+else:
+    raise AssertionError('corrupt receipts accepted')
+assert config.state_file.read_bytes() == saved
+# Corrupt receipts on uninitialized save.
+player.data.pop('ios_mail_rewards', None)
+player.data.pop('ios_revival', None)
+player.save(str(config.state_file))
+saved_uninit = config.state_file.read_bytes()
+assert 'error' in status(config)
+assert not doctor(config)['ok']
+assert config.state_file.read_bytes() == saved_uninit
+# Corrupt catalogue reported by doctor read-only without masking save errors.
+with patch.object(free_units, 'catalogue', side_effect=ValueError('Invalid pinned free event unit metadata: bad')):
+    report = doctor(config)
+    assert not report['ok'] and 'Invalid iOS' in report['error'], report
+player.data.pop('exvius_free_event_units', None)
+player.data['mailbox'] = [m for m in player.mailbox if 'ios_reward_key' not in m]
+player.save(str(config.state_file))
+saved_clean = config.state_file.read_bytes()
+with patch.object(free_units, 'catalogue', side_effect=ValueError('Invalid pinned free event unit metadata: bad')):
+    report = doctor(config)
+    assert not report['ok'] and 'free event unit metadata' in report['error'], report
+assert config.state_file.read_bytes() == saved_clean
 ''')
 
 

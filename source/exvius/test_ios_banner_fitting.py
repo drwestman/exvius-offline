@@ -661,6 +661,8 @@ from contextlib import redirect_stdout
 sys.path[:0]=sys.argv[1:3]
 from ios_server import banner_inputs
 from ios_server.cli import main
+import os
+os.environ['EXVIUS_FREE_EVENT_UNITS']='0'
 banner_inputs.HERE=Path(sys.argv[5])
 for command in ('prepare-banners','verify-banners','prepare-banners'):
     out=io.StringIO()
@@ -815,6 +817,8 @@ sys.path.insert(0,str(Path(sys.argv[1])/'exvius'))
 from ios_server.config import Configuration
 from ios_server.engine import Engine
 from ios_server import banner_inputs, vortex_art
+import os
+os.environ['EXVIUS_FREE_EVENT_UNITS']='0'
 banner_inputs.HERE=Path(sys.argv[5])
 vortex_art.HERE=Path(sys.argv[5])
 config=Configuration(Path(sys.argv[3]),Path(sys.argv[4]))

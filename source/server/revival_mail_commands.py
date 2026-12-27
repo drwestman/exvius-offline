@@ -1,45 +1,132 @@
 """Explicit iOS inbox commands; invoke under the canonical engine's STATE_LOCK."""
 import copy
 from datetime import timezone
+from typing import Protocol
 
 from engine_profile import current_profile
+from replay_calendar import read_anchor
+import revival_free_event_units as free_units
 import revival_mail_rewards as policy
 
 SYNC_REPLIES = frozenset({'75fYdNxq', 'Daud71Hn'})  # Initialize and RoutineHomeUpdate.
 
 
-def synchronize(state, state_file, *, now=None):
+class MailChannel(Protocol):
+    """Narrow protocol for an explicit, atomically staged iOS mail channel."""
+
+    def plan(self, data, now) -> tuple: ...
+
+    def stage(self, candidate, grants: tuple, occupied: set[str], now) -> None: ...
+
+
+class RewardMailChannel:
+    """Weekly summon gift and historical replay reward mail channel."""
+
+    def plan(self, data, now) -> tuple:
+        return policy.plan(data, now)
+
+    def stage(self, candidate, grants: tuple, occupied: set[str], now) -> None:
+        if not grants:
+            return
+        ledger = candidate.data[policy.STATE_KEY]
+        from player_state import _mail_item_string
+        send_date = now.astimezone(timezone.utc).strftime('%Y-%m-%d %H:%M:%S')
+        for grant in grants:
+            rows = [dict(zip(('kind', 'id', 'count'), item)) for item in grant.items]
+            if not rows or any(not candidate._can_credit(row) or not _mail_item_string([
+                    {'item_type': row['kind'], 'item_id': row['id'], 'count': row['count']}]) for row in rows):
+                raise ValueError(f'The iOS gift {grant.key} has unsupported attachments; delivery was not recorded.')
+            mid = ledger['next_id']
+            while str(mid) in occupied:
+                mid -= 1
+            if mid <= policy.ID_BOTTOM:
+                raise ValueError('The iOS reward inbox ID range is exhausted.')
+            delivered = candidate.deliver_mail(
+                grant.title, grant.items, mail_id=str(mid), message=grant.message,
+                icon_type=2, attach_type=1, send_date=send_date)
+            if delivered is None:
+                raise ValueError(f'The iOS gift {grant.key} could not be delivered.')
+            delivered['ios_reward_key'] = grant.key
+            ledger['issued'][grant.key] = str(mid)
+            ledger['next_id'] = mid - 1
+            if grant.key.startswith('weekly:'):
+                ledger['weekly_last'] = int(grant.key.split(':')[1])
+            occupied.add(str(mid))
+
+
+class FreeEventUnitChannel:
+    """Verified free event unit mail channel with durable per-root receipts."""
+
+    def __init__(self, *, catalogue_loader=free_units.catalogue, unit_lookup=None, item_serializer=None):
+        self._catalogue_loader = catalogue_loader
+        self._unit_lookup = unit_lookup
+        self._item_serializer = item_serializer
+
+    def plan(self, data, now) -> tuple:
+        receipts = free_units.read_receipts(data)
+        if not free_units.is_enabled(data) or read_anchor(data) is None:
+            return ()
+        return tuple(entry for entry in self._catalogue_loader() if not receipts.get(entry.root))
+
+    def stage(self, candidate, grants: tuple, occupied: set[str], now) -> None:
+        if not grants:
+            return
+        if self._unit_lookup is None or self._item_serializer is None:
+            from player_state import unit_mst, _mail_item_string
+            unit_lookup = unit_mst if self._unit_lookup is None else self._unit_lookup
+            item_serializer = _mail_item_string if self._item_serializer is None else self._item_serializer
+        else:
+            unit_lookup = self._unit_lookup
+            item_serializer = self._item_serializer
+        for entry in self._catalogue_loader():
+            master = unit_lookup(entry.unit)
+            if not master or str(master.get('I3SKJ4q0')) == '1' or str(master.get('woghJa61')) != entry.root:
+                raise ValueError(f'Invalid free event unit definition for {entry.unit}.')
+            reward = {'kind': 10, 'id': int(entry.unit), 'count': 1}
+            if not candidate._can_credit(reward) or not item_serializer([
+                    {'item_type': 10, 'item_id': int(entry.unit), 'count': 1}]):
+                raise ValueError(
+                    f'The iOS free event unit {entry.unit} has unsupported attachments; delivery was not recorded.')
+        send_date = now.astimezone(timezone.utc).strftime('%Y-%m-%d %H:%M:%S')
+        receipts = candidate.data.setdefault(free_units.RECEIPTS_KEY, {})
+        for entry in grants:
+            if entry.mail_id in occupied:
+                raise ValueError(
+                    f'The iOS free event unit mail ID {entry.mail_id} collides with an existing inbox entry.')
+            delivered = candidate.deliver_mail(
+                free_units.TITLE_PREFIX + entry.name,
+                [(10, int(entry.unit), 1)],
+                mail_id=entry.mail_id,
+                message=free_units.MESSAGE,
+                icon_type=free_units.ICON_TYPE,
+                attach_type=free_units.ATTACH_TYPE,
+                send_date=send_date,
+            )
+            if delivered is None:
+                raise ValueError(f'The iOS free event unit {entry.unit} could not be delivered.')
+            receipts[entry.root] = True
+            occupied.add(entry.mail_id)
+            candidate.dirty = True
+
+
+DEFAULT_CHANNELS: tuple[MailChannel, ...] = (RewardMailChannel(), FreeEventUnitChannel())
+
+
+def synchronize(state, state_file, *, now=None, channels=None):
     player = state.player
     if player is None or player.mode != 'live':
         return False
     now = now if now is not None else policy.clock()
-    due = policy.plan(player.data, now)
-    if not due:
+    active_channels = DEFAULT_CHANNELS if channels is None else channels
+    planned = [(channel, channel.plan(player.data, now)) for channel in active_channels]
+    if not any(grants for _channel, grants in planned):
         return False
     candidate = copy.deepcopy(player)
-    ledger = candidate.data[policy.STATE_KEY]
-    occupied = {str(row['mail_id']) for row in candidate.mailbox} | set(ledger['issued'].values())
-    from player_state import _mail_item_string
-    for grant in due:
-        rows = [dict(zip(('kind', 'id', 'count'), item)) for item in grant.items]
-        if not rows or any(not candidate._can_credit(row) or not _mail_item_string([
-                {'item_type': row['kind'], 'item_id': row['id'], 'count': row['count']}]) for row in rows):
-            raise ValueError(f'The iOS gift {grant.key} has unsupported attachments; delivery was not recorded.')
-        mid = ledger['next_id']
-        while str(mid) in occupied:
-            mid -= 1
-        if mid <= policy.ID_BOTTOM:
-            raise ValueError('The iOS reward inbox ID range is exhausted.')
-        delivered = candidate.deliver_mail(grant.title, grant.items, mail_id=str(mid), message=grant.message,
-            icon_type=2, attach_type=1, send_date=now.astimezone(timezone.utc).strftime('%Y-%m-%d %H:%M:%S'))
-        if delivered is None:
-            raise ValueError(f'The iOS gift {grant.key} could not be delivered.')
-        delivered['ios_reward_key'] = grant.key
-        ledger['issued'][grant.key] = str(mid)
-        ledger['next_id'] = mid - 1
-        if grant.key.startswith('weekly:'):
-            ledger['weekly_last'] = int(grant.key.split(':')[1])
-        occupied.add(str(mid))
+    issued = candidate.data.get(policy.STATE_KEY, {}).get('issued', {})
+    occupied = {str(row['mail_id']) for row in candidate.mailbox} | set(issued.values())
+    for channel, grants in planned:
+        if grants:
+            channel.stage(candidate, grants, occupied, now)
     if not candidate.save(str(state_file)):
         raise OSError('The iOS reward delivery could not be saved; the previous inbox is preserved.')
     player.data, player.dirty = candidate.data, candidate.dirty
@@ -59,6 +146,7 @@ def receipt(spec, plaintext):
     from ffbe_player import _serve_mail
     player = State.player
     policy.read_state(player.data)
+    free_units.read_receipts(player.data)
     if player.mode == 'frozen':
         return _serve_mail(spec, 'XK7efER9', plaintext)
     if player.mode != 'live':

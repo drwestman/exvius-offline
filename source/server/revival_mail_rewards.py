@@ -18,6 +18,8 @@ from replay_calendar import preview, read_anchor, rotation_week
 ID_TOP = 940000000000
 ID_BOTTOM = 939000000000
 STATE_KEY = 'ios_mail_rewards'
+REQUIRED_SETTINGS = frozenset({'weekly_gift', 'replay_mails'})
+OPTIONAL_SETTINGS = frozenset({'free_event_units'})
 
 
 def clock():
@@ -92,7 +94,10 @@ def read_state(data):
         if type(state['version']) is not int or state['version'] != 1:
             raise ValueError('unsupported version')
         settings = state['settings']
-        if set(settings) != {'weekly_gift', 'replay_mails'} or type(settings['replay_mails']) is not bool:
+        if (not isinstance(settings, dict)
+                or not REQUIRED_SETTINGS <= set(settings) <= (REQUIRED_SETTINGS | OPTIONAL_SETTINGS)
+                or type(settings['replay_mails']) is not bool
+                or ('free_event_units' in settings and type(settings['free_event_units']) is not bool)):
             raise ValueError('invalid settings')
         _items(settings['weekly_gift'])
         if type(state['next_id']) is not int or not ID_BOTTOM <= state['next_id'] <= ID_TOP:
@@ -122,11 +127,12 @@ def read_state(data):
         raise ValueError(f'Invalid iOS mail rewards: {exc}') from exc
 
 
-def initialize(data):
+def initialize(data, *, environ=None):
     """Configure a candidate once. No delivery, masters, engine imports or I/O."""
     if read_state(data) is not None:
         return False
-    text = os.environ.get('EXVIUS_WEEKLY_GIFT', '23:50:10,23:70:1')
+    env = os.environ if environ is None else environ
+    text = env.get('EXVIUS_WEEKLY_GIFT', '23:50:10,23:70:1')
     try:
         raw = []
         for entry in filter(None, text.split(',')):
@@ -138,7 +144,8 @@ def initialize(data):
     except ValueError as exc:
         raise ValueError(f'Invalid iOS weekly gift: {exc}') from exc
     data[STATE_KEY] = {'version': 1, 'settings': {'weekly_gift': [list(row) for row in items],
-                         'replay_mails': os.environ.get('EXVIUS_REPLAY_MAILS', '1') == '1'},
+                         'replay_mails': env.get('EXVIUS_REPLAY_MAILS', '1') == '1',
+                         'free_event_units': env.get('EXVIUS_FREE_EVENT_UNITS', '1') == '1'},
                        'weekly_last': None, 'issued': {}, 'next_id': ID_TOP}
     return True
 

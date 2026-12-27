@@ -441,7 +441,8 @@ try:
 finally:
     engine.close()
 '''
-        result = self.child(script, str(self.config.root), str(self.config.data))
+        result = self.child(script, str(self.config.root), str(self.config.data),
+                            env={'EXVIUS_FREE_EVENT_UNITS': '0'})
         self.assertEqual(result.returncode, 0, result.stdout[-7000:] + result.stderr)
 
     def test_given_encrypted_catalogue_when_rollover_then_new_list_and_stale_purchase_preserves_save(self):

@@ -52,13 +52,20 @@ repair.
 #### Scenario: Claim, delete, and reload free event unit mail without reissue
 
 - **GIVEN** an `ios-revival` campaign whose free event unit mails have been synchronized
-- **WHEN** a player claims and deletes a free event unit mail, reloads from disk, and triggers another `InitializeRequest` or `RoutineHomeUpdateRequest`
-- **THEN** the unit is credited once to the roster and its root receipt in `exvius_free_event_units` prevents re-delivery
-- **AND** existing v1 saves lacking the `free_event_units` setting key load cleanly without resetting `ios_mail_rewards` or reissuing prior weekly/replay mail.
+- **WHEN** a player claims and deletes a free event unit mail (while other free event unit mails may remain unclaimed in the inbox), reloads from disk, and triggers another `InitializeRequest` or `RoutineHomeUpdateRequest`
+- **THEN** the claimed unit is credited once to the roster, its root receipt in `exvius_free_event_units` prevents re-delivery, and unclaimed already-delivered free event unit mails do not block subsequent weekly or replay synchronization
+- **AND** existing v1 saves lacking the `free_event_units` setting key load cleanly as enabled without mutating `ios_mail_rewards` or reissuing prior weekly/replay mail.
 
 #### Scenario: Roll back on invalid free event unit catalogue or save failure
 
-- **GIVEN** a `free_event_units.json` entry whose unit is missing from `F_UNIT_MST.ndjson`, is a Brave Shift form, has a mismatched root, collides with an existing inbox ID, or fails atomic save persistence
+- **GIVEN** a `free_event_units.json` entry whose unit is missing from `F_UNIT_MST.ndjson`, is a Brave Shift form, has a mismatched root, has an undelivered `mail_id` colliding with an existing inbox or issued reward ID, or fails atomic save persistence
 - **WHEN** `InitializeRequest` or `RoutineHomeUpdateRequest` synchronizes mail
 - **THEN** synchronization fails visibly before publishing any partial weekly, replay, or free-event mail
 - **AND** the previous inbox, `ios_mail_rewards` ledger, `exvius_free_event_units` receipts, and save bytes remain intact.
+
+#### Scenario: Report malformed free event unit receipts or catalogue read-only
+
+- **GIVEN** a campaign save (initialized or uninitialized) with malformed `exvius_free_event_units` receipts, or a damaged `content/free_event_units.json` catalogue
+- **WHEN** `status`, `doctor`, or `rotation` inspects the installation
+- **THEN** diagnostics report the error visibly without repairing or modifying the save or catalogue files
+- **AND** no engine state loader is imported.

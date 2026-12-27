@@ -723,8 +723,9 @@ with InstanceLock(config.root):pass
             (static/relative).mkdir(parents=True,exist_ok=True)
         engine_harness.IosServerBehavior.write_masters(self,static/'mst_decoded')
         prefix='''
-import sys,json
+import os,sys,json
 from pathlib import Path
+os.environ['EXVIUS_FREE_EVENT_UNITS']='0'
 sys.path[:0]=sys.argv[1:3]
 from ios_server.config import Configuration
 from ios_server.engine import Engine

@@ -699,6 +699,8 @@ from ios_server.config import Configuration
 from ios_server.engine import Engine
 from local_game import LocalGame
 from engine_profile import current_profile
+import os
+os.environ['EXVIUS_FREE_EVENT_UNITS'] = '0'
 config = Configuration(Path(sys.argv[3]), Path(sys.argv[4]))
 engine = Engine(config)
 try:
@@ -1073,6 +1075,8 @@ try:
         return resp.body, outer, raw, json.loads(raw)
 
     # Initialize campaign and seed a progressed state (beasts, map quests, update/Guide, NV EX, Brave Shift, special party).
+    import os
+    os.environ['EXVIUS_FREE_EVENT_UNITS'] = '0'
     post('InitializeRequest')
     player = server.State.player
     player.data['roster'][0]['nv_ex_level'] = 1

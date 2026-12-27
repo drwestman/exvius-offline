@@ -772,9 +772,10 @@ class HomeEngine(unittest.TestCase):
             (self.config.data / relative).mkdir(parents=True, exist_ok=True)
         engine_harness.IosServerBehavior.write_masters(self, self.config.data / 'mst_decoded')
         script = '''
-import copy,json,sys
+import copy,json,os,sys
 from pathlib import Path
 from unittest.mock import patch
+os.environ['EXVIUS_FREE_EVENT_UNITS']='0'
 sys.path[:0]=sys.argv[1:3]
 from ios_server.config import Configuration
 from ios_server.engine import Engine
@@ -813,6 +814,7 @@ import copy,json,os,sys
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
+os.environ['EXVIUS_FREE_EVENT_UNITS']='0'
 sys.path[:0]=sys.argv[1:3]
 from ios_server.config import Configuration
 from ios_server.engine import Engine

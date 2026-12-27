@@ -737,6 +737,8 @@ sys.path[:0]=sys.argv[1:3]
 from ios_server.config import Configuration
 from ios_server.engine import Engine
 from ios_server import vortex_art
+import os
+os.environ['EXVIUS_FREE_EVENT_UNITS']='0'
 vortex_art.HERE=Path(sys.argv[5])
 config=Configuration(Path(sys.argv[3]),Path(sys.argv[4]))
 '''
