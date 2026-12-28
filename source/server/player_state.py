@@ -29,6 +29,7 @@ import tempfile
 import time
 
 from engine_profile import current_profile
+from save_staging import DEFAULT_SAVE_STAGER, SaveFileStager
 from state_validation import SaveMetadataValidator, require_valid_metadata
 
 import data_paths   # the data-root contract (`FFBE_DATA` / `--data`); see its docstring
@@ -2286,13 +2287,15 @@ def _serve_nv_ex() -> bool:
 
 class PlayerState:
     def __init__(self, data: dict, mode: str = "live",
-                 metadata_validator: SaveMetadataValidator | None = None):
+                 metadata_validator: SaveMetadataValidator | None = None,
+                 stager: SaveFileStager | None = None):
         if mode not in MODES:
             raise ValueError(f"unknown state mode {mode!r} (use one of {MODES})")
         require_valid_metadata(data, validator=metadata_validator)
         self.data = data
         self.mode = mode
         self.dirty = False
+        self._stager: SaveFileStager | None = stager
         # An overlay is a TEST knob (schema §1.3): applied in memory, and the ordinary autosave must NOT
         # bake it into a slot. `_overlay_undo` remembers each touched path's pre-overlay value so `save()`
         # can write the canonical base back out; `force` (`--state-save`) is the one way to KEEP an
@@ -2312,7 +2315,8 @@ class PlayerState:
     @classmethod
     def load(cls, path: str, slot: str = "default", mode: str = "live",
              overlay: list | None = None, sets: list | None = None,
-             metadata_validator: SaveMetadataValidator | None = None) -> "PlayerState":
+             metadata_validator: SaveMetadataValidator | None = None,
+             stager: SaveFileStager | None = None) -> "PlayerState":
         data = None
         if path and os.path.exists(path):
             raw = _MISSING
@@ -2344,7 +2348,7 @@ class PlayerState:
         if data is None:
             data = _normalise(default_state())
         data.setdefault("meta", {})["slot"] = slot
-        ps = cls(data, mode=mode, metadata_validator=metadata_validator)
+        ps = cls(data, mode=mode, metadata_validator=metadata_validator, stager=stager)
         if mode != 'frozen':
             for mid in ps.data['progress']['cleared_missions']:
                 for stype, bit in _main_story_clear_switches(mid).values():
@@ -2361,7 +2365,8 @@ class PlayerState:
             raise ValueError(f"player state has {len(issues)} coherence issue(s); refusing to serve it")
         return ps
 
-    def save(self, path: str, force: bool = False) -> bool:
+    def save(self, path: str, force: bool = False, *,
+             stager: SaveFileStager | None = None) -> bool:
         """Persist unless the policy forbids it. `force` is for an explicit `--state-save` (a snapshot of
         the loaded base is wanted even under `ephemeral`/`frozen`). Returns True if a write happened.
 
@@ -2370,11 +2375,9 @@ class PlayerState:
         if self.mode != "live" and not force:
             return False
         try:
-            os.makedirs(os.path.dirname(path), exist_ok=True)
-            tmp = path + ".tmp"
-            with open(tmp, "w", encoding="utf-8") as fh:
-                json.dump(_serialise(self._persist_view(force=force)), fh, indent=1)
-            os.replace(tmp, path)
+            active_stager = stager or getattr(self, "_stager", None) or DEFAULT_SAVE_STAGER
+            payload = json.dumps(_serialise(self._persist_view(force=force)), indent=1)
+            active_stager.write_text_atomic(path, payload)
             self.dirty = False
             return True
         except Exception as exc:  # noqa: BLE001 - a write failure must not break the reply in flight

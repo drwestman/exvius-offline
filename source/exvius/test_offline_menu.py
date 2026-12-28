@@ -49,6 +49,53 @@ class OfflineMenuTests(unittest.TestCase):
     def test_missing_save_disables_continue(self):
         self.assertFalse(status(SimpleNamespace(player=None), PROJECT / 'source/build/android/missing-save.json')['has_save'])
 
+    def test_new_game_preserves_existing_stager(self):
+        from save_staging import AtomicSaveStager
+
+        def make_player(stager=None):
+            player = object.__new__(PlayerState)
+            player.mode = 'live'
+            player.dirty = True
+            player.data = {
+                'identity': {'handle_name': 'Rain'},
+                'rank': {'level': 1},
+                'inventory': {'items': []},
+                'progress': {'switches': {}, 'cleared_challenges': {}, 'paid_challenges': {}},
+                'meta': {'overlay': []},
+            }
+            player._overlay_undo = {}
+            player._overlay_labels = []
+            player._volatile_switches = set()
+            player._base_overlay_labels = []
+            player._stager = stager
+            return player
+
+        with tempfile.TemporaryDirectory(prefix='test-offline-menu-') as folder:
+            allowed = Path(folder) / 'allowed'
+            allowed.mkdir()
+            path = allowed / 'campaign.json'
+            stager = AtomicSaveStager(allowed_root=allowed)
+            old = make_player(stager=stager)
+            state = SimpleNamespace(player=old, state_dirty=True)
+            seen = {}
+
+            def fake_load(_path, slot='default', mode='live', **kwargs):
+                seen['stager'] = kwargs.get('stager')
+                return make_player(stager=kwargs.get('stager'))
+
+            with patch.object(PlayerState, 'load', side_effect=fake_load):
+                new_game(state, str(path), 'campaign')
+                self.assertIs(seen['stager'], stager)
+                self.assertIs(state.player._stager, stager)
+
+                # Target escaping allowed_root must fail closed and preserve current player.
+                outside = Path(folder) / 'outside.json'
+                outside.write_text('{"sentinel": true}', encoding='utf-8')
+                with self.assertRaises(OSError):
+                    new_game(state, str(outside), 'campaign')
+                self.assertIs(state.player._stager, stager)
+                self.assertEqual(outside.read_text(encoding='utf-8'), '{"sentinel": true}')
+
 
 if __name__ == '__main__':
     unittest.main()

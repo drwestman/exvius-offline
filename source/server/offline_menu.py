@@ -20,7 +20,8 @@ def status(state, state_file):
 
 def new_game(state, state_file, slot):
     destination = Path(state_file)
-    fresh = PlayerState.load('', slot=slot, mode='live')
+    stager = getattr(state.player, '_stager', None)
+    fresh = PlayerState.load('', slot=slot, mode='live', stager=stager)
     # The upstream harness seeds ticket 180 for its focused summon fixture.
     # A player's New Game must not inherit those test resources.
     test_tickets = fresh.item_count(23, 180)

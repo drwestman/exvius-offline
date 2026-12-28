@@ -34,6 +34,8 @@ import data_paths   # the data-root contract (`FFBE_DATA` / `--data`); see its d
 from ffbe_config import *          # noqa: F401,F403 -- the constants this module reads and rebinds
 import re
 import season as season_mod
+from engine_profile import current_profile
+from save_staging import AtomicSaveStager
 from player_state import (PlayerState, story_unlock_bits, STORY_UNLOCK_SETS,
                           map_ext_unservable_ignores, switch_position,
                           fixed_beast_presets, BEAST_BOARD_ALL,
@@ -323,8 +325,12 @@ def load_state() -> None:
     """
     if not STATE_PERSIST:
         print("state: persistence OFF (STATE=0) -- the slot is not written back", flush=True)
+    stager = (AtomicSaveStager(allowed_root=data_paths.STATE_DIR)
+              if current_profile().name == "ios-revival" and data_paths.STATE_DIR
+              else None)
     State.player = PlayerState.load(STATE_FILE, slot=STATE_SLOT, mode=STATE_MODE,
-                                    overlay=STATE_OVERLAY, sets=STATE_SETS)
+                                    overlay=STATE_OVERLAY, sets=STATE_SETS,
+                                    stager=stager)
     p = State.player
     # The lapis presets (`--preset max`) seed the balance as a RUN INJECTION, not a save edit: routed
     # through the overlay so the ordinary autosave reverts it and a `--set`/preset can never bake into a

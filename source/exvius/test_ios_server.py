@@ -1695,6 +1695,49 @@ assert ev_bundle['an6TB4WS'][0]['qo3PECw6'] == '999'
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 
+    def test_given_ios_engine_when_saving_then_stager_contains_state_dir_and_survives_deepcopy(self):
+        static, _ = self.prepared_data()
+        self.write_masters(static / 'mst_decoded')
+        result = self.child('''
+import copy, json, sys
+from pathlib import Path
+
+sys.path[:0] = sys.argv[1:3]
+from ios_server.config import Configuration
+from ios_server.engine import Engine
+from save_staging import AtomicSaveStager
+
+config = Configuration(Path(sys.argv[3]), Path(sys.argv[4]))
+engine = Engine(config, prepared=False)
+try:
+    server = engine.initialize()
+    player = server.State.player
+    assert isinstance(player._stager, AtomicSaveStager), type(player._stager)
+    assert player._stager.allowed_root == (config.root / 'state').resolve(), player._stager.allowed_root
+
+    # Stale legacy .tmp symlink cannot hijack campaign save.
+    outside = config.root / 'outside-sentinel.txt'
+    outside.write_text('sentinel', encoding='utf-8')
+    legacy_tmp = Path(str(config.state_file) + '.tmp')
+    legacy_tmp.symlink_to(outside)
+
+    assert engine.initialize_campaign() is True
+    assert outside.read_text(encoding='utf-8') == 'sentinel'
+    assert not config.state_file.is_symlink()
+    assert config.state_file.is_file()
+
+    # Candidate clone preserves containment root and rejects escaping target.
+    candidate = copy.deepcopy(server.State.player)
+    assert candidate._stager is server.State.player._stager
+    escape = config.root / 'escaped.json'
+    assert candidate.save(str(escape)) is False
+    assert not escape.exists()
+finally:
+    engine.close()
+''', str(self.config.root), str(self.config.data))
+        self.assertEqual(result.returncode, 0, result.stdout[-3000:] + result.stderr)
+
+
 class ReplyProjectionBehavior(unittest.TestCase):
     def test_targeted_cloner_isolates_flat_rows_and_falls_back_on_nested_and_subclasses(self):
         import reply_projection as rp
@@ -1775,6 +1818,21 @@ assert not leaked, f'leaked engine modules: {leaked}'
 '''
         completed = subprocess.run(
             [sys.executable, '-B', '-c', script, str(SOURCE / 'server')],
+            text=True, capture_output=True, check=False,
+        )
+        self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
+
+    def test_importing_ios_queries_pulls_neither_save_staging_nor_player_state(self):
+        script = '''
+import sys
+sys.path[:0] = sys.argv[1:3]
+import ios_server.queries
+forbidden = {'save_staging', 'player_state', 'capture_server', 'ffbe_state'}
+leaked = sorted(forbidden & set(sys.modules))
+assert not leaked, f'leaked persistence modules: {leaked}'
+'''
+        completed = subprocess.run(
+            [sys.executable, '-B', '-c', script, str(SOURCE), str(SOURCE / 'server')],
             text=True, capture_output=True, check=False,
         )
         self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)

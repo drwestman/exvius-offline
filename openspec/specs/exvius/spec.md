@@ -31687,6 +31687,19 @@ Browser capture and authentication behavior are specified in browser-streaming.
 - **WHEN** the existing stop command is invoked
 - **THEN** bridge shutdown precedes the emulator shutdown command.
 
+### Requirement: IsolateIosClashWebviewClaimsPromoraidRewardsAndFreeEventUnitDeliveryWithAtomicStagedPersistence
+
+This domain SHALL conform to the canonical statement of decision `d975fd07`, which lives in the
+`server` domain — see [server/spec.md](../server/spec.md).
+
+#### Scenario: The canonical statement governs
+
+- **GIVEN** decision `d975fd07` recorded in the `server` domain
+- **WHEN** this domain's behavior touches that decision's surface
+- **THEN** it satisfies the canonical requirement as stated in [server/spec.md](../server/spec.md)
+
+> Decision pointer: d975fd07 — "Isolate iOS Clash WebView claims, promo/raid rewards, and free event unit delivery with atomic staged persistence" is recorded in `openspec/specs/server/spec.md`; it also affects this domain.
+
 ## Technical Notes
 
 - **Dependencies**: Offline code preparation, Android build tools, Native runtime module, Interceptor, Memory, Display layout and map resources, Native bridge, Logger, Python pathlib, Python shutil, Python re, IndexSource, Summon reference pages, Server catalogue data, Unit master data, Game asset archives, Item and unit master data, Reconstructor, EncounterSource, Mission data sources, Encounter group data, Break status data, Skill data, Colosseum reference data, Android Gradle build, APKTool, Frida compiler, Display checks, Home carousel checks, Summon art checks, Release data checks, Android client integration, Distribution finalization, Path, json, re, unicodedata, datetime, Filesystem, JSON, Archive extraction, Image processing, Project data row loader, Reconstruction, resolve_pool, recover_skills, read_index_table, Shipped unit master data, Community banner data, Curated banner data, Wiki campaign definitions, Banner artwork assets, Gacha item and banner definitions, Fandom MediaWiki API, Raid wiki archive data, JSON and ZIP archive readers, names, ZIP archive library, XML parser, JSON serializer, Hashing library, Reward name lookup, Banner data, ffbe_gacha.all_banners, ffbe_gacha.banner_art_index, PIL.Image, Colosseum source data, Wiki reference data, exvius_events.save_policy, Memorial content index, Global resource tables, CRI archive reader, dialogue_en.json, staging manifest, ZIP archive handling, JSON manifest handling, SHA-256 hashing, Native Friends screen module, Native SpriteButton APIs, Native GameUtils friend-ID API, Frida Interceptor and NativeFunction APIs, Game module exports, Home Carousel State, Home Carousel Layout, Archive utilities, CriCodecs, SQLite database, Source asset archives and resource metadata, Override file, Frida Interceptor, MapManager, MapEventData, cocos2d Touch, FieldTreasureMstResponse, Native game module exports, Asset bridge, Texture cache, Director and scene graph helpers, Bundle, Endpoint contract parser, Client manifest, Cryptographic encoding and decoding utilities, Filesystem paths and JSON data, exvius_offline.profile_environment, Git, GitHub, Distribution staging directory, Android Debug Bridge (ADB), XML resource registry, Project resource files, Repair manifest, Game module, Player party and battle state, Bridge, Note/logger mechanism, battle_content.Source, battle_content.IndexSource, battle_content.derive_mission, battle_content.wire_bundle, CPK archive loader, BattleBundle, Mission, MissionPhase, Recovered data tables, Original data tables, Datamine archive, Mission and phase source data, Monster and monster part source data, Skill source data, Encounter and event catalogue files, Client asset manifest, Localized text data, Event challenge data, Ability and limit burst descriptions, Original banner artwork, JSON data, ZIP archive data, note, retained, bridge, module, Home carousel, NativeFunction, module export lookup, CPK archive reader, Content package files, Localized content data
@@ -31712,3 +31725,5 @@ Browser capture and authentication behavior are specified in browser-streaming.
 codex exec lacks a native timeout flag and previously overlapped bolt-agy-nightly at 01:00; standalone scripts/run_bolt_nightly.sh avoids modifying the verified Agy runner while bounding runs to 3000s+30s with 0700 TMPDIR cleanup
 
 **Consequences:** com.exvius-offline.bolt-nightly runs daily at 02:00 America/New_York via scripts/run_bolt_nightly.sh; ~/Library/LaunchAgents/com.exvius-offline.bolt-nightly.plist lives outside git
+
+> Decision pointer: 24fbf6cb — "Optimize server request hot paths with projection policies, request-local indexes, intent predicates, and sparse offer identities" is recorded in `openspec/specs/server/spec.md`; it also affects this domain.
