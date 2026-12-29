@@ -557,6 +557,58 @@ The system SHALL publish and deliver only verified versions of registered native
 - **WHEN** the affected behavior is evaluated
 - **THEN** The system SHALL publish and deliver only verified versions of registered native tables and summon art snapshots without stock token fallback or mutating legacy assets.
 
+### Requirement: PublishVerifiedNativeTablesSummonArtAndProvenancehashedSnapshotInputs
+
+The system SHALL publish and serve only verified native table versions, banner art manifests, and provenance-validated inputs from atomic snapshots without falling back to stock tokens or mutating legacy assets.
+
+> Decision recorded: e89615e7
+> Date: 2026-12-29
+
+#### Scenario: The decision requirement is enforced
+
+- **GIVEN** approved decision `e89615e7`
+- **WHEN** the affected behavior is evaluated
+- **THEN** The system SHALL publish and serve only verified native table versions, banner art manifests, and provenance-validated inputs from atomic snapshots without falling back to stock tokens or mutating legacy assets.
+
+### Requirement: OptimizeServerRequestHotPathsWithProjectionPoliciesIndexesIntentPredicatesAndSparseOfferIdentities
+
+This domain SHALL conform to the canonical statement of decision `5e84dddd`, which lives in the
+`server` domain — see [server/spec.md](../server/spec.md).
+
+#### Scenario: The canonical statement governs
+
+- **GIVEN** decision `5e84dddd` recorded in the `server` domain
+- **WHEN** this domain's behavior touches that decision's surface
+- **THEN** it satisfies the canonical requirement as stated in [server/spec.md](../server/spec.md)
+
+> Decision pointer: 5e84dddd — "Optimize server request hot paths with projection policies, indexes, intent predicates, and sparse offer identities" is recorded in `openspec/specs/server/spec.md`; it also affects this domain.
+
+### Requirement: IsolateIosArenaDeckLoadoutsAndClashWebviewStagedPostClaimsUnderIosrevivalSeams
+
+This domain SHALL conform to the canonical statement of decision `f4bb3de7`, which lives in the
+`server` domain — see [server/spec.md](../server/spec.md).
+
+#### Scenario: The canonical statement governs
+
+- **GIVEN** decision `f4bb3de7` recorded in the `server` domain
+- **WHEN** this domain's behavior touches that decision's surface
+- **THEN** it satisfies the canonical requirement as stated in [server/spec.md](../server/spec.md)
+
+> Decision pointer: f4bb3de7 — "Isolate iOS Arena deck loadouts and Clash WebView staged POST claims under ios-revival seams" is recorded in `openspec/specs/server/spec.md`; it also affects this domain.
+
+### Requirement: LayerIosonlyLateJpSummonsPromoBannerRelocationRaidMailboxRewardsAndFreeEventUnitDelivery
+
+This domain SHALL conform to the canonical statement of decision `8cce0257`, which lives in the
+`server` domain — see [server/spec.md](../server/spec.md).
+
+#### Scenario: The canonical statement governs
+
+- **GIVEN** decision `8cce0257` recorded in the `server` domain
+- **WHEN** this domain's behavior touches that decision's surface
+- **THEN** it satisfies the canonical requirement as stated in [server/spec.md](../server/spec.md)
+
+> Decision pointer: 8cce0257 — "Layer iOS-only late JP summons, promo banner relocation, raid mailbox rewards, and free event unit delivery" is recorded in `openspec/specs/server/spec.md`; it also affects this domain.
+
 ## Decisions
 
 ### Prepare and serve verified native iOS tables and summon art from immutable atomic snapshots
@@ -582,3 +634,15 @@ Reconcile the original client mappings with all positive registered master and E
 First extract cohesive command and startup preparation responsibilities from high-risk coordinators. Then keep the accepted hello transport as the default and add explicit prepared gameplay composition using the canonical encrypted handler, one runtime lock, validated assets and complete listener lifecycle.
 
 **Consequences:** Preserve all existing commands and legacy handler behavior. Gameplay startup does not download or prepare assets and requires an explicitly initialized campaign. Bind every listener before readiness, drain active game requests before releasing engine resources, and distinguish gameplay identity from connection-only reuse.
+
+### Publish verified native tables, summon art, and provenance-hashed snapshot inputs
+
+**Status:** Approved
+**Date:** 2026-12-29
+**ID:** e89615e7
+
+
+
+Reconcile the original client mappings with all positive registered master and English text files while preserving CBC/ECB codecs, padding, existing transformations, and atomic snapshot upgrades so prepared engine delivery advertises only published versions and resolves exact verified bytes without stock token fallback. Wire summon_art into banner_inputs and CDN art_roots and accept ALL_DOCUMENTS in banner_snapshots to resolve deal-9500xxx detail and main banner PNGs without mutating legacy gacha_named.json while preserving upgrade compatibility for existing 6-document manifests. Verify native inputs against verified snapshot manifest provenance using full-byte 4-thread concurrent SHA-256/MD5 hashing across all 364 tables, metadata documents, and banner JSONs (achieving ~130-165ms and ~13 MiB peak with zero new dependencies or sidecar caches and strict fallback to full validation on mismatch), bumping PIPELINE_VERSION 10->11 for a clean provenance cutover.
+
+**Consequences:** Adds a corroborated 364-table registry, complete preparation/verification, provenance-backed fast input verification at PIPELINE_VERSION 11, and opt-in native engine delivery. Unknown unregistered text-index metadata remains reported and unchanged, while legacy and unprepared engine paths and the hello-only live service retain their existing behavior.

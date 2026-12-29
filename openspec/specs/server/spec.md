@@ -21112,6 +21112,58 @@ This domain SHALL conform to the canonical statement of decision `76501e40`, whi
 
 > Decision pointer: 76501e40 — "Enforce eager save metadata validation and symlink-safe atomic save file staging" is recorded in `openspec/specs/gacha/spec.md`; it also affects this domain.
 
+### Requirement: PublishVerifiedNativeTablesSummonArtAndProvenancehashedSnapshotInputs
+
+This domain SHALL conform to the canonical statement of decision `e89615e7`, which lives in the
+`battle` domain — see [battle/spec.md](../battle/spec.md).
+
+#### Scenario: The canonical statement governs
+
+- **GIVEN** decision `e89615e7` recorded in the `battle` domain
+- **WHEN** this domain's behavior touches that decision's surface
+- **THEN** it satisfies the canonical requirement as stated in [battle/spec.md](../battle/spec.md)
+
+> Decision pointer: e89615e7 — "Publish verified native tables, summon art, and provenance-hashed snapshot inputs" is recorded in `openspec/specs/battle/spec.md`; it also affects this domain.
+
+### Requirement: OptimizeServerRequestHotPathsWithProjectionPoliciesIndexesIntentPredicatesAndSparseOfferIdentities
+
+The system SHALL optimize warm request projections, exchange/shop lookups, treasure/deck staging, and unique summon offer keys while preserving exact wire, state, save, RNG, and legacy parity.
+
+> Decision recorded: 5e84dddd
+> Date: 2026-12-29
+
+#### Scenario: The decision requirement is enforced
+
+- **GIVEN** approved decision `5e84dddd`
+- **WHEN** the affected behavior is evaluated
+- **THEN** The system SHALL optimize warm request projections, exchange/shop lookups, treasure/deck staging, and unique summon offer keys while preserving exact wire, state, save, RNG, and legacy parity.
+
+### Requirement: IsolateIosArenaDeckLoadoutsAndClashWebviewStagedPostClaimsUnderIosrevivalSeams
+
+The system SHALL isolate iOS Arena per-deck equipment loadouts and Clash WebView staged POST claim mutations behind ios-revival seams without altering legacy server behavior.
+
+> Decision recorded: f4bb3de7
+> Date: 2026-12-29
+
+#### Scenario: The decision requirement is enforced
+
+- **GIVEN** approved decision `f4bb3de7`
+- **WHEN** the affected behavior is evaluated
+- **THEN** The system SHALL isolate iOS Arena per-deck equipment loadouts and Clash WebView staged POST claim mutations behind ios-revival seams without altering legacy server behavior.
+
+### Requirement: LayerIosonlyLateJpSummonsPromoBannerRelocationRaidMailboxRewardsAndFreeEventUnitDelivery
+
+The system SHALL deliver iOS-only late JP summons, relocated promo banners, personal raid present rewards, and free event unit mail through additive revival layers and atomic Mailbox staging without mutating checksum-pinned upstream data.
+
+> Decision recorded: 8cce0257
+> Date: 2026-12-29
+
+#### Scenario: The decision requirement is enforced
+
+- **GIVEN** approved decision `8cce0257`
+- **WHEN** the affected behavior is evaluated
+- **THEN** The system SHALL deliver iOS-only late JP summons, relocated promo banners, personal raid present rewards, and free event unit mail through additive revival layers and atomic Mailbox staging without mutating checksum-pinned upstream data.
+
 ## Technical Notes
 
 - **Implementation**: `source/server/exvius_actions_shops.py, source/server/exvius_field_treasures.py, source/server/player_state.py`
@@ -21219,3 +21271,39 @@ Eliminate redundant per-request work while preserving exact wire, JSON, oracle, 
 Separate read-only Clash WebView GET/HEAD rewards and GET/HEAD/POST ranking projections in ios_server.clash_delivery from an explicit bounded POST form-body claim command staged on a deepcopy candidate and persisted atomically before publishing State.player, preserving legacy GET collection behind the ios-revival seam in capture_server._cdn_fetch (ADR-0001). Relocate Promo Units Summon from 9700001 to 9700999 on updated profiles to avoid collision with checksum-pinned late_banners.json while keeping Duran and Angela playable on day 1, mirror the remap in SlimBannerLabelLoader for F_TEXT_GACHA labels, and deliver Twinkling Treant Present rewards atomically to Mailbox on personal raid clear. Isolate iOS free event unit policy in stdlib-only revival_free_event_units and stage via MailChannel to preserve ADR-0001 legacy isolation, read-only MailListRequest/diagnostics without engine imports, and single-transaction atomic staging with injectable dependencies and undelivered-only ID collision checks, while aliasing env = os.environ if environ is None else environ in revival_mail_rewards.initialize for DIP unit testing without mutating os.environ.
 
 **Consequences:** iOS-revival Clash WebView claims, promo summon remaps, personal raid present deliveries, and free event unit mail rewards commit atomically while remaining isolated from legacy server GET/mail/summon behavior and checksum-pinned upstream data, and read-only mail and Clash queries stay free of engine imports.
+
+### Optimize server request hot paths with projection policies, indexes, intent predicates, and sparse offer identities
+
+**Status:** Approved
+**Date:** 2026-12-29
+**ID:** 5e84dddd
+
+
+
+Eliminate redundant per-request work while preserving exact wire, JSON, state, save, RNG, and ADR-0001 legacy isolation parity without OpenSpec contract changes: skip groups() materialization via ActionProjectionPolicy on verified warm iOS mRPo5n2j paths (cutting host median latency by 24.6%); index replay exchange balances, merchant stores, and shop catalogue projections via request-local InventoryBalances, MerchantPolicy, frozen IndexedMerchantStore, and targeted exvius_shop_catalogue projections (cutting archived_store_schedules by 84.2% and X07iYtp5 by 56.2%); gate per-request treasure and deck-edit staging deepcopies on pure intent predicates (3.077 ms -> 0.002 ms at 302 units) while keeping rollback, frozen-mode/malformed-body diagnostics, and ambient adapter contracts unchanged; and build sparse offer identities only for colliding non-alias summon rows to avoid canonicalizing unique selector keys while keeping the single-catalogue cache and full-identity fallback for explicit banners or families overrides.
+
+**Consequences:** Reduces per-request latency and allocation overhead on warm iOS paths, shop/exchange evaluations, treasure/deck staging, and summon offer resolution while keeping openspec/specs/server/spec.md contracts, rollback semantics, and legacy parity unchanged.
+
+### Isolate iOS Arena deck loadouts and Clash WebView staged POST claims under ios-revival seams
+
+**Status:** Approved
+**Date:** 2026-12-29
+**ID:** f4bb3de7
+
+
+
+Live iOS logs show UnitEquipRequest sends xBi3L6yR=2 and PartyDeckEditRequest sends CN92arJK.igrz05CY on shared 5-slot decks; persisting iOS Arena equipment per-deck in party.arena_deck_loadouts and active deck in igrz05CY under ios-revival preserves legacy behavior (ADR-0001) and protects Arena gear in shop sales. In parallel, isolating iOS Clash WebView pages in ios_server.clash_delivery separates read-only GET/HEAD rewards and GET/HEAD/POST ranking projections from an explicit bounded POST form-body claim command staged on a deepcopy candidate and persisted atomically before publishing State.player, preserving legacy GET collection behind the ios-revival seam in capture_server._cdn_fetch (ADR-0001).
+
+**Consequences:** Arena equipment loadouts stay isolated per-deck and protected from shop sales on ios-revival without altering legacy party behavior, and Clash WebView claim mutations occur only via bounded staged POST commands scoped to ios-server while openspec/specs/server/spec.md legacy behavior remains unchanged.
+
+### Layer iOS-only late JP summons, promo banner relocation, raid mailbox rewards, and free event unit delivery
+
+**Status:** Approved
+**Date:** 2026-12-29
+**ID:** 8cce0257
+
+
+
+Keep legacy gacha_named.json and checksum-pinned content/upstream/* and late_banners.json unchanged while extending ios-revival content: load the 63 v0.1.92 late JP 9400xxx summons via an iOS-only additive layer, add release dates for the 30 undated units to prevent pool/exchange leaks, and cap replay last at 2024-10-30. Relocate Promo Units Summon to 9700999 on updated profiles (mirrored in SlimBannerLabelLoader for F_TEXT_GACHA labels) to avoid ID 9700001 collision while keeping Duran and Angela playable on day 1, and auto-open Twinkling Treant Present rewards atomically to Mailbox on personal raid clear. Isolate iOS free event unit policy in stdlib-only revival_free_event_units staged via MailChannel with single-transaction atomic staging, undelivered-only ID collision checks, injectable dependencies, and env aliasing in revival_mail_rewards.initialize (os.environ if environ is None else environ) to preserve ADR-0001 legacy isolation and read-only MailListRequest/diagnostics without engine imports.
+
+**Consequences:** Exposes late JP 9400xxx banners, relocated promo summon 9700999, atomic raid present Mailbox delivery, and testable free event unit mail staging exclusively on ios-revival without mutating checksum-pinned upstream data or leaking engine imports into read-only diagnostics.

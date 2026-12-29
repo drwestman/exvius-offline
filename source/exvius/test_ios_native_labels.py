@@ -292,6 +292,49 @@ class NativeLabelPolicy(unittest.TestCase):
         self.assertEqual(slim_out, full_out)
         self.assertEqual(slim_cov, full_cov)
 
+    def test_given_banner_document_provenance_when_enumerated_then_track_primary_late_and_escaping_links(self):
+        import tempfile
+        import revival_late_summons
+        from ios_server import native_inputs
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ('catalogue', 'community', 'named', 'authored', 'deals', 'standard'):
+                (root / f'gacha_{name}.json').write_text('{"banners":[]}', encoding='utf-8')
+            same_targets = native_inputs._banner_source_targets(root, root.resolve())
+            self.assertEqual(
+                [key for key, _ in same_targets],
+                ['gacha_catalogue.json', 'gacha_community.json', 'gacha_named.json',
+                 'gacha_authored.json', 'gacha_standard.json'],
+            )
+            other_here = root.parent / 'other_here'
+            diff_targets = native_inputs._banner_source_targets(root, other_here.resolve())
+            self.assertIn('banners/gacha_deals.json', [key for key, _ in diff_targets])
+
+            full_dir = root / 'summon' / 'full'
+            full_dir.mkdir(parents=True)
+            for bid in revival_late_summons.LATE_JP_BANNER_IDS:
+                (full_dir / f'{bid}.json').write_text('{}', encoding='utf-8')
+            with_late = native_inputs._banner_source_targets(root, root.resolve())
+            keys = [key for key, _ in with_late]
+            self.assertEqual(len(keys), 5 + len(revival_late_summons.LATE_JP_BANNER_IDS))
+            self.assertIn(f'summon/full/{revival_late_summons.LATE_JP_BANNER_IDS[0]}.json', keys)
+
+            outside = root.parent / 'outside_banner.json'
+            outside.write_text('{}', encoding='utf-8')
+            first_late = full_dir / f'{revival_late_summons.LATE_JP_BANNER_IDS[0]}.json'
+            first_late.unlink()
+            first_late.symlink_to(outside)
+            with self.assertRaisesRegex(ValueError, 'escapes'):
+                native_inputs._banner_source_targets(root, root.resolve())
+
+            dangling_outside = root.parent / 'missing_outside_full'
+            import shutil
+            shutil.rmtree(full_dir)
+            full_dir.symlink_to(dangling_outside)
+            with self.assertRaisesRegex(ValueError, 'escapes'):
+                native_inputs._banner_source_targets(root, root.resolve())
+
 
 class NativeLabelPreparation(unittest.TestCase):
     setUp=harness.NativePreparation.setUp
@@ -404,6 +447,154 @@ class NativeLabelPreparation(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'Missing native'): prep.prepare_data(self.config)
         self.assertEqual(self.pointer().read_bytes(),before)
         self.assertEqual(len(prep.load_prepared(self.config).files),7)
+
+    def _copy_banner_root(self, *, include_late=True):
+        import revival_late_summons
+        root = self.root / 'banners'
+        root.mkdir(parents=True, exist_ok=True)
+        for name in ('catalogue', 'community', 'named', 'authored', 'deals', 'standard'):
+            payload = (
+                {'banners': [{'id': '100', 'name': 'Deal Alpha', 'draws': 1}]}
+                if name == 'deals'
+                else {'banners': [{'id': '200', 'name': 'Named Alpha', 'draws': 1}]}
+                if name == 'named'
+                else {'banners': []}
+            )
+            (root / f'gacha_{name}.json').write_text(json.dumps(payload), encoding='utf-8')
+        if include_late:
+            full = root / 'summon' / 'full'
+            full.mkdir(parents=True, exist_ok=True)
+            for bid in revival_late_summons.LATE_JP_BANNER_IDS:
+                (full / f'{bid}.json').write_text(
+                    json.dumps({'id': bid, 'name': f'Late {bid}', 'draws': 1}),
+                    encoding='utf-8',
+                )
+        return root
+
+    def _copy_metadata_root(self, banner_root):
+        from ios_server import native_inputs
+        metadata = self.root / 'metadata'
+        for name in native_inputs.DOCUMENTS:
+            target = metadata / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            source_path = (banner_root / name) if name == 'gacha_deals.json' else (native_inputs.HERE / name)
+            target.write_bytes(source_path.read_bytes())
+        return metadata
+
+    def test_given_verified_snapshot_when_inputs_match_or_drift_then_fast_path_and_fallback_match_oracle(self):
+        import revival_late_summons
+        import revival_summons
+        import revival_update
+        from ios_server import native_inputs, native_text
+
+        self.fixture()
+        banner_root = self._copy_banner_root(include_late=True)
+        metadata_root = self._copy_metadata_root(banner_root)
+        self.assertEqual(rules.PIPELINE_VERSION, 11)
+
+        with patch.object(native_inputs, 'HERE', metadata_root), \
+                patch.object(revival_summons, 'HERE', banner_root):
+            collected = native_inputs.collect(self.config)
+            native_manifest = {
+                'version': 6,
+                'pipeline_version': rules.PIPELINE_VERSION,
+                'reference_commit': prep.REVIVAL_COMMIT,
+                'source_root': str(self.config.data),
+                'sources': collected[1],
+                'preparation': collected[3],
+                'fingerprint': collected[2],
+            }
+            # Fast-path hit skips SlimBannerLabelLoader.load and native_text.plan
+            with patch.object(native_inputs.SlimBannerLabelLoader, 'load', side_effect=AssertionError('loaded banners')), \
+                    patch.object(native_inputs, 'plan', side_effect=AssertionError('planned labels')):
+                fast = native_inputs.inspect_against_snapshot(self.config, native_manifest)
+            self.assertIsNone(fast.labels)
+            self.assertEqual(fast.provenance, collected[1])
+            self.assertEqual(fast.fingerprint, collected[2])
+            self.assertEqual(fast.context, collected[3])
+            self.assertIn('gacha_named.json', fast.provenance['documents'])
+            first_bid = revival_late_summons.LATE_JP_BANNER_IDS[0]
+            self.assertIn(f'summon/full/{first_bid}.json', fast.provenance['documents'])
+
+            # Pre-v11 manifest bypasses fast-path and executes full validation
+            old_manifest = dict(native_manifest, pipeline_version=10)
+            with patch.object(native_inputs.SlimBannerLabelLoader, 'load', wraps=native_inputs.SlimBannerLabelLoader().load) as spy:
+                legacy = native_inputs.inspect_against_snapshot(self.config, old_manifest)
+            self.assertEqual(spy.call_count, 1)
+            self.assertIsNotNone(legacy.labels)
+            self.assertEqual(legacy.fingerprint, collected[2])
+
+            # Custom injected loader bypasses fast-path
+            class CustomLoader:
+                def load(self):
+                    return ()
+            injected = native_inputs.inspect_against_snapshot(
+                self.config, native_manifest, banner_loader=CustomLoader(),
+            )
+            self.assertIsNotNone(injected.labels)
+            self.assertEqual(injected.context['labels']['banners'], 0)
+
+            # Same-size restored-mtime edit to primary gacha_named.json falls back & detects change
+            named_path = banner_root / 'gacha_named.json'
+            st = named_path.stat()
+            orig_named = named_path.read_text(encoding='utf-8')
+            edited_named = orig_named.replace('Alpha', 'Betax')
+            self.assertEqual(len(edited_named.encode('utf-8')), st.st_size)
+            named_path.write_text(edited_named, encoding='utf-8')
+            os.utime(named_path, ns=(st.st_atime_ns, st.st_mtime_ns))
+            edited = native_inputs.inspect_against_snapshot(self.config, native_manifest)
+            self.assertIsNotNone(edited.labels)
+            self.assertNotEqual(edited.fingerprint, collected[2])
+            self.assertEqual(edited.labels['F_TEXT_GACHA']['MST_GACHA_NAME_200'], ('Named Betax', True))
+            named_path.write_text(orig_named, encoding='utf-8')
+
+            # Same-size restored-mtime edit to supplemental summon/full/*.json falls back & detects change
+            late_path = banner_root / 'summon' / 'full' / f'{first_bid}.json'
+            lst = late_path.stat()
+            orig_late = late_path.read_text(encoding='utf-8')
+            edited_late = orig_late.replace(f'Late {first_bid}', f'Edit {first_bid}')
+            self.assertEqual(len(edited_late.encode('utf-8')), lst.st_size)
+            late_path.write_text(edited_late, encoding='utf-8')
+            os.utime(late_path, ns=(lst.st_atime_ns, lst.st_mtime_ns))
+            edited_supp = native_inputs.inspect_against_snapshot(self.config, native_manifest)
+            self.assertIsNotNone(edited_supp.labels)
+            self.assertNotEqual(edited_supp.fingerprint, collected[2])
+            late_path.write_text(orig_late, encoding='utf-8')
+
+            # Same-size edit to DOCUMENTS metadata file falls back & detects change
+            bundle_path = metadata_root / 'content' / 'revival_bundles.json'
+            bst = bundle_path.stat()
+            orig_bundle = bundle_path.read_bytes()
+            edited_bundle = orig_bundle.replace(b' ', b'\n', 1) if b' ' in orig_bundle else orig_bundle
+            if edited_bundle != orig_bundle:
+                self.assertEqual(len(edited_bundle), bst.st_size)
+                bundle_path.write_bytes(edited_bundle)
+                os.utime(bundle_path, ns=(bst.st_atime_ns, bst.st_mtime_ns))
+                edited_doc = native_inputs.inspect_against_snapshot(self.config, native_manifest)
+                self.assertIsNotNone(edited_doc.labels)
+                self.assertNotEqual(
+                    edited_doc.provenance['documents']['content/revival_bundles.json'],
+                    collected[1]['documents']['content/revival_bundles.json'],
+                )
+                bundle_path.write_bytes(orig_bundle)
+
+            # Malformed banner JSON falls back and raises ValueError/JSONDecodeError
+            named_path.write_text('{broken', encoding='utf-8')
+            with self.assertRaises(ValueError):
+                native_inputs.inspect_against_snapshot(self.config, native_manifest)
+            named_path.write_text(orig_named, encoding='utf-8')
+
+            # Saved update-policy change (updated=False -> updated=True) falls back cleanly
+            data = {}
+            revival_update.initialize(data)
+            self.config.state_file.parent.mkdir(parents=True, exist_ok=True)
+            self.config.state_file.write_text(json.dumps(data), encoding='utf-8')
+            with patch.object(native_inputs.SlimBannerLabelLoader, 'load', wraps=native_inputs.SlimBannerLabelLoader(updated=True).load) as upd_spy:
+                upd_result = native_inputs.inspect_against_snapshot(self.config, native_manifest)
+            self.assertEqual(upd_spy.call_count, 1)
+            self.assertIsNotNone(upd_result.labels)
+            self.assertIn('update', upd_result.context)
+            self.assertNotEqual(upd_result.fingerprint, collected[2])
 
 
 if __name__=='__main__': unittest.main()

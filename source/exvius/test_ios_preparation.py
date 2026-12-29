@@ -655,7 +655,10 @@ class NativePreparation(unittest.TestCase):
                 patch('pathlib.Path.mkdir', side_effect=AssertionError('query created directory')), \
                 patch('socket.socket', side_effect=AssertionError('query opened socket')), \
                 patch.object(native_inputs, 'collect', side_effect=AssertionError('read-only query used collect')), \
-                patch.object(native_inputs, 'inspect', wraps=native_inputs.inspect) as inspect_spy:
+                patch.object(native_inputs, 'inspect', side_effect=AssertionError('verified fast-path called full inspect')), \
+                patch.object(native_inputs.SlimBannerLabelLoader, 'load', side_effect=AssertionError('verified fast-path loaded banners')), \
+                patch.object(native_inputs, 'plan', side_effect=AssertionError('verified fast-path planned labels')), \
+                patch.object(native_inputs, 'inspect_against_snapshot', wraps=native_inputs.inspect_against_snapshot) as inspect_spy:
             report = prep.verify_data(self.config)
             opened = prep.open_prepared(self.config)
 
@@ -685,6 +688,66 @@ class NativePreparation(unittest.TestCase):
         self.assertFalse(prep.verify_data(self.config)['ok'])
         with self.assertRaises(ValueError):
             prep.open_prepared(self.config)
+
+    def test_given_table_file_hasher_when_batch_runs_or_fails_then_preserve_order_and_abort_cleanly(self):
+        import threading
+        from ios_server import native_inputs
+
+        with self.assertRaisesRegex(ValueError, 'chunk size'):
+            native_inputs.StreamingTableFileHasher(chunk_size=0)
+
+        self.fixture()
+        serial_results = native_inputs._hash_batch(
+            [
+                native_inputs.HashTarget(self.source(table), self.config.data, 'escapes', with_md5=table.localized)
+                for table in rules.INPUT_TABLES[:12]
+            ],
+            native_inputs.StreamingTableFileHasher(chunk_size=16),
+        )
+        self.assertEqual(len(serial_results), 12)
+        for table, result in zip(rules.INPUT_TABLES[:12], serial_results, strict=True):
+            raw = self.source(table).read_bytes()
+            self.assertEqual(result.sha256, hashlib.sha256(raw).hexdigest())
+            if table.localized:
+                self.assertEqual(result.md5, hashlib.md5(raw).hexdigest())
+                self.assertEqual(result.size, len(raw))
+
+        started = []
+        finished = []
+        gate = threading.Lock()
+        delegate = native_inputs.StreamingTableFileHasher()
+
+        class FailingHasher:
+            def hash_file(self, target):
+                with gate:
+                    started.append(target.path.name)
+                    index = len(started)
+                if index == 2:
+                    raise OSError('simulated read failure')
+                result = delegate.hash_file(target)
+                with gate:
+                    finished.append(target.path.name)
+                return result
+
+        targets = [
+            native_inputs.HashTarget(self.source(table), self.config.data, 'escapes', with_md5=table.localized)
+            for table in rules.INPUT_TABLES[:40]
+        ]
+        with self.assertRaisesRegex(OSError, 'simulated read failure'):
+            native_inputs._hash_batch(targets, FailingHasher())
+        self.assertLess(len(started), len(targets))
+        self.assertEqual(len(finished), len(started) - 1)
+
+    def test_given_pre_v11_snapshot_when_verified_then_fall_back_and_report_stale(self):
+        from ios_server import native_inputs
+
+        self.fixture()
+        prep.prepare_data(self.config)
+        with patch.object(rules, 'PIPELINE_VERSION', 12), \
+                patch.object(native_inputs.SlimBannerLabelLoader, 'load', wraps=native_inputs.SlimBannerLabelLoader().load) as spy:
+            report = prep.verify_data(self.config)
+        self.assertFalse(report['ok'])
+        self.assertEqual(spy.call_count, 1)
 
     def test_project_versions_targeted_cloning_parity_and_diagnostic_import_isolation(self):
         import copy

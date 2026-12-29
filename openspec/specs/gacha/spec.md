@@ -149,6 +149,45 @@ The system SHALL eagerly validate save metadata including rejecting top-level JS
 - **WHEN** the affected behavior is evaluated
 - **THEN** The system SHALL eagerly validate save metadata including rejecting top-level JSON null saves and commit save files through a symlink-safe atomic stager decoupled from engine modules.
 
+### Requirement: OptimizeServerRequestHotPathsWithProjectionPoliciesIndexesIntentPredicatesAndSparseOfferIdentities
+
+This domain SHALL conform to the canonical statement of decision `5e84dddd`, which lives in the
+`server` domain — see [server/spec.md](../server/spec.md).
+
+#### Scenario: The canonical statement governs
+
+- **GIVEN** decision `5e84dddd` recorded in the `server` domain
+- **WHEN** this domain's behavior touches that decision's surface
+- **THEN** it satisfies the canonical requirement as stated in [server/spec.md](../server/spec.md)
+
+> Decision pointer: 5e84dddd — "Optimize server request hot paths with projection policies, indexes, intent predicates, and sparse offer identities" is recorded in `openspec/specs/server/spec.md`; it also affects this domain.
+
+### Requirement: IsolateIosArenaDeckLoadoutsAndClashWebviewStagedPostClaimsUnderIosrevivalSeams
+
+This domain SHALL conform to the canonical statement of decision `f4bb3de7`, which lives in the
+`server` domain — see [server/spec.md](../server/spec.md).
+
+#### Scenario: The canonical statement governs
+
+- **GIVEN** decision `f4bb3de7` recorded in the `server` domain
+- **WHEN** this domain's behavior touches that decision's surface
+- **THEN** it satisfies the canonical requirement as stated in [server/spec.md](../server/spec.md)
+
+> Decision pointer: f4bb3de7 — "Isolate iOS Arena deck loadouts and Clash WebView staged POST claims under ios-revival seams" is recorded in `openspec/specs/server/spec.md`; it also affects this domain.
+
+### Requirement: LayerIosonlyLateJpSummonsPromoBannerRelocationRaidMailboxRewardsAndFreeEventUnitDelivery
+
+This domain SHALL conform to the canonical statement of decision `8cce0257`, which lives in the
+`server` domain — see [server/spec.md](../server/spec.md).
+
+#### Scenario: The canonical statement governs
+
+- **GIVEN** decision `8cce0257` recorded in the `server` domain
+- **WHEN** this domain's behavior touches that decision's surface
+- **THEN** it satisfies the canonical requirement as stated in [server/spec.md](../server/spec.md)
+
+> Decision pointer: 8cce0257 — "Layer iOS-only late JP summons, promo banner relocation, raid mailbox rewards, and free event unit delivery" is recorded in `openspec/specs/server/spec.md`; it also affects this domain.
+
 ## Decisions
 
 > Decision pointer: 24fbf6cb — "Optimize server request hot paths with projection policies, request-local indexes, intent predicates, and sparse offer identities" is recorded in `openspec/specs/server/spec.md`; it also affects this domain.

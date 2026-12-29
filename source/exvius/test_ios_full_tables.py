@@ -637,7 +637,8 @@ class CompleteTablePreparation(unittest.TestCase):
         revival_summons.catalogue.cache_clear()
         self.addCleanup(revival_summons.catalogue.cache_clear)
 
-        with patch.object(native_inputs, 'collect', side_effect=AssertionError('verify/open used collect')):
+        with patch.object(native_inputs, 'collect', side_effect=AssertionError('verify/open used collect')), \
+                patch.object(native_inputs.SlimBannerLabelLoader, 'load', side_effect=AssertionError('fast-path loaded banners')):
             self.assertTrue(prep.verify_data(self.config)['ok'])
             self.assertEqual(len(prep.open_prepared(self.config).files), 364)
         self.assertEqual(revival_summons.catalogue.cache_info().currsize, 0)

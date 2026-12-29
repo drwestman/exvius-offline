@@ -46,12 +46,16 @@ def _resource_tables(*, vortex_art=False, sounds=False) -> frozenset[str]:
     return frozenset(needed)
 
 
-def _inputs(config, *, retain_tables=None):
-    from ios_server.native_inputs import collect, inspect
+def _inputs(config, *, retain_tables=None, snapshot_manifest=None):
+    from ios_server.native_inputs import collect, inspect, inspect_against_snapshot
     try:
         if retain_tables is None:
             return collect(config)
-        inspected = inspect(config, retain_tables=retain_tables)
+        inspected = (
+            inspect(config, retain_tables=retain_tables)
+            if snapshot_manifest is None
+            else inspect_against_snapshot(config, snapshot_manifest, retain_tables=retain_tables)
+        )
         return (
             inspected.retained_sources,
             inspected.provenance,
@@ -70,9 +74,14 @@ def _complete_inputs(
     *,
     cpk_policy=cpk_foreground_policy.DEFAULT_POLICY,
     retain_all_tables=True,
+    snapshot_manifest=None,
 ):
     retain_tables = None if retain_all_tables else _resource_tables(vortex_art=vortex_art, sounds=sounds)
-    sources, records, fingerprint, context, labels = _inputs(config, retain_tables=retain_tables)
+    sources, records, fingerprint, context, labels = _inputs(
+        config,
+        retain_tables=retain_tables,
+        snapshot_manifest=None if retain_all_tables else snapshot_manifest,
+    )
     art = None
     if vortex_art:
         from ios_server.vortex_art import collect, inspect
@@ -96,7 +105,22 @@ def _complete_inputs(
     upfront = upfront_resources.collect(config, sources, exclude_resources=exclude, cpk_policy=cpk_policy)
     records = {**records, 'upfront': upfront}
     context = {**context, 'upfront': upfront_resources.coverage(upfront)}
-    fingerprint = _sha(_json({'tables': fingerprint, 'upfront': upfront}))
+    if labels is None and snapshot_manifest is not None:
+        if records == snapshot_manifest.get('sources') and context == snapshot_manifest.get('preparation'):
+            fingerprint = snapshot_manifest['fingerprint']
+        else:
+            _, base_records, fingerprint, base_context, labels = _inputs(config, retain_tables=retain_tables)
+            extras = {k: records[k] for k in ('art', 'sound', 'upfront') if k in records}
+            ctx_extras = {k: context[k] for k in ('art', 'sound', 'upfront') if k in context}
+            records = {**base_records, **extras}
+            context = {**base_context, **ctx_extras}
+            if art is not None:
+                fingerprint = _sha(_json({'tables': fingerprint, 'art': art.provenance}))
+            if sound is not None:
+                fingerprint = _sha(_json({'tables': fingerprint, 'sound': sound.provenance}))
+            fingerprint = _sha(_json({'tables': fingerprint, 'upfront': upfront}))
+    else:
+        fingerprint = _sha(_json({'tables': fingerprint, 'upfront': upfront}))
     return sources, records, fingerprint, context, labels, art, sound
 
 
@@ -320,7 +344,11 @@ def verify_data(config):
             return {'ok': False, 'scope': SCOPE, 'prepared': False, 'gameplay_ready': False,
                     'error': 'No native table snapshot. Run prepare-data with the selected --data root.'}
         _, records, fingerprint, context, _, _, _ = _complete_inputs(
-            config, 'packs' in snapshot.manifest, 'sounds' in snapshot.manifest, retain_all_tables=False
+            config,
+            'packs' in snapshot.manifest,
+            'sounds' in snapshot.manifest,
+            retain_all_tables=False,
+            snapshot_manifest=snapshot.manifest,
         )
         if (snapshot.manifest['fingerprint'] != fingerprint or snapshot.manifest['sources'] != records
                 or snapshot.manifest['source_root'] != str(config.data)
@@ -338,7 +366,11 @@ def open_prepared(config):
     if snapshot is None or snapshot.manifest['version'] not in (3, 4, 5, 6):
         raise ValueError('Complete native tables are missing. Run prepare-data.')
     _, records, fingerprint, context, _, _, _ = _complete_inputs(
-        config, 'packs' in snapshot.manifest, 'sounds' in snapshot.manifest, retain_all_tables=False
+        config,
+        'packs' in snapshot.manifest,
+        'sounds' in snapshot.manifest,
+        retain_all_tables=False,
+        snapshot_manifest=snapshot.manifest,
     )
     if (snapshot.manifest['fingerprint'] != fingerprint or snapshot.manifest['sources'] != records
             or snapshot.manifest['preparation'] != context or snapshot.manifest['source_root'] != str(config.data)
