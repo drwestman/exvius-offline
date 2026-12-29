@@ -7,12 +7,21 @@ import os
 from pathlib import Path
 
 from ios_server import banner_fit
-from revival_late_summons import LATE_JP_BANNER_IDS, load_banners as load_late_banners
+from revival_late_summons import (
+    AUTHORED_ART_HYDRATION_IDS,
+    LATE_JP_BANNER_IDS,
+    PRIOR_LATE_JP_BANNER_IDS,
+    load_art_overrides as load_late_art_overrides,
+    load_banners as load_late_banners,
+)
 
 HERE = Path(__file__).resolve().parents[1] / 'server'
 DOCUMENTS = tuple('gacha_' + name + '.json' for name in ('catalogue', 'community', 'named', 'authored', 'deals', 'standard'))
+PRIOR_LATE_DOCUMENTS = tuple(f'summon/full/{bid}.json' for bid in PRIOR_LATE_JP_BANNER_IDS)
+PRIOR_ALL_DOCUMENTS = DOCUMENTS + PRIOR_LATE_DOCUMENTS
 LATE_DOCUMENTS = tuple(f'summon/full/{bid}.json' for bid in LATE_JP_BANNER_IDS)
-ALL_DOCUMENTS = DOCUMENTS + LATE_DOCUMENTS
+AUTHORED_ART_DOCUMENTS = tuple(f'summon/full/{bid}.json' for bid in AUTHORED_ART_HYDRATION_IDS)
+ALL_DOCUMENTS = DOCUMENTS + LATE_DOCUMENTS + AUTHORED_ART_DOCUMENTS
 DEFAULT = 'generalpu_bn_gacha1_blackfriday.png'
 DETAIL_URL = 'banner/en/sd/static_banner/gacha/sub'
 _DOCUMENT_KEYS = frozenset((
@@ -42,7 +51,7 @@ def safe_name(name):
             and not any(char in name for char in '/\\\0,:'))
 
 
-def names(documents, default, *, extra_banners=()):
+def names(documents, default, *, extra_banners=(), art_overrides=None):
     """Mirror catalogue identity precedence; collect both locale overrides and step extras."""
     by_id = {}
     for name in DOCUMENTS[:-2]:
@@ -50,6 +59,10 @@ def names(documents, default, *, extra_banners=()):
             by_id[str(row['id'])] = row
     for row in extra_banners:
         by_id[str(row['id'])] = row
+    if art_overrides:
+        for bid, art in art_overrides.items():
+            if bid in by_id and not by_id[bid].get('art'):
+                by_id[bid] = dict(by_id[bid], art=art)
     for row in documents[DOCUMENTS[-2]]['banners']:
         by_id[str(row['id'])] = row
     for row in documents[DOCUMENTS[-1]]['banners']:
@@ -96,7 +109,14 @@ def _load_sources():
         del raw
     extra_banners, extra_hashes = load_late_banners(HERE, object_hook=_slim_object, with_hashes=True)
     hashes.update(extra_hashes)
-    wanted, count = names(docs, os.environ.get('GACHA_DEFAULT_BANNER_ART') or DEFAULT, extra_banners=extra_banners)
+    art_overrides, art_hashes = load_late_art_overrides(HERE, object_hook=_slim_object, with_hashes=True)
+    hashes.update(art_hashes)
+    wanted, count = names(
+        docs,
+        os.environ.get('GACHA_DEFAULT_BANNER_ART') or DEFAULT,
+        extra_banners=extra_banners,
+        art_overrides=art_overrides,
+    )
     return hashes, wanted, count
 
 

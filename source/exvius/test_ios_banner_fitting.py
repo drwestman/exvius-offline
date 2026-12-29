@@ -689,6 +689,15 @@ assert not {'capture_server','player_state','data_paths'}&set(sys.modules)
         for bid in revival_late_summons.LATE_JP_BANNER_IDS:
             art = {'banner': 'event_4450.png'} if bid == '9400177' else {'banner': 'short.png'}
             (full_dir / f'{bid}.json').write_text(json.dumps({'id': bid, 'art': art}), encoding='utf-8')
+        for bid, fname in (('9655001', 'event_4450.png'), ('9656001', 'short.png')):
+            (full_dir / f'{bid}.json').write_text(
+                json.dumps({'id': bid, 'art': {'banner': fname, 'detail_banner': fname}}),
+                encoding='utf-8',
+            )
+        (self.documents / 'gacha_authored.json').write_text(json.dumps({'banners': [
+            {'id': '9655001', 'art': None},
+            {'id': '9656001', 'art': None},
+        ]}), encoding='utf-8')
         (self.documents / 'gacha_deals.json').write_text(json.dumps({'banners': [
             {'id': '9500001', 'art': {'banner': 'deal-9500001-main.png', 'detail_banner': 'deal-9500001-detail.png'}},
         ]}), encoding='utf-8')
@@ -699,6 +708,18 @@ assert not {'capture_server','player_state','data_paths'}&set(sys.modules)
             ver_report = snapshots.verify(self.config)
             loaded_snap = snapshots.load(self.config)
         self.assertIn('summon/full/9400177.json', inv.sources['documents'])
+        self.assertIn('summon/full/9655001.json', inv.sources['documents'])
+        self.assertIn('summon/full/9656001.json', inv.sources['documents'])
+        self.assertEqual(set(inv.sources['documents']), set(inputs.ALL_DOCUMENTS))
+        # PRIOR_ALL_DOCUMENTS (69 docs) remains valid during manifest validation.
+        prior_doc = json.loads(json.dumps({
+            'sources': {
+                **inv.sources,
+                'documents': {k: v for k, v in inv.sources['documents'].items() if k in inputs.PRIOR_ALL_DOCUMENTS},
+            },
+            'images': {f'{mode}:{name}': {} for name in inv.sources['images'] for mode in fit.FRAMES},
+        }))
+        snapshots._validate_sources(prior_doc)
         self.assertIn('event_4450.png', loaded.images)
         self.assertEqual(loaded.sources['images']['event_4450.png']['path'],
                          'client/files/en/sd/area/event_4450.png')
@@ -714,6 +735,13 @@ assert not {'capture_server','player_state','data_paths'}&set(sys.modules)
         (full_dir / '9400177.json').symlink_to(outside)
         with patch.object(inputs, 'HERE', self.documents), self.assertRaisesRegex(ValueError, 'escapes'):
             inputs.inspect(self.config)
+        # Verify load_art_overrides() rejects an escaping symlink on authored art hydration.
+        outside_art = self.documents.parent / 'outside_9655001.json'
+        outside_art.write_text('{}', encoding='utf-8')
+        (full_dir / '9655001.json').unlink()
+        (full_dir / '9655001.json').symlink_to(outside_art)
+        with self.assertRaisesRegex(ValueError, 'escapes'):
+            revival_late_summons.load_art_overrides(self.documents)
 
     def test_given_current_snapshot_when_validated_then_use_dimension_inspection_only_for_unchanged_inputs(self):
         self.artwork()

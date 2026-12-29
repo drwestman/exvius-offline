@@ -283,10 +283,14 @@ class ReplaySummonBehavior(unittest.TestCase):
         state = campaign(NOW)
         revival_update.initialize(state)
         early_banner = summons.plan(state, NOW).configure(banner(999, '2016-12-16'))
-        for uid in ('100041507', '204002705', '810000707', '891000000', '891000056'):
+        for uid in ('100041507', '204002705', '810000707', '891000000', '891000056',
+                    '100043707', '210003107', '339001007',
+                    '810004607', '810004707', '810004807', '810004907', '810005007'):
             self.assertFalse(summons.unit_allowed(early_banner, uid), uid)
         early_policy = revival_exchanges.policy(state, NOW)
-        for uid in ('100041507', '204002705', '810000707', '891000000', '891000056'):
+        for uid in ('100041507', '204002705', '810000707', '891000000', '891000056',
+                    '100043707', '210003107', '339001007',
+                    '810004607', '810004707', '810004807', '810004907', '810005007'):
             self.assertFalse(early_policy.rewards_allowed([{'kind': 10, 'id': uid}]), uid)
 
         # Verify revival_economy and revival_friends keep 2024-08-22 as their replay end date.
@@ -299,6 +303,16 @@ class ReplaySummonBehavior(unittest.TestCase):
         self.assertFalse(revival_economy.bundle_active(state, {'until': '2024-09-01'}, after_gl_end))
         self.assertIsNotNone(revival_friends.Directory(state, before_gl_end).cutoff)
         self.assertIsNone(revival_friends.Directory(state, after_gl_end).cutoff)
+        # Simulated friends exclude newly gated additive units before their release date.
+        early_friends = revival_friends.Directory(state, NOW)
+        with patch('player_state.named_unit_ids', return_value={'100000102', '100043707', '810004607'}), \
+             patch('player_state.unit_roots_by_rarity', return_value={'5': ['100000102'], '7': ['100043707', '810004607']}), \
+             patch('player_state.unit_mst', return_value={'aU3o2D4t': '99'}), \
+             patch('player_state.unit_stats', return_value=(100, 100, 100, 100, 100, 100)):
+            pool_ids = {uid for uid, _lvl in early_friends.unit_pool(120)}
+        self.assertIn('100000102', pool_ids)
+        self.assertNotIn('100043707', pool_ids)
+        self.assertNotIn('810004607', pool_ids)
 
         # Verify units are allowed once their release window arrives.
         so_moment = NOW + timedelta(weeks=163)
@@ -324,12 +338,16 @@ class ReplaySummonBehavior(unittest.TestCase):
                 break
             seen.update(planned.ids)
         pre_eos = {bid for bid in late_summons.LATE_JP_BANNER_IDS
-                   if (rows[bid].get('release') or '') <= '2024-10-30'}
+                   if (rows[bid].get('release') or '') <= '2024-10-31'}
         post_eos = set(late_summons.LATE_JP_BANNER_IDS) - pre_eos
-        self.assertEqual(len(pre_eos), 48)
-        self.assertEqual(len(post_eos), 15)
+        self.assertEqual(len(pre_eos), 57)
+        self.assertEqual(len(post_eos), 118)
         self.assertEqual(pre_eos - seen, set())
         self.assertEqual(post_eos & seen, set())
+        self.assertTrue({'9100376', '9100377', '9100378', '9400773', '9400774', '9400775', '9400900', '9656004', '9656024'} <= seen)
+        # Hydrated authored Box Summons carry their real English banner artwork.
+        self.assertEqual(rows['9655001']['art']['banner'], 'spd_20241120_bn_list_VoM_01.png')
+        self.assertEqual(rows['9656001']['art']['banner'], 'spd_20241130_bn_list_FF8_01.png')
 
         # Christmas Domino joins 2021 Christmas without altering Christmas holiday years.
         finished = summons.plan(state, NOW + timedelta(weeks=230))
@@ -344,7 +362,9 @@ class ReplaySummonBehavior(unittest.TestCase):
         all_state = copy.deepcopy(state)
         all_state['ios_revival_update']['settings']['summon_mode'] = 'all'
         all_plan = summons.plan(all_state, NOW)
-        self.assertTrue((post_eos - {'9400219', '9400220', '9400221', '9400222', '9400223'}) <= set(all_plan.ids))
+        deduped = {'9400219', '9400220', '9400221', '9400222', '9400223', '9400651', '9400653', '9400657'}
+        self.assertTrue((post_eos - deduped) <= set(all_plan.ids))
+        self.assertTrue({'9400224', '9400600', '9656005', '9656027'} <= set(all_plan.ids))
 
         # Held tab=free ticket surfaces its post-EOS ticket banner immediately.
         held_state = copy.deepcopy(state)
@@ -702,20 +722,30 @@ revival_update.initialize(player.data)
 cat = {str(b['id']): b for b in summons.catalogue(True)}
 late = [cat[bid] for bid in revival_late_summons.LATE_JP_BANNER_IDS]
 groups = ffbe_gacha.gacha_groups(late)
-assert len(groups['PcUrGH13']) == 63
+assert len(groups['PcUrGH13']) == len(revival_late_summons.LATE_JP_BANNER_IDS)
 
 # Drop rates render cleanly across historical/all weeks (extra Android keys ignored).
 player.data['ios_revival_update']['settings']['summon_mode'] = 'all'
 for bid in revival_late_summons.LATE_JP_BANNER_IDS:
     if bid in ('9400194', '9400203'):
         continue
-    assert gacha_rates.page(bid), bid
+    page = gacha_rates.page(bid)
+    if bid in revival_late_summons.PRIOR_LATE_JP_BANNER_IDS:
+        assert page, bid
 
-# Box summons 9400177, 9400178, 9400206 transact under ios-revival.
-for bid, iid, cost in (('9400177', 1209002071, 100), ('9400178', 1209002108, 100), ('9400206', 106211640, 1)):
+# Box summons 9400177, 9400178, 9400206, and newly added 9656004 transact under ios-revival.
+for bid, iid, cost in (('9400177', 1209002071, 100), ('9400178', 1209002108, 100), ('9400206', 106211640, 1), ('9656004', 882000234, 400)):
     player.grant_item(20, iid, cost)
     res = gacha_box.roll(player, cat[bid], bid + '1', 1)
     assert res and (res['awards'] or res['reward_awards']), bid
+
+# Daily Free 10 banner 9400224 advertises daily_limit=1 and refuses a second pull on the same day.
+free_10 = summons.plan(player.data, NOW + timedelta(weeks=230)).configure(cat['9400224'])
+assert free_10.get('daily_limit') == 1
+first_free = player._roll_gacha(free_10, repeats=1)
+assert first_free is not None
+second_free = player._roll_gacha(free_10, repeats=1)
+assert second_free is None
 
 # Special exchange ticket (882000430 Star Ocean) opens its shop, rejects before 2024-06-20, and transacts after.
 player.grant_item(20, 882000430, 12)

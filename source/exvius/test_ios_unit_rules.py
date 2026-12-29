@@ -45,5 +45,58 @@ class UnitRulesBehavior(unittest.TestCase):
         self.assertEqual(self.units, before)
 
 
+class AdditiveBannerReleaseRulesBehavior(unittest.TestCase):
+    def test_given_all_175_additive_banners_then_load_cleanly_and_gate_all_non_material_units(self):
+        import json
+        import revival_late_summons as late_summons
+        import revival_summons
+
+        server_dir = Path(__file__).resolve().parents[1] / 'server'
+        self.assertEqual(len(late_summons.PRIOR_LATE_JP_BANNER_IDS), 63)
+        self.assertEqual(len(late_summons.R57_ACTIVE_BANNER_IDS), 112)
+        self.assertEqual(len(late_summons.LATE_JP_BANNER_IDS), 175)
+        self.assertEqual(len(set(late_summons.LATE_JP_BANNER_IDS)), 175)
+
+        banners = late_summons.load_banners(server_dir)
+        self.assertEqual(len(banners), 175)
+        r57_set = set(late_summons.R57_ACTIVE_BANNER_IDS)
+        self.assertEqual([b['id'] for b in banners if b['id'] in r57_set and b.get('_list_only')], [])
+
+        ur = json.loads((server_dir / 'unit_release.json').read_text(encoding='utf-8'))['units']
+        urg = json.loads(
+            (server_dir / 'content/upstream/unit_release_global.json').read_text(encoding='utf-8')
+        ).get('units', {})
+        known = set(ur) | set(urg) | set(late_summons.LATE_JP_UNIT_DATES)
+
+        missing = set()
+
+        def walk(obj):
+            if isinstance(obj, dict):
+                for key, val in obj.items():
+                    if key in ('featured', 'preview_units', 'units', 'ids', 'unit_ids') and isinstance(val, list):
+                        for item in val:
+                            uid = str(item.get('id') if isinstance(item, dict) else item)
+                            if uid.isdigit() and len(uid) >= 7 and not uid.startswith('9') and uid not in known:
+                                missing.add(uid)
+                    elif key == 'unit_id' and str(val).isdigit() and not str(val).startswith('9') and str(val) not in known:
+                        missing.add(str(val))
+                    else:
+                        walk(val)
+            elif isinstance(obj, list):
+                for item in obj:
+                    if isinstance(item, dict) and item.get('kind') == 10:
+                        uid = str(item.get('id') or '')
+                        if uid.isdigit() and not uid.startswith('9') and uid not in known:
+                            missing.add(uid)
+                    else:
+                        walk(item)
+
+        for banner in banners:
+            walk(banner)
+        self.assertEqual(sorted(missing), [])
+        self.assertEqual(revival_summons.replay_end_date(False), '2024-08-22')
+        self.assertEqual(revival_summons.replay_end_date(True), '2024-10-30')
+
+
 if __name__ == '__main__':
     unittest.main()

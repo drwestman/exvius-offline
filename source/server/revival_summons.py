@@ -18,7 +18,11 @@ from zoneinfo import ZoneInfo
 
 from engine_profile import IOS_REVIVAL
 from replay_calendar import RotationWeek, historical_start, new_anchor, preview, read_anchor, rotation_week
-from revival_late_summons import LATE_JP_UNIT_DATES, load_banners as _load_late_banners
+from revival_late_summons import (
+    LATE_JP_UNIT_DATES,
+    load_art_overrides as _load_art_overrides,
+    load_banners as _load_late_banners,
+)
 
 HERE = Path(__file__).resolve().parent
 PERMANENT_NAMES = {'Standard Summon', 'Rare Summon', 'Premium 10+1 Summon',
@@ -48,6 +52,9 @@ def catalogue(updated=False):
             by_id[str(banner['id'])] = banner
     for banner in _load_late_banners(HERE):
         by_id[str(banner['id'])] = banner
+    for bid, art in _load_art_overrides(HERE).items():
+        if bid in by_id and not by_id[bid].get('art'):
+            by_id[bid] = dict(by_id[bid], art=art)
     from revival_deals import banners, apply_printed
     for banner in banners():
         by_id[str(banner['id'])] = banner
