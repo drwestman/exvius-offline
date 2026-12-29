@@ -28,6 +28,8 @@ def _saved(config, *, metadata_validator: SaveMetadataValidator | None = None):
     mail_rewards(data)
     from revival_free_event_units import read_receipts as free_event_receipts
     free_event_receipts(data)
+    from revival_adventurer_story import read_receipts as adventurer_story_receipts
+    adventurer_story_receipts(data)
     from revival_economy import settings as economy_settings
     from revival_daily import read as daily_state
     from revival_trust import settings as trust_settings
@@ -78,6 +80,11 @@ def doctor(config, *, metadata_validator: SaveMetadataValidator | None = None) -
     from revival_free_event_units import catalogue as free_event_catalogue
     try:
         result['free_event_unit_count'] = len(free_event_catalogue())
+    except ValueError as exc:
+        result.setdefault('error', str(exc))
+    from revival_adventurer_story import catalogue as adventurer_story_catalogue
+    try:
+        result['adventurer_story_milestone_count'] = len(adventurer_story_catalogue())
     except ValueError as exc:
         result.setdefault('error', str(exc))
     if find_spec('cryptography') is not None:

@@ -17,7 +17,7 @@ from exvius_actions_shops import serve_feature_state
 from exvius_field_treasures import serve as serve_field_treasures
 from exvius_repeat import observe_load, repeat_challenge_rewards
 from revival_campaign import initialize_for_reply
-from revival_mail_commands import synchronize_for_reply
+from revival_mail_commands import synchronize_for_reply, synchronize_story_for_reply
 from revival_daily_commands import synchronize_for_reply as synchronize_daily
 
 
@@ -212,6 +212,10 @@ PIPELINE: tuple = (
     # flag here -- a static container never could, which is why the shrine's map event never fired.
     Step("grant_cleared_mission", lambda c: grant_cleared_mission(c.spec, c.mid, c.plaintext),
          "state", "State.player.switches", "the completed mission grants its own open switch"),
+    Step("synchronize_adventurer_story", lambda c: synchronize_story_for_reply(
+        c.spec, c.reply_id, State, st.STATE_FILE, mid=c.mid, persist=st.STATE_PERSIST),
+         "state", "State.player.mailbox / exvius_adventurer_story_rewards",
+         "explicit post-story-clear synchronization; deliver newly cleared Adventurer Story milestones"),
     # The client grants switches to itself and REPORTS them here; the reply container replaces the whole
     # type, so dropping this does not just fail to grant -- it erases on the next sync.
     Step("record_pushed_switches", lambda c: (record_pushed_switches(c.plaintext), c.spec)[1],
@@ -467,6 +471,14 @@ PIPELINE_EDGES: tuple = (
          "persist defeat counters with the consumed attempt receipt before returning to town"),
     Edge("grant_cleared_mission", "serve_switches", "State.player.switches",
          "a mission's own open switch is granted here and the container is rebuilt from state after"),
+    Edge("grant_cleared_mission", "synchronize_adventurer_story", "State.player.progress.cleared_missions",
+         "deliver newly cleared Adventurer Story milestone rewards immediately after mission clear"),
+    Edge("synchronize_adventurer_story", "serve_mail", "State.player.mailbox",
+         "project committed mailbox after story milestone delivery"),
+    Edge("synchronize_adventurer_story", "apply_to_reply", "State.player.mailbox",
+         "project updated mailbox counters after story milestone delivery"),
+    Edge("synchronize_adventurer_story", "save_state", "State.player.mailbox / exvius_adventurer_story_rewards",
+         "persist delivered story milestone mail with mission clear"),
     Edge("serve_actions", "serve_switches", "State.player.switches",
          "special-mode settlements grant their clear switches in the action handler"),
     Edge("credit_mission_rewards", "serve_diamonds", "State.player",

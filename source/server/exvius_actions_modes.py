@@ -368,6 +368,10 @@ def _finish(name, f, req, switches=True, spec=None):
     # These mode handlers run after the normal pipeline's clear step. Publish
     # the same validated mission switches when this handler creates the result.
     grant_cleared_mission({'09HRWXDf': result}, mid, json.dumps(req))
+    import ffbe_state as st
+    from revival_mail_commands import synchronize_story_for_reply
+    synchronize_story_for_reply({'09HRWXDf': result}, 'x5Unqg2d', st.State, st.STATE_FILE,
+                                mid=mid, persist=st.STATE_PERSIST)
     if name != "tower":
         _carry(f, req)
     if switches:

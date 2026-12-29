@@ -5,10 +5,12 @@ from typing import Protocol
 
 from engine_profile import current_profile
 from replay_calendar import read_anchor
+import revival_adventurer_story as adventurer_story
 import revival_free_event_units as free_units
 import revival_mail_rewards as policy
 
 SYNC_REPLIES = frozenset({'75fYdNxq', 'Daud71Hn'})  # Initialize and RoutineHomeUpdate.
+STORY_SYNC_REPLIES = frozenset({'x5Unqg2d'})  # MissionEndRequest.
 
 
 class MailChannel(Protocol):
@@ -109,7 +111,69 @@ class FreeEventUnitChannel:
             candidate.dirty = True
 
 
-DEFAULT_CHANNELS: tuple[MailChannel, ...] = (RewardMailChannel(), FreeEventUnitChannel())
+class AdventurerStoryChannel:
+    """Cleared Adventurer Story awakening-material milestone mail channel."""
+
+    def __init__(self, *, catalogue_loader=adventurer_story.catalogue, item_serializer=None):
+        self._catalogue_loader = catalogue_loader
+        self._item_serializer = item_serializer
+
+    def plan(self, data, now) -> tuple:
+        if self._catalogue_loader is adventurer_story.catalogue:
+            return adventurer_story.plan(data)
+        adventurer_story.read_receipts(data)
+        if not adventurer_story.is_enabled(data) or read_anchor(data) is None:
+            return ()
+        progress = data.get('progress')
+        raw_cleared = progress.get('cleared_missions') if isinstance(progress, dict) else None
+        if not raw_cleared:
+            return ()
+        return adventurer_story.plan(data, entries=self._catalogue_loader())
+
+    def stage(self, candidate, grants: tuple, occupied: set[str], now) -> None:
+        if not grants:
+            return
+        if self._item_serializer is None:
+            from player_state import _mail_item_string
+            item_serializer = _mail_item_string
+        else:
+            item_serializer = self._item_serializer
+        for entry in grants:
+            rows = [dict(zip(('kind', 'id', 'count'), item)) for item in entry.materials]
+            if not rows or any(
+                not candidate._can_credit(row)
+                or not item_serializer([{'item_type': row['kind'], 'item_id': row['id'], 'count': row['count']}])
+                for row in rows
+            ):
+                raise ValueError(
+                    f'The iOS Adventurer Story milestone {entry.mission} has unsupported attachments; delivery was not recorded.')
+        send_date = now.astimezone(timezone.utc).strftime('%Y-%m-%d %H:%M:%S')
+        receipts = candidate.data.setdefault(adventurer_story.RECEIPTS_KEY, {})
+        for entry in grants:
+            if entry.mail_id in occupied:
+                raise ValueError(
+                    f'The iOS Adventurer Story mail ID {entry.mail_id} collides with an existing inbox entry.')
+            delivered = candidate.deliver_mail(
+                adventurer_story.TITLE_PREFIX + entry.quest,
+                entry.materials,
+                mail_id=entry.mail_id,
+                message=f'Season {entry.season_id} ({entry.season_name}) story milestone awakening materials.',
+                icon_type=adventurer_story.ICON_TYPE,
+                attach_type=adventurer_story.ATTACH_TYPE,
+                send_date=send_date,
+            )
+            if delivered is None:
+                raise ValueError(f'The iOS Adventurer Story milestone {entry.mission} could not be delivered.')
+            receipts[entry.mission] = True
+            occupied.add(entry.mail_id)
+            candidate.dirty = True
+
+
+DEFAULT_CHANNELS: tuple[MailChannel, ...] = (
+    RewardMailChannel(),
+    FreeEventUnitChannel(),
+    AdventurerStoryChannel(),
+)
 
 
 def synchronize(state, state_file, *, now=None, channels=None):
@@ -141,12 +205,38 @@ def synchronize_for_reply(spec, reply_id, state, state_file, *, persist=True):
     return spec
 
 
+def synchronize_story_for_reply(spec, reply_id, state, state_file, *, mid=None, persist=True, now=None):
+    if current_profile().replay is None or reply_id not in STORY_SYNC_REPLIES:
+        return spec
+    if not isinstance(spec, dict) or not mid or '09HRWXDf' not in spec:
+        return spec
+    player = state.player
+    if player is None or player.mode != 'live':
+        return spec
+    channel = AdventurerStoryChannel()
+    moment = now if now is not None else policy.clock()
+    grants = channel.plan(player.data, moment)
+    if not grants:
+        return spec
+    from revival_battle_commands import in_transaction
+    if in_transaction():
+        issued = player.data.get(policy.STATE_KEY, {}).get('issued', {})
+        occupied = {str(row['mail_id']) for row in player.mailbox} | set(issued.values())
+        channel.stage(player, grants, occupied, moment)
+        return spec
+    if not persist:
+        raise ValueError('iOS reward delivery requires state persistence.')
+    synchronize(state, state_file, now=moment, channels=(channel,))
+    return spec
+
+
 def receipt(spec, plaintext):
     from ffbe_state import State, STATE_FILE, STATE_PERSIST
     from ffbe_player import _serve_mail
     player = State.player
     policy.read_state(player.data)
     free_units.read_receipts(player.data)
+    adventurer_story.read_receipts(player.data)
     if player.mode == 'frozen':
         return _serve_mail(spec, 'XK7efER9', plaintext)
     if player.mode != 'live':

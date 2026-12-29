@@ -2,7 +2,7 @@
 
 ## Why
 
-Upstream `Elvlin/exvius-offline` added `source/server/content/adventurer_story.json`, mapping 143 story-quest milestones across Seasons 1–4 (Lapis, Paladia, Farplane, Levonia), of which **40 milestones** grant awakening-material bundles (`kind: 20`: 29 in Season 1, 4 in Season 2, 3 in Season 3, 4 in Season 4) with zero overlap against `story_reward_repairs.json`. Stock iOS does not ship Android's custom WebView Adventurer Story tracker, so iOS players currently never receive those 40 awakening-material milestone bundles as they progress through the main story.
+Upstream `Elvlin/exvius-offline` added `source/server/content/adventurer_story.json`, mapping 143 story-quest milestones across Seasons 1–4 (Lapis, Paladia, Farplane, Levonia), of which **40 milestones** grant awakening-material and Gil bundles (111 `kind: 20` awakening-material rows and 13 `kind: 30` Gil rows across 29 in Season 1, 4 in Season 2, 3 in Season 3, 4 in Season 4) with zero overlap against `story_reward_repairs.json`. Stock iOS does not ship Android's custom WebView Adventurer Story tracker, so iOS players currently never receive those 40 milestone bundles as they progress through the main story.
 
 ## What Changes
 
