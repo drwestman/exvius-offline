@@ -155,6 +155,22 @@ class MailRewardPolicyBehavior(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Invalid iOS mail'):
             rewards.read_state(bad)
 
+    def test_given_holiday_gifts_setting_when_initialized_then_default_enabled_and_accept_v1_omitted_key(self):
+        data = self.data()
+        self.assertTrue(data['ios_mail_rewards']['settings']['holiday_gifts'])
+        disabled = harness.campaign()
+        rewards.initialize(disabled, environ={'EXVIUS_HOLIDAY_GIFTS': '0'})
+        self.assertFalse(disabled['ios_mail_rewards']['settings']['holiday_gifts'])
+        legacy_v1 = self.data()
+        legacy_v1['ios_mail_rewards']['settings'].pop('holiday_gifts')
+        before = copy.deepcopy(legacy_v1)
+        self.assertIsNotNone(rewards.read_state(legacy_v1))
+        self.assertEqual(legacy_v1, before)
+        bad = self.data()
+        bad['ios_mail_rewards']['settings']['holiday_gifts'] = 1
+        with self.assertRaisesRegex(ValueError, 'Invalid iOS mail'):
+            rewards.read_state(bad)
+
     def test_given_free_event_unit_catalogue_when_validated_then_require_canonical_string_ids_and_uniqueness(self):
         shipped = free_units.catalogue()
         self.assertEqual(len(shipped), 88)

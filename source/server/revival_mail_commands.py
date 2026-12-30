@@ -7,6 +7,7 @@ from engine_profile import current_profile
 from replay_calendar import read_anchor
 import revival_adventurer_story as adventurer_story
 import revival_free_event_units as free_units
+import revival_login_rotation as login_rotation
 import revival_mail_rewards as policy
 
 SYNC_REPLIES = frozenset({'75fYdNxq', 'Daud71Hn'})  # Initialize and RoutineHomeUpdate.
@@ -169,10 +170,65 @@ class AdventurerStoryChannel:
             candidate.dirty = True
 
 
+class HolidayMailChannel:
+    """Annual fixed and movable holiday gift mail channel."""
+
+    def __init__(self, *, rotation_loader=login_rotation.load_rotation, item_serializer=None):
+        self._rotation_loader = rotation_loader
+        self._item_serializer = item_serializer
+
+    def plan(self, data, now) -> tuple:
+        if self._rotation_loader is login_rotation.load_rotation:
+            return login_rotation.plan(data, now)
+        login_rotation.read_receipts(data)
+        if not login_rotation.is_enabled(data) or read_anchor(data) is None:
+            return ()
+        return login_rotation.plan(data, now, rotation=self._rotation_loader())
+
+    def stage(self, candidate, grants: tuple, occupied: set[str], now) -> None:
+        if not grants:
+            return
+        if self._item_serializer is None:
+            from player_state import _mail_item_string
+            item_serializer = _mail_item_string
+        else:
+            item_serializer = self._item_serializer
+        for grant in grants:
+            rows = [dict(zip(('kind', 'id', 'count'), item)) for item in grant.items]
+            if not rows or any(
+                not candidate._can_credit(row)
+                or not item_serializer([{'item_type': row['kind'], 'item_id': row['id'], 'count': row['count']}])
+                for row in rows
+            ):
+                raise ValueError(
+                    f'The iOS holiday gift {grant.receipt_key} has unsupported attachments; delivery was not recorded.')
+        send_date = now.astimezone(timezone.utc).strftime('%Y-%m-%d %H:%M:%S')
+        receipts = candidate.data.setdefault(login_rotation.RECEIPTS_KEY, {})
+        for grant in grants:
+            if grant.mail_id in occupied:
+                raise ValueError(
+                    f'The iOS holiday gift mail ID {grant.mail_id} collides with an existing inbox entry.')
+            delivered = candidate.deliver_mail(
+                grant.title,
+                grant.items,
+                mail_id=grant.mail_id,
+                message=grant.message,
+                icon_type=login_rotation.ICON_TYPE,
+                attach_type=login_rotation.ATTACH_TYPE,
+                send_date=send_date,
+            )
+            if delivered is None:
+                raise ValueError(f'The iOS holiday gift {grant.receipt_key} could not be delivered.')
+            receipts[grant.receipt_key] = True
+            occupied.add(grant.mail_id)
+            candidate.dirty = True
+
+
 DEFAULT_CHANNELS: tuple[MailChannel, ...] = (
     RewardMailChannel(),
     FreeEventUnitChannel(),
     AdventurerStoryChannel(),
+    HolidayMailChannel(),
 )
 
 
@@ -237,6 +293,7 @@ def receipt(spec, plaintext):
     policy.read_state(player.data)
     free_units.read_receipts(player.data)
     adventurer_story.read_receipts(player.data)
+    login_rotation.read_receipts(player.data)
     if player.mode == 'frozen':
         return _serve_mail(spec, 'XK7efER9', plaintext)
     if player.mode != 'live':

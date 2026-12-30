@@ -1022,13 +1022,29 @@ def serve_login_bonus(spec, reply_id):
     """
     if reply_id != "vw9RP3i4" or State.player is None or not isinstance(spec, dict):
         return spec
-    month, why = _login_bonus_month()
-    entry = login_calendar().get(month) or {}
-    days = entry.get("days") or {}
-    if not days:
-        _note(f"login bonus: no calendar for {month!r} in login_calendar.json -- reply left as loaded")
-        return spec
-    today = time.strftime("%Y-%m-%d")
+    from engine_profile import IOS_REVIVAL, current_profile
+    if current_profile().replay is not None:
+        from zoneinfo import ZoneInfo
+        from replay_calendar import read_anchor
+        import revival_login_rotation as login_rotation
+        import revival_mail_rewards as mail_rewards
+        saved = read_anchor(State.player.data)
+        tz_name = saved[1].timezone if saved is not None else IOS_REVIVAL.replay.timezone
+        local_today = mail_rewards.clock().astimezone(ZoneInfo(tz_name)).date()
+        month_abbr = ("", "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                      "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")[local_today.month]
+        month = f"{local_today.year}-{month_abbr}"
+        why = "rotation"
+        days = login_rotation.month_days(local_today.month)
+        today = local_today.isoformat()
+    else:
+        month, why = _login_bonus_month()
+        entry = login_calendar().get(month) or {}
+        days = entry.get("days") or {}
+        if not days:
+            _note(f"login bonus: no calendar for {month!r} in login_calendar.json -- reply left as loaded")
+            return spec
+        today = time.strftime("%Y-%m-%d")
     bonus = State.player.data.get('login_bonus') or {}
     # Preserve already-issued rewards from saves written before local receipts.
     if (bonus.get('last_advance') and 'issued_rewards' not in bonus

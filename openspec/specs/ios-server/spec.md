@@ -512,7 +512,7 @@ remain unchanged.
 
 ### Requirement: DeliverIosRewardMailExplicitly
 
-The iOS profile SHALL mail the weekly summon gift once per rotation week, due Global replay mails, enabled verified free event units, and enabled cleared Adventurer Story awakening-material milestones. `InitializeRequest`, `RoutineHomeUpdateRequest`, and story-milestone settlement SHALL synchronize due mail atomically; `MailListRequest`, diagnostics, and previews SHALL be read-only, and frozen/ephemeral commands SHALL grant nothing.
+The iOS profile SHALL mail the weekly summon gift once per rotation week, due Global replay mails, enabled verified free event units, enabled cleared Adventurer Story awakening-material milestones, and enabled annual holiday gifts from `login_calendar.json['rotation']['holidays']`. `InitializeRequest`, `RoutineHomeUpdateRequest`, and story-milestone settlement SHALL synchronize due mail atomically; `MailListRequest`, diagnostics, and previews SHALL be read-only, and frozen/ephemeral commands SHALL grant nothing.
 
 #### Scenario: Return after several weeks
 
@@ -540,9 +540,22 @@ The iOS profile SHALL mail the weekly summon gift once per rotation week, due Gl
 - **WHEN** `MailListRequest` (`KQHpi0D7`), `status`, `doctor`, or `rotation` runs
 - **THEN** no mail is delivered and `player.data` and the save file remain unmodified.
 
+#### Scenario: Deliver annual fixed and movable holiday gifts on their local calendar date
+
+- **GIVEN** a live `ios-revival` campaign with `holiday_gifts` enabled (including existing v1 saves where the key is omitted) whose saved-timezone local date matches a fixed holiday (`01-01`, `02-14`, `10-31`, `12-25`) or movable holiday (Gregorian Easter Sunday or US Thanksgiving — 4th Thursday of November)
+- **WHEN** `InitializeRequest` or `RoutineHomeUpdateRequest` synchronizes mail
+- **THEN** that holiday's gift mail is delivered once with its configured title, message, attachments, and deterministic numeric `mail_id` in the `950000000000` band, and recorded in `exvius_holiday_gifts` under `<year>:<holiday>` in the same atomic save
+- **AND** subsequent `MailListRequest`, `status`, `doctor`, and `rotation` queries remain strictly read-only.
+
+#### Scenario: Refuse holiday gift delivery when disabled or non-live
+
+- **GIVEN** an `ios-revival` campaign initialized with `EXVIUS_HOLIDAY_GIFTS=0`, or running in `frozen` or `ephemeral` mode
+- **WHEN** `InitializeRequest` or `RoutineHomeUpdateRequest` runs on a holiday date
+- **THEN** no holiday gift mail or `exvius_holiday_gifts` receipt is written and the save file remains unchanged.
+
 ### Requirement: PreserveRewardMailIdentity
 
-Reward issue keys, free-event-unit receipts, and per-mission Adventurer Story receipts SHALL survive inbox deletion without reissuing delivered gifts. Numeric inbox IDs SHALL stay distinct across all mail bands, malformed settings, receipts, or unsupported attachments SHALL fail atomically without resetting ledgers, and diagnostics SHALL report errors read-only.
+Reward issue keys, free-event-unit receipts, per-mission Adventurer Story receipts, and per-year holiday gift receipts SHALL survive inbox deletion without reissuing delivered gifts. Numeric inbox IDs SHALL stay distinct across all mail bands, malformed settings, receipts, or unsupported attachments SHALL fail atomically without resetting ledgers, and diagnostics SHALL report errors read-only.
 
 #### Scenario: Mix reward and existing mail
 
@@ -590,6 +603,27 @@ Reward issue keys, free-event-unit receipts, and per-mission Adventurer Story re
 - **GIVEN** a campaign save (initialized or uninitialized) with malformed `exvius_adventurer_story_rewards` receipts, or a damaged `content/adventurer_story.json` catalogue
 - **WHEN** `status`, `doctor`, or `rotation` inspects the installation
 - **THEN** diagnostics report the error visibly without repairing or modifying the save or catalogue files
+- **AND** no engine state loader is imported.
+
+#### Scenario: Claim, delete, and reload annual holiday gift mail without same-year reissue
+
+- **GIVEN** an `ios-revival` campaign that has received a holiday gift mail for year `Y`
+- **WHEN** the player claims and deletes the mail, reloads from disk, and synchronizes again on the same holiday date in year `Y`
+- **THEN** `exvius_holiday_gifts["<Y>:<holiday>"]` prevents duplicate delivery in year `Y`
+- **AND** when the same holiday arrives in year `Y + 1`, a new distinct `mail_id` (`950000000000 + (Y + 1) * 100 + index`) is delivered once.
+
+#### Scenario: Roll back on invalid holiday gift attachment, ID collision, or save failure
+
+- **GIVEN** a holiday gift entry with an unsupported attachment, a `mail_id` colliding with an existing inbox or issued reward ID, or a failing save operation
+- **WHEN** `InitializeRequest` or `RoutineHomeUpdateRequest` synchronizes mail
+- **THEN** synchronization fails visibly before publishing any partial weekly, replay, free-event, or holiday mail
+- **AND** the previous inbox, `ios_mail_rewards` ledger, `exvius_holiday_gifts` receipts, and save bytes remain intact.
+
+#### Scenario: Report malformed holiday receipts or rotation metadata read-only
+
+- **GIVEN** a campaign save (initialized or uninitialized) with malformed `exvius_holiday_gifts` receipts, or a damaged `login_calendar.json['rotation']`
+- **WHEN** `status`, `doctor`, or `rotation` inspects the installation
+- **THEN** diagnostics report the error visibly without repairing or modifying the save or metadata files
 - **AND** no engine state loader is imported.
 
 ### Requirement: CommitIosMailReceiptsAtomically
@@ -2633,3 +2667,26 @@ On `ios-revival`, the server SHALL deliver each of the 40 awakening-material mil
 - **GIVEN** an `ios-revival` campaign initialized with `EXVIUS_ADVENTURER_STORY_REWARDS=0`, or running in `frozen` or `ephemeral` mode
 - **WHEN** `InitializeRequest`, `RoutineHomeUpdateRequest`, or mission completion runs
 - **THEN** no Adventurer Story milestone mails or `exvius_adventurer_story_rewards` receipts are written and the save file remains unchanged.
+
+### Requirement: ServeIosMonthlyLoginRotation
+
+On `ios-revival`, `LoginBonusRequest` (`vw9RP3i4`) SHALL build the 28-day daily login calendar for the current month in the campaign's saved timezone by merging `rotation.shared_days` and `rotation.monthly_days[MM]` from `login_calendar.json`, preserving idempotent daily-login mail delivery and leaving `legacy` profile behavior unchanged.
+
+#### Scenario: Serve current month's 28-day rotation board on ios-revival
+
+- **GIVEN** a live `ios-revival` campaign logging in during a calendar month `MM` (`01`–`12`) in the campaign's saved timezone
+- **WHEN** `LoginBonusRequest` (`vw9RP3i4`) is handled
+- **THEN** the reply returns 28 daily rows combining `rotation.shared_days` with `rotation.monthly_days[MM]`
+- **AND** advancing the daily counter delivers that day's rotation reward once to the Mailbox as a native daily-login mail without duplicating on repeat logins the same day.
+
+#### Scenario: Legacy profile keeps historical months login calendar
+
+- **GIVEN** a session running on the `legacy` profile
+- **WHEN** `LoginBonusRequest` (`vw9RP3i4`) is handled
+- **THEN** the reply continues selecting the historical `login_calendar.json['months']` entry for the active season (or `LOGIN_MONTH` fallback) without switching to `rotation`.
+
+#### Scenario: Fail visibly on malformed login_calendar.json rotation metadata
+
+- **GIVEN** a `login_calendar.json` whose `rotation` section is missing required days, contains invalid month keys, or has malformed `[kind, id, count]` triples
+- **WHEN** the rotation calendar is loaded or inspected by `doctor`
+- **THEN** validation raises a clear error without fabricating fallback rewards or mutating files.

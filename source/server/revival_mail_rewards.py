@@ -19,7 +19,7 @@ ID_TOP = 940000000000
 ID_BOTTOM = 939000000000
 STATE_KEY = 'ios_mail_rewards'
 REQUIRED_SETTINGS = frozenset({'weekly_gift', 'replay_mails'})
-OPTIONAL_SETTINGS = frozenset({'free_event_units', 'adventurer_story_rewards'})
+OPTIONAL_SETTINGS = frozenset({'free_event_units', 'adventurer_story_rewards', 'holiday_gifts'})
 
 
 def clock():
@@ -146,7 +146,8 @@ def initialize(data, *, environ=None):
     data[STATE_KEY] = {'version': 1, 'settings': {'weekly_gift': [list(row) for row in items],
                          'replay_mails': env.get('EXVIUS_REPLAY_MAILS', '1') == '1',
                          'free_event_units': env.get('EXVIUS_FREE_EVENT_UNITS', '1') == '1',
-                         'adventurer_story_rewards': env.get('EXVIUS_ADVENTURER_STORY_REWARDS', '1') == '1'},
+                         'adventurer_story_rewards': env.get('EXVIUS_ADVENTURER_STORY_REWARDS', '1') == '1',
+                         'holiday_gifts': env.get('EXVIUS_HOLIDAY_GIFTS', '1') == '1'},
                        'weekly_last': None, 'issued': {}, 'next_id': ID_TOP}
     return True
 

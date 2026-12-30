@@ -29,7 +29,7 @@ On `ios-revival`, `LoginBonusRequest` (`vw9RP3i4`) SHALL build the 28-day daily 
 
 ### Requirement: DeliverIosRewardMailExplicitly
 
-The iOS profile SHALL mail the weekly summon gift once per rotation week, due Global replay mails, enabled verified free event units, and enabled annual holiday gifts from `login_calendar.json['rotation']['holidays']`. `InitializeRequest` and `RoutineHomeUpdateRequest` SHALL synchronize due mail atomically; `MailListRequest`, diagnostics, and previews SHALL be read-only, and frozen/ephemeral commands SHALL grant nothing.
+The iOS profile SHALL mail the weekly summon gift once per rotation week, due Global replay mails, enabled verified free event units, enabled cleared Adventurer Story awakening-material milestones, and enabled annual holiday gifts from `login_calendar.json['rotation']['holidays']`. `InitializeRequest`, `RoutineHomeUpdateRequest`, and story-milestone settlement SHALL synchronize due mail atomically; `MailListRequest`, diagnostics, and previews SHALL be read-only, and frozen/ephemeral commands SHALL grant nothing.
 
 #### Scenario: Return after several weeks
 
@@ -51,6 +51,12 @@ The iOS profile SHALL mail the weekly summon gift once per rotation week, due Gl
 - **WHEN** `InitializeRequest` or `RoutineHomeUpdateRequest` runs
 - **THEN** no free event unit mails or `exvius_free_event_units` receipts are written and the save file remains unchanged.
 
+#### Scenario: MailListRequest and diagnostics stay read-only when cleared milestones are pending
+
+- **GIVEN** a live `ios-revival` save with a cleared Adventurer Story milestone not yet synchronized
+- **WHEN** `MailListRequest` (`KQHpi0D7`), `status`, `doctor`, or `rotation` runs
+- **THEN** no mail is delivered and `player.data` and the save file remain unmodified.
+
 #### Scenario: Deliver annual fixed and movable holiday gifts on their local calendar date
 
 - **GIVEN** a live `ios-revival` campaign with `holiday_gifts` enabled (including existing v1 saves where the key is omitted) whose saved-timezone local date matches a fixed holiday (`01-01`, `02-14`, `10-31`, `12-25`) or movable holiday (Gregorian Easter Sunday or US Thanksgiving — 4th Thursday of November)
@@ -66,7 +72,7 @@ The iOS profile SHALL mail the weekly summon gift once per rotation week, due Gl
 
 ### Requirement: PreserveRewardMailIdentity
 
-Reward issue keys, free-event-unit receipts, and per-year holiday gift receipts SHALL survive inbox deletion without reissuing delivered gifts. Numeric inbox IDs SHALL stay distinct across all mail bands, malformed settings, receipts, or unsupported attachments SHALL fail atomically without resetting ledgers, and diagnostics SHALL report errors read-only.
+Reward issue keys, free-event-unit receipts, per-mission Adventurer Story receipts, and per-year holiday gift receipts SHALL survive inbox deletion without reissuing delivered gifts. Numeric inbox IDs SHALL stay distinct across all mail bands, malformed settings, receipts, or unsupported attachments SHALL fail atomically without resetting ledgers, and diagnostics SHALL report errors read-only.
 
 #### Scenario: Mix reward and existing mail
 
@@ -92,6 +98,26 @@ Reward issue keys, free-event-unit receipts, and per-year holiday gift receipts 
 #### Scenario: Report malformed free event unit receipts or catalogue read-only
 
 - **GIVEN** a campaign save (initialized or uninitialized) with malformed `exvius_free_event_units` receipts, or a damaged `content/free_event_units.json` catalogue
+- **WHEN** `status`, `doctor`, or `rotation` inspects the installation
+- **THEN** diagnostics report the error visibly without repairing or modifying the save or catalogue files
+- **AND** no engine state loader is imported.
+
+#### Scenario: Claim, delete, and reload Adventurer Story milestone mail without reissue
+
+- **GIVEN** an `ios-revival` campaign that has received an Adventurer Story milestone mail for cleared mission `1110103`
+- **WHEN** the player claims and deletes the mail (while other milestone mails may remain unclaimed in the inbox), reloads from disk, and triggers another `InitializeRequest` or `RoutineHomeUpdateRequest`
+- **THEN** all awakening materials in the bundle are credited once, `exvius_adventurer_story_rewards["1110103"]` prevents re-delivery, and unclaimed already-delivered milestone mails do not cause ID collision errors on subsequent syncs.
+
+#### Scenario: Roll back on invalid Adventurer Story milestone attachment, ID collision, or save failure
+
+- **GIVEN** an Adventurer Story milestone entry with an unsupported attachment, an undelivered `mail_id` colliding with an existing inbox or issued reward ID, or a failing save operation
+- **WHEN** synchronization runs
+- **THEN** synchronization fails visibly before publishing any partial weekly, replay, free-event, or Adventurer Story mail
+- **AND** the previous inbox, `ios_mail_rewards` ledger, `exvius_adventurer_story_rewards` receipts, and save bytes remain intact.
+
+#### Scenario: Report malformed Adventurer Story receipts or catalogue read-only
+
+- **GIVEN** a campaign save (initialized or uninitialized) with malformed `exvius_adventurer_story_rewards` receipts, or a damaged `content/adventurer_story.json` catalogue
 - **WHEN** `status`, `doctor`, or `rotation` inspects the installation
 - **THEN** diagnostics report the error visibly without repairing or modifying the save or catalogue files
 - **AND** no engine state loader is imported.
