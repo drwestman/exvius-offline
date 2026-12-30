@@ -96,6 +96,24 @@ class LoginRotationPolicyTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             login_rotation.holiday_date('christmas', 0)
 
+    def test_daily_receipt_key_and_mail_id_helpers(self):
+        self.assertEqual(login_rotation.DAILY_MAIL_ID_BASE, 951000000000)
+        self.assertEqual(login_rotation.daily_receipt_key('2026-12'), 'rotation:2026-12')
+        self.assertEqual(login_rotation.daily_mail_id_for('2026-12', 1), '951020261201')
+        self.assertEqual(login_rotation.daily_mail_id_for('2026-12', 28), '951020261228')
+        self.assertNotEqual(
+            login_rotation.daily_mail_id_for('2026-12', 1),
+            str(900000000000 + 202612 * 100 + 1),
+        )
+        for bad_period in ('', '2026-13', '2026-00', '202612', '26-12', '2026-1', 202612, None):
+            with self.assertRaises(ValueError):
+                login_rotation.daily_receipt_key(bad_period)
+            with self.assertRaises(ValueError):
+                login_rotation.daily_mail_id_for(bad_period, 1)
+        for bad_day in (0, 29, -1, '1', True, None):
+            with self.assertRaises(ValueError):
+                login_rotation.daily_mail_id_for('2026-12', bad_day)
+
     def test_malformed_rotation_schema_fails_visibly(self):
         base = json.loads((SERVER / 'login_calendar.json').read_text(encoding='utf-8'))
         mutations = []
@@ -419,6 +437,9 @@ class HolidayMailIntegrationTests(unittest.TestCase):
         with patch.object(engine_profile, 'current_profile', return_value=IOS_REVIVAL):
             with patch.object(rewards, 'clock', return_value=dec_2026):
                 reply = ffbe_player.serve_login_bonus({}, 'vw9RP3i4')
+                ffbe_player.deliver_login_mail(reply, 'vw9RP3i4')
+                first_count = len(player.mailbox)
+                ffbe_player.deliver_login_mail(reply, 'vw9RP3i4')
         rows = reply['f5bA4wFx']
         self.assertEqual(len(rows), 28)
         row_by_day = {row['ifYhsWM8']: row for row in rows}
@@ -428,13 +449,11 @@ class HolidayMailIntegrationTests(unittest.TestCase):
         self.assertEqual(row_by_day['1']['6tSP4s8J'], '1')
         self.assertEqual(row_by_day['2']['6tSP4s8J'], '0')
 
-        # Daily login mail is idempotent on repeat login the same day.
-        ffbe_player.deliver_login_mail(reply, 'vw9RP3i4')
+        # Daily login mail uses the rotation receipt key and disjoint 951000000000 band, idempotent same day.
         daily_mails = [m for m in player.mailbox if m.get('title') == 'SG_DAILY_LOGIN_TITLE']
         self.assertEqual(len(daily_mails), 1)
-        self.assertEqual(daily_mails[0]['mail_id'], str(900000000000 + 202612 * 100 + 1))
-        first_count = len(player.mailbox)
-        ffbe_player.deliver_login_mail(reply, 'vw9RP3i4')
+        self.assertEqual(daily_mails[0]['mail_id'], str(951000000000 + 202612 * 100 + 1))
+        self.assertEqual(player.data['login_bonus']['issued_rewards']['rotation:2026-12'], 1)
         self.assertEqual(len(player.mailbox), first_count)
 
         # Legacy profile still uses login_calendar.json['months'] table (distinct from rotation month 12).
@@ -452,6 +471,127 @@ class HolidayMailIntegrationTests(unittest.TestCase):
             (legacy_rows['4']['YWF08vZS'], legacy_rows['4']['tL6G9egd'], legacy_rows['4']['5GNDIwPX']),
             (str(expected_day4['type']), str(expected_day4['id']), str(expected_day4['count'])),
         )
+
+    def test_mid_month_upgrade_delivers_rotation_mail_without_collision_or_legacy_mutation(self):
+        import engine_profile
+        import ffbe_player
+        import ffbe_state
+        from engine_profile import IOS_REVIVAL
+
+        player = self._make_player()
+        player.data['login_bonus'] = {
+            'month': '2019-Jul',
+            'day': 5,
+            'last_advance': '2026-12-29',
+            'issued_rewards': {'2026-12': 5},
+        }
+        legacy_mail = {
+            'mail_id': '900020261201',
+            'title': 'SG_DAILY_LOGIN_TITLE',
+            'message': '1',
+            'icon_type': 0,
+            'attach_type': 1,
+            'receive_type': 2,
+            'daily_login': True,
+            'items': [{'item_type': 50, 'item_id': 1, 'count': 100}],
+        }
+        player.data['mailbox'].append(legacy_mail)
+        prev_player = ffbe_state.State.player
+        ffbe_state.State.player = player
+        self.addCleanup(setattr, ffbe_state.State, 'player', prev_player)
+
+        dec_30 = datetime(2026, 12, 30, 20, 0, 0, tzinfo=timezone.utc)
+        with patch.object(engine_profile, 'current_profile', return_value=IOS_REVIVAL):
+            with patch.object(rewards, 'clock', return_value=dec_30):
+                reply = ffbe_player.serve_login_bonus({}, 'vw9RP3i4')
+                ffbe_player.deliver_login_mail(reply, 'vw9RP3i4')
+
+        self.assertEqual(player.data['login_bonus']['month'], '2026-Dec')
+        self.assertEqual(player.data['login_bonus']['day'], 1)
+        self.assertEqual(player.data['login_bonus']['issued_rewards'], {'2026-12': 5, 'rotation:2026-12': 1})
+        by_id = {m['mail_id']: m for m in player.mailbox if m.get('title') == 'SG_DAILY_LOGIN_TITLE'}
+        self.assertIn('900020261201', by_id)
+        self.assertEqual(by_id['900020261201']['receive_type'], 2)
+        self.assertIn('951020261201', by_id)
+        self.assertEqual(by_id['951020261201']['receive_type'], 0)
+        self.assertEqual(by_id['951020261201']['message'], '1')
+
+    def test_rotation_catches_up_unissued_reached_days_and_stays_idempotent_after_delete(self):
+        import engine_profile
+        import ffbe_player
+        import ffbe_state
+        from engine_profile import IOS_REVIVAL
+
+        player = self._make_player()
+        player.data['login_bonus'] = {
+            'month': '2026-Dec',
+            'day': 2,
+            'last_advance': '2026-12-30',
+            'issued_rewards': {'2026-12': 5},
+        }
+        prev_player = ffbe_state.State.player
+        ffbe_state.State.player = player
+        self.addCleanup(setattr, ffbe_state.State, 'player', prev_player)
+
+        dec_30 = datetime(2026, 12, 30, 20, 0, 0, tzinfo=timezone.utc)
+        with patch.object(engine_profile, 'current_profile', return_value=IOS_REVIVAL):
+            with patch.object(rewards, 'clock', return_value=dec_30):
+                reply = ffbe_player.serve_login_bonus({}, 'vw9RP3i4')
+                ffbe_player.deliver_login_mail(reply, 'vw9RP3i4')
+
+        daily_mails = [m for m in player.mailbox if m.get('title') == 'SG_DAILY_LOGIN_TITLE']
+        self.assertEqual([m['mail_id'] for m in daily_mails], ['951020261201', '951020261202'])
+        self.assertEqual([m['message'] for m in daily_mails], ['1', '2'])
+        self.assertEqual(player.data['login_bonus']['issued_rewards'], {'2026-12': 5, 'rotation:2026-12': 2})
+
+        # Repeat login same day and after deleting both mails delivers no duplicates.
+        with patch.object(engine_profile, 'current_profile', return_value=IOS_REVIVAL):
+            with patch.object(rewards, 'clock', return_value=dec_30):
+                ffbe_player.deliver_login_mail(reply, 'vw9RP3i4')
+        self.assertEqual(
+            [m['mail_id'] for m in player.mailbox if m.get('title') == 'SG_DAILY_LOGIN_TITLE'],
+            ['951020261201', '951020261202'],
+        )
+        player.data['mailbox'] = [m for m in player.mailbox if m['mail_id'] not in {'951020261201', '951020261202'}]
+        with patch.object(engine_profile, 'current_profile', return_value=IOS_REVIVAL):
+            with patch.object(rewards, 'clock', return_value=dec_30):
+                ffbe_player.deliver_login_mail(reply, 'vw9RP3i4')
+        self.assertEqual(
+            [m for m in player.mailbox if m.get('title') == 'SG_DAILY_LOGIN_TITLE'],
+            [],
+        )
+
+    def test_legacy_profile_keeps_legacy_receipt_key_and_single_active_day_mail_id(self):
+        import engine_profile
+        import ffbe_player
+        import ffbe_state
+        from engine_profile import LEGACY
+
+        player = self._make_player()
+        expected_month, _ = ffbe_player._login_bonus_month()
+        player.data['login_bonus'] = {
+            'month': expected_month,
+            'day': 2,
+            'last_advance': '2026-12-30',
+            'issued_rewards': {},
+        }
+        prev_player = ffbe_state.State.player
+        ffbe_state.State.player = player
+        self.addCleanup(setattr, ffbe_state.State, 'player', prev_player)
+
+        spec = {
+            'f5bA4wFx': [
+                {'ifYhsWM8': '1', '6tSP4s8J': '1', 'YWF08vZS': '50', 'tL6G9egd': '1', '5GNDIwPX': '100'},
+                {'ifYhsWM8': '2', '6tSP4s8J': '1', 'YWF08vZS': '50', 'tL6G9egd': '1', '5GNDIwPX': '200'},
+            ]
+        }
+        with patch.object(engine_profile, 'current_profile', return_value=LEGACY):
+            ffbe_player.deliver_login_mail(spec, 'vw9RP3i4')
+
+        daily_mails = [m for m in player.mailbox if m.get('title') == 'SG_DAILY_LOGIN_TITLE']
+        self.assertEqual([m['mail_id'] for m in daily_mails], ['900020261202'])
+        self.assertEqual(player.data['login_bonus']['issued_rewards'], {'2026-12': 2})
+        self.assertNotIn('rotation:2026-12', player.data['login_bonus']['issued_rewards'])
 
 
 if __name__ == '__main__':

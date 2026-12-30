@@ -1179,12 +1179,17 @@ def deliver_jp_campaign_login_mail(player):
 def deliver_login_mail(spec, reply_id):
     """The daily-login award lands in the in-box.
 
-    When we answer `LoginBonusRequest` (`vw9RP3i4`), deliver the calendar's **active day** reward as ONE mail.
+    When we answer `LoginBonusRequest` (`vw9RP3i4`), deliver the calendar's reward(s) as daily-login mail.
     The client recognises a daily-login mail by TITLE+MESSAGE, not a type (`isDailyLoginReward()` `0x1d80058`),
-    so those two are fixed by the binary. The numeric mail id includes the local month and reward day
-    (`900000000000 + YYYYMM * 100 + day`): `ynP26rjD` is a u64, so a non-numeric id parses to `0`
-    client-side and its receipt can never match (measured 2026-09-22). Local saved issue records prevent
-    the same reward being reissued after deleting its mail or reopening the game.
+    so those two are fixed by the binary. `ynP26rjD` is a u64, so a non-numeric id parses to `0` client-side
+    and its receipt can never match (measured 2026-09-22). Local saved issue records prevent the same reward
+    being reissued after deleting its mail or reopening the game.
+
+    On `legacy`, deliver only the active day under `issued_rewards[YYYY-MM]` with mail id
+    `900000000000 + YYYYMM * 100 + day`. On `ios-revival`, deliver every unissued reached rotation day
+    in ascending order (`day > last_issued`) under `issued_rewards["rotation:YYYY-MM"]` with the disjoint
+    `951000000000 + YYYYMM * 100 + day` mail id band so mid-month rotation upgrades never collide with
+    undeleted legacy mails or lose missed days.
     """
     if reply_id != "vw9RP3i4" or State.player is None or not isinstance(spec, dict):
         return spec
@@ -1192,7 +1197,7 @@ def deliver_login_mail(spec, reply_id):
     items = spec.get("f5bA4wFx")
     if not isinstance(items, list):
         return spec
-    active = None
+    reached = {}
     for it in items:
         if not isinstance(it, dict):
             continue
@@ -1202,13 +1207,8 @@ def deliver_login_mail(spec, reply_id):
         except (TypeError, ValueError):
             continue
         if day and state not in (0, 2):
-            active = (day, it)
-    if active is None:
-        return spec
-    day, it = active
-    try:
-        reward = [(int(it.get("YWF08vZS", 0)), int(it.get("tL6G9egd", 0)), int(it.get("5GNDIwPX", 1)))]
-    except (TypeError, ValueError):
+            reached[day] = it
+    if not reached:
         return spec
     bonus = State.player.data.get('login_bonus') or {}
     today = str(bonus.get('last_advance') or '')
@@ -1216,6 +1216,31 @@ def deliver_login_mail(spec, reply_id):
         return spec
     period = today[:7]
     issued = bonus.setdefault('issued_rewards', {})
+    from engine_profile import current_profile
+    if current_profile().replay is not None:
+        import revival_login_rotation as login_rotation
+        receipt_key = login_rotation.daily_receipt_key(period)
+        last_issued = int(issued.get(receipt_key, 0))
+        for day in sorted(d for d in reached if d > last_issued):
+            it = reached[day]
+            try:
+                reward = [(int(it.get("YWF08vZS", 0)), int(it.get("tL6G9egd", 0)), int(it.get("5GNDIwPX", 1)))]
+            except (TypeError, ValueError):
+                break
+            mail_id = login_rotation.daily_mail_id_for(period, day)
+            delivered = State.player.deliver_mail("SG_DAILY_LOGIN_TITLE", reward, mail_id=mail_id,
+                                                 message=str(day), daily_login=True)
+            if delivered is None:
+                break
+            issued[receipt_key] = day
+            State.player.dirty = True
+        return spec
+    day = max(reached)
+    it = reached[day]
+    try:
+        reward = [(int(it.get("YWF08vZS", 0)), int(it.get("tL6G9egd", 0)), int(it.get("5GNDIwPX", 1)))]
+    except (TypeError, ValueError):
+        return spec
     if int(issued.get(period, 0)) >= day:
         return spec
     mail_id = str(900000000000 + int(period.replace('-', '')) * 100 + day)

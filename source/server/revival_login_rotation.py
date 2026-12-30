@@ -20,6 +20,7 @@ import revival_mail_rewards as mail_rewards
 
 RECEIPTS_KEY = 'exvius_holiday_gifts'
 MAIL_ID_BASE = 950000000000
+DAILY_MAIL_ID_BASE = 951000000000
 DEFAULT_CALENDAR_PATH = Path(__file__).with_name('login_calendar.json')
 
 HOLIDAY_ORDER = (
@@ -46,6 +47,7 @@ _ALL_DAYS = frozenset(str(day) for day in range(1, 29))
 _MONTH_KEYS = tuple(f'{month:02d}' for month in range(1, 13))
 _RECEIPT_RE = re.compile(r'^\d{4}:(' + '|'.join(HOLIDAY_ORDER) + r')$')
 _DATE_RE = re.compile(r'^(\d{2})-(\d{2})$')
+_PERIOD_RE = re.compile(r'^\d{4}-(0[1-9]|1[0-2])$')
 
 
 @dataclass(frozen=True)
@@ -154,6 +156,25 @@ def holiday_date(key: str, year: int) -> date:
 def mail_id_for(year: int, entry_index: int) -> str:
     """Return the deterministic non-colliding numeric mail ID for a holiday."""
     return str(MAIL_ID_BASE + year * 100 + entry_index)
+
+
+def _validate_period(period: object) -> str:
+    if not isinstance(period, str) or _PERIOD_RE.fullmatch(period) is None:
+        raise ValueError(f'Invalid rotation period: {period!r}')
+    return period
+
+
+def daily_receipt_key(period: str) -> str:
+    """Return the rotation-scoped `issued_rewards` receipt key for `YYYY-MM`."""
+    return f'rotation:{_validate_period(period)}'
+
+
+def daily_mail_id_for(period: str, day: int) -> str:
+    """Return the deterministic non-colliding numeric mail ID for a rotation daily login day."""
+    valid_period = _validate_period(period)
+    if type(day) is not int or not 1 <= day <= 28:
+        raise ValueError(f'Invalid rotation login day: {day!r}')
+    return str(DAILY_MAIL_ID_BASE + int(valid_period.replace('-', '')) * 100 + day)
 
 
 def _load_rotation(path: Path) -> RotationCalendar:
