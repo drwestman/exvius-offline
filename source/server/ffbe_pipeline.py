@@ -154,6 +154,25 @@ def _repeat_run_report(ctx: _Ctx):
     """Autoplay runs 2+ report running totals; every later step must read THIS run's values."""
     ctx.plaintext = repeat_run_report(ctx.plaintext)
     return ctx.spec
+
+
+def _apply_orb_recharge(ctx: _Ctx):
+    """Dispatch ShopUseRequest atomically on ios-revival; preserve legacy behavior."""
+    if State.player is None:
+        return ctx.spec
+    from engine_profile import current_profile
+    if current_profile().replay is not None:
+        from revival_shop_commands import apply_shop_use
+        return apply_shop_use(
+            ctx.spec,
+            ctx.reply_id,
+            ctx.plaintext,
+            state=State,
+            state_file=st.STATE_FILE,
+            persist=bool(ctx.persist and st.STATE_PERSIST),
+            note_fn=st._note,
+        )
+    return State.player.apply_shop_use(ctx.spec, ctx.reply_id, ctx.plaintext)
 PIPELINE: tuple = (
     Step("initialize_revival_campaign", lambda c: initialize_for_reply(
         c.spec, c.reply_id, State, st.STATE_FILE, persist=st.STATE_PERSIST),
@@ -381,8 +400,7 @@ PIPELINE: tuple = (
     # shows as the connection error. The step spends the row's shipped lapis price and re-anchors the
     # family at its cap. It must sit BEFORE `apply_to_reply` (which projects the new orb point into
     # `3oU9Ktb7`) and before `save_state`; gated on the request id like `apply_carry_edit`.
-    Step("apply_orb_recharge", lambda c: State.player.apply_shop_use(c.spec, c.reply_id, c.plaintext)
-         if State.player is not None else c.spec,
+    Step("apply_orb_recharge", _apply_orb_recharge,
          "state", "State.player.orbs / State.player.currencies",
          "ShopUseRequest shopId 21 -> fill the family to cap and spend its shipped useDia (100 lapis)"),
     # THE FRIEND ROSTER (APP-13): the hand-curated `friends.yaml` fills the two friend replies -- the

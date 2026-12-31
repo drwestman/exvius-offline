@@ -612,6 +612,279 @@ with patch.object(arena, 'clock', return_value=NOW):
     assert str(player.data['party']['arena_active_deck']) == '1'
 ''')
 
+    def test_given_orb_recharge_when_persisting_then_commit_or_rollback_atomically(self):
+        self.run_engine('''
+from datetime import datetime, timezone
+import ffbe_state as st
+import player_state
+from player_state import PlayerState
+
+price = '7'
+row = {'8f7mxN3j': price, 'G4L0YIB2': 'Synthetic orb recharge'}
+point_tag, cap = player_state.ORB_FAMILIES['clsm']['tokens'][0], player_state.ORB_FAMILIES['clsm']['cap']
+now_iso = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+player.data.setdefault('orbs', {})['clsm'] = {'point': 0, 'anchor_utc': now_iso}
+player.dirty = True
+assert player.save(str(config.state_file))
+before = copy.deepcopy(player.data)
+saved_before = config.state_file.read_bytes()
+free_before = player.currencies['lapis_free']
+
+# (b) Forced save failure leaves live campaign, State.player identity, save bytes, and reply unchanged.
+with patch.object(player_state, 'shop_mst', return_value=row), \
+     patch.object(type(player), 'save', return_value=False), \
+     patch.object(st, '_note', wraps=st._note) as note_spy:
+    reply = request('ShopUseRequest', {'L5Nj3cKE': [{'gdR2tJI9': '21'}]})
+assert server.State.player is player
+assert player.data == before
+assert config.state_file.read_bytes() == saved_before
+assert reply['J3pAG0I5'][0]['T7sah9rc'] == str(free_before)
+assert reply['3oU9Ktb7'][0][point_tag] == '0', reply['3oU9Ktb7'][0]
+assert any('ShopUseRequest save failed' in str(c.args[0]) for c in note_spy.call_args_list), note_spy.call_args_list
+
+# (a) Successful persistence commits charge and orb refill across reload.
+with patch.object(player_state, 'shop_mst', return_value=row):
+    reply = request('ShopUseRequest', {'L5Nj3cKE': [{'gdR2tJI9': '21'}]})
+assert server.State.player is player
+assert player.currencies['lapis_free'] == free_before - int(price)
+assert player.data['orbs']['clsm']['point'] == cap
+assert reply['J3pAG0I5'][0]['T7sah9rc'] == str(free_before - int(price))
+assert reply['3oU9Ktb7'][0][point_tag] == str(cap)
+reloaded = PlayerState.load(str(config.state_file))
+assert reloaded.currencies['lapis_free'] == free_before - int(price)
+assert reloaded.data['orbs']['clsm']['point'] == cap
+''')
+
+    def test_given_esper_board_reset_when_save_fails_then_preserve_campaign_and_report_diagnostic(self):
+        self.run_engine('''
+import ffbe_state as st
+import player_state
+
+player.data['beasts'] = [{
+    'esper_id': '1',
+    'rarity': 1,
+    'level': 1,
+    'exp': 0,
+    'cp': 5,
+    'board': '8',
+    'board_unlocked': '0',
+    'reset_count': 1,
+}]
+player.dirty = True
+assert player.save(str(config.state_file))
+before = copy.deepcopy(player.data)
+saved_before = config.state_file.read_bytes()
+free_before = player.currencies['lapis_free']
+piece = {
+    player_state.BEAST_PIECE_ID: '101',
+    player_state.BEAST_ID: '1',
+    player_state.BEAST_PIECE_BIT: '0',
+    player_state.BEAST_PIECE_CP_COST: '10',
+}
+shop_row = {'8f7mxN3j': '100', 'G4L0YIB2': 'Synthetic board reset'}
+with patch.object(player_state, 'board_piece_rows', return_value={'101': piece}), \
+     patch.object(player_state, 'beast_status', return_value={player_state.BEAST_CP_KEY: ''}), \
+     patch.object(player_state, 'shop_mst', return_value=shop_row), \
+     patch.object(type(player), 'save', return_value=False), \
+     patch.object(st, '_note', wraps=st._note) as note_spy:
+    reply = request('ShopUseRequest', {'L5Nj3cKE': [{'gdR2tJI9': '60', 'Vt2I4RjX': '1', 'Qy5EvcK1': '100'}]})
+assert server.State.player is player
+assert player.data == before
+assert config.state_file.read_bytes() == saved_before
+assert reply['J3pAG0I5'][0]['T7sah9rc'] == str(free_before)
+assert any('ShopUseRequest save failed' in str(c.args[0]) for c in note_spy.call_args_list), note_spy.call_args_list
+''')
+
+    def test_given_non_live_unpersisted_uninitialized_or_refused_shop_use_then_skip_writes_without_spurious_notes(self):
+        self.run_engine('''
+from datetime import datetime, timezone
+import ffbe_state as st
+import player_state
+
+price = '7'
+row = {'8f7mxN3j': price, 'G4L0YIB2': 'Synthetic orb recharge'}
+point_tag = player_state.ORB_FAMILIES['clsm']['tokens'][0]
+now_iso = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+player.data.setdefault('orbs', {})['clsm'] = {'point': 0, 'anchor_utc': now_iso}
+player.dirty = True
+assert player.save(str(config.state_file))
+saved_before = config.state_file.read_bytes()
+free_before = player.currencies['lapis_free']
+
+# ephemeral / frozen
+for mode in ('ephemeral', 'frozen'):
+    player.mode = mode
+    before = copy.deepcopy(player.data)
+    with patch.object(player_state, 'shop_mst', return_value=row), \
+         patch.object(type(player), 'save', side_effect=AssertionError(f'save called in {mode}')), \
+         patch.object(st, '_note', wraps=st._note) as note_spy:
+        reply = request('ShopUseRequest', {'L5Nj3cKE': [{'gdR2tJI9': '21'}]})
+    assert player.data == before
+    assert config.state_file.read_bytes() == saved_before
+    assert reply['J3pAG0I5'][0]['T7sah9rc'] == str(free_before)
+    assert reply['3oU9Ktb7'][0][point_tag] == '0', reply['3oU9Ktb7'][0]
+    assert not any('ShopUse' in str(c.args[0]) for c in note_spy.call_args_list), note_spy.call_args_list
+player.mode = 'live'
+
+# STATE_PERSIST=False
+orig_persist = st.STATE_PERSIST
+st.STATE_PERSIST = False
+try:
+    before = copy.deepcopy(player.data)
+    with patch.object(player_state, 'shop_mst', return_value=row), \
+         patch.object(type(player), 'save', side_effect=AssertionError('save called with persist=False')), \
+         patch.object(st, '_note', wraps=st._note) as note_spy:
+        reply = request('ShopUseRequest', {'L5Nj3cKE': [{'gdR2tJI9': '21'}]})
+    assert player.data == before
+    assert config.state_file.read_bytes() == saved_before
+    assert reply['J3pAG0I5'][0]['T7sah9rc'] == str(free_before)
+    assert not any('ShopUse' in str(c.args[0]) for c in note_spy.call_args_list), note_spy.call_args_list
+finally:
+    st.STATE_PERSIST = orig_persist
+
+# Uninitialized iOS anchor
+saved_revival = player.data.pop('ios_revival', None)
+try:
+    before = copy.deepcopy(player.data)
+    with patch.object(player_state, 'shop_mst', return_value=row), \
+         patch.object(type(player), 'save', side_effect=AssertionError('save called without anchor')), \
+         patch.object(st, '_note', wraps=st._note) as note_spy:
+        reply = request('ShopUseRequest', {'L5Nj3cKE': [{'gdR2tJI9': '21'}]})
+    assert player.data == before
+    assert config.state_file.read_bytes() == saved_before
+    assert reply['J3pAG0I5'][0]['T7sah9rc'] == str(free_before)
+    assert not any('ShopUse' in str(c.args[0]) for c in note_spy.call_args_list), note_spy.call_args_list
+finally:
+    if saved_revival is not None:
+        player.data['ios_revival'] = saved_revival
+
+# Refused / no-op shop request
+before = copy.deepcopy(player.data)
+with patch.object(player_state, 'shop_mst', return_value=None), \
+     patch.object(type(player), 'save', side_effect=AssertionError('save called on refused request')), \
+     patch.object(st, '_note', wraps=st._note) as note_spy:
+    reply = request('ShopUseRequest', {'L5Nj3cKE': [{'gdR2tJI9': '9999'}]})
+assert player.data == before
+assert config.state_file.read_bytes() == saved_before
+assert reply['J3pAG0I5'][0]['T7sah9rc'] == str(free_before)
+assert not any('ShopUse' in str(c.args[0]) for c in note_spy.call_args_list), note_spy.call_args_list
+''')
+
+
+class ShopCommandBehavior(unittest.TestCase):
+    """Direct in-process unit tests for revival_shop_commands.apply_shop_use."""
+
+    def _player(self, *, mode='live', anchored=True, lapis=100, point=0, save_ok=True):
+        import types
+        import player_state
+        import revival_shop_commands
+
+        class _FakePlayer:
+            def __init__(self):
+                self.mode = mode
+                self.dirty = False
+                self.save_calls = []
+                self.data = {
+                    'currencies': {'lapis_free': lapis, 'lapis_paid': 0},
+                    'orbs': {'clsm': {'point': point}},
+                }
+                if anchored:
+                    self.data['ios_revival'] = harness.campaign()['ios_revival']
+
+            def _team_row(self):
+                return {'point': str(self.data['orbs']['clsm']['point']),
+                        'lapis': str(self.data['currencies']['lapis_free'])}
+
+            def apply_shop_use(self, spec, reply_id=None, plaintext=None):
+                if plaintext == 'refuse':
+                    return {'3oU9Ktb7': [self._team_row()]}
+                self.data['currencies']['lapis_free'] -= 7
+                self.data['orbs']['clsm']['point'] = 10
+                self.dirty = True
+                return {'3oU9Ktb7': [self._team_row()], 'committed': True}
+
+            def save(self, path):
+                self.save_calls.append(path)
+                if save_ok:
+                    self.dirty = False
+                    return True
+                return False
+
+        player = _FakePlayer()
+        state = types.SimpleNamespace(player=player)
+        return revival_shop_commands, player_state.SHOP_USE_REQUEST, state, player
+
+    def test_ignores_unrelated_reply_id_and_missing_player(self):
+        mod, req_id, state, player = self._player()
+        notes = []
+        sentinel = {'keep': True}
+        self.assertIs(
+            mod.apply_shop_use(sentinel, 'OTHER', '', state=state, state_file='s.json',
+                               persist=True, note_fn=notes.append),
+            sentinel,
+        )
+        state.player = None
+        self.assertIs(
+            mod.apply_shop_use(sentinel, req_id, '', state=state, state_file='s.json',
+                               persist=True, note_fn=notes.append),
+            sentinel,
+        )
+        self.assertEqual(player.save_calls, [])
+        self.assertEqual(notes, [])
+
+    def test_precondition_guards_and_noop_skip_writes_without_notes(self):
+        for kwargs, plaintext in (
+            ({'mode': 'ephemeral'}, ''),
+            ({'mode': 'frozen'}, ''),
+            ({'anchored': False}, ''),
+            ({'mode': 'live'}, 'refuse'),
+        ):
+            with self.subTest(kwargs=kwargs, plaintext=plaintext):
+                mod, req_id, state, player = self._player(**kwargs)
+                before = copy.deepcopy(player.data)
+                notes = []
+                out = mod.apply_shop_use({'base': 1}, req_id, plaintext, state=state,
+                                         state_file='s.json', persist=True, note_fn=notes.append)
+                self.assertEqual(player.data, before)
+                self.assertEqual(player.save_calls, [])
+                self.assertEqual(notes, [])
+                self.assertEqual(out, {'base': 1, '3oU9Ktb7': [{'point': '0', 'lapis': '100'}]})
+
+        mod, req_id, state, player = self._player()
+        notes = []
+        out = mod.apply_shop_use({}, req_id, '', state=state, state_file='s.json',
+                                 persist=False, note_fn=notes.append)
+        self.assertEqual(player.save_calls, [])
+        self.assertEqual(notes, [])
+        self.assertEqual(out, {'3oU9Ktb7': [{'point': '0', 'lapis': '100'}]})
+
+    def test_save_failure_preserves_player_identity_and_emits_note(self):
+        mod, req_id, state, player = self._player(save_ok=False)
+        before = copy.deepcopy(player.data)
+        notes = []
+        out = mod.apply_shop_use({}, req_id, '', state=state, state_file='campaign.json',
+                                 persist=True, note_fn=notes.append)
+        self.assertIs(state.player, player)
+        self.assertEqual(player.data, before)
+        self.assertFalse(player.dirty)
+        self.assertEqual(out, {'3oU9Ktb7': [{'point': '0', 'lapis': '100'}]})
+        self.assertEqual(len(notes), 1)
+        self.assertIn('ShopUseRequest save failed', notes[0])
+
+    def test_save_success_publishes_in_place_and_returns_candidate_reply(self):
+        mod, req_id, state, player = self._player(save_ok=True)
+        notes = []
+        out = mod.apply_shop_use({}, req_id, '', state=state, state_file='campaign.json',
+                                 persist=True, note_fn=notes.append)
+        self.assertIs(state.player, player)
+        self.assertEqual(player.currencies['lapis_free'] if hasattr(player, 'currencies')
+                         else player.data['currencies']['lapis_free'], 93)
+        self.assertEqual(player.data['orbs']['clsm']['point'], 10)
+        self.assertFalse(player.dirty)
+        self.assertTrue(out['committed'])
+        self.assertEqual(out['3oU9Ktb7'], [{'point': '10', 'lapis': '93'}])
+        self.assertEqual(notes, [])
+
 
 if __name__ == '__main__':
     unittest.main()

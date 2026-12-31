@@ -1837,6 +1837,79 @@ assert not leaked, f'leaked persistence modules: {leaked}'
         )
         self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
 
+    def test_given_legacy_profile_when_shop_use_executes_then_keep_existing_behavior(self):
+        script = '''
+import json, os, re, sys, tempfile
+from pathlib import Path
+from unittest.mock import patch
+
+source, server = sys.argv[1:3]
+sys.path[:0] = [source, server]
+os.environ['EXVIUS_ENGINE_PROFILE'] = 'legacy'
+with tempfile.TemporaryDirectory(prefix='legacy-shop-use-') as td:
+    root = Path(td)
+    mst = root / 'mst_decoded'
+    mst.mkdir(parents=True)
+    server_src = '\\n'.join(p.read_text(errors='ignore') for p in Path(server).glob('*.py'))
+    for name in set(re.findall(r'F_[A-Z0-9_]+\\.ndjson', server_src)):
+        (mst / name).write_text('')
+    (mst / 'F_UNIT_MST.ndjson').write_text('\\n'.join(json.dumps({'3HriTp6B': mid, 'aU3o2D4t': 100}) for mid in ('100000102', '100000202')))
+    (mst / 'F_EQUIP_ITEM_MST.ndjson').write_text('\\n'.join(json.dumps({'J1YX9kmM': mid}) for mid in ('302000100', '404000200', '406000100', '409000100', '403046900')))
+    os.environ['FFBE_DATA'] = str(root)
+    os.environ['STATE_FILE'] = str(root / 'state' / 'legacy.json')
+    os.environ['STATE'] = '1'
+    import ffbe_pipeline as pipeline
+    import ffbe_state as st
+    import player_state
+    from engine_profile import current_profile
+    assert current_profile().replay is None
+
+    player = player_state.PlayerState.load('')
+    player.data.setdefault('orbs', {})['clsm'] = {'point': 0, 'anchor_utc': '2026-01-01T00:00:00Z'}
+    player.currencies['lapis_free'] = 500
+    player.dirty = True
+    state_file = root / 'state' / 'legacy.json'
+    assert player.save(str(state_file))
+    st.State.player = player
+    st.STATE_FILE = str(state_file)
+    st.STATE_PERSIST = True
+    st.NOTES.clear()
+
+    row = {'8f7mxN3j': '7', 'G4L0YIB2': 'Synthetic legacy recharge'}
+    point_tag, cap = player_state.ORB_FAMILIES['clsm']['tokens'][0], player_state.ORB_FAMILIES['clsm']['cap']
+    body = json.dumps({'L5Nj3cKE': [{'gdR2tJI9': '21'}]})
+
+    # Existing legacy behavior on save failure: mutates in memory, returns updated projection, no iOS note.
+    saved_before = state_file.read_bytes()
+    with patch.object(player_state, 'shop_mst', return_value=row), \
+         patch.object(type(player), 'save', return_value=False):
+        reply = pipeline.reply_pipeline({}, player_state.SHOP_USE_REQUEST, body, None, player_state.SHOP_USE_REQUEST)
+    assert player.currencies['lapis_free'] == 493
+    assert player.data['orbs']['clsm']['point'] == cap
+    assert state_file.read_bytes() == saved_before
+    assert reply['J3pAG0I5'][0]['T7sah9rc'] == '493', reply
+    assert reply['3oU9Ktb7'][0][point_tag] == str(cap), reply
+    assert not any('ShopUse' in n for n in st.NOTES), st.NOTES
+
+    # Existing legacy behavior on save success: persists change cleanly.
+    player.data['orbs']['clsm'] = {'point': 0, 'anchor_utc': '2026-01-01T00:00:00Z'}
+    player.currencies['lapis_free'] = 500
+    player.dirty = True
+    assert player.save(str(state_file))
+    with patch.object(player_state, 'shop_mst', return_value=row):
+        reply = pipeline.reply_pipeline({}, player_state.SHOP_USE_REQUEST, body, None, player_state.SHOP_USE_REQUEST)
+    assert reply['J3pAG0I5'][0]['T7sah9rc'] == '493'
+    assert reply['3oU9Ktb7'][0][point_tag] == str(cap)
+    reloaded = player_state.PlayerState.load(str(state_file))
+    assert reloaded.currencies['lapis_free'] == 493
+    assert reloaded.data['orbs']['clsm']['point'] == cap
+'''
+        completed = subprocess.run(
+            [sys.executable, '-B', '-c', script, str(SOURCE), str(SOURCE / 'server')],
+            text=True, capture_output=True, check=False,
+        )
+        self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
+
 
 if __name__ == '__main__':
     unittest.main()
